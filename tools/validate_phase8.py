@@ -1,4 +1,4 @@
-"""Offline gate for exposure discovery and the optional tunnel handoff."""
+"""Offline gate for exposure discovery and optional access/mail/identity handoffs."""
 from pathlib import Path
 import re
 import sys
@@ -6,12 +6,12 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from homelab import __version__, remote_access, cloudflare_tunnel
+from homelab import __version__, remote_access, cloudflare_tunnel, optional_integrations
 from homelab.config import load_json
 
 
 def validate_phase8(root: Path = ROOT) -> str:
-    if __version__ != "0.9.0-alpha.2":
+    if __version__ != "0.9.0-alpha.3":
         raise ValueError("Phase 8 release version drift")
     for relative in (
         "homelab/remote_access.py", "tests/test_remote_access.py",
@@ -23,6 +23,10 @@ def validate_phase8(root: Path = ROOT) -> str:
         "modules/cloudflare-tunnel/native.settings.example.json",
         "modules/cloudflare-tunnel/compose.settings.example.json",
         "docs/releases/v0.9.0-alpha.2.md",
+        "homelab/optional_integrations.py", "tests/test_optional_integrations.py",
+        "modules/optional-integrations/settings.example.json",
+        "docs/optional-integrations.md", "docs/validation/optional-integrations.md",
+        "docs/releases/v0.9.0-alpha.3.md",
     ):
         if not (root / relative).is_file():
             raise ValueError("Missing Phase 8 artifact")
@@ -43,8 +47,17 @@ def validate_phase8(root: Path = ROOT) -> str:
             raise ValueError("Optional tunnel examples must remain disabled and non-activating")
     if "'cloudflare-tunnel'" not in cli:
         raise ValueError("Missing optional connector interface")
-    return ("PASS: Phase 8 exposure discovery, public-access documentation and disabled optional "
-            "Cloudflare handoff/Compose rendering; provider writes and external acceptance remain pending.")
+    settings = load_json(root / "modules/optional-integrations/settings.example.json")
+    plan = optional_integrations.make_plan(settings)
+    if any(settings[name]["enabled"] for name in ("vpn", "smtp", "oauth")):
+        raise ValueError("Optional VPN/mail/identity examples must remain disabled")
+    if any(plan[name] for name in ("provider_writes_allowed", "configuration_applied",
+                                  "credentials_read", "mail_submitted")):
+        raise ValueError("Optional integration planning cannot activate accounts or read/send credentials")
+    if optional_integrations.CONTRACT != "phase8-optional-integrations-v1" or "'optional-integrations'" not in cli:
+        raise ValueError("Missing optional integration contract/interface")
+    return ("PASS: Phase 8 exposure discovery, disabled tunnel/VPN/mail/identity handoffs and bounded "
+            "diagnostics; provider writes and external application acceptance remain pending.")
 
 
 if __name__ == "__main__":

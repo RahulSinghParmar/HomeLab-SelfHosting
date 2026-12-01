@@ -1,0 +1,57 @@
+{
+  "kind": "homelab-optional-integrations-settings",
+  "schema_version": 1,
+  "vpn": {
+    "enabled": false,
+    "provider": "tailscale",
+    "tailnet_hostname": "server.example-tailnet.ts.net",
+    "origin": "http://127.0.0.1:8081",
+    "funnel": false,
+    "exit_node": false,
+    "advertise_routes": false
+  },
+  "smtp": {
+    "enabled": false,
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "security": "starttls",
+    "sender": "owner@example.com",
+    "username_file": "/private/homelab/smtp/username",
+    "password_file": "/private/homelab/smtp/app-password"
+  },
+  "oauth": {
+    "enabled": false,
+    "profiles": [
+      {
+        "id": "notes-oidc",
+        "application_id": "notes",
+        "provider": "oidc",
+        "issuer": "https://accounts.google.com",
+        "canonical_url": "https://notes.example.com",
+        "redirect_uri": "https://notes.example.com/oauth/callback",
+        "scopes": ["openid", "profile", "email"],
+        "client_id_file": "/private/homelab/oauth/notes-client-id",
+        "client_secret_file": "/private/homelab/oauth/notes-client-secret",
+        "callback_confirmed": false,
+        "pkce_required": true,
+        "state_required": true,
+        "nonce_required": true
+      },
+      {
+        "id": "portal-github",
+        "application_id": "development-portal",
+        "provider": "github",
+        "issuer": null,
+        "canonical_url": "https://portal.example.com",
+        "redirect_uri": "https://portal.example.com/auth/github/callback",
+        "scopes": ["read:user", "user:email"],
+        "client_id_file": "/private/homelab/oauth/github-client-id",
+        "client_secret_file": "/private/homelab/oauth/github-client-secret",
+        "callback_confirmed": false,
+        "pkce_required": true,
+        "state_required": true,
+        "nonce_required": false
+      }
+    ]
+  }
+}

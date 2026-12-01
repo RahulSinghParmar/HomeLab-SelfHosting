@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0-alpha.3 — 2026-12-01
+
+- Added independent disabled VPN, SMTP and OAuth settings with private deterministic plans and selected-feature owner handoffs.
+- Added Host-aware native Tailscale Serve audits, mandatory certificate-verified SMTP TLS probes without authentication/mail, and bounded issuer-validated OIDC discovery plus offline GitHub OAuth metadata.
+- Restricted identity scopes, confirmed same-origin callbacks and authorization-code/state/PKCE requirements while preserving application authentication ownership.
+- Recorded an existing Serve virtual-host routing gap, a healthy local dashboard candidate, successful Gmail STARTTLS and Google OIDC metadata checks; no routes, credentials or account settings changed.
+- Documented owner configuration, recovery and remaining policy, second-device, real delivery and sign-in acceptance. Phase 8 remains open; 0.8.0 remains latest stable.
+
 ## 0.9.0-alpha.2 — 2026-12-01
 
 - Added public-access audience, application configuration, external-client, upload, WebSocket and recovery guidance.

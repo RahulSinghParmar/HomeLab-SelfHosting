@@ -181,6 +181,8 @@ Document dashboard-assisted and optional automated setup for user-owned DNS, tun
 
 Second milestone, `0.9.0-alpha.2`: [public-access documentation](public-access.md) and an [optional Cloudflare handoff](cloudflare-tunnel.md) add disabled settings, private deterministic plans, selected-route verification and profile-gated secret-file Compose rendering. Native/offline-container ingress validation and three existing healthy-route comparisons passed. The [evidence record](validation/cloudflare-tunnel.md) retains the unavailable origins and fresh enrollment, policy, client and socket gates; no provider write or production route change occurred.
 
+Third milestone, `0.9.0-alpha.3`: [optional VPN, SMTP and OAuth configuration](optional-integrations.md) adds independent disabled settings, private handoffs, native Serve routing audit, verified SMTP transport and bounded OIDC/offline GitHub metadata checks. The [reference record](validation/optional-integrations.md) identifies the existing VPN Host-routing gap and successful TLS/discovery checks without credentials or account changes. Owner policy/application configuration, actual private clients, email delivery and sign-in remain pending; Phase 8 is open.
+
 Exit: local operation remains independent of the public-access provider; no internal database/admin endpoint is accidentally exposed.
 
 ## Phase 9 — Clean-machine portability and recovery

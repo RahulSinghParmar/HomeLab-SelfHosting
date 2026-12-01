@@ -58,6 +58,8 @@ The [code-server development module](code-server-module.md) begins Phase 7 with 
 - [Remote-access exposure record](validation/remote-access-discovery.md)
 - [Optional Cloudflare Tunnel module](cloudflare-tunnel.md)
 - [Cloudflare Tunnel validation](validation/cloudflare-tunnel.md)
+- [Optional VPN, SMTP and OAuth configuration](optional-integrations.md)
+- [Optional integration validation](validation/optional-integrations.md)
 - [Security policy](../SECURITY.md)
 - [Per-service runbooks](runbooks/)
 

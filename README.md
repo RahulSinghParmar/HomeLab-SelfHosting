@@ -10,6 +10,8 @@ This project grows out of a working Windows Docker Desktop homelab with personal
 
 **Version 0.9.0-alpha.2 adds [public-access guidance](docs/public-access.md) and an [optional Cloudflare Tunnel handoff](docs/cloudflare-tunnel.md).** It prepares private route plans and an optional secret-file Compose connector, validates selected existing routes and keeps provider writes/enrollment disabled. External-client acceptance remains pending.
 
+**Version 0.9.0-alpha.3 adds [optional VPN, SMTP and OAuth configuration](docs/optional-integrations.md).** Private handoffs and bounded diagnostics check existing Tailscale routing, verified SMTP TLS and identity metadata without reading credentials, sending email or changing accounts. The [reference results](docs/validation/optional-integrations.md) retain the VPN routing gap and real delivery/sign-in gates.
+
 ## What this project is building
 
 - An interactive service-selection wizard and an equivalent configuration-file workflow.
@@ -135,6 +137,8 @@ One entry point does **not** mean one giant container or one shared database. Ea
 | [Remote-access exposure map](docs/validation/remote-access-discovery.md) | Dated reference findings and pending policy/client checks |
 | [Optional Cloudflare Tunnel](docs/cloudflare-tunnel.md) | Disabled route settings, existing-native verification and optional secret-file Compose |
 | [Cloudflare validation](docs/validation/cloudflare-tunnel.md) | Offline connector tests and bounded live route correspondence |
+| [Optional VPN, SMTP and OAuth](docs/optional-integrations.md) | Private settings, owner handoffs and non-authenticating diagnostics |
+| [Optional integration validation](docs/validation/optional-integrations.md) | VPN Host routing, SMTP TLS and OIDC metadata evidence with remaining gates |
 
 ## What runs today
 

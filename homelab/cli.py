@@ -649,6 +649,20 @@ def main(arguments=None) -> int:
         action.add_argument('--output', type=Path, required=True)
         if verb == 'verify':
             action.add_argument('--metrics-port', type=int, default=20241)
+    optional_integrations = sub.add_parser(
+        'optional-integrations', help='Prepare opt-in VPN, SMTP and OAuth settings; no account writes or mail sending')
+    optional_actions = optional_integrations.add_subparsers(dest='action', required=True)
+    for verb in ('validate', 'plan'):
+        action = optional_actions.add_parser(verb)
+        action.add_argument('--settings', type=Path, required=True)
+        if verb == 'plan':
+            action.add_argument('--output', type=Path, required=True)
+    for verb in ('render-handoff', 'vpn-audit', 'smtp-probe', 'oauth-check'):
+        action = optional_actions.add_parser(verb)
+        action.add_argument('--plan', type=Path, required=True)
+        action.add_argument('--output', type=Path, required=True)
+        if verb == 'oauth-check':
+            action.add_argument('--profile', required=True)
     native_lifecycle = sub.add_parser(
         'native-lifecycle',
         help='Audit Windows services, Glances, owner tasks and reboot recovery')
@@ -987,6 +1001,38 @@ def main(arguments=None) -> int:
             if args.action == 'verify' and not result['selected_configuration_matches']:
                 return 2
             if args.action == 'check-origins' and not result['all_origins_responded']:
+                return 2
+            return 0
+        if args.command == 'optional-integrations':
+            from . import optional_integrations as module
+            if args.action in ('validate', 'plan'):
+                plan = module.make_plan(load_json(args.settings))
+                if args.action == 'plan':
+                    write_private(args.output, plan)
+                result = module.summary(plan)
+            else:
+                plan = module.validate_plan(load_json(args.plan))
+                if args.action == 'render-handoff':
+                    write_private(args.output, module.handoff(plan))
+                    result = module.summary(plan)
+                else:
+                    if args.action == 'vpn-audit':
+                        private_result = module.vpn_audit(plan)
+                    elif args.action == 'smtp-probe':
+                        private_result = module.smtp_probe(plan)
+                    else:
+                        private_result = module.oauth_check(plan, args.profile)
+                    write_private(args.output, private_result)
+                    result = module.public_result(private_result)
+            print(json.dumps(result, sort_keys=True, indent=2))
+            if args.action == 'smtp-probe' and not result['smtp_tls_established']:
+                return 2
+            if args.action == 'oauth-check' and not (
+                    (result['oidc_metadata_checked'] or result['github_metadata_offline'])
+                    and result['authorization_code_supported'] and result['pkce_s256_advertised']):
+                return 2
+            if args.action == 'vpn-audit' and not all(result[key] for key in
+                    ('vpn_online', 'serve_route_matches', 'funnel_disabled', 'origin_responded')):
                 return 2
             return 0
         if args.command == 'native-lifecycle':

@@ -2,6 +2,8 @@
 
 Phase 1 reference runbook, observed 2026-10-03. Inventory coverage is complete at the declared scope; deployment and restore certification remain planned.
 
+Phase 8 adds an [optional native Serve configuration/audit workflow](../optional-integrations.md#private-access-with-native-tailscale) and a [dated routing validation record](../validation/optional-integrations.md). It preserves native ownership and does not enroll nodes or change owner policy. The historical observations below are not a current connectivity guarantee.
+
 ## Evidence and ownership
 
 - Lifecycle owner: Windows service Tailscale.
