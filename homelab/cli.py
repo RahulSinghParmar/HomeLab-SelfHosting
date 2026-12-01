@@ -625,6 +625,16 @@ def main(arguments=None) -> int:
     coolify_controller_plan.add_argument('--policy', type=Path, required=True)
     coolify_controller_plan.add_argument('--audit', type=Path, required=True)
     coolify_controller_plan.add_argument('--output', type=Path, required=True)
+    remote_access = sub.add_parser(
+        'remote-access', help='Read-only tunnel exposure mapping with private report output')
+    remote_actions = remote_access.add_subparsers(dest='action', required=True)
+    remote_audit = remote_actions.add_parser('audit')
+    remote_audit.add_argument('--metrics-port', type=int, default=20241)
+    remote_audit.add_argument('--probe-origins', action='store_true')
+    remote_audit.add_argument('--probe-public', action='store_true')
+    remote_audit.add_argument('--output', type=Path, required=True)
+    remote_summary = remote_actions.add_parser('summary')
+    remote_summary.add_argument('--report', type=Path, required=True)
     native_lifecycle = sub.add_parser(
         'native-lifecycle',
         help='Audit Windows services, Glances, owner tasks and reboot recovery')
@@ -920,6 +930,17 @@ def main(arguments=None) -> int:
                         controller.validate_audit(load_json(args.audit)))
                     write_private(args.output, result)
             print(json.dumps(result, sort_keys=True, indent=2))
+            return 0
+        if args.command == 'remote-access':
+            from . import remote_access as module
+            if args.action == 'audit':
+                result = module.audit(metrics_port=args.metrics_port,
+                                      probe_origins=args.probe_origins,
+                                      probe_public=args.probe_public)
+                write_private(args.output, result)
+            else:
+                result = load_json(args.report)
+            print(json.dumps(module.summary(result), sort_keys=True, indent=2))
             return 0
         if args.command == 'native-lifecycle':
             from . import native_lifecycle as module

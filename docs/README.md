@@ -54,6 +54,8 @@ The [code-server development module](code-server-module.md) begins Phase 7 with 
 - [Owner-operated Phase 5 backup design](owner-operated-backups.md)
 - [Phase 5 encrypted recovery kit](phase5-recovery-kit.md)
 - [Public-access boundary](public-access.md)
+- [Remote-access discovery](remote-access-discovery.md)
+- [Remote-access exposure record](validation/remote-access-discovery.md)
 - [Security policy](../SECURITY.md)
 - [Per-service runbooks](runbooks/)
 
@@ -75,6 +77,7 @@ python tools/validate_phase5_closure.py
 python tools/validate_phase6.py
 python tools/validate_phase6_closure.py
 python tools/validate_phase7.py
+python tools/validate_phase8.py
 python tools/check_publication.py --history
 python -m unittest discover -s tests -v
 ```

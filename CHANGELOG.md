@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-alpha.1 — 2026-12-01
+
+- Added read-only applied-tunnel route discovery, Docker/native origin correlation and reduced Tailscale Serve mapping.
+- Added opt-in loopback/public header probes with normal TLS verification, no redirect following and private report output.
+- Recorded the reference exposure map, unavailable Glances and office origins, sampled API authorization boundaries and pending remote-client/policy gates.
+- Kept Phase 8 incomplete and left production routes, services and provider configuration unchanged.
+
 ## 0.8.0 — 2026-11-23
 
 - Completed Phase 7 with an actual two-snapshot Windows reboot proof: the boot identifier advanced while task fingerprints and Glances configuration hashes persisted.

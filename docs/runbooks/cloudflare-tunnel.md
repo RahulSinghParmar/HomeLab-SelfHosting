@@ -1,6 +1,6 @@
 # cloudflare-tunnel
 
-Phase 1 reference runbook, observed 2026-10-03. Inventory coverage is complete at the declared scope; deployment and restore certification remain planned.
+Phase 1 reference runbook, observed 2026-10-03. The [Phase 8 discovery module](../remote-access-discovery.md) and [2026-12-01 exposure record](../validation/remote-access-discovery.md) now supersede its routing observations. Deployment and tunnel recovery certification remain planned.
 
 ## Evidence and ownership
 

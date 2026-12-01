@@ -2,6 +2,8 @@
 
 Local deployment and public exposure are separate milestones. Start with loopback URLs; enable trusted-LAN access deliberately; add public routes only after application health and authentication work.
 
+Phase 8 now provides [read-only exposure discovery](remote-access-discovery.md), with a [dated reference-host map and remaining gaps](validation/remote-access-discovery.md). It reads applied connector routes and local bindings; it does not create public access or certify remote-client behavior.
+
 ## Cloudflare Tunnel workflow
 
 1. The owner supplies their own domain and Cloudflare account.

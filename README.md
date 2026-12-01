@@ -6,6 +6,8 @@ This project grows out of a working Windows Docker Desktop homelab with personal
 
 **Version 0.8.0 completes Phase 7.** It combines code-server, Matrix/Element, Coolify and controlled-update contracts with a strict Windows native-lifecycle adapter for services, interactive startup, Scheduled Tasks, Docker Desktop, private Glances and dashboard samples. Current-boot, controlled-monitor and actual two-snapshot reboot recovery are proven on the reference host; optional TURN and unsafe Coolify updates remain independently blocked.
 
+**Version 0.9.0-alpha.1 starts Phase 8** with [read-only exposure discovery](docs/remote-access-discovery.md). The [dated reference map](docs/validation/remote-access-discovery.md) records the current route gaps and remaining policy/client tests. Version 0.8.0 remains the latest stable release; the Phase 7 reboot result describes that dated validation, not continuous availability.
+
 ## What this project is building
 
 - An interactive service-selection wizard and an equivalent configuration-file workflow.
@@ -127,6 +129,8 @@ One entry point does **not** mean one giant container or one shared database. Ea
 | [Recovery design](docs/recovery.md) | Backups, keys, restore rehearsals, hardware failure |
 | [Platform support](docs/platform-support.md) | Honest Windows/Linux/macOS and architecture status |
 | [Public access](docs/public-access.md) | Local-first networking, DNS, tunnels, and authentication |
+| [Remote-access discovery](docs/remote-access-discovery.md) | Applied tunnel routes, origin correlation and private topology reports |
+| [Remote-access exposure map](docs/validation/remote-access-discovery.md) | Dated reference findings and pending policy/client checks |
 
 ## What runs today
 

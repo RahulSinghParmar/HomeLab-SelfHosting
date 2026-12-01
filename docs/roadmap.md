@@ -175,6 +175,8 @@ Exit achieved for the declared Phase 7 scope. Optional TURN remains disabled wit
 
 ## Phase 8 — Remote access
 
+First milestone, `0.9.0-alpha.1`: [read-only discovery and exposure mapping](remote-access-discovery.md) reads the applied connector configuration, correlates Docker/native origins and reduces Tailscale Serve metadata. The [reference record](validation/remote-access-discovery.md) maps 23 routes over 22 hostnames, identifies unavailable Glances and legacy-office origins and records the remaining policy/client gates. No route, credential, service or provider policy is changed. This completes discovery only; Phase 8 remains open.
+
 Document dashboard-assisted and optional automated setup for user-owned DNS, tunnels, VPN, SMTP and OAuth. External credentials and changes require explicit user configuration. Test real clients and WebSockets, not just home-page HTTP status.
 
 Exit: local operation remains independent of the public-access provider; no internal database/admin endpoint is accidentally exposed.

@@ -41,6 +41,8 @@ jobs:
         run: python tools/validate_phase6_closure.py
       - name: Validate Phase 7 code-server foundation
         run: python tools/validate_phase7.py
+      - name: Validate Phase 8 read-only discovery
+        run: python tools/validate_phase8.py
       - name: Check tracked publication content
         run: python tools/check_publication.py
       - name: Run regression tests
