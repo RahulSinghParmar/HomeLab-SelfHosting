@@ -8,6 +8,8 @@ This project grows out of a working Windows Docker Desktop homelab with personal
 
 **Version 0.9.0-alpha.1 starts Phase 8** with [read-only exposure discovery](docs/remote-access-discovery.md). The [dated reference map](docs/validation/remote-access-discovery.md) records the current route gaps and remaining policy/client tests. Version 0.8.0 remains the latest stable release; the Phase 7 reboot result describes that dated validation, not continuous availability.
 
+**Version 0.9.0-alpha.2 adds [public-access guidance](docs/public-access.md) and an [optional Cloudflare Tunnel handoff](docs/cloudflare-tunnel.md).** It prepares private route plans and an optional secret-file Compose connector, validates selected existing routes and keeps provider writes/enrollment disabled. External-client acceptance remains pending.
+
 ## What this project is building
 
 - An interactive service-selection wizard and an equivalent configuration-file workflow.
@@ -131,6 +133,8 @@ One entry point does **not** mean one giant container or one shared database. Ea
 | [Public access](docs/public-access.md) | Local-first networking, DNS, tunnels, and authentication |
 | [Remote-access discovery](docs/remote-access-discovery.md) | Applied tunnel routes, origin correlation and private topology reports |
 | [Remote-access exposure map](docs/validation/remote-access-discovery.md) | Dated reference findings and pending policy/client checks |
+| [Optional Cloudflare Tunnel](docs/cloudflare-tunnel.md) | Disabled route settings, existing-native verification and optional secret-file Compose |
+| [Cloudflare validation](docs/validation/cloudflare-tunnel.md) | Offline connector tests and bounded live route correspondence |
 
 ## What runs today
 

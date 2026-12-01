@@ -1,0 +1,23 @@
+{
+  "kind": "homelab-cloudflare-tunnel-settings",
+  "schema_version": 1,
+  "enabled": false,
+  "connector": "existing-native",
+  "architecture": "amd64",
+  "project": "hl-example-tunnel",
+  "token_file": null,
+  "docker_networks": [],
+  "routes": [
+    {
+      "id": "notes",
+      "hostname": "notes.example.com",
+      "path": null,
+      "origin": "http://127.0.0.1:3010",
+      "http_host_header": null,
+      "origin_server_name": null,
+      "audience": "application",
+      "authentication": "application",
+      "admin_public_access_acknowledged": false
+    }
+  ]
+}

@@ -71,6 +71,8 @@ Version `0.8.0-rc.1` adds a separate Windows native-lifecycle contract. It audit
 
 Version `0.8.0` closes that gate with an actual later Windows boot. It requires unchanged task/configuration fingerprints and full recovery of services, user startup, tasks, Glances and samples; the proof was produced after the owner restarted Windows, never by an automatic reboot command.
 
+Version `0.9.0-alpha.2` extends read-only exposure discovery with a disabled optional Cloudflare handoff. Existing native services keep ownership; private route plans and a new profile-gated secret-file Compose definition are separate outputs. Selected configuration/origin checks do not enroll connectors, change provider state or certify external clients.
+
 ## Planned user workflow
 
 In 0.3.0, `python -m homelab configure`, `validate`, `doctor` and `plan` are implemented. See the [planning guide](planning.md). They save explicit settings/reports and query the host read-only; they do not implement the deployment coordinator, ownership journal or recovery system shown above. The complete workflow remains a design target:

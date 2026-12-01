@@ -179,6 +179,8 @@ First milestone, `0.9.0-alpha.1`: [read-only discovery and exposure mapping](rem
 
 Document dashboard-assisted and optional automated setup for user-owned DNS, tunnels, VPN, SMTP and OAuth. External credentials and changes require explicit user configuration. Test real clients and WebSockets, not just home-page HTTP status.
 
+Second milestone, `0.9.0-alpha.2`: [public-access documentation](public-access.md) and an [optional Cloudflare handoff](cloudflare-tunnel.md) add disabled settings, private deterministic plans, selected-route verification and profile-gated secret-file Compose rendering. Native/offline-container ingress validation and three existing healthy-route comparisons passed. The [evidence record](validation/cloudflare-tunnel.md) retains the unavailable origins and fresh enrollment, policy, client and socket gates; no provider write or production route change occurred.
+
 Exit: local operation remains independent of the public-access provider; no internal database/admin endpoint is accidentally exposed.
 
 ## Phase 9 — Clean-machine portability and recovery

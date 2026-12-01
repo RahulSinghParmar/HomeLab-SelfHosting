@@ -18,7 +18,7 @@ Service running with automatic startup; executable path recorded privately.
 
 ## Installation and dependencies
 
-There is no installer/template for this module in this release. Reproduce the observed component set only in a separately approved disposable project, using compatible pinned releases and the [platform matrix](../platform-support.md). Existing state must not be implicitly adopted.
+The [Phase 8 optional handoff](../cloudflare-tunnel.md) now supplies disabled route settings, selected-native verification and a pinned secret-file Compose renderer. It does not register a fresh native service, enroll a connector or adopt the existing tunnel. Check the [platform matrix](../platform-support.md) and [validation boundaries](../validation/cloudflare-tunnel.md) before activation.
 
 ## Configuration mapping
 

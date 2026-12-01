@@ -69,3 +69,4 @@ Never reuse a version or move an existing tag. If a published release needs corr
 - [0.8.0-rc.1](v0.8.0-rc.1.md) — Integrated Phase 7 candidate and native lifecycle validation
 - [0.8.0](v0.8.0.md) — Completed Phase 7 with actual Windows reboot recovery
 - [0.9.0-alpha.1](v0.9.0-alpha.1.md) — Read-only remote-access discovery and exposure mapping
+- [0.9.0-alpha.2](v0.9.0-alpha.2.md) — Public-access documentation and optional Cloudflare Tunnel handoff

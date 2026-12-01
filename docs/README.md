@@ -56,6 +56,8 @@ The [code-server development module](code-server-module.md) begins Phase 7 with 
 - [Public-access boundary](public-access.md)
 - [Remote-access discovery](remote-access-discovery.md)
 - [Remote-access exposure record](validation/remote-access-discovery.md)
+- [Optional Cloudflare Tunnel module](cloudflare-tunnel.md)
+- [Cloudflare Tunnel validation](validation/cloudflare-tunnel.md)
 - [Security policy](../SECURITY.md)
 - [Per-service runbooks](runbooks/)
 

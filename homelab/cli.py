@@ -635,6 +635,20 @@ def main(arguments=None) -> int:
     remote_audit.add_argument('--output', type=Path, required=True)
     remote_summary = remote_actions.add_parser('summary')
     remote_summary.add_argument('--report', type=Path, required=True)
+    cloudflare_tunnel = sub.add_parser(
+        'cloudflare-tunnel', help='Plan optional tunnel routes or render a secret-file connector; no provider writes')
+    tunnel_actions = cloudflare_tunnel.add_subparsers(dest='action', required=True)
+    tunnel_validate = tunnel_actions.add_parser('validate')
+    tunnel_validate.add_argument('--settings', type=Path, required=True)
+    tunnel_plan = tunnel_actions.add_parser('plan')
+    tunnel_plan.add_argument('--settings', type=Path, required=True)
+    tunnel_plan.add_argument('--output', type=Path, required=True)
+    for verb in ('render-ingress', 'render-compose', 'verify', 'check-origins'):
+        action = tunnel_actions.add_parser(verb)
+        action.add_argument('--plan', type=Path, required=True)
+        action.add_argument('--output', type=Path, required=True)
+        if verb == 'verify':
+            action.add_argument('--metrics-port', type=int, default=20241)
     native_lifecycle = sub.add_parser(
         'native-lifecycle',
         help='Audit Windows services, Glances, owner tasks and reboot recovery')
@@ -941,6 +955,39 @@ def main(arguments=None) -> int:
             else:
                 result = load_json(args.report)
             print(json.dumps(module.summary(result), sort_keys=True, indent=2))
+            return 0
+        if args.command == 'cloudflare-tunnel':
+            from . import cloudflare_tunnel as module
+            if args.action in ('validate', 'plan'):
+                plan = module.make_plan(load_json(args.settings))
+                if args.action == 'plan':
+                    write_private(args.output, plan)
+                result = module.summary(plan)
+            else:
+                plan = module.validate_plan(load_json(args.plan))
+                if args.action == 'render-compose':
+                    write_private(args.output, module.compose(plan))
+                    result = module.summary(plan)
+                elif args.action == 'render-ingress':
+                    if not plan['settings']['enabled']:
+                        raise ConfigError('Enable the route review before rendering ingress')
+                    write_private(args.output, plan['dashboard_handoff'])
+                    result = module.summary(plan)
+                elif args.action == 'check-origins':
+                    private_result = module.check_origins(plan)
+                    write_private(args.output, private_result)
+                    result = {key: value for key, value in private_result.items() if key != 'routes'}
+                else:
+                    from .remote_access import read_tunnel
+                    if not plan['settings']['enabled']:
+                        raise ConfigError('Enable the route review before querying an applied connector')
+                    result = module.verify_selected(plan, read_tunnel(args.metrics_port))
+                    write_private(args.output, result)
+            print(json.dumps(result, sort_keys=True, indent=2))
+            if args.action == 'verify' and not result['selected_configuration_matches']:
+                return 2
+            if args.action == 'check-origins' and not result['all_origins_responded']:
+                return 2
             return 0
         if args.command == 'native-lifecycle':
             from . import native_lifecycle as module

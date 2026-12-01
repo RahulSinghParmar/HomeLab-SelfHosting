@@ -90,10 +90,15 @@ def reduce_config(payload: object) -> dict:
         need(host_header is None or isinstance(host_header, str)
              and len(host_header) <= 253 and not re.search(r"[\s/@?#]", host_header),
              "Invalid origin Host header")
+        server_name = options.get("originServerName", defaults.get("originServerName")) or None
+        need(server_name is None or isinstance(server_name, str)
+             and len(server_name) <= 253 and not re.search(r"[\s/@?#]", server_name),
+             "Invalid origin TLS server name")
         target = origin(row.get("service"))
         reduced.append({"index": index, "hostname": hostname, "path_regex": path,
                         "origin": target, "origin_tls_verification_disabled": tls_bypass,
                         "origin_host_header": host_header,
+                        "origin_server_name": server_name,
                         "catch_all": hostname is None and path is None})
     return {"version": payload.get("version"), "routes": reduced,
             "final_404_catch_all": (reduced[-1]["catch_all"]

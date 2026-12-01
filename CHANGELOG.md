@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-alpha.2 — 2026-12-01
+
+- Added public-access audience, application configuration, external-client, upload, WebSocket and recovery guidance.
+- Added strict optional Cloudflare settings, deterministic private route plans, ingress handoff and a profile-gated connector renderer with a pinned image and token-file secret.
+- Added selected-route/Host/TLS drift comparison and bounded native-origin checks; provider writes, enrollment and public acceptance remain disabled.
+- Validated native/offline-container ingress matching, generated Compose and three existing healthy routes without changing production lifecycle or routing.
+
 ## 0.9.0-alpha.1 — 2026-12-01
 
 - Added read-only applied-tunnel route discovery, Docker/native origin correlation and reduced Tailscale Serve mapping.
