@@ -6,7 +6,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from homelab import __version__, remote_access, cloudflare_tunnel, optional_integrations
+from homelab import __version__, remote_access, cloudflare_tunnel, optional_integrations, access_validation
 from homelab.config import load_json
 
 
@@ -27,6 +27,11 @@ def validate_phase8(root: Path = ROOT) -> str:
         "modules/optional-integrations/settings.example.json",
         "docs/optional-integrations.md", "docs/validation/optional-integrations.md",
         "docs/releases/v0.9.0-alpha.3.md",
+        "homelab/access_validation.py", "tests/test_access_validation.py",
+        "modules/remote-access/validation.settings.example.json",
+        "modules/remote-access/owner.evidence.example.json",
+        "docs/access-validation.md", "docs/validation/access-validation.md",
+        "tools/access_external_probe.py", ".github/workflows/remote-access-acceptance.yml",
     ):
         if not (root / relative).is_file():
             raise ValueError("Missing Phase 8 artifact")
@@ -56,8 +61,17 @@ def validate_phase8(root: Path = ROOT) -> str:
         raise ValueError("Optional integration planning cannot activate accounts or read/send credentials")
     if optional_integrations.CONTRACT != "phase8-optional-integrations-v1" or "'optional-integrations'" not in cli:
         raise ValueError("Missing optional integration contract/interface")
-    return ("PASS: Phase 8 exposure discovery, disabled tunnel/VPN/mail/identity handoffs and bounded "
-            "diagnostics; provider writes and external application acceptance remain pending.")
+    settings = load_json(root / "modules/remote-access/validation.settings.example.json")
+    plan = access_validation.make_plan(settings)
+    if plan["credential_reads_allowed"] or plan["application_writes_allowed"]:
+        raise ValueError("Access diagnostics cannot read application credentials or mutate configuration")
+    owner = load_json(root / "modules/remote-access/owner.evidence.example.json")
+    if any(value is not False for checks in owner["results"].values() for value in checks.values()):
+        raise ValueError("Owner example cannot claim passing client observations")
+    if access_validation.CONTRACT != "phase8-access-validation-v1" or "'access-validation'" not in cli:
+        raise ValueError("Missing access acceptance contract/interface")
+    return ("PASS: Phase 8 exposure discovery, disabled tunnel/VPN/mail/identity handoffs, bounded "
+            "diagnostics and attributed access-validation gates; external application acceptance remains pending.")
 
 
 if __name__ == "__main__":

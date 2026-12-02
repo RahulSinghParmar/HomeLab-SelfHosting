@@ -75,6 +75,8 @@ Version `0.9.0-alpha.2` extends read-only exposure discovery with a disabled opt
 
 Version `0.9.0-alpha.3` adds a separate [optional integration contract](optional-integrations.md) for native Tailscale Serve, outbound SMTP and application OIDC/GitHub OAuth handoffs. It validates private references without credential reads, checks Host-aware origins, requires verified SMTP TLS and bounds issuer discovery. Application/provider writes and actual authentication/delivery remain separate owner steps; transport or metadata success does not close external acceptance.
 
+The [access-validation contract](access-validation.md) separates credential-free anonymous boundary checks, actual public WebSocket transport, server-network observations, digest-checked independent workflow evidence and attributed owner client reports. Successful HTTP responses, empty filtered results and authenticated sessions have different semantics. Unknown source policy or a failed hosted workflow keeps the automatic acceptance gate open.
+
 ## Planned user workflow
 
 In 0.3.0, `python -m homelab configure`, `validate`, `doctor` and `plan` are implemented. See the [planning guide](planning.md). They save explicit settings/reports and query the host read-only; they do not implement the deployment coordinator, ownership journal or recovery system shown above. The complete workflow remains a design target:

@@ -183,6 +183,8 @@ Second milestone, `0.9.0-alpha.2`: [public-access documentation](public-access.m
 
 Third milestone, `0.9.0-alpha.3`: [optional VPN, SMTP and OAuth configuration](optional-integrations.md) adds independent disabled settings, private handoffs, native Serve routing audit, verified SMTP transport and bounded OIDC/offline GitHub metadata checks. The [reference record](validation/optional-integrations.md) identifies the existing VPN Host-routing gap and successful TLS/discovery checks without credentials or account changes. Owner policy/application configuration, actual private clients, email delivery and sign-in remain pending; Phase 8 is open.
 
+Final validation candidate: [authentication, WebSocket and external-client checks](access-validation.md) now have eleven healthy selected server-network boundaries, a real AFFiNE ping/reconnect exchange and three owner-reported mobile client workflows. The [record](validation/access-validation.md) also retains a hosted external source receiving 403 for every selected application. Its access-policy intent is unverified; no stable Phase 8 completion is asserted while that gate remains unresolved.
+
 Exit: local operation remains independent of the public-access provider; no internal database/admin endpoint is accidentally exposed.
 
 ## Phase 9 — Clean-machine portability and recovery

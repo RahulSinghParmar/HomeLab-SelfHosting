@@ -139,6 +139,8 @@ One entry point does **not** mean one giant container or one shared database. Ea
 | [Cloudflare validation](docs/validation/cloudflare-tunnel.md) | Offline connector tests and bounded live route correspondence |
 | [Optional VPN, SMTP and OAuth](docs/optional-integrations.md) | Private settings, owner handoffs and non-authenticating diagnostics |
 | [Optional integration validation](docs/validation/optional-integrations.md) | VPN Host routing, SMTP TLS and OIDC metadata evidence with remaining gates |
+| [Access validation](docs/access-validation.md) | Sampled anonymous boundaries, real socket exchanges and attributed external-client evidence |
+| [Access validation record](docs/validation/access-validation.md) | Healthy server-network checks, owner mobile observations and a blocked hosted-source gate |
 
 ## What runs today
 

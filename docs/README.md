@@ -60,6 +60,8 @@ The [code-server development module](code-server-module.md) begins Phase 7 with 
 - [Cloudflare Tunnel validation](validation/cloudflare-tunnel.md)
 - [Optional VPN, SMTP and OAuth configuration](optional-integrations.md)
 - [Optional integration validation](validation/optional-integrations.md)
+- [Authentication, WebSocket and external-client validation](access-validation.md)
+- [Remote-access acceptance record](validation/access-validation.md)
 - [Security policy](../SECURITY.md)
 - [Per-service runbooks](runbooks/)
 

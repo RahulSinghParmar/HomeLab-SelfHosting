@@ -65,6 +65,8 @@ The origin scheme determines HTTP versus HTTPS; a port such as 8443 is not proof
 
 ## External acceptance
 
+The [access-validation workflow](access-validation.md) now implements selected anonymous-boundary checks, verified WebSocket ping/reconnect exchanges and a manual independent-runner workflow. Its [reference record](validation/access-validation.md) keeps server-network success and owner mobile observations separate from a hosted source currently receiving HTTP 403. A source denial must not be reclassified as successful application access or bypassed to make a test green.
+
 Use a phone on mobile data or another remote network. Record release, client version, time and results privately; use non-sensitive test content.
 
 1. Verify DNS, the HTTPS certificate, the intended page and redirects.
