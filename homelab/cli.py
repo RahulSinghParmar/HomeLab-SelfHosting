@@ -663,6 +663,25 @@ def main(arguments=None) -> int:
         action.add_argument('--output', type=Path, required=True)
         if verb == 'oauth-check':
             action.add_argument('--profile', required=True)
+    access_validation = sub.add_parser('access-validation', help='Validate selected anonymous boundaries, sockets and attributed external-client evidence')
+    access_actions = access_validation.add_subparsers(dest='action', required=True)
+    for verb in ('validate', 'plan'):
+        action = access_actions.add_parser(verb)
+        action.add_argument('--settings', type=Path, required=True)
+        if verb == 'plan':
+            action.add_argument('--output', type=Path, required=True)
+    action = access_actions.add_parser('probe')
+    action.add_argument('--plan', type=Path, required=True)
+    action.add_argument('--challenge', required=True)
+    action.add_argument('--source-sha', required=True)
+    action.add_argument('--output', type=Path, required=True)
+    action = access_actions.add_parser('assess')
+    action.add_argument('--plan', type=Path, required=True)
+    action.add_argument('--local-report', type=Path, required=True)
+    action.add_argument('--owner-evidence', type=Path, required=True)
+    action.add_argument('--external-run', type=int, required=True)
+    action.add_argument('--source-sha', required=True)
+    action.add_argument('--output', type=Path, required=True)
     native_lifecycle = sub.add_parser(
         'native-lifecycle',
         help='Audit Windows services, Glances, owner tasks and reboot recovery')
@@ -1035,6 +1054,28 @@ def main(arguments=None) -> int:
                     ('vpn_online', 'serve_route_matches', 'funnel_disabled', 'origin_responded')):
                 return 2
             return 0
+        if args.command == 'access-validation':
+            from . import access_validation as module
+            if args.action in ('validate', 'plan'):
+                plan = module.make_plan(load_json(args.settings))
+                if args.action == 'plan':
+                    write_private(args.output, plan)
+                result = {'plan_id': plan['plan_id'], 'selected_applications': len(plan['settings']['applications']),
+                          'credentials_read': False, 'application_configuration_changed': False}
+            elif args.action == 'probe':
+                plan = module.validate_plan(load_json(args.plan))
+                report = module.run_probes(plan, vantage='server-network', challenge=args.challenge, source_sha=args.source_sha)
+                write_private(args.output, report)
+                result = {'plan_id': plan['plan_id'], 'server_network_checks_passed': module.probe_passed(report, local=True),
+                          'independent_network_verified': False, 'credentials_read': False}
+            else:
+                plan = module.validate_plan(load_json(args.plan))
+                external, record = module.fetch_external(plan, args.external_run, source_sha=args.source_sha)
+                result = module.assess(plan, load_json(args.local_report), external, load_json(args.owner_evidence),
+                                       record, source_sha=args.source_sha)
+                write_private(args.output, result)
+            print(json.dumps(result, sort_keys=True, indent=2))
+            return 2 if result.get('server_network_checks_passed') is False or result.get('selected_scope_accepted') is False else 0
         if args.command == 'native-lifecycle':
             from . import native_lifecycle as module
             if args.action == 'audit':

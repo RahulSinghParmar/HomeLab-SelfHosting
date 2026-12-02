@@ -1,0 +1,46 @@
+name: Remote access external acceptance
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact reviewed commit to validate
+        required: true
+        type: string
+      challenge:
+        description: Fresh private-plan trial UUID
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: remote-access-acceptance
+  cancel-in-progress: false
+
+jobs:
+  external-client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Run credential-free public probes
+        env:
+          HOMELAB_REMOTE_ACCESS_SETTINGS: ${{ secrets.HOMELAB_REMOTE_ACCESS_SETTINGS }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.expected_sha }}
+          ACCESS_CHALLENGE: ${{ inputs.challenge }}
+        run: python tools/access_external_probe.py
+      - name: Retain only reduced status evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: remote-access-evidence
+          path: ${{ runner.temp }}/access-validation/report.json
+          if-no-files-found: ignore
+          retention-days: 7

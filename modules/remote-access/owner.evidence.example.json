@@ -1,0 +1,15 @@
+{
+  "kind": "homelab-owner-client-evidence",
+  "plan_id": "REPLACE_WITH_PRIVATE_PLAN_FINGERPRINT",
+  "challenge": "00000000-0000-0000-0000-000000000000",
+  "observed_at": "1970-01-01T00:00:00+00:00",
+  "provenance": "owner-reported",
+  "device": "REPLACE_WITH_ACTUAL_DEVICE",
+  "browser_version": "not-recorded",
+  "network": "mobile-data",
+  "results": {
+    "notes": {"login":false,"reload":false,"cross_client_sync":false},
+    "documents": {"login":false,"logout_denial":false,"upload_download":false,"search_preview":false},
+    "development": {"login":false,"logout_denial":false,"editor_terminal":false,"reconnect":false}
+  }
+}

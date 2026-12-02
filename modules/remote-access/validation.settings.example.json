@@ -1,0 +1,10 @@
+{
+  "kind": "homelab-access-validation-settings",
+  "schema_version": 1,
+  "repository": "example-owner/HomeLab-SelfHosting",
+  "applications": [
+    {"id":"notes","public_url":"https://notes.example.com","local_url":"http://127.0.0.1:3010","auth_path":"/graphql","auth_mode":"null-identity","login_path":null,"socket_io":true,"client_checks":["login","reload","cross_client_sync"]},
+    {"id":"documents","public_url":"https://documents.example.com","local_url":"http://127.0.0.1:8010","auth_path":"/api/documents/","auth_mode":"status-denial","login_path":null,"socket_io":false,"client_checks":["login","logout_denial","upload_download","search_preview"]},
+    {"id":"development","public_url":"https://code.example.com","local_url":"http://127.0.0.1:8443","auth_path":"/","auth_mode":"login-redirect","login_path":"/login","socket_io":false,"client_checks":["login","logout_denial","editor_terminal","reconnect"]}
+  ]
+}
