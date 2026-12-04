@@ -44,9 +44,9 @@ Only encrypted repository data and nonsecret manifests use the seven-day transpo
 | Missing storage | An absent parent is rejected without creating replacement storage | Real unplugged/replaced disks, mount identity and network storage failures |
 | Insufficient memory | Actual planner refuses a declared one-GiB budget for Paperless | Physical memory pressure, OOM kill and load recovery |
 | Wrong recovery secret | Actual Restic authentication refuses a generated wrong key before restore state is created; the correct independent key then restores | Lost physical owner key and real offline-key custody |
-| Unavailable registry | Real Docker manifest lookup reaches a dedicated local HTTP-503 registry fixture and fails; pre-pulled pinned images then permit restore | Real provider outage, uncached-image recovery and an owner image archive/mirror |
+| Unavailable registry | Real Docker manifest lookup reaches a dedicated loopback TLS registry fixture returning HTTP 503 and fails; pre-pulled pinned images then permit restore | Real provider outage, uncached-image recovery and an owner image archive/mirror |
 
-The registry fixture uses `--insecure` only against its temporary IPv4-loopback HTTP server. Real application images and Restic downloads keep normal TLS and reviewed digest/checksum validation. The fixture uses a separate empty Docker client configuration and receives no registry credentials. No shared service or network protection is disabled to inject faults.
+The registry fixture uses `--insecure` only against its temporary IPv4-loopback TLS server and disposable self-signed certificate. Real application images and Restic downloads keep normal TLS and reviewed digest/checksum validation. The fixture uses a separate empty Docker client configuration and receives no registry credentials. No shared service or network protection is disabled to inject faults.
 
 ## Measurements and evidence
 

@@ -12,6 +12,7 @@ from pathlib import Path
 import platform
 import secrets
 import shutil
+import ssl
 import subprocess
 import sys
 import threading
@@ -23,9 +24,13 @@ SPEC = json.loads((CONTROLLER_ROOT / "modules/portability/rehearsal.json").read_
 STAGE = "initialize"
 
 
+class TrialError(ValueError):
+    """Controller-owned fixed diagnostic; never an application/command response."""
+
+
 def require(condition, message):
     if not condition:
-        raise ValueError(message)
+        raise TrialError(message)
 
 
 def command(arguments, *, cwd=None, environment=None, timeout=120):
@@ -191,7 +196,15 @@ def unavailable_registry(root):
     configuration = root / "registry-config"
     create_private_directory(configuration)
     save(configuration / "config.json", {"auths":{}})
+    certificate, key = root / "registry-fixture.crt", root / "registry-fixture.key"
+    generated = command(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
+                         "-keyout", key, "-out", certificate, "-days", "1", "-subj", "/CN=localhost",
+                         "-addext", "subjectAltName=IP:127.0.0.1"])
+    require(generated.returncode == 0, "Could not create the disposable loopback registry certificate")
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(certificate, key)
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server.socket = context.wrap_socket(server.socket, server_side=True)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     environment = os.environ.copy()
@@ -293,7 +306,10 @@ def main():
             print(json.dumps({"trial":args.action, "passed":True, "target":result.get("target"), "documents":result.get("documents")}), flush=True)
         return 0
     except Exception as error:
-        print(json.dumps({"trial":args.action, "passed":False, "stage":STAGE, "error_class":type(error).__name__}), file=sys.stderr, flush=True)
+        diagnostic = {"trial":args.action, "passed":False, "stage":STAGE, "error_class":type(error).__name__}
+        if isinstance(error, TrialError):
+            diagnostic["controller_reason"] = str(error)
+        print(json.dumps(diagnostic), file=sys.stderr, flush=True)
         return 2
 
 
