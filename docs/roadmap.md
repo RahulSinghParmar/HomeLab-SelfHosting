@@ -189,6 +189,8 @@ Exit: local operation remains independent of the public-access provider; no inte
 
 ## Phase 9 — Clean-machine portability and recovery
 
+First milestone, `0.10.0-alpha.1`: [tagged-source portability](portability.md) separates five actual core bootstrap/filesystem targets from one full Paperless Linux amd64 recovery path. The [evidence contract](validation/portability.md) requires an independent encrypted snapshot/key consumer, nonempty content checksums, measured freshness/recovery interval and bounded fault guards. Windows has a local core preflight; release requires the separate hosted matrix. This starts Phase 9 without asserting that Phase 8's unresolved public-source gate has passed.
+
 Test Windows/Linux/macOS and each declared CPU architecture on appropriate machines. Mark unavailable test environments unverified; do not simulate a passing runtime result with a mock.
 
 Rebuild on a clean machine from a tagged release, an encrypted off-host backup and the independent recovery key. Include power loss/interrupted upgrade, wrong secret, missing drive, unavailable registry, and insufficient-memory scenarios.

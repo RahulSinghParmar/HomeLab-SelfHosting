@@ -663,6 +663,15 @@ def main(arguments=None) -> int:
         action.add_argument('--output', type=Path, required=True)
         if verb == 'oauth-check':
             action.add_argument('--profile', required=True)
+    portability = sub.add_parser('portability', help='Plan bounded tagged-source portability and validate clean-runner evidence')
+    portability_actions = portability.add_subparsers(dest='action', required=True)
+    action = portability_actions.add_parser('plan')
+    action.add_argument('--target', required=True)
+    action.add_argument('--modules', nargs='+', default=['core'])
+    action = portability_actions.add_parser('verify')
+    action.add_argument('--reports', type=Path, required=True)
+    action.add_argument('--controller-sha', required=True)
+    action.add_argument('--output', type=Path, required=True)
     access_validation = sub.add_parser('access-validation', help='Validate selected anonymous boundaries, sockets and attributed external-client evidence')
     access_actions = access_validation.add_subparsers(dest='action', required=True)
     for verb in ('validate', 'plan'):
@@ -1054,6 +1063,16 @@ def main(arguments=None) -> int:
                     ('vpn_online', 'serve_route_matches', 'funnel_disabled', 'origin_responded')):
                 return 2
             return 0
+        if args.command == 'portability':
+            from . import portability as module
+            if args.action == 'plan':
+                result = module.make_plan(args.target, args.modules)
+            else:
+                reports = [load_json(path) for path in sorted(args.reports.rglob('*.json'))]
+                result = module.validate_bundle(reports, args.controller_sha)
+                write_private(args.output, result)
+            print(json.dumps(result, sort_keys=True, indent=2))
+            return 2 if result.get('status') == 'blocked' else 0
         if args.command == 'access-validation':
             from . import access_validation as module
             if args.action in ('validate', 'plan'):

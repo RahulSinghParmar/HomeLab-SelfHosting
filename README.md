@@ -12,6 +12,8 @@ This project grows out of a working Windows Docker Desktop homelab with personal
 
 **Version 0.9.0-alpha.3 adds [optional VPN, SMTP and OAuth configuration](docs/optional-integrations.md).** Private handoffs and bounded diagnostics check existing Tailscale routing, verified SMTP TLS and identity metadata without reading credentials, sending email or changing accounts. The [reference results](docs/validation/optional-integrations.md) retain the VPN routing gap and real delivery/sign-in gates.
 
+**Version 0.10.0-alpha.1 starts [Phase 9 tagged-source portability](docs/portability.md).** It separates five core platform targets from full Linux amd64 Paperless recovery, with synthetic fault guards, encrypted transport, an independent recovery key and content/time evidence. Both Phase 9's wider recovery matrix and Phase 8's external access-policy gate remain open.
+
 ## What this project is building
 
 - An interactive service-selection wizard and an equivalent configuration-file workflow.
@@ -141,6 +143,8 @@ One entry point does **not** mean one giant container or one shared database. Ea
 | [Optional integration validation](docs/validation/optional-integrations.md) | VPN Host routing, SMTP TLS and OIDC metadata evidence with remaining gates |
 | [Access validation](docs/access-validation.md) | Sampled anonymous boundaries, real socket exchanges and attributed external-client evidence |
 | [Access validation record](docs/validation/access-validation.md) | Healthy server-network checks, owner mobile observations and a blocked hosted-source gate |
+| [Tagged-source portability](docs/portability.md) | Clean-runner scope, supported selections, fault guards and evidence commands |
+| [Portability validation](docs/validation/portability.md) | Local core preflight, required hosted proof and unverified hardware/application cases |
 
 ## What runs today
 

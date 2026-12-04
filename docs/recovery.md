@@ -60,6 +60,8 @@ Paperless offers a document exporter/importer for portable document and metadata
 
 ## Restore rehearsal
 
+The [Phase 9 tagged-source rehearsal](portability.md) now checks a separate immutable published checkout, core platform behavior and one clean-host Paperless recovery. It distinguishes synthetic snapshot age/worker timing from a production RPO/RTO promise and keeps hardware loss, interrupted application upgrades and wider runtime coverage unverified.
+
 Use a temporary project with unique names, separate data paths, loopback-only ports, and no production credentials or external registration. Disable outgoing mail, notifications, scheduled imports, federation, tunnels, and background jobs that could affect real users. Consider outbound-network isolation in addition to settings.
 
 Restore pinned compatible versions first. Verify database integrity and real content: open a PDF, view an image, read a workspace document, and compare expected metadata/checksums. Health endpoints alone are insufficient. Record elapsed time and actual recovery point; do not promise zero data loss without measured continuous replication.

@@ -43,6 +43,8 @@ jobs:
         run: python tools/validate_phase7.py
       - name: Validate Phase 8 remote-access contracts
         run: python tools/validate_phase8.py
+      - name: Validate Phase 9 tagged portability contract
+        run: python tools/validate_phase9.py
       - name: Check tracked publication content
         run: python tools/check_publication.py
       - name: Run regression tests

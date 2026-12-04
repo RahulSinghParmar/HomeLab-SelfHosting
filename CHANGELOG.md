@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0-alpha.1 — 2026-12-04
+
+- Started Phase 9 with deterministic target/module eligibility and explicit partial selection, preserving unsupported application/platform blocks.
+- Added a separate immutable v0.8.0 runtime checkout, five real core platform targets and a tagged Paperless producer/independent encrypted recovery workflow.
+- Added synthetic process-interruption resume, missing-parent and low-budget guards, actual wrong-key/controlled-registry refusal, original-content checksums and bounded snapshot-age/recovery timing.
+- Added source/scope/coverage evidence validation, documentation and a sanitized release-summary contract without production data or credentials.
+- Kept full Phase 9, physical hardware failure, interrupted application upgrades and Phase 8's existing hosted-source access gate open; v0.8.0 remains latest stable.
+
 ## 0.9.0-alpha.3 — 2026-12-01
 
 - Added independent disabled VPN, SMTP and OAuth settings with private deterministic plans and selected-feature owner handoffs.

@@ -62,6 +62,8 @@ The [code-server development module](code-server-module.md) begins Phase 7 with 
 - [Optional integration validation](validation/optional-integrations.md)
 - [Authentication, WebSocket and external-client validation](access-validation.md)
 - [Remote-access acceptance record](validation/access-validation.md)
+- [Tagged-source portability and clean recovery](portability.md)
+- [Portability validation contract](validation/portability.md)
 - [Security policy](../SECURITY.md)
 - [Per-service runbooks](runbooks/)
 
@@ -84,6 +86,7 @@ python tools/validate_phase6.py
 python tools/validate_phase6_closure.py
 python tools/validate_phase7.py
 python tools/validate_phase8.py
+python tools/validate_phase9.py
 python tools/check_publication.py --history
 python -m unittest discover -s tests -v
 ```

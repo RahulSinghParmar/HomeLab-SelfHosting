@@ -77,6 +77,8 @@ Version `0.9.0-alpha.3` adds a separate [optional integration contract](optional
 
 The [access-validation contract](access-validation.md) separates credential-free anonymous boundary checks, actual public WebSocket transport, server-network observations, digest-checked independent workflow evidence and attributed owner client reports. Successful HTTP responses, empty filtered results and authenticated sessions have different semantics. Unknown source policy or a failed hosted workflow keeps the automatic acceptance gate open.
 
+Version `0.10.0-alpha.1` adds [tagged-source portability](portability.md). The current coordinator and immutable released application source occupy separate checkouts. Actual core execution, independent encrypted application recovery and declared fault guards produce distinct proof types; partial supported selections remain usable. No planning result enables production execution or treats core ARM64 execution as application recovery certification.
+
 ## Planned user workflow
 
 In 0.3.0, `python -m homelab configure`, `validate`, `doctor` and `plan` are implemented. See the [planning guide](planning.md). They save explicit settings/reports and query the host read-only; they do not implement the deployment coordinator, ownership journal or recovery system shown above. The complete workflow remains a design target:

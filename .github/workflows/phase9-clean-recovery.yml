@@ -1,0 +1,184 @@
+name: Phase 9 tagged clean-machine rehearsal
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase9-tagged-recovery
+  cancel-in-progress: false
+
+jobs:
+  core-portability:
+    name: Tagged core (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-2025, target: windows-amd64}
+          - {os: ubuntu-24.04, target: linux-amd64}
+          - {os: ubuntu-24.04-arm, target: linux-arm64}
+          - {os: macos-15-intel, target: macos-amd64}
+          - {os: macos-15, target: macos-arm64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - name: Check out controller source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {path: controller, persist-credentials: false}
+      - name: Check out immutable published release independently
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: 74e9d16ce3daf6e576a55d20d9c507ae96870c0d
+          path: release-source
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: {python-version: '3.12'}
+      - name: Exercise real platform bootstrap and interruption guards
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          TRIAL_TARGET: ${{ matrix.target }}
+        run: >-
+          python -I controller/tools/portability_trial.py core
+          --release-root "$env:GITHUB_WORKSPACE/release-source"
+          --controller-sha "$env:GITHUB_SHA" --target "$env:TRIAL_TARGET"
+          --work-root "$env:RUNNER_TEMP/HomeLab portability $env:TRIAL_TARGET"
+          --output "$env:RUNNER_TEMP/core-proof.json"
+      - name: Exercise real POSIX bootstrap and interruption guards
+        if: runner.os != 'Windows'
+        shell: bash
+        env:
+          TRIAL_TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          python -I controller/tools/portability_trial.py core \
+            --release-root "$GITHUB_WORKSPACE/release-source" \
+            --controller-sha "$GITHUB_SHA" --target "$TRIAL_TARGET" \
+            --work-root "$RUNNER_TEMP/HomeLab portability $TRIAL_TARGET" \
+            --output "$RUNNER_TEMP/core-proof.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: portability-core-${{ matrix.target }}
+          path: ${{ runner.temp }}/core-proof.json
+          if-no-files-found: error
+          retention-days: 14
+
+  prepare-encrypted:
+    name: Prepare tagged Paperless encrypted snapshot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {path: controller, persist-credentials: false}
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: 74e9d16ce3daf6e576a55d20d9c507ae96870c0d
+          path: release-source
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: {python-version: '3.12'}
+      - name: Pull only the tagged digest-pinned application images
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -r '.[]' release-source/modules/paperless-ngx/images.json | while IFS= read -r image; do
+            docker pull "$image"
+          done
+      - name: Produce application-consistent synthetic recovery artifact
+        shell: bash
+        env:
+          PAPERLESS_DR_TEST_PASSWORD: ${{ secrets.PAPERLESS_DR_TEST_PASSWORD }}
+        run: |
+          set -euo pipefail
+          python -I controller/tools/portability_trial.py prepare \
+            --release-root "$GITHUB_WORKSPACE/release-source" --controller-sha "$GITHUB_SHA" \
+            --work-root "$RUNNER_TEMP/paperless-source" --artifact-root "$RUNNER_TEMP/encrypted-transport" \
+            --tool-path "$RUNNER_TEMP/reviewed-restic"
+      - name: Transport encrypted repository and nonsecret manifests only
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: portability-encrypted-${{ github.run_id }}
+          path: ${{ runner.temp }}/encrypted-transport
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+
+  recover-clean:
+    name: Recover tagged application on independent host
+    needs: prepare-encrypted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {path: controller, persist-credentials: false}
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: 74e9d16ce3daf6e576a55d20d9c507ae96870c0d
+          path: release-source
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: portability-encrypted-${{ github.run_id }}
+          path: ${{ runner.temp }}/encrypted-transport
+      - name: Resolve tagged images on the new host
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -r '.[]' release-source/modules/paperless-ngx/images.json | while IFS= read -r image; do
+            docker pull "$image"
+          done
+      - name: Refuse wrong key and unavailable registry then recover real content
+        shell: bash
+        env:
+          PAPERLESS_DR_TEST_PASSWORD: ${{ secrets.PAPERLESS_DR_TEST_PASSWORD }}
+          TRANSPORT_DIGEST: ${{ needs.prepare-encrypted.outputs.artifact_digest }}
+        run: |
+          set -euo pipefail
+          python -I controller/tools/portability_trial.py recover \
+            --release-root "$GITHUB_WORKSPACE/release-source" --controller-sha "$GITHUB_SHA" \
+            --work-root "$RUNNER_TEMP/paperless-recovered" --artifact-root "$RUNNER_TEMP/encrypted-transport" \
+            --tool-path "$RUNNER_TEMP/reviewed-restic" --proof-root "$RUNNER_TEMP/paperless-proof" \
+            --artifact-digest "$TRANSPORT_DIGEST"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: portability-application
+          path: ${{ runner.temp }}/paperless-proof/portability-recovery-proof.json
+          if-no-files-found: error
+          retention-days: 14
+
+  review-evidence:
+    name: Verify declared portability evidence
+    needs: [core-portability, recover-clean]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: portability-core-*
+          path: ${{ runner.temp }}/portability-reports
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: portability-application
+          path: ${{ runner.temp }}/portability-reports/application
+      - name: Require all actual platform and content proofs
+        run: >-
+          python -m homelab portability verify --reports "${{ runner.temp }}/portability-reports"
+          --controller-sha "${{ github.sha }}" --output "${{ runner.temp }}/portability-summary.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: portability-summary
+          path: ${{ runner.temp }}/portability-summary.json
+          if-no-files-found: error
+          retention-days: 30

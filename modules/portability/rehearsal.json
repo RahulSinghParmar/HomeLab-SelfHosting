@@ -1,0 +1,12 @@
+{
+  "contract": "phase9-tagged-portability-v1",
+  "source": {"tag":"v0.8.0","commit":"74e9d16ce3daf6e576a55d20d9c507ae96870c0d","version":"0.8.0"},
+  "core_targets": ["windows-amd64","linux-amd64","linux-arm64","macos-amd64","macos-arm64"],
+  "application_targets": {"paperless-ngx":["linux-amd64"]},
+  "synthetic_only": true,
+  "physical_power_loss_tested": false,
+  "application_upgrade_interruption_tested": false,
+  "restore_elapsed_limit_seconds": 1800,
+  "snapshot_age_limit_seconds": 3600,
+  "workflow": "phase9-clean-recovery.yml"
+}
