@@ -14,6 +14,8 @@ This project grows out of a working Windows Docker Desktop homelab with personal
 
 **Version 0.10.0-alpha.1 starts [Phase 9 tagged-source portability](docs/portability.md).** It separates five core platform targets from full Linux amd64 Paperless recovery, with synthetic fault guards, encrypted transport, an independent recovery key and content/time evidence. Both Phase 9's wider recovery matrix and Phase 8's external access-policy gate remain open.
 
+**Version 0.10.0-alpha.2 adds [the private Windows bootstrap](docs/windows-clean-install.md).** Start without system Python, verify the pinned app-local runtime and use the existing wizard/doctor/module commands. Native Windows PowerShell 5.1 and PowerShell 7 tests cover integrity, retries and storage guards. Full fresh-Windows Docker Desktop application recovery remains a separate pending gate.
+
 ## What this project is building
 
 - An interactive service-selection wizard and an equivalent configuration-file workflow.

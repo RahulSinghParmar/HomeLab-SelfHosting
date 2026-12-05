@@ -121,6 +121,18 @@ passed. Preserve production and exact resource ownership. Scan and push evidence
 and fixes; release 0.10.0 when gates pass, then stop before Phase 10.
 ```
 
+Before closing Phase 9, use this Windows follow-on prompt:
+
+```text
+Continue Phase 9 — Fresh Windows Docker Desktop installation and Paperless
+content recovery. Use the owner-selected separate PC or disposable desktop VM,
+the reviewed Windows bootstrap, an encrypted synthetic backup and independently
+supplied key. Verify original content in the browser, record actual timing and
+perform the separately authorized reboot check. Preserve the production server.
+Keep unavailable target or administrator prerequisites pending; never count a
+Windows Server CLI job as Docker Desktop application recovery.
+```
+
 ## Phase 10 — Stable production release
 
 ```text

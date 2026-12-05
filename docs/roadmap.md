@@ -191,6 +191,8 @@ Exit: local operation remains independent of the public-access provider; no inte
 
 First milestone, `0.10.0-alpha.1`: [tagged-source portability](portability.md) separates five actual core bootstrap/filesystem targets from one full Paperless Linux amd64 recovery path. The [evidence contract](validation/portability.md) requires an independent encrypted snapshot/key consumer, nonempty content checksums, measured freshness/recovery interval and bounded fault guards. Windows has a local core preflight; release requires the separate hosted matrix. This starts Phase 9 without asserting that Phase 8's unresolved public-source gate has passed.
 
+Second milestone, `0.10.0-alpha.2`: [private Windows bootstrap](windows-clean-install.md) supplies a verified app-local Python runtime without system Python, plus native Windows PowerShell 5.1/PowerShell 7 integrity and retry tests. The [record](validation/windows-bootstrap.md) distinguishes local/hosted bootstrap proof from the still-pending fresh desktop OS, Docker Desktop, content restore, browser and reboot exercise. No production VM or service lifecycle is changed.
+
 Test Windows/Linux/macOS and each declared CPU architecture on appropriate machines. Mark unavailable test environments unverified; do not simulate a passing runtime result with a mock.
 
 Rebuild on a clean machine from a tagged release, an encrypted off-host backup and the independent recovery key. Include power loss/interrupted upgrade, wrong secret, missing drive, unavailable registry, and insufficient-memory scenarios.

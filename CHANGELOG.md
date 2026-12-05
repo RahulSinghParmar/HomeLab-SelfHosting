@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-alpha.2 — 2026-12-05
+
+- Added an explicit private Windows amd64 CLI bootstrap using the reviewed official CPython 3.14.10 embeddable archive, without system Python, PATH changes or elevation.
+- Added private ACL, local-path, checksum, extracted-content and no-overwrite guards, verified reuse and missing-entry resume; altered or ambiguous state stays preserved and refused.
+- Added real native Windows PowerShell 5.1/PowerShell 7 tests with system Python hidden, plus separate hosted bootstrap jobs and reduced evidence artifacts.
+- Added a fresh-Windows installation/recovery runbook and explicit Docker Desktop, content, browser and reboot acceptance gates. Full Windows recovery and Phase 9 remain open; production services are unchanged.
+
 ## 0.10.0-alpha.1 — 2026-12-04
 
 - Started Phase 9 with deterministic target/module eligibility and explicit partial selection, preserving unsupported application/platform blocks.

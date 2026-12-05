@@ -62,3 +62,34 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./tests/Test-ReferenceCollector.ps1
+
+  windows-bootstrap:
+    name: Private Windows runtime (${{ matrix.shell }})
+    runs-on: windows-2025
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      # No setup-python: the tested entry point cannot depend on a system interpreter.
+      - name: Download reviewed runtime and exercise native bootstrap
+        shell: ${{ matrix.shell }}
+        run: |
+          $parent = Join-Path $env:RUNNER_TEMP 'Windows runtime checks'
+          New-Item -ItemType Directory -Path $parent | Out-Null
+          $runtime = Join-Path $parent 'Download runtime'
+          ./setup-windows.ps1 -Action Prepare -RuntimeRoot $runtime
+          if ($LASTEXITCODE -ne 0) { throw 'Official runtime preparation failed.' }
+          ./tests/Test-WindowsBootstrap.ps1 -Archive (Join-Path $runtime 'runtime.zip') -TestParent $parent -Report (Join-Path $parent 'windows-bootstrap-${{ matrix.shell }}.json')
+      - name: Retain reduced bootstrap proof
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: windows-bootstrap-${{ matrix.shell }}
+          path: ${{ runner.temp }}/Windows runtime checks/windows-bootstrap-${{ matrix.shell }}.json
+          if-no-files-found: error
+          retention-days: 14

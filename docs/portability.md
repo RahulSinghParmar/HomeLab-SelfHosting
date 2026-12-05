@@ -62,4 +62,6 @@ Retain the six sanitized report files under the selected reports directory. Veri
 
 ## Follow-on work
 
+The next bounded milestone, `0.10.0-alpha.2`, adds [Windows installation preparation](windows-clean-install.md) with a checksum-pinned private runtime, native shell tests and an explicit full-OS/content-recovery checklist. See [bootstrap evidence](validation/windows-bootstrap.md). It leaves the alpha.1 tagged-source policy and recovery summary unchanged and does not certify a fresh Windows desktop or reboot.
+
 Expand application recovery one module at a time, then add real clean Windows/Linux/macOS Docker targets where available, image/cache recovery, storage identity checks and controlled application-upgrade rollback. Complete operator RPO/RTO and hardware-failure exercises separately. Phase 8's unresolved hosted-source 403, optional VPN route, Glances/office origins and client-policy gaps remain visible; this local recovery milestone does not close them.

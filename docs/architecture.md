@@ -79,6 +79,8 @@ The [access-validation contract](access-validation.md) separates credential-free
 
 Version `0.10.0-alpha.1` adds [tagged-source portability](portability.md). The current coordinator and immutable released application source occupy separate checkouts. Actual core execution, independent encrypted application recovery and declared fault guards produce distinct proof types; partial supported selections remain usable. No planning result enables production execution or treats core ARM64 execution as application recovery certification.
 
+Version `0.10.0-alpha.2` adds an explicit [private Windows CLI runtime](windows-clean-install.md). A native PowerShell bootstrap verifies the pinned upstream ZIP and extracted bytes before isolated Python execution, keeps storage outside Git and never installs Docker/WSL or changes system PATH. The original system-Python launchers remain available. Bootstrap success is separate from full fresh-Windows application and reboot recovery.
+
 ## Planned user workflow
 
 In 0.3.0, `python -m homelab configure`, `validate`, `doctor` and `plan` are implemented. See the [planning guide](planning.md). They save explicit settings/reports and query the host read-only; they do not implement the deployment coordinator, ownership journal or recovery system shown above. The complete workflow remains a design target:

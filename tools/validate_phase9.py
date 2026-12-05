@@ -1,5 +1,6 @@
 """Offline gate for the first bounded tagged-source portability milestone."""
 from pathlib import Path
+import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -8,7 +9,7 @@ from homelab import __version__, portability
 
 
 def validate_phase9(root=ROOT):
-    if __version__ != "0.10.0-alpha.1":
+    if __version__ != "0.10.0-alpha.2":
         raise ValueError("Phase 9 release version drift")
     specification = portability.policy()
     for name in ("homelab/portability.py", "tools/portability_trial.py", "tests/test_portability.py",
@@ -28,7 +29,26 @@ def validate_phase9(root=ROOT):
                      "needs: [core-portability, recover-clean]", "persist-credentials: false"):
         if required not in workflow:
             raise ValueError("Tagged, independent, separate-key workflow contract changed")
-    return "PASS: Phase 9 tagged core portability and bounded Paperless clean-runner recovery contracts; full phase/platform recovery remains open."
+    for name in ("setup-windows.ps1", "tools/windows/Runtime.psm1", "tests/Test-WindowsBootstrap.ps1",
+                 "modules/portability/windows-runtime.json", "docs/windows-clean-install.md",
+                 "docs/validation/windows-bootstrap.md", "docs/releases/v0.10.0-alpha.2.md"):
+        if not (root / name).is_file():
+            raise ValueError("Missing Windows bootstrap artifact")
+    runtime = json.loads((root / "modules/portability/windows-runtime.json").read_text())
+    if runtime != {
+        "contract": "windows-private-python-v1", "version": "3.14.10", "architecture": "amd64",
+        "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip",
+        "sha256": "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159",
+        "archive_bytes": 12619664, "expanded_bytes": 24450611, "file_count": 37,
+        "source": "https://www.python.org/downloads/release/python-31410/",
+    }:
+        raise ValueError("Review a changed official runtime pin and update its validation contract")
+    native_ci = (root / ".github/workflows/validate.yml").read_text()
+    for required in ("shell: [powershell, pwsh]", "runs-on: windows-2025", "./tests/Test-WindowsBootstrap.ps1",
+                     "./setup-windows.ps1 -Action Prepare", "windows-bootstrap-${{ matrix.shell }}"):
+        if required not in native_ci:
+            raise ValueError("Windows native bootstrap runtime gate changed")
+    return "PASS: Phase 9 tagged portability and private Windows bootstrap contracts; full clean Windows/application recovery remains open."
 
 
 if __name__ == "__main__":
