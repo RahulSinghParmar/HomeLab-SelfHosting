@@ -35,19 +35,33 @@ function Assert-LocalPath([string]$Path) {
     return $full
 }
 
+function Set-RuntimeDescriptor([string]$Path, [bool]$Directory, $Acl) {
+    # Persist only changed sections; Set-Acl can request unrelated audit privileges.
+    if ($PSVersionTable.PSVersion.Major -le 5) {
+        if ($Directory) { [IO.Directory]::SetAccessControl($Path, $Acl) } else { [IO.File]::SetAccessControl($Path, $Acl) }
+    } else { [IO.FileSystemAclExtensions]::SetAccessControl((Get-Item -LiteralPath $Path -Force), $Acl) }
+}
+
 function Assert-RuntimeAcl([string]$Path, [switch]$Create) {
     $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
     $approved = @($sid.Value, 'S-1-5-18', 'S-1-5-32-544') | Select-Object -Unique
     if ($Create) {
-        $acl = New-Object Security.AccessControl.DirectorySecurity
-        $acl.SetOwner($sid)
+        $isDirectory = (Get-Item -LiteralPath $Path -Force).PSIsContainer
+        $acl = if ($isDirectory) { New-Object Security.AccessControl.DirectorySecurity } else { New-Object Security.AccessControl.FileSecurity }
         $acl.SetAccessRuleProtection($true, $false)
         foreach ($value in $approved) {
             $identity = New-Object Security.Principal.SecurityIdentifier($value)
-            $rule = New-Object Security.AccessControl.FileSystemAccessRule($identity, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow')
+            $rule = if ($isDirectory) {
+                New-Object Security.AccessControl.FileSystemAccessRule($identity, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow')
+            } else { New-Object Security.AccessControl.FileSystemAccessRule($identity, 'FullControl', 'Allow') }
             $acl.AddAccessRule($rule)
         }
-        Set-Acl -LiteralPath $Path -AclObject $acl
+        # A new object can inherit Modify without WriteOwner. Its creator can first
+        # establish its private DACL, then assign its own SID using that DACL.
+        Set-RuntimeDescriptor $Path $isDirectory $acl
+        $ownerAcl = if ($isDirectory) { New-Object Security.AccessControl.DirectorySecurity } else { New-Object Security.AccessControl.FileSecurity }
+        $ownerAcl.SetOwner($sid)
+        Set-RuntimeDescriptor $Path $isDirectory $ownerAcl
     }
     $actual = Get-Acl -LiteralPath $Path
     if ($actual.GetOwner([Security.Principal.SecurityIdentifier]).Value -ne $sid.Value) { throw 'Runtime owner mismatch; no permission repair performed.' }
@@ -65,6 +79,7 @@ function Assert-RuntimeAcl([string]$Path, [switch]$Create) {
 function Write-NewBytes([string]$Path, [byte[]]$Bytes) {
     $stream = [IO.File]::Open($Path, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
     try { $stream.Write($Bytes, 0, $Bytes.Length); $stream.Flush($true) } finally { $stream.Dispose() }
+    Assert-RuntimeAcl $Path -Create
 }
 
 function Get-StreamHash($Stream) {
@@ -105,6 +120,7 @@ function Receive-RuntimeArchive([string]$Path, $Policy) {
             }
             $outputStream.Flush($true)
         } finally { $inputStream.Dispose(); $outputStream.Dispose() }
+        Assert-RuntimeAcl $Path -Create
     } finally { if ($response) { $response.Dispose() }; $client.Dispose(); $handler.Dispose() }
 }
 
@@ -161,6 +177,7 @@ function Test-RuntimeFiles([string]$Root, $Policy, [switch]$FillMissing) {
                 $source = $entry.Open()
                 $target = [IO.File]::Open($destination, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
                 try { $source.CopyTo($target); $target.Flush($true) } finally { $source.Dispose(); $target.Dispose() }
+                Assert-RuntimeAcl $destination -Create
             }
             $source = $entry.Open()
             try { $expected = Get-StreamHash $source } finally { $source.Dispose() }
@@ -180,7 +197,10 @@ function Initialize-HomelabRuntime {
     $full = Open-RuntimeRoot $Root $policy -Create
     $cached = Join-Path $full 'runtime.zip'
     if (-not (Test-Path -LiteralPath $cached)) {
-        if ($Archive) { [IO.File]::Copy($Archive, $cached, $false) } else {
+        if ($Archive) {
+            [IO.File]::Copy($Archive, $cached, $false)
+            Assert-RuntimeAcl $cached -Create
+        } else {
             $partial = Join-Path $full 'runtime.download'
             Receive-RuntimeArchive $partial $policy
             Assert-Archive $partial $policy

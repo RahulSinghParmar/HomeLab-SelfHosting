@@ -36,6 +36,8 @@ For offline preparation, transport that exact upstream ZIP separately and add `-
 
 `Run` verifies the cached ZIP and every runtime file on each invocation, then uses Python's isolated mode. Only the reviewed checkout is added to the import path; the caller's working directory remains intact. No pip, user packages, profile or system PATH changes are needed. Keep the original [thin launcher](../bootstrap.ps1) when you already have a suitable system Python. Do not install project packages into this embedded runtime.
 
+New runtime files receive explicit private ownership, including when an elevated account's default file owner would be the Administrators group. Existing files with unexpected owners or broader permissions are refused without automatic repair.
+
 Rerunning `Prepare` reuses verified files. Missing complete extraction entries can resume from the verified ZIP. Partial or modified existing files, incomplete downloads and unknown files are preserved and refused; inspect them and select a new versioned runtime directory instead of deleting ambiguous state. This is not arbitrary power-loss recovery. Runtime updates require a reviewed new pin and separate directory; existing caches are never silently upgraded.
 
 ## 3. Select storage and review the plan

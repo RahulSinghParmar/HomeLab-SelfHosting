@@ -10,6 +10,8 @@ The native test passed under Windows PowerShell 5.1.26100.10068 and PowerShell 7
 
 This is a real runtime/bootstrap test on an existing Windows installation. It is not a new Windows OS install, full application restore or reboot test. No current homelab service was stopped, upgraded or migrated.
 
+Hosted validation exposed an elevated-account default-owner difference. The bootstrap now assigns explicit ownership to newly created files, and the native trial also checks refusal/preservation of deliberately broadened permissions. Existing files are never adopted through permission repair.
+
 ## Hosted acceptance
 
 The two `Private Windows runtime` jobs in [Validate blueprint](../../.github/workflows/validate.yml) must pass on the release's exact commit: one Windows PowerShell job and one PowerShell 7 job. They download the reviewed archive without setup-python, hide system Python during tests and retain only reduced bootstrap proof for fourteen days. Confirm successful run/commit identity before relying on these artifacts. Windows Server runner evidence cannot certify Docker Desktop on Windows 11.

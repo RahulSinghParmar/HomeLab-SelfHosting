@@ -17,6 +17,10 @@ function Expect-Refusal([string]$Name, [scriptblock]$Operation) {
     if (-not $refused) { throw ('Expected refusal: ' + $Name) }
     $checks[$Name] = $true
 }
+function Set-FixtureAccess([string]$Path, $Acl) {
+    if ($PSVersionTable.PSVersion.Major -le 5) { [IO.File]::SetAccessControl($Path, $Acl) }
+    else { [IO.FileSystemAclExtensions]::SetAccessControl((Get-Item -LiteralPath $Path), $Acl) }
+}
 $pathBefore = $env:PATH
 $userPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
 $machinePath = [Environment]::GetEnvironmentVariable('PATH', 'Machine')
@@ -69,6 +73,23 @@ try {
     $badRoot = Join-Path $trial 'Bad archive runtime'
     Expect-Refusal 'bad_archive_refused_before_mutation' { Initialize-HomelabRuntime -Root $badRoot -Archive $badArchive }
     if (Test-Path -LiteralPath $badRoot) { throw 'Bad archive created runtime state.' }
+    $permissionFile = Join-Path $runtime 'LICENSE.txt'
+    $accessSection = [Security.AccessControl.AccessControlSections]::Access
+    $originalSddl = (Get-Acl -LiteralPath $permissionFile).GetSecurityDescriptorSddlForm($accessSection)
+    $changedAcl = New-Object Security.AccessControl.FileSecurity
+    $changedAcl.SetSecurityDescriptorSddlForm($originalSddl, $accessSection)
+    $users = New-Object Security.Principal.SecurityIdentifier('S-1-5-32-545')
+    $broadRule = New-Object Security.AccessControl.FileSystemAccessRule($users, 'Read', 'Allow')
+    $changedAcl.AddAccessRule($broadRule)
+    Set-FixtureAccess $permissionFile $changedAcl
+    $broadSddl = (Get-Acl -LiteralPath $permissionFile).GetSecurityDescriptorSddlForm($accessSection)
+    Expect-Refusal 'permissive_file_acl_refused' { Get-HomelabRuntime -Root $runtime }
+    Expect-Refusal 'existing_acl_not_repaired' { Initialize-HomelabRuntime -Root $runtime -Archive $Archive }
+    if ((Get-Acl -LiteralPath $permissionFile).GetSecurityDescriptorSddlForm($accessSection) -cne $broadSddl) { throw 'Existing ACL was repaired automatically.' }
+    # Restore only the deliberately modified synthetic test fixture for subsequent cases.
+    $restoredAcl = New-Object Security.AccessControl.FileSecurity
+    $restoredAcl.SetSecurityDescriptorSddlForm($originalSddl, $accessSection)
+    Set-FixtureAccess $permissionFile $restoredAcl
     # Simulate a committed extraction boundary; a missing complete entry can resume.
     $removed = Join-Path $runtime 'LICENSE.txt'
     Remove-Item -LiteralPath $removed
@@ -102,7 +123,7 @@ $proof = [ordered]@{
 }
 $proof['controller_commit'] = if ($env:GITHUB_SHA -match '^[a-f0-9]{40}$') { $env:GITHUB_SHA } else { $null }
 $sourceHashes = [ordered]@{}
-foreach ($relative in @('setup-windows.ps1', 'tools/windows/Runtime.psm1', 'homelab_cli.py', 'modules/portability/windows-runtime.json')) {
+foreach ($relative in @('setup-windows.ps1', 'tools/windows/Runtime.psm1', 'homelab_cli.py', 'modules/portability/windows-runtime.json', 'tests/Test-WindowsBootstrap.ps1')) {
     $sourceHashes[$relative] = (Get-FileHash -LiteralPath (Join-Path $repository $relative) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 $proof['source_sha256'] = $sourceHashes
