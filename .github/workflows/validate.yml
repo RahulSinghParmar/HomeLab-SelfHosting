@@ -77,8 +77,19 @@ jobs:
         with:
           persist-credentials: false
       # No setup-python: the tested entry point cannot depend on a system interpreter.
-      - name: Download reviewed runtime and exercise native bootstrap
-        shell: ${{ matrix.shell }}
+      - name: Download reviewed runtime and exercise Windows PowerShell bootstrap
+        if: matrix.shell == 'powershell'
+        shell: powershell
+        run: |
+          $parent = Join-Path $env:RUNNER_TEMP 'Windows runtime checks'
+          New-Item -ItemType Directory -Path $parent | Out-Null
+          $runtime = Join-Path $parent 'Download runtime'
+          ./setup-windows.ps1 -Action Prepare -RuntimeRoot $runtime
+          if ($LASTEXITCODE -ne 0) { throw 'Official runtime preparation failed.' }
+          ./tests/Test-WindowsBootstrap.ps1 -Archive (Join-Path $runtime 'runtime.zip') -TestParent $parent -Report (Join-Path $parent 'windows-bootstrap-${{ matrix.shell }}.json')
+      - name: Download reviewed runtime and exercise PowerShell 7 bootstrap
+        if: matrix.shell == 'pwsh'
+        shell: pwsh
         run: |
           $parent = Join-Path $env:RUNNER_TEMP 'Windows runtime checks'
           New-Item -ItemType Directory -Path $parent | Out-Null

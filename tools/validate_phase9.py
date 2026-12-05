@@ -45,7 +45,8 @@ def validate_phase9(root=ROOT):
         raise ValueError("Review a changed official runtime pin and update its validation contract")
     native_ci = (root / ".github/workflows/validate.yml").read_text()
     for required in ("shell: [powershell, pwsh]", "runs-on: windows-2025", "./tests/Test-WindowsBootstrap.ps1",
-                     "./setup-windows.ps1 -Action Prepare", "windows-bootstrap-${{ matrix.shell }}"):
+                     "./setup-windows.ps1 -Action Prepare", "windows-bootstrap-${{ matrix.shell }}",
+                     "if: matrix.shell == 'powershell'", "if: matrix.shell == 'pwsh'"):
         if required not in native_ci:
             raise ValueError("Windows native bootstrap runtime gate changed")
     return "PASS: Phase 9 tagged portability and private Windows bootstrap contracts; full clean Windows/application recovery remains open."
