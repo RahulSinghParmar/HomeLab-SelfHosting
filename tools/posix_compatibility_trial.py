@@ -123,7 +123,8 @@ def trial(args):
     (absent / "dirname").symlink_to(dirname)
     check("missing_interpreter_refused", launch("--version", changes={"PATH": str(absent)}).returncode == 2)
     marker = root / "must not exist"
-    check("invalid_override_refused", launch("--version", changes={"HOMELAB_PYTHON": str(alias) + "; touch " + str(marker)}).returncode == 2 and not marker.exists())
+    check("invalid_override_refused", launch("--version", changes={"HOMELAB_PYTHON": str(alias) + "; touch " + str(marker)}).returncode == 2
+          and launch("--version", changes={"HOMELAB_PYTHON": "true"}).returncode == 2 and not marker.exists())
     check("empty_override_refused", launch("--version", changes={"HOMELAB_PYTHON": ""}).returncode == 2)
     poison = root / "Untrusted imports"
     create_private_directory(poison)
