@@ -193,6 +193,8 @@ First milestone, `0.10.0-alpha.1`: [tagged-source portability](portability.md) s
 
 Second milestone, `0.10.0-alpha.2`: [private Windows bootstrap](windows-clean-install.md) supplies a verified app-local Python runtime without system Python, plus native Windows PowerShell 5.1/PowerShell 7 integrity and retry tests. The [record](validation/windows-bootstrap.md) distinguishes local/hosted bootstrap proof from the still-pending fresh desktop OS, Docker Desktop, content restore, browser and reboot exercise. No production VM or service lifecycle is changed.
 
+Third milestone, `0.10.0-alpha.3`: [native Linux/macOS compatibility](linux-macos-compatibility.md) adds versioned/explicit interpreter selection, isolated imports and eight actual architecture/Python cases. The [evidence contract](validation/posix-compatibility.md) requires 28 checks per case, including real POSIX permissions/locks, interruption/resume and read-only host diagnostics. Linux application recovery remains separate; macOS Docker and broader ARM64 application recovery are unverified.
+
 Test Windows/Linux/macOS and each declared CPU architecture on appropriate machines. Mark unavailable test environments unverified; do not simulate a passing runtime result with a mock.
 
 Rebuild on a clean machine from a tagged release, an encrypted off-host backup and the independent recovery key. Include power loss/interrupted upgrade, wrong secret, missing drive, unavailable registry, and insufficient-memory scenarios.

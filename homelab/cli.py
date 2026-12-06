@@ -668,10 +668,11 @@ def main(arguments=None) -> int:
     action = portability_actions.add_parser('plan')
     action.add_argument('--target', required=True)
     action.add_argument('--modules', nargs='+', default=['core'])
-    action = portability_actions.add_parser('verify')
-    action.add_argument('--reports', type=Path, required=True)
-    action.add_argument('--controller-sha', required=True)
-    action.add_argument('--output', type=Path, required=True)
+    for verb in ('verify', 'verify-posix'):
+        action = portability_actions.add_parser(verb)
+        action.add_argument('--reports', type=Path, required=True)
+        action.add_argument('--controller-sha', required=True)
+        action.add_argument('--output', type=Path, required=True)
     access_validation = sub.add_parser('access-validation', help='Validate selected anonymous boundaries, sockets and attributed external-client evidence')
     access_actions = access_validation.add_subparsers(dest='action', required=True)
     for verb in ('validate', 'plan'):
@@ -1068,7 +1069,10 @@ def main(arguments=None) -> int:
             if args.action == 'plan':
                 result = module.make_plan(args.target, args.modules)
             else:
-                reports = [load_json(path) for path in sorted(args.reports.rglob('*.json'))]
+                if args.action == 'verify-posix':
+                    from . import posix_compatibility as module
+                pattern = 'posix-proof.json' if args.action == 'verify-posix' else '*.json'
+                reports = [load_json(path) for path in sorted(args.reports.rglob(pattern))]
                 result = module.validate_bundle(reports, args.controller_sha)
                 write_private(args.output, result)
             print(json.dumps(result, sort_keys=True, indent=2))

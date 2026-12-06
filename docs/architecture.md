@@ -81,6 +81,8 @@ Version `0.10.0-alpha.1` adds [tagged-source portability](portability.md). The c
 
 Version `0.10.0-alpha.2` adds an explicit [private Windows CLI runtime](windows-clean-install.md). A native PowerShell bootstrap verifies the pinned upstream ZIP and extracted bytes before isolated Python execution, keeps storage outside Git and never installs Docker/WSL or changes system PATH. The original system-Python launchers remain available. Bootstrap success is separate from full fresh-Windows application and reboot recovery.
 
+Version `0.10.0-alpha.3` adds [native POSIX compatibility](linux-macos-compatibility.md) on the exact controller commit. Eight architecture/interpreter cases exercise isolated shell startup, private filesystem primitives, process-interruption resume and read-only host checks. Their strict `verify-posix` proof contract stays separate from the immutable v0.8.0 application-recovery contract.
+
 ## Planned user workflow
 
 In 0.3.0, `python -m homelab configure`, `validate`, `doctor` and `plan` are implemented. See the [planning guide](planning.md). They save explicit settings/reports and query the host read-only; they do not implement the deployment coordinator, ownership journal or recovery system shown above. The complete workflow remains a design target:

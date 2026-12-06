@@ -12,6 +12,8 @@ Use this page as the entry point for the HomeLab-SelfHosting blueprint. Start wi
 
 On a new Windows PC without Python, begin with [the private Windows bootstrap](windows-clean-install.md). Its [evidence record](validation/windows-bootstrap.md) separates CLI readiness from full fresh-machine application recovery.
 
+For Linux and macOS, use [the POSIX compatibility guide](linux-macos-compatibility.md) and its [native evidence contract](validation/posix-compatibility.md).
+
 The general planner does not deploy applications. Existing deployments are not automatically adopted, upgraded or removed.
 
 ## Phase 4 modules

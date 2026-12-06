@@ -17,6 +17,8 @@ Use `examples/linux.settings.example.json` or `examples/macos.settings.example.j
 
 `./bootstrap.ps1` on Windows or `sh ./bootstrap.sh` on Linux/macOS accepts the same arguments as `python -m homelab`. Launchers do not install Python, elevate, change execution policy, or change the current directory. If your policy blocks PowerShell scripts, use the Python entry point rather than weakening the policy. Outside the checkout, invoke `python /absolute/path/to/checkout/homelab_cli.py ...` or the absolute launcher path; relative input files remain relative to your working directory.
 
+The POSIX launcher also finds supported versioned Python executables and accepts `HOMELAB_PYTHON` as one explicit executable path. It isolates startup imports and rejects invalid explicit selections; see [Linux/macOS compatibility](linux-macos-compatibility.md).
+
 ## Create your private settings
 
 Choose a private directory outside **all Git checkouts**. Create it yourself and check that only intended accounts can access it. This directory stores settings/reports, not the future application data. Example on Windows:

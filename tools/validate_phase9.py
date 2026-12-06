@@ -5,11 +5,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from homelab import __version__, portability
+from homelab import __version__, portability, posix_compatibility
 
 
 def validate_phase9(root=ROOT):
-    if __version__ != "0.10.0-alpha.2":
+    if __version__ != "0.10.0-alpha.3":
         raise ValueError("Phase 9 release version drift")
     specification = portability.policy()
     for name in ("homelab/portability.py", "tools/portability_trial.py", "tests/test_portability.py",
@@ -49,7 +49,13 @@ def validate_phase9(root=ROOT):
                      "if: matrix.shell == 'powershell'", "if: matrix.shell == 'pwsh'"):
         if required not in native_ci:
             raise ValueError("Windows native bootstrap runtime gate changed")
-    return "PASS: Phase 9 tagged portability and private Windows bootstrap contracts; full clean Windows/application recovery remains open."
+    posix_compatibility.policy()
+    for name in ("homelab/posix_compatibility.py", "tools/posix_compatibility_trial.py", "tests/test_posix_compatibility.py",
+                 ".github/workflows/phase9-posix-compatibility.yml", "docs/linux-macos-compatibility.md",
+                 "docs/validation/posix-compatibility.md", "docs/releases/v0.10.0-alpha.3.md"):
+        if not (root / name).is_file():
+            raise ValueError("Missing native POSIX compatibility artifact")
+    return "PASS: Phase 9 tagged portability, private Windows bootstrap and native POSIX compatibility contracts; full platform/application recovery remains open."
 
 
 if __name__ == "__main__":

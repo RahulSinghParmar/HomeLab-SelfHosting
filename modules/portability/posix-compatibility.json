@@ -1,0 +1,10 @@
+{
+  "contract": "phase9-posix-compatibility-v1",
+  "targets": ["linux-amd64", "linux-arm64", "macos-amd64", "macos-arm64"],
+  "python_lines": ["3.12", "3.14"],
+  "rejected_python_line": "3.11",
+  "runtime_source": "exact-controller-commit",
+  "synthetic_only": true,
+  "application_deployment_tested": false,
+  "workflow": "phase9-posix-compatibility.yml"
+}

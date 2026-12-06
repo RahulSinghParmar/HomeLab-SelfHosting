@@ -16,6 +16,8 @@ This project grows out of a working Windows Docker Desktop homelab with personal
 
 **Version 0.10.0-alpha.2 adds [the private Windows bootstrap](docs/windows-clean-install.md).** Start without system Python, verify the pinned app-local runtime and use the existing wizard/doctor/module commands. Native Windows PowerShell 5.1 and PowerShell 7 tests cover integrity, retries and storage guards. Full fresh-Windows Docker Desktop application recovery remains a separate pending gate.
 
+**Version 0.10.0-alpha.3 adds [native Linux/macOS compatibility](docs/linux-macos-compatibility.md).** Eight native architecture/Python cases exercise shell selection, isolated imports, private storage, process locks, interruption/resume and read-only host probes. Application recovery remains a separate gate.
+
 ## What this project is building
 
 - An interactive service-selection wizard and an equivalent configuration-file workflow.

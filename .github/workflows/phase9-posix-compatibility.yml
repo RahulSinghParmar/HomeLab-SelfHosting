@@ -1,0 +1,90 @@
+name: Phase 9 native Linux and macOS compatibility
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase9-posix-compatibility
+  cancel-in-progress: false
+
+jobs:
+  native:
+    name: Native ${{ matrix.host.target }} Python ${{ matrix.python }}
+    runs-on: ${{ matrix.host.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.14']
+        host:
+          - {os: ubuntu-24.04, target: linux-amd64, arch: x64}
+          - {os: ubuntu-24.04-arm, target: linux-arm64, arch: arm64}
+          - {os: macos-15-intel, target: macos-amd64, arch: x64}
+          - {os: macos-15, target: macos-arm64, arch: arm64}
+    steps:
+      - name: Check out exact candidate source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Install real unsupported interpreter for negative tests
+        id: legacy
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+          architecture: ${{ matrix.host.arch }}
+      - name: Select the actual supported interpreter
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+          architecture: ${{ matrix.host.arch }}
+      - name: Exercise native shell, filesystem and read-only host checks
+        shell: bash
+        env:
+          TARGET: ${{ matrix.host.target }}
+          PYTHON_LINE: ${{ matrix.python }}
+          LEGACY_PYTHON: ${{ steps.legacy.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          trial_parent=$(cd "$RUNNER_TEMP" && pwd -P)
+          python -I -B tools/posix_compatibility_trial.py trial \
+            --controller-sha "$GITHUB_SHA" --target "$TARGET" --python-line "$PYTHON_LINE" \
+            --legacy-python "$LEGACY_PYTHON" \
+            --work-root "$trial_parent/POSIX compatibility $TARGET $PYTHON_LINE" \
+            --output "$trial_parent/posix-proof.json"
+      - name: Retain reduced native proof only
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: posix-proof-${{ matrix.host.target }}-py${{ matrix.python }}
+          path: ${{ runner.temp }}/posix-proof.json
+          if-no-files-found: error
+          retention-days: 14
+
+  verify:
+    name: Verify all eight native cases
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: posix-proof-*
+          path: ${{ runner.temp }}/posix-reports
+      - name: Reject gaps, mixed sources and unsupported claims
+        run: >-
+          python -m homelab portability verify-posix --reports "${{ runner.temp }}/posix-reports"
+          --controller-sha "${{ github.sha }}" --output "${{ runner.temp }}/posix-compatibility-summary.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: posix-compatibility-summary
+          path: ${{ runner.temp }}/posix-compatibility-summary.json
+          if-no-files-found: error
+          retention-days: 30
