@@ -148,6 +148,13 @@ class DoctorTests(unittest.TestCase):
     def test_lsof_protocol_fields(self):
         self.assertEqual(parse_lsof('p123\nf4\nPTCP\nn*:8096\nf5\nPUDP\nn[::1]:3478\n'), {('tcp', 8096), ('udp', 3478)})
 
+    def test_unbound_darwin_udp_does_not_hide_actual_listeners(self):
+        data = 'p123\nf4\nPUDP\nn*:*\nf5\nPTCP\nn127.0.0.1:8096\nf6\nPUDP\nn127.0.0.1:3478\n'
+        self.assertEqual(parse_lsof(data), {('tcp', 8096), ('udp', 3478)})
+        self.assertEqual(parse_lsof('p123\nf4\nPUDP\nn*:*\n'), set())
+        for invalid in ('p123\nf4\nPTCP\nn*:*\n', 'p123\nf4\nPUDP\nnunknown-name\n'):
+            self.assertIsNone(host_ports('macos', lambda _: invalid))
+
     def test_lsof_invalid_is_not_empty_success(self):
         self.assertIsNone(host_ports('macos', lambda _: 'unrecognized output'))
 

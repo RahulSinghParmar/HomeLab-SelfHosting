@@ -91,6 +91,10 @@ def parse_lsof(text: str) -> set[tuple[str, int]]:
         elif line.startswith("P"):
             protocol = line[1:].lower()
         elif line.startswith("n"):
+            # Darwin includes unbound UDP descriptors in the inventory. They do
+            # not reserve a numeric port and must not invalidate real listeners.
+            if protocol == "udp" and line[1:] == "*:*":
+                continue
             match = re.search(r":(\d+)(?:->|$|\s)", line[1:])
             if protocol not in ("tcp", "udp") or not match:
                 raise ValueError("Unrecognized listener row")

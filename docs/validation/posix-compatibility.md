@@ -8,6 +8,8 @@ The [POSIX workflow](../../.github/workflows/phase9-posix-compatibility.yml) mus
 
 The shell now finds supported versioned interpreters and accepts one explicit executable without evaluating a command string. It uses isolated imports and preserves relative settings, working directory and exit status. Storage checks exercise actual modes/owner IDs, no-overwrite behavior, symlinks, hardlinks, permission refusal, nonblocking process locks and journal-boundary interruption/resume. Read-only host checks retain unavailable Docker and unknown memory facts rather than assuming readiness.
 
+The native macOS tests exposed a real listener-parser defect: lsof's unbound UDP wildcard records invalidated the entire inventory, hiding active TCP/UDP listeners. The parser now skips only that known inactive UDP shape and still rejects unknown records. A separate test-fixture correction resolves macOS's controlled temporary-directory alias before selecting its private output path.
+
 The durable `posix-compatibility-summary.json` release asset must match the exact controller commit and successful nine-job workflow. Its eight individual proofs can be downloaded for their declared fourteen-day retention. Confirm GitHub artifact digests and source hashes before relying on the result. The release's `SHA256SUMS` covers its reduced evidence assets.
 
 ## Separate Linux application evidence

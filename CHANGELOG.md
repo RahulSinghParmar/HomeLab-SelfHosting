@@ -5,6 +5,7 @@
 - Added POSIX versioned-interpreter fallback and explicit `HOMELAB_PYTHON` selection with isolated startup imports, preserved working directory/arguments and fail-closed invalid overrides.
 - Added eight native Linux/macOS architecture/Python cases, actual Python 3.11 rejection, private mode/link/lock guards, journal-boundary resume and live read-only host/listener/Docker probes.
 - Added strict exact-commit/source/content evidence review and Linux/macOS operator documentation while keeping application recovery and full Phase 9 certification separate.
+- Corrected macOS listener parsing so known unbound UDP descriptors do not invalidate actual TCP/UDP listeners; unknown formats still block readiness.
 
 ## 0.10.0-alpha.2 — 2026-12-05
 

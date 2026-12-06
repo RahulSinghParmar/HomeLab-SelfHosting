@@ -44,9 +44,9 @@ def require_hosted_posix():
             "Use a disposable hosted Linux or macOS runner")
 
 
-def command(arguments, *, cwd=None, environment=None):
+def command(arguments, *, cwd=None, environment=None, timeout=90):
     return subprocess.run([str(arg) for arg in arguments], cwd=cwd, env=environment,
-                          stdin=subprocess.DEVNULL, capture_output=True, timeout=90, check=False)
+                          stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout, check=False)
 
 
 def trial(args):
@@ -205,7 +205,7 @@ def trial(args):
         udp.bind(("127.0.0.1", 0))
         inventory_diagnostics = []
         def inventory_run(arguments):
-            observed = command(arguments, environment=environment)
+            observed = command(arguments, environment=environment, timeout=8)
             text = observed.stdout.decode(errors="replace").strip()
             # Shape/count diagnostics only: never print PIDs, addresses or socket names.
             inventory_diagnostics.append({"tool": arguments[0], "returncode": observed.returncode,
