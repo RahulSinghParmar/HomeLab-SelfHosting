@@ -36,7 +36,7 @@ class PosixCompatibilityTests(unittest.TestCase):
     def test_cli_routes_native_reports_and_refuses_overwrite(self):
         from homelab.cli import main
         with tempfile.TemporaryDirectory() as temporary:
-            base = Path(temporary)
+            base = Path(temporary).resolve() # macOS may expose its temp directory through /var -> /private/var.
             for index, proof in enumerate(evidence()):
                 folder = base / str(index); folder.mkdir()
                 (folder / 'posix-proof.json').write_text(json.dumps(proof))

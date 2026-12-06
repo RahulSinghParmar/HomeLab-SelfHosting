@@ -12,6 +12,8 @@ import socket
 import stat
 import subprocess
 import sys
+import re
+from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -201,7 +203,22 @@ def trial(args):
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as tcp, socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:
         tcp.bind(("127.0.0.1", 0)); tcp.listen(1)
         udp.bind(("127.0.0.1", 0))
-        listeners = host_ports(host_platform())
+        inventory_diagnostics = []
+        def inventory_run(arguments):
+            observed = command(arguments, environment=environment)
+            text = observed.stdout.decode(errors="replace").strip()
+            # Shape/count diagnostics only: never print PIDs, addresses or socket names.
+            inventory_diagnostics.append({"tool": arguments[0], "returncode": observed.returncode,
+                "field_tags": dict(Counter(row[:1] if row[:1] in "pfPnT" else "other" for row in text.splitlines())),
+                "tcp_protocol_fields": text.splitlines().count("PTCP"), "udp_protocol_fields": text.splitlines().count("PUDP"),
+                "numeric_name_fields": sum(bool(re.search(r":\d+(?:->|$|\s)", row[1:])) for row in text.splitlines() if row.startswith("n"))})
+            return text if observed.returncode == 0 else None
+        listeners = host_ports(host_platform(), run=inventory_run)
+        if listeners is None or not {("tcp", tcp.getsockname()[1]), ("udp", udp.getsockname()[1])} <= listeners:
+            print(json.dumps({"listener_inventory_diagnostics": inventory_diagnostics,
+                              "parsed_inventory_available": listeners is not None,
+                              "expected_tcp_seen": listeners is not None and ("tcp", tcp.getsockname()[1]) in listeners,
+                              "expected_udp_seen": listeners is not None and ("udp", udp.getsockname()[1]) in listeners}), flush=True)
         check("loopback_listener_discovery", listeners is not None and
               {("tcp", tcp.getsockname()[1]), ("udp", udp.getsockname()[1])} <= listeners)
     STAGE = "live-doctor"
