@@ -14,6 +14,8 @@ On a new Windows PC without Python, begin with [the private Windows bootstrap](w
 
 For Linux and macOS, use [the POSIX compatibility guide](linux-macos-compatibility.md) and its [native evidence contract](validation/posix-compatibility.md).
 
+Before closing Phase 9, review [failure recovery, hardware and the support matrix](phase9-recovery-review.md) and the [remaining acceptance gates](validation/phase9-readiness.md).
+
 The general planner does not deploy applications. Existing deployments are not automatically adopted, upgraded or removed.
 
 ## Phase 4 modules

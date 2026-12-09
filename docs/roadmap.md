@@ -195,6 +195,8 @@ Second milestone, `0.10.0-alpha.2`: [private Windows bootstrap](windows-clean-in
 
 Third milestone, `0.10.0-alpha.3`: [native Linux/macOS compatibility](linux-macos-compatibility.md) adds versioned/explicit interpreter selection, isolated imports and eight actual architecture/Python cases. The [evidence contract](validation/posix-compatibility.md) requires 28 checks per case, including real POSIX permissions/locks, interruption/resume and read-only host diagnostics. Linux application recovery remains separate; macOS Docker and broader ARM64 application recovery are unverified.
 
+Integrated candidate, `0.10.0-rc.1`: [failure recovery and support review](phase9-recovery-review.md) adds real isolated process-crash/restore-fault tests, a private read-only hardware report and SHA256-locked historical evidence. Its readiness report preserves five unverified hardware/migration gates and returns incomplete until they are resolved. This review does not close Phase 9 or waive the earlier acceptance requirements.
+
 Test Windows/Linux/macOS and each declared CPU architecture on appropriate machines. Mark unavailable test environments unverified; do not simulate a passing runtime result with a mock.
 
 Rebuild on a clean machine from a tagged release, an encrypted off-host backup and the independent recovery key. Include power loss/interrupted upgrade, wrong secret, missing drive, unavailable registry, and insufficient-memory scenarios.

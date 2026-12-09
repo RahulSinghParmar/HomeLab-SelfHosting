@@ -1,0 +1,96 @@
+name: Phase 9 isolated failure recovery and support review
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase9-failure-recovery
+  cancel-in-progress: false
+
+jobs:
+  faults:
+    name: Owned database/application crash and restore faults
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          path: controller
+          persist-credentials: false
+      - name: Check out immutable application source separately
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: b71a9554b6591e2265f579d393693fbe207492e4
+          path: release-source
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Pull reviewed digest-pinned application images
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -r '.[]' release-source/modules/paperless-ngx/images.json | while IFS= read -r image; do
+            docker pull "$image"
+          done
+      - name: Exercise actual process crashes and fail-closed restore paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B controller/tools/phase9_failure_trial.py run \
+            --release-root "$GITHUB_WORKSPACE/release-source" --controller-sha "$GITHUB_SHA" \
+            --work-root "$RUNNER_TEMP/owned-failure-trial" --output "$RUNNER_TEMP/failure-proof.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: phase9-failure-proof
+          path: ${{ runner.temp }}/failure-proof.json
+          if-no-files-found: error
+          retention-days: 14
+
+  review:
+    name: Review support matrix without waiving missing hardware
+    needs: faults
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: phase9-failure-proof
+          path: ${{ runner.temp }}/failure-evidence
+      - name: Download public immutable baseline evidence only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/published-baseline"
+          gh release download v0.10.0-alpha.3 --repo RahulSinghParmar/HomeLab-SelfHosting \
+            --pattern '*.json' --dir "$RUNNER_TEMP/published-baseline"
+          gh release download v0.10.0-alpha.2 --repo RahulSinghParmar/HomeLab-SelfHosting \
+            --pattern windows-bootstrap-summary.json --dir "$RUNNER_TEMP/published-baseline"
+      - name: Require truthful incomplete assessment and preserved blockers
+        shell: bash
+        run: |
+          set +e
+          python -m homelab portability assess --baseline-root "$RUNNER_TEMP/published-baseline" \
+            --failure-proof "$RUNNER_TEMP/failure-evidence/failure-proof.json" \
+            --controller-sha "$GITHUB_SHA" --output "$RUNNER_TEMP/phase9-readiness.json"
+          result=$?
+          set -e
+          test "$result" -eq 2
+          jq -e '.available_automated_checks_passed == true and .phase9_complete == false and .ready_for_phase10 == false and (.blocking_gates | length) == 5' "$RUNNER_TEMP/phase9-readiness.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: phase9-readiness
+          path: ${{ runner.temp }}/phase9-readiness.json
+          if-no-files-found: error
+          retention-days: 30

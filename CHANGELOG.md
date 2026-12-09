@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-rc.1 — 2026-12-09
+
+- Added isolated database/application process-crash and backup/restore-fault trials with explicit ownership checks, immutable application source and nonempty semantic recovery.
+- Added a read-only hardware snapshot and SHA256-locked baseline support review with a role-specific matrix and no automatic waivers.
+- Preserved five missing machine/upgrade/physical-storage acceptance gates; incomplete assessments return exit 2 and do not authorize Phase 10 or stable Phase 9 release.
+
 ## 0.10.0-alpha.3 — 2026-12-06
 
 - Added POSIX versioned-interpreter fallback and explicit `HOMELAB_PYTHON` selection with isolated startup imports, preserved working directory/arguments and fail-closed invalid overrides.

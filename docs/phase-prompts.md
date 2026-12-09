@@ -123,6 +123,8 @@ and fixes; release 0.10.0 when gates pass, then stop before Phase 10.
 
 Before closing Phase 9, use this Windows follow-on prompt:
 
+Run the [failure/support readiness review](phase9-recovery-review.md) first. An incomplete result blocks stable Phase 9 and Phase 10 acceptance; unavailable hardware is not an automatic waiver.
+
 ```text
 Continue Phase 9 — Fresh Windows Docker Desktop installation and Paperless
 content recovery. Use the owner-selected separate PC or disposable desktop VM,

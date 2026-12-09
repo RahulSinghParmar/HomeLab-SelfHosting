@@ -5,11 +5,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from homelab import __version__, portability, posix_compatibility
+from homelab import __version__, portability, posix_compatibility, recovery_readiness
 
 
 def validate_phase9(root=ROOT):
-    if __version__ != "0.10.0-alpha.3":
+    if __version__ != "0.10.0-rc.1":
         raise ValueError("Phase 9 release version drift")
     specification = portability.policy()
     for name in ("homelab/portability.py", "tools/portability_trial.py", "tests/test_portability.py",
@@ -55,7 +55,13 @@ def validate_phase9(root=ROOT):
                  "docs/validation/posix-compatibility.md", "docs/releases/v0.10.0-alpha.3.md"):
         if not (root / name).is_file():
             raise ValueError("Missing native POSIX compatibility artifact")
-    return "PASS: Phase 9 tagged portability, private Windows bootstrap and native POSIX compatibility contracts; full platform/application recovery remains open."
+    recovery_readiness.policy()
+    for name in ("homelab/recovery_readiness.py", "tools/phase9_failure_trial.py", "tests/test_recovery_readiness.py",
+                 ".github/workflows/phase9-failure-recovery.yml", "docs/phase9-recovery-review.md",
+                 "docs/validation/phase9-readiness.md", "docs/releases/v0.10.0-rc.1.md"):
+        if not (root / name).is_file():
+            raise ValueError("Missing failure-recovery readiness artifact")
+    return "PASS: Phase 9 compatibility and failure-review contracts; unverified hardware/migration gates remain blocking."
 
 
 if __name__ == "__main__":

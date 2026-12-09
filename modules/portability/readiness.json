@@ -1,0 +1,21 @@
+{
+  "contract": "phase9-recovery-review-v1",
+  "application_source": {"tag": "v0.10.0-alpha.3", "commit": "b71a9554b6591e2265f579d393693fbe207492e4"},
+  "image_manifest_sha256": "03d0b1f7ac9efc42176a7889d09df2eb340a901e75a621e9e8ad84fd491612ca",
+  "baseline_assets": {
+    "posix-compatibility-summary.json": "2dbbaedcb64a6ccb793fa0475f6478c1be637dca76de641434c45cfcaa111d72",
+    "portability-summary.json": "b374565295698e44907f3ad5b21157007259fd38ab4e1a1a5de6171325771fdf",
+    "phase9-compatibility-evidence.json": "061e663f738aeb3797b1a0bba6e86b2513929cfa7d1f166e314db8110d18bcd8",
+    "windows-bootstrap-summary.json": "a0b039481cbbbcc9d68c95ed6967769faa66a65a05c4f7c76c47c78fc52136dd"
+  },
+  "unverified_gates": [
+    "fresh-windows-desktop-content-restore-and-reboot",
+    "macos-docker-application-recovery",
+    "linux-arm64-application-recovery",
+    "interrupted-database-upgrade-and-rollback",
+    "physical-power-loss-and-replaced-drive-identity"
+  ],
+  "fault_workflow": "phase9-failure-recovery.yml",
+  "synthetic_only": true,
+  "owner_hardware_evidence_available": false
+}

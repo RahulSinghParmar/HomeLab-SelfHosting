@@ -83,6 +83,8 @@ Version `0.10.0-alpha.2` adds an explicit [private Windows CLI runtime](windows-
 
 Version `0.10.0-alpha.3` adds [native POSIX compatibility](linux-macos-compatibility.md) on the exact controller commit. Eight architecture/interpreter cases exercise isolated shell startup, private filesystem primitives, process-interruption resume and read-only host checks. Their strict `verify-posix` proof contract stays separate from the immutable v0.8.0 application-recovery contract.
 
+Version `0.10.0-rc.1` adds [failure recovery and readiness review](phase9-recovery-review.md). Actual synthetic process faults use immutable application source in a separate checkout; SHA256-locked historical reports retain their original scope. Hardware observations do not enable deployment, and missing machine/migration evidence keeps the phase assessment incomplete.
+
 ## Planned user workflow
 
 In 0.3.0, `python -m homelab configure`, `validate`, `doctor` and `plan` are implemented. See the [planning guide](planning.md). They save explicit settings/reports and query the host read-only; they do not implement the deployment coordinator, ownership journal or recovery system shown above. The complete workflow remains a design target:

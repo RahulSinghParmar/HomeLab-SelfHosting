@@ -673,6 +673,13 @@ def main(arguments=None) -> int:
         action.add_argument('--reports', type=Path, required=True)
         action.add_argument('--controller-sha', required=True)
         action.add_argument('--output', type=Path, required=True)
+    action = portability_actions.add_parser('hardware')
+    action.add_argument('--output', type=Path, required=True)
+    action = portability_actions.add_parser('assess')
+    action.add_argument('--baseline-root', type=Path, required=True)
+    action.add_argument('--failure-proof', type=Path, required=True)
+    action.add_argument('--controller-sha', required=True)
+    action.add_argument('--output', type=Path, required=True)
     access_validation = sub.add_parser('access-validation', help='Validate selected anonymous boundaries, sockets and attributed external-client evidence')
     access_actions = access_validation.add_subparsers(dest='action', required=True)
     for verb in ('validate', 'plan'):
@@ -1068,6 +1075,11 @@ def main(arguments=None) -> int:
             from . import portability as module
             if args.action == 'plan':
                 result = module.make_plan(args.target, args.modules)
+            elif args.action in ('hardware', 'assess'):
+                from . import recovery_readiness as review
+                result = (review.hardware_snapshot() if args.action == 'hardware' else
+                          review.assess(args.baseline_root, load_json(args.failure_proof), args.controller_sha))
+                write_private(args.output, result)
             else:
                 if args.action == 'verify-posix':
                     from . import posix_compatibility as module
@@ -1076,7 +1088,7 @@ def main(arguments=None) -> int:
                 result = module.validate_bundle(reports, args.controller_sha)
                 write_private(args.output, result)
             print(json.dumps(result, sort_keys=True, indent=2))
-            return 2 if result.get('status') == 'blocked' else 0
+            return 2 if result.get('status') in ('blocked', 'incomplete') else 0
         if args.command == 'access-validation':
             from . import access_validation as module
             if args.action in ('validate', 'plan'):

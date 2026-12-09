@@ -18,6 +18,8 @@ This project grows out of a working Windows Docker Desktop homelab with personal
 
 **Version 0.10.0-alpha.3 adds [native Linux/macOS compatibility](docs/linux-macos-compatibility.md).** Eight native architecture/Python cases exercise shell selection, isolated imports, private storage, process locks, interruption/resume and read-only host probes. Application recovery remains a separate gate.
 
+**Version 0.10.0-rc.1 adds [failure recovery and support review](docs/phase9-recovery-review.md).** Actual synthetic process crashes, backup/restore refusal paths and a read-only hardware snapshot feed an explicit support matrix. Missing machine/upgrade evidence keeps Phase 9 incomplete; this candidate does not certify the whole catalog or whole-machine recovery.
+
 ## What this project is building
 
 - An interactive service-selection wizard and an equivalent configuration-file workflow.
