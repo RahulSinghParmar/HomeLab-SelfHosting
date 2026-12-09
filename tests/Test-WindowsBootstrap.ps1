@@ -5,6 +5,7 @@ param([Parameter(Mandatory=$true)][string]$Archive,
       [string]$Report)
 $ErrorActionPreference = 'Stop'
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$expectedVersion = (Get-Content -LiteralPath (Join-Path $repository 'catalog/services.json') -Raw -Encoding UTF8 | ConvertFrom-Json).release
 Import-Module (Join-Path $repository 'tools/windows/Runtime.psm1') -Force
 if (-not (Test-Path -LiteralPath $TestParent -PathType Container)) { throw 'Create a separate test parent first.' }
 $trial = Join-Path $TestParent ('Windows runtime trial ' + [Guid]::NewGuid().ToString('N'))
@@ -40,7 +41,7 @@ try {
     if ((Get-FileHash -LiteralPath $python).Hash -ne $initialHash) { throw 'Reusing runtime changed the executable.' }
     $checks['verified_idempotent_prepare'] = $true
     $version = & $shell -NoProfile -NonInteractive -File $entry -Action Run -RuntimeRoot $runtime --version
-    if ($LASTEXITCODE -ne 0 -or $version -notmatch '^0\.[0-9]+\.[0-9]+') { throw 'Native isolated CLI launcher failed.' }
+    if ($LASTEXITCODE -ne 0 -or (($version -join "`n").Trim() -cne $expectedVersion)) { throw 'Native isolated CLI launcher failed.' }
     $checks['native_cli_with_spaces'] = $true
     Push-Location $trial
     try {
