@@ -61,6 +61,7 @@ def run(args):
         STAGE = name
         require(value, 'Failure check did not pass: '+name)
         checks[name] = True
+        print(json.dumps({'check':name,'passed':True}),flush=True)
     def refusal(name, operation):
         try: operation()
         except (ConfigError, FileNotFoundError): check(name, True)
@@ -125,11 +126,18 @@ def run(args):
                    "BEGIN; INSERT INTO homelab_phase9_probe VALUES(2,'uncommitted'); SELECT pg_sleep(90); COMMIT;"]
     child = subprocess.Popen(transaction,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     def kill_owned(plan, role):
+        global STAGE
+        STAGE = role+'-crash-and-restart'
         cid = owned(plan)['containers'][role]['Id']
         start = str(int(time.time())-1)
         killed = command([*prefix,'kill','--signal','KILL',cid])
         require(killed.returncode == 0,'Owned synthetic container kill failed')
-        paperless.operate(plan,'up',plan['plan_id'])
+        # Other services intentionally remain live during this fault. Do not run
+        # whole-stack provisioning against their occupied application port.
+        require(owned(plan)['containers'][role]['Id'] == cid,'Owned container identity changed after crash')
+        restarted = command([*prefix,'start',cid])
+        require(restarted.returncode == 0,'Owned synthetic container restart failed')
+        paperless.wait_health(plan,paperless.SERVICES)
         events = command([*prefix,'events','--since',start,'--until',str(int(time.time())+1),
                           '--filter','container='+cid,'--format','{{json .}}'],timeout=20)
         require(events.returncode == 0,'Crash event evidence unavailable')
