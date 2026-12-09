@@ -15,7 +15,7 @@ from homelab import (immich, immich_vault, jellyfin, jellyfin_vault,
                      jellyfin_acceleration, media_management)
 
 
-RELEASE = "0.10.0-rc.1"
+RELEASE = "1.0.0-alpha.1"
 DIGEST = re.compile(r"^[^@\s]+@sha256:[0-9a-f]{64}$")
 
 

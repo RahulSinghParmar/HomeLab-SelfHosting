@@ -9,7 +9,7 @@ from homelab import __version__, portability, posix_compatibility, recovery_read
 
 
 def validate_phase9(root=ROOT):
-    if __version__ != "0.10.0-rc.1":
+    if __version__ != "1.0.0-alpha.1":
         raise ValueError("Phase 9 release version drift")
     specification = portability.policy()
     for name in ("homelab/portability.py", "tools/portability_trial.py", "tests/test_portability.py",

@@ -14,7 +14,7 @@ from homelab import (code_server, code_server_migration, coolify_adapter,
                      matrix_integration, native_lifecycle)
 
 
-RELEASE = "0.10.0-rc.1"
+RELEASE = "1.0.0-alpha.1"
 
 
 def require(condition: bool, message: str) -> None:

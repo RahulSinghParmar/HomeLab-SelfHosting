@@ -1,0 +1,70 @@
+name: Production release first-run preparation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  first-run:
+    name: Source archive first run (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Fetch public locked recovery assessment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release download v0.10.0-rc.1 --repo RahulSinghParmar/HomeLab-SelfHosting
+          --pattern phase9-readiness.json --dir "${{ runner.temp }}/release-baseline"
+      - name: Package twice and execute documented offline first-run commands
+        run: >-
+          python -I -B tools/release_user_trial.py
+          --work-root "${{ runner.temp }}/First run trial"
+          --recovery-review "${{ runner.temp }}/release-baseline/phase9-readiness.json"
+          --output "${{ runner.temp }}/release-first-run.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-first-run-${{ matrix.os }}
+          path: ${{ runner.temp }}/release-first-run.json
+          if-no-files-found: error
+          retention-days: 30
+
+  verify:
+    name: Require identical ZIP bytes across all three platforms
+    needs: first-run
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: release-first-run-*
+          path: ${{ runner.temp }}/first-run-proofs
+      - name: Verify source, coverage, scope and archive identity
+        run: >-
+          python -m homelab release verify-first-run
+          --reports "${{ runner.temp }}/first-run-proofs" --controller-sha "${{ github.sha }}"
+          --output "${{ runner.temp }}/release-first-run-summary.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-first-run-summary
+          path: ${{ runner.temp }}/release-first-run-summary.json
+          if-no-files-found: error
+          retention-days: 30

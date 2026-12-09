@@ -147,3 +147,12 @@ untested platform support. Scan the complete release contents and Git history,
 publish checksums and version 1.0.0 only when the supported scope passes. Push
 the release and provide a clear operational handoff with known limitations.
 ```
+
+Next bounded milestone:
+
+```text
+Continue Phase 10 - Maintained secret scanning, dependency/image/license review
+and synthetic application screenshots. Preserve the Phase 8/9 runtime gates.
+Use the source-kit and first-run contracts, publish a prerelease with exact-source
+evidence, and keep stable 1.0.0 blocked until all supported-scope gates pass.
+```

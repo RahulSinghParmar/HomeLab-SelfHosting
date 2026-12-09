@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-alpha.1
+
+- Start Phase 10 with newcomer/operations/troubleshooting and controlled rollback guides.
+- Add tracked-source ZIP kits, per-file/checksum manifests, dependency-reference inventory and a blocked production assessment.
+- Rehearse extracted-source offline commands on Windows/Linux/macOS; preserve application/hardware and final review gates.
+- Address a later Windows ACL-helper timeout with hidden execution and a bounded 60-second deadline without retry or permission bypass.
+- Pin the remaining Matrix-probe CI actions, use a placeholder default destination and repair incomplete community-document references.
+
 ## 0.10.0-rc.1 — 2026-12-09
 
 - Added isolated database/application process-crash and backup/restore-fault trials with explicit ownership checks, immutable application source and nonempty semantic recovery.

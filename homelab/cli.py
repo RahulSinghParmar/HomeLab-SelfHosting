@@ -58,6 +58,19 @@ def main(arguments=None) -> int:
     for command in (doctor, plan):
         command.add_argument("--json", action="store_true")
         command.add_argument("--output", type=Path, help="Save redacted report outside Git; never overwrite")
+    release = sub.add_parser('release', help='Assess production blockers or prepare tracked-source prerelease artifacts')
+    release_actions = release.add_subparsers(dest='action', required=True)
+    for verb in ('assess', 'package'):
+        action = release_actions.add_parser(verb)
+        action.add_argument('--recovery-review', type=Path, required=True, help='Published v0.10.0-rc.1 phase9-readiness.json')
+        if verb == 'assess':
+            action.add_argument('--output', type=Path, required=True)
+        else:
+            action.add_argument('--output-dir', type=Path, required=True)
+    verification = release_actions.add_parser('verify-first-run')
+    verification.add_argument('--reports', type=Path, required=True)
+    verification.add_argument('--controller-sha', required=True)
+    verification.add_argument('--output', type=Path, required=True)
     sandbox = sub.add_parser("sandbox", help="Synthetic local files only; no Docker or real applications")
     actions = sandbox.add_subparsers(dest="action", required=True)
     proposal = actions.add_parser("plan", help="Propose dedicated synthetic storage; save private plan")
@@ -1071,6 +1084,19 @@ def main(arguments=None) -> int:
                     ('vpn_online', 'serve_route_matches', 'funnel_disabled', 'origin_responded')):
                 return 2
             return 0
+        if args.command == 'release':
+            from . import releases as module
+            if args.action == 'verify-first-run':
+                reports = [load_json(path) for path in sorted(args.reports.rglob('release-first-run.json'))]
+                result = module.verify_first_run(reports, args.controller_sha)
+                write_private(args.output, result)
+            elif args.action == 'assess':
+                result = module.assess(args.recovery_review)
+                write_private(args.output, result)
+            else:
+                result = module.package(args.output_dir, args.recovery_review)
+            print(json.dumps(result, indent=2, sort_keys=True))
+            return 2 if result.get('status') == 'blocked' else 0
         if args.command == 'portability':
             from . import portability as module
             if args.action == 'plan':

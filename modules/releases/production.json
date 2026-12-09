@@ -1,0 +1,14 @@
+{
+  "contract": "production-release-preparation-v1",
+  "recovery_release": "v0.10.0-rc.1",
+  "recovery_controller": "9f5a6fc60c4ef66389b8d0a1e789817981b815ee",
+  "recovery_review_sha256": "66219b251c8c1759df70219d85dfaf9a35b30c1654abe8e180a16a53b45fb53a",
+  "stable_publication_allowed": false,
+  "additional_gates": [
+    "phase8-external-access-policy-and-client-acceptance",
+    "maintained-secret-scanner-and-full-history-review",
+    "current-image-dependency-and-license-review",
+    "annotated-synthetic-application-screenshots",
+    "independent-new-user-full-installation-and-operations"
+  ]
+}

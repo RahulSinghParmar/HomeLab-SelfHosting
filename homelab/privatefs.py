@@ -63,9 +63,9 @@ if (-not $ownRule) { throw 'Owner access missing' }
     try:
         environment = os.environ.copy()
         environment.pop('PSModulePath', None)  # Do not load PowerShell 7 modules into Windows PowerShell.
-        result = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', script],
+        result = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden', '-Command', script],
                                 input=json.dumps({'path': str(path), 'create': create}), capture_output=True,
-                                text=True, timeout=15, shell=False, env=environment)
+                                text=True, timeout=60, shell=False, env=environment)
         reason = " (owner mismatch)" if result.stdout == 'owner-mismatch' else ""
         need(result.returncode == 0 and result.stdout == 'acl-ok', "Private ACL verification failed" + reason + "; no existing permission repair attempted")
     except (OSError, subprocess.TimeoutExpired) as error:

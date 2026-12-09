@@ -4,6 +4,9 @@ Use this page as the entry point for the HomeLab-SelfHosting blueprint. Start wi
 
 ## Start safely
 
+Begin with [First run](first-run.md), then use [daily operations](operations.md), [troubleshooting](troubleshooting.md) and [controlled updates/rollback](upgrade-rollback.md). [Production preparation](production-release.md) explains source kits and the remaining stable-release gates.
+
+
 1. Read [architecture and boundaries](architecture.md).
 2. Check [platform support](platform-support.md).
 3. Follow the [planning guide](planning.md) to validate settings and inspect the host.

@@ -6,9 +6,9 @@ Diversity is one of our huge strengths, but it can also lead to communication is
 
 This isn’t an exhaustive list of things that you can’t do. Rather, take it in the spirit in which it’s intended - a guide to make it easier to enrich all of us and the technical communities in which we participate.
 
-This code of conduct applies to all spaces managed by the Home Lab Self Hosting project or . This includes IRC, the mailing lists, the issue tracker, DSF events, and any other forums created by the project team which the community uses for communication. In addition, violations of this code outside these spaces may affect a person's ability to participate within them.
+This code of conduct applies to this project's issues, pull requests, discussions and other spaces managed by the project maintainers. In addition, violations of this code outside these spaces may affect a person's ability to participate within them.
 
-If you believe someone is violating the code of conduct, we ask that you report it by emailing [rahulsinghparmar4@gmail.com](mailto:rahulsinghparmar4@gmail.com). For more details please see our 
+If you believe someone is violating the code of conduct, report it by emailing [rahulsinghparmar4@gmail.com](mailto:rahulsinghparmar4@gmail.com). Do not post another person's private information in a public issue.
 
 - **Be friendly and patient.**
 - **Be welcoming.** We strive to be a community that welcomes and supports people of all backgrounds and identities. This includes, but is not limited to members of any race, ethnicity, culture, national origin, colour, immigration status, social and economic class, educational level, sex, sexual orientation, gender identity and expression, age, size, family status, political belief, religion, and mental and physical ability.
@@ -29,4 +29,4 @@ Original text courtesy of the [Speak Up! project](http://web.archive.org/web/201
 
 ## Questions?
 
-If you have questions, please see . If that doesn't answer your questions, feel free to [contact us](mailto:rahulsinghparmar4@gmail.com).
+For questions about participation, [contact the maintainer](mailto:rahulsinghparmar4@gmail.com). For technical changes, see [Contributing](CONTRIBUTING.md); report vulnerabilities through [the security policy](SECURITY.md).
