@@ -42,6 +42,7 @@ def static_container(row):
     host=copy.deepcopy(row['HostConfig'])
     # Compose may reorder equivalent volume bindings while recreating a service.
     if host.get('Binds'):host['Binds']=sorted(host['Binds'])
+    if host.get('Mounts'):host['Mounts']=sorted(host['Mounts'],key=lambda m:m['Target'])
     return {'host':host,
             'mounts':sorted(({key:mount.get(key) for key in ('Type','Name','Source','Destination','RW')}
                             for mount in row['Mounts']),key=lambda m:m['Destination']),

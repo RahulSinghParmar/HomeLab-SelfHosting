@@ -54,3 +54,14 @@ class StatefulSecurityTests(unittest.TestCase):
                        lambda r:r['NetworkSettings']['Networks'].update(public={} )):
             actual=copy.deepcopy(row);mutate(actual)
             self.assertNotEqual(expected,static_container(actual))
+
+    def test_binding_order_is_irrelevant_but_binding_options_are_not(self):
+        row={'HostConfig':{'Binds':['b:/b:rw','a:/a:ro'],
+                          'Mounts':[{'Type':'bind','Source':'/a','Target':'/a','ReadOnly':True},
+                                    {'Type':'volume','Source':'b','Target':'/b'}]},
+             'Mounts':[],'NetworkSettings':{'Networks':{}}}
+        reordered=copy.deepcopy(row)
+        reordered['HostConfig']['Binds'].reverse();reordered['HostConfig']['Mounts'].reverse()
+        self.assertEqual(static_container(row),static_container(reordered))
+        reordered['HostConfig']['Mounts'][1]['ReadOnly']=False
+        self.assertNotEqual(static_container(row),static_container(reordered))
