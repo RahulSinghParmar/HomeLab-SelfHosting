@@ -48,4 +48,6 @@ Download the seven `security-proof.json` files into separate subdirectories and 
 python -I -B homelab_cli.py release verify-security --reports /absolute/private/security-proofs --controller-sha EXACT_COMMIT --output /absolute/private/security-review.json
 ```
 
+Each scanner proof has a bounded 10 MB input allowance; ordinary settings retain their 2 MB ceiling. Duplicate keys and non-finite numbers remain invalid. The full reduced report is saved to the selected output, while the terminal shows a compact blocked/coverage/count summary.
+
 The command refuses mixed source/tools, missing shards/TLS evidence, duplicate images, incorrect finding totals, unbound triage or raw secret material. A valid review still returns exit 2 with `status: blocked` while critical/high findings, legal/custom-build review or wider acceptance is unresolved. The baseline `release assess` command remains conservative and explicitly does not ingest this separate security evidence automatically. See [the validation record](validation/security-review.md).

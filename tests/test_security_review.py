@@ -1,5 +1,7 @@
 """Scanner errors, secret redaction and finding totals must remain explicit."""
 import copy
+import json
+import tempfile
 from pathlib import Path
 import unittest
 from unittest import mock
@@ -48,6 +50,36 @@ class SecurityReviewTests(unittest.TestCase):
     def test_all_image_shards_and_real_source_are_required(self):
         with mock.patch.object(module,'images',return_value=['example@sha256:'+'a'*64]):
             with self.assertRaises(ConfigError): module.verify([],'a'*40)
+
+    def test_large_realistic_shards_keep_settings_limits_and_strict_json(self):
+        from homelab.config import load_json
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            paths=[]
+            for index in range(7):
+                folder=root/str(index); folder.mkdir()
+                path=folder/'security-proof.json'; path.write_text('{}',encoding='utf-8'); paths.append(path)
+            (root/'portainer-tls.json').write_text('{}',encoding='utf-8')
+            value={'vulnerabilities':[{'id':'CVE-2099-0001','package':'synthetic','installed':'1','fixed':'2'}]*30_000}
+            paths[0].write_text(json.dumps(value),encoding='utf-8')
+            self.assertGreater(paths[0].stat().st_size,2_000_000)
+            with self.assertRaises(ConfigError): load_json(paths[0])
+            rows,tls=module.read_proofs(root)
+            self.assertEqual(len(rows[0]['vulnerabilities']),30_000)
+            for invalid in ('{"same":1,"same":2}','{"bad":NaN}', ' '*10_000_001):
+                paths[0].write_text(invalid,encoding='utf-8')
+                with self.assertRaises(ConfigError): module.read_proofs(root)
+            paths[0].unlink()
+            with self.assertRaises(ConfigError): module.read_proofs(root)
+
+    def test_console_summary_retains_blockers_without_dumping_advisory_payloads(self):
+        fields=('kind','controller_commit','status','stable_publication_allowed','image_references_expected',
+                'image_references_scanned','operational_scan_errors','unreviewed_secret_findings','vulnerability_counts')
+        report=dict.fromkeys(fields,False); report.update(status='blocked',images=['large advisory payload'])
+        result=module.console_summary(report)
+        self.assertEqual(set(result),set(fields))
+        self.assertEqual(result['status'],'blocked')
+        self.assertNotIn('large advisory payload',json.dumps(result))
 
     def test_policy_does_not_allow_raw_reports_or_automatic_updates(self):
         value=module.policy()

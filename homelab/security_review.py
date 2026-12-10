@@ -15,6 +15,21 @@ CONTRACT = 'release-security-review-v1'
 SEVERITIES = ('UNKNOWN','LOW','MEDIUM','HIGH','CRITICAL')
 
 
+def read_proofs(root):
+    paths=sorted(root.rglob('security-proof.json'))
+    tls=list(root.rglob('portainer-tls.json'))
+    need(len(paths)==7 and len(tls)==1,'Select seven bounded scanner proofs and one scoped TLS proof')
+    # Real image shards exceed the ordinary 2 MB settings ceiling. Keep the
+    # exception local to scanner evidence, retaining strict JSON parsing.
+    return [load_json(path,max_bytes=10_000_000) for path in paths],load_json(tls[0])
+
+
+def console_summary(report):
+    return {name:report[name] for name in ('kind','controller_commit','status','stable_publication_allowed',
+            'image_references_expected','image_references_scanned','operational_scan_errors',
+            'unreviewed_secret_findings','vulnerability_counts')}
+
+
 def policy():
     value = load_json(ROOT/'modules/releases/security-tools.json')
     need(value['contract'] == CONTRACT and value['image_platform'] == 'linux/amd64'

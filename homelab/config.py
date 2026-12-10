@@ -24,7 +24,7 @@ def keys(value: object, expected: set[str], location: str) -> None:
     need(isinstance(value, dict) and set(value) == expected, f"{location}: missing or unexpected fields")
 
 
-def load_json(path: Path) -> object:
+def load_json(path: Path, *, max_bytes: int = 2_000_000) -> object:
     def unique(pairs):
         result = {}
         for key, value in pairs:
@@ -33,7 +33,8 @@ def load_json(path: Path) -> object:
         return result
 
     try:
-        need(path.stat().st_size <= 2_000_000, "JSON input is too large")
+        need(type(max_bytes) is int and 0 < max_bytes <= 50_000_000, "Invalid JSON size limit")
+        need(path.stat().st_size <= max_bytes, "JSON input is too large")
         return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique,
                           parse_constant=lambda _: (_ for _ in ()).throw(ConfigError("Non-finite JSON number")))
     except (OSError, UnicodeError, json.JSONDecodeError) as error:

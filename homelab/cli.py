@@ -1092,10 +1092,8 @@ def main(arguments=None) -> int:
             from . import releases as module
             if args.action == 'verify-security':
                 from . import security_review
-                reports=[load_json(path) for path in sorted(args.reports.rglob('security-proof.json'))]
-                tls_files=list(args.reports.rglob('portainer-tls.json'))
-                if len(tls_files)!=1: raise ConfigError('Select one scoped Portainer TLS proof')
-                result=security_review.verify(reports,args.controller_sha,load_json(tls_files[0]))
+                reports,tls=security_review.read_proofs(args.reports)
+                result=security_review.verify(reports,args.controller_sha,tls)
                 write_private(args.output,result)
             elif args.action == 'verify-first-run':
                 reports = [load_json(path) for path in sorted(args.reports.rglob('release-first-run.json'))]
@@ -1106,7 +1104,8 @@ def main(arguments=None) -> int:
                 write_private(args.output, result)
             else:
                 result = module.package(args.output_dir, args.recovery_review)
-            print(json.dumps(result, indent=2, sort_keys=True))
+            display=security_review.console_summary(result) if args.action=='verify-security' else result
+            print(json.dumps(display, indent=2, sort_keys=True))
             return 2 if result.get('status') == 'blocked' else 0
         if args.command == 'portability':
             from . import portability as module

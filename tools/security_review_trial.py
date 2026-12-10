@@ -149,10 +149,8 @@ if __name__=='__main__':
     args=parser.parse_args()
     try:
         if args.action=='verify':
-            proofs=[json.loads(path.read_bytes()) for path in args.reports.rglob('security-proof.json')]
-            tls_files=list(args.reports.rglob('portainer-tls.json'))
-            need(len(tls_files)==1,'One actual Portainer TLS proof required')
-            result=review.verify(proofs,args.controller_sha,json.loads(tls_files[0].read_bytes()))
+            proofs,tls=review.read_proofs(args.reports)
+            result=review.verify(proofs,args.controller_sha,tls)
         else: result=run(args)
         write_private(args.output,result)
         print(json.dumps({'report_written':True,'kind':result['kind'],'stable_publication_allowed':False}))
