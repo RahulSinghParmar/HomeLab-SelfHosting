@@ -2,12 +2,19 @@ name: Release security and dependency review
 
 on:
   workflow_dispatch:
+    inputs:
+      component:
+        description: Full review or TLS diagnostics only; diagnostics never satisfy release acceptance
+        type: choice
+        options: [full, tls-only]
+        default: full
 
 permissions:
   contents: read
 
 jobs:
   source:
+    if: inputs.component != 'tls-only'
     name: Full history, source and release secrets plus source dependencies
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -39,6 +46,7 @@ jobs:
           retention-days: 30
 
   images:
+    if: inputs.component != 'tls-only'
     name: Public image digest review shard ${{ matrix.shard }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -92,6 +100,7 @@ jobs:
           retention-days: 30
 
   verify:
+    if: inputs.component != 'tls-only'
     name: Require explicit coverage and retain blocked security assessment
     needs: [source, images, portainer-tls]
     runs-on: ubuntu-24.04

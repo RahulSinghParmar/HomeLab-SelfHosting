@@ -34,15 +34,18 @@ if __name__=='__main__':
         stage='certificate-readiness'
         deadline=time.monotonic()+90
         ready=False
+        last=None
         while time.monotonic()<deadline:
             try:
                 context,digest=portainer.owned_tls(plan)
                 connection=portainer.PinnedHTTPSConnection('127.0.0.1',19443,context=context,expected_digest=digest,timeout=10)
                 connection.connect(); connection.close()
                 ready=True; break
-            except (portainer.ConfigError,OSError):
+            except (portainer.ConfigError,OSError) as error:
+                last=error
                 time.sleep(2)
-        need(ready,'Owned TLS endpoint did not become ready')
+        if not ready:
+            raise portainer.ConfigError('Owned TLS endpoint did not become ready') from last
         need(context.verify_mode==ssl.CERT_REQUIRED,'TLS verification disabled')
         stage='pinned-authentication'
         portainer.authenticated(plan)  # First prove the correct pinned channel is ready.
@@ -67,5 +70,16 @@ if __name__=='__main__':
                       'host_engine_access':False,'production_data_used':False,'public_access_tested':False})
         print(json.dumps({'passed':True,'scope':'owned-disposable-portainer-tls'}))
     except Exception as error:
-        print(json.dumps({'passed':False,'stage':stage,'error_class':type(error).__name__}),file=sys.stderr)
+        allowed={'Owned public certificate unavailable; no insecure TLS fallback':'certificate-copy-unavailable',
+                 'Invalid owned certificate archive':'certificate-archive-invalid',
+                 'Require exactly one owned leaf certificate':'certificate-format-invalid',
+                 'Owned Portainer certificate pin mismatch':'certificate-pin-mismatch'}
+        causes=[]; current=error
+        for _ in range(5):
+            if current is None: break
+            item={'class':type(current).__name__}
+            if str(current) in allowed: item['code']=allowed[str(current)]
+            if isinstance(current,ssl.SSLCertVerificationError): item['verify_code']=getattr(current,'verify_code',None)
+            causes.append(item); current=current.__cause__
+        print(json.dumps({'passed':False,'stage':stage,'error_class':type(error).__name__,'causes':causes}),file=sys.stderr)
         raise SystemExit(2)

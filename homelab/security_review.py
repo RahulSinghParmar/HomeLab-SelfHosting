@@ -88,14 +88,16 @@ def classify_secret_findings(scan, files, controller_sha):
               'files':{name:hashlib.sha256(payload).hexdigest() for name,payload in sorted(files.items())}}
     payload=releases.json_bytes(manifest); lines=payload.splitlines()
     archive_path=f'HomeLab-SelfHosting-{__version__}.zip!HomeLab-SelfHosting-{__version__}/RELEASE-MANIFEST.json'
+    archive_prefix=f'HomeLab-SelfHosting-{__version__}.zip!HomeLab-SelfHosting-{__version__}/'
     output=[]
     for source in scan['findings']:
         item={key:source[key] for key in ('rule_id','path','line','commit','fingerprint_sha256')}
         classification='unreviewed'; binding=''
         if item['rule_id']=='generic-api-key':
+            document_path=(item['path'][len(archive_prefix):] if item['commit']=='' and item['path'].startswith(archive_prefix) else item['path'])
             for rule in rules['documentation']:
-                if (item['path'],item['commit'],item['line'])!=(rule['path'],rule['commit'],rule['line']): continue
-                blob=(releases.git(ROOT,'show',item['commit']+':'+item['path']) if item['commit'] else files.get(item['path'],b''))
+                if (document_path,item['commit'],item['line'])!=(rule['path'],rule['commit'],rule['line']): continue
+                blob=(releases.git(ROOT,'show',item['commit']+':'+document_path) if item['commit'] else files.get(document_path,b''))
                 contents=blob.splitlines()
                 if (hashlib.sha256(blob).hexdigest()==rule['blob_sha256'] and 0<item['line']<=len(contents)
                     and hashlib.sha256(contents[item['line']-1]).hexdigest()==rule['line_sha256']):

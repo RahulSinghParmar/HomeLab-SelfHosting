@@ -62,6 +62,10 @@ class SecurityReviewTests(unittest.TestCase):
         scan={'finding_count':1,'secrets_redacted':True,'findings':[row]}
         result=module.classify_secret_findings(scan,{file:blob},'a'*40)
         self.assertEqual(result['reviewed_false_positive_count'],1)
+        from homelab import __version__
+        archived=copy.deepcopy(scan)
+        archived['findings'][0]['path']=f'HomeLab-SelfHosting-{__version__}.zip!HomeLab-SelfHosting-{__version__}/'+file
+        self.assertEqual(module.classify_secret_findings(archived,{file:blob},'a'*40)['reviewed_false_positive_count'],1)
         changed=module.classify_secret_findings(scan,{file:blob+b'changed bytes\n'},'a'*40)
         self.assertEqual(changed['unreviewed_finding_count'],1)
 
