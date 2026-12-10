@@ -129,18 +129,30 @@ async function unlockIfLocked(page) {
 async function openAttachments(page) {
   stage = 'attachment-menu-toggle';
   const clicked = await page.evaluate(() => {
-    const buttons = [...document.querySelectorAll(
-      'button[aria-label="Options"], button[aria-label="More options"]')]
-      .filter(node => node.offsetParent !== null);
-    const button = buttons.at(-1);
-    if (!button) return false;
-    button.click();
-    return true;
+    // Use the smallest visible item subtree, avoiding a vault-row or account menu.
+    let scope = [...document.querySelectorAll('#notes')]
+      .find(node => node.offsetParent !== null)?.parentElement;
+    while (scope) {
+      const buttons = [...scope.querySelectorAll(
+        'button[aria-label="Options"], button[aria-label="More options"]')]
+        .filter(node => node.offsetParent !== null);
+      if (buttons.length === 1) { buttons[0].click(); return true; }
+      scope = scope.parentElement;
+    }
+    return false;
   });
   requireInput(clicked, 'visible item options action unavailable');
   await page.waitForTimeout(500);
   stage = 'attachment-menu-action';
-  await visibleClick(page, 'button', 'Attachments');
+  const actions = page.getByRole('menuitem', { name: /^Attachments\b/ })
+    .or(page.getByRole('button', { name: /^Attachments\b/ }))
+    .or(page.getByRole('link', { name: /^Attachments\b/ }));
+  const visible = [];
+  for (let index = 0; index < await actions.count(); index += 1) {
+    if (await actions.nth(index).isVisible()) visible.push(actions.nth(index));
+  }
+  requireInput(visible.length === 1, 'one visible attachment action required');
+  await visible[0].click();
 }
 
 async function createFixture(page) {
