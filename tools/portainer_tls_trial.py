@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import ssl
+import subprocess
 import sys
 import time
 import urllib.error
@@ -24,6 +25,7 @@ if __name__=='__main__':
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
     stage='initialize'
+    plan=None
     try:
         need(sys.platform=='linux' and os.environ.get('GITHUB_ACTIONS')=='true'
              and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted','Disposable hosted Linux required')
@@ -73,6 +75,7 @@ if __name__=='__main__':
         allowed={'Owned public certificate unavailable; no insecure TLS fallback':'certificate-copy-unavailable',
                  'Invalid owned certificate archive':'certificate-archive-invalid',
                  'Require exactly one owned leaf certificate':'certificate-format-invalid',
+                 'Owned Portainer must be running before TLS trust':'owned-service-not-running',
                  'Owned Portainer certificate pin mismatch':'certificate-pin-mismatch'}
         causes=[]; current=error
         for _ in range(5):
@@ -81,5 +84,20 @@ if __name__=='__main__':
             if str(current) in allowed: item['code']=allowed[str(current)]
             if isinstance(current,ssl.SSLCertVerificationError): item['verify_code']=getattr(current,'verify_code',None)
             causes.append(item); current=current.__cause__
-        print(json.dumps({'passed':False,'stage':stage,'error_class':type(error).__name__,'causes':causes}),file=sys.stderr)
+        diagnostics={}
+        if plan is not None:
+            try:
+                state=portainer.state_read(plan)
+                rows=portainer.inventory(plan,state['owner'])
+                container=rows['containers'].get('portainer')
+                if container:
+                    diagnostics={key:container['State'].get(key) for key in ('Running','Restarting','ExitCode','OOMKilled')}
+                    logs=subprocess.run(['docker','--context',plan['runtime']['context'],'logs','--tail','40',container['Id']],
+                                        capture_output=True,timeout=10)
+                    raw=(logs.stdout+logs.stderr).lower()
+                    diagnostics['permission_denied_observed']=b'permission denied' in raw
+                    diagnostics['secret_path_error_observed']=b'/run/secrets/' in raw
+            except Exception: diagnostics={'owned_diagnostics_unavailable':True}
+        print(json.dumps({'passed':False,'stage':stage,'error_class':type(error).__name__,'causes':causes,
+                          'owned_runtime_diagnostics':diagnostics}),file=sys.stderr)
         raise SystemExit(2)
