@@ -97,8 +97,14 @@ if __name__=='__main__':
         if plan is not None:
             try:
                 state=portainer.state_read(plan)
-                rows=portainer.inventory(plan,state['owner'])
-                container=rows['containers'].get('portainer')
+                # Inspect only the exact labelled owned app for diagnostic booleans.
+                # Do not relax the lifecycle/TLS inventory checks after failure.
+                ids=portainer.docker(['ps','-aq','--filter','label=com.docker.compose.project='+portainer.project(plan),
+                                      '--filter','label=com.docker.compose.service=portainer'],context=plan['runtime']['context']).split()
+                need(len(ids)==1,'One owned diagnostic app required')
+                container=json.loads(portainer.docker(['inspect',ids[0]],context=plan['runtime']['context']))[0]
+                need(all(container['Config']['Labels'].get(key)==value for key,value in portainer.tags(plan,state['owner']).items())
+                     and container['Config']['Image']==plan['images']['portainer'],'Owned diagnostic identity required')
                 if container:
                     diagnostics={key:container['State'].get(key) for key in ('Running','Restarting','ExitCode','OOMKilled')}
                     logs=subprocess.run(['docker','--context',plan['runtime']['context'],'logs','--tail','40',container['Id']],
