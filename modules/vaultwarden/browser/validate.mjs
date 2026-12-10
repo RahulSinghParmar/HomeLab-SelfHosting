@@ -127,9 +127,10 @@ async function unlockIfLocked(page) {
 }
 
 async function openAttachments(page) {
-  stage = 'attachment-menu';
+  stage = 'attachment-menu-toggle';
   const clicked = await page.evaluate(() => {
-    const buttons = [...document.querySelectorAll('button[aria-label="Options"]')]
+    const buttons = [...document.querySelectorAll(
+      'button[aria-label="Options"], button[aria-label="More options"]')]
       .filter(node => node.offsetParent !== null);
     const button = buttons.at(-1);
     if (!button) return false;
@@ -138,6 +139,7 @@ async function openAttachments(page) {
   });
   requireInput(clicked, 'visible item options action unavailable');
   await page.waitForTimeout(500);
+  stage = 'attachment-menu-action';
   await visibleClick(page, 'button', 'Attachments');
 }
 
