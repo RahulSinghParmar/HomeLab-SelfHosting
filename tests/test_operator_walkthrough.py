@@ -44,7 +44,7 @@ class WalkthroughTests(unittest.TestCase):
 
     def test_source_zip_refuses_traversal_and_symlink_before_extraction(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root=Path(temporary)
+            root=Path(temporary).resolve()
             for index,name in enumerate(('../escape','C:/escape','source/link')):
                 archive=root/f'{index}.zip'
                 with zipfile.ZipFile(archive,'w') as output:

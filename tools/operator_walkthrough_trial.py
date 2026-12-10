@@ -1,6 +1,7 @@
 """Opt-in synthetic application installation, upgrade and fresh-root recovery rehearsal."""
 from __future__ import annotations
 import argparse
+import ast
 import hashlib
 import http.server
 import json
@@ -22,7 +23,7 @@ sys.path.insert(0,str(ROOT))
 from homelab import affine, glance, operator_walkthrough as contract, releases
 from homelab.config import ConfigError, load_json, need
 from homelab.io import write_private
-from homelab.privatefs import create_private_directory, safe_path, verify_private
+from homelab.privatefs import atomic_json, create_private_directory, safe_path, verify_private
 from homelab.sandbox import digest
 from homelab import docker_updates as updates
 
@@ -278,7 +279,7 @@ networks:
         self.module_plans.clear()
         mark('managed-application-upgrade')
         config=self.work/'managed-config'; create_private_directory(config)
-        write_private(config/'glance.yml',export['config'])
+        atomic_json(config/'glance.yml',export['config'])
         original=self.managed_spec(self.work/'managed','hl-walkthrough-'+self.owner[:16],
                                    self.args.base_port+2,self.spec['source_image'],config)
         self.docker(['compose','-f',str(original['compose']),'up','-d','--pull','never','--no-build'])
@@ -378,5 +379,18 @@ if __name__=='__main__':
         result=Trial(args).run()
         print(json.dumps({'passed':True,'checks':len(result['checks']),'scope':result['host']}))
     except Exception as error:
-        print(json.dumps({'passed':False,'stage':STAGE,'error_class':type(error).__name__}),file=sys.stderr)
+        # Only literal contract messages may leave the runner, never arbitrary
+        # subprocess output, private paths, environment or application logs.
+        messages=set()
+        for name in ('tools/operator_walkthrough_trial.py','homelab/io.py','homelab/privatefs.py',
+                     'homelab/glance.py','homelab/operator_walkthrough.py'):
+            for node in ast.walk(ast.parse((ROOT/name).read_text(encoding='utf-8'))):
+                if isinstance(node,ast.Call) and isinstance(node.func,ast.Name):
+                    index=1 if node.func.id=='need' else 0 if node.func.id=='ConfigError' else None
+                    if index is not None and len(node.args)>index and isinstance(node.args[index],ast.Constant):
+                        value=node.args[index].value
+                        if isinstance(value,str): messages.add(value)
+        result={'passed':False,'stage':STAGE,'error_class':type(error).__name__}
+        if isinstance(error,ConfigError) and str(error) in messages: result['contract_error']=str(error)
+        print(json.dumps(result),file=sys.stderr)
         raise SystemExit(2)

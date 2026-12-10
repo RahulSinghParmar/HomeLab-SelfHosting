@@ -57,7 +57,7 @@ class DockerUpdateManagerTests(unittest.TestCase):
 
     def test_plan_requires_exact_target_and_explicit_service_policy(self):
         with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
+            root = Path(folder).resolve()
             compose = root / "docker-compose.yml"
             compose.write_text(COMPOSE, encoding="utf-8")
             (root / "seerr-config").mkdir()
@@ -73,7 +73,7 @@ class DockerUpdateManagerTests(unittest.TestCase):
 
     def test_plan_rejects_repository_switch_and_tampering(self):
         with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
+            root = Path(folder).resolve()
             compose = root / "docker-compose.yml"
             compose.write_text(COMPOSE, encoding="utf-8")
             (root / "seerr-config").mkdir()
@@ -89,7 +89,7 @@ class DockerUpdateManagerTests(unittest.TestCase):
 
     def test_plan_rejects_scaled_or_duplicate_service_rows(self):
         with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
+            root = Path(folder).resolve()
             compose = root / "docker-compose.yml"
             compose.write_text(COMPOSE, encoding="utf-8")
             (root / "seerr-config").mkdir()
@@ -123,7 +123,7 @@ class DockerUpdateManagerTests(unittest.TestCase):
 
     def test_named_controller_is_visible_and_generic_plan_redirects(self):
         with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
+            root = Path(folder).resolve()
             compose = root / "docker-compose.yml"
             compose.write_text(COMPOSE, encoding="utf-8")
             (root / "seerr-config").mkdir()
@@ -143,7 +143,7 @@ class DockerUpdateManagerTests(unittest.TestCase):
 
     def test_policy_accepts_platform_absolute_examples_and_rejects_relative_state(self):
         with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
+            root = Path(folder).resolve()
             policy_file = root / "policy.json"
             policy_file.write_text(
                 '{"schema_version":1,"state_root":"C:/Docker/maintenance/state",'
@@ -167,7 +167,7 @@ class DockerUpdateManagerTests(unittest.TestCase):
 
     def test_overlapping_backup_storage_refused_before_update(self):
         with tempfile.TemporaryDirectory() as folder:
-            root=Path(folder); source=root/'config'; source.mkdir()
+            root=Path(folder).resolve(); source=root/'config'; source.mkdir()
             for state in (source,source/'nested',root):
                 with self.assertRaisesRegex(ConfigError,'overlap'):
                     updates.validate_backup_storage({'state_root':str(state),'backup_paths':[str(source)]})
@@ -175,7 +175,7 @@ class DockerUpdateManagerTests(unittest.TestCase):
     def test_hard_linked_backup_content_refused(self):
         import os
         with tempfile.TemporaryDirectory() as folder:
-            root=Path(folder); source=root/'config'; source.mkdir()
+            root=Path(folder).resolve(); source=root/'config'; source.mkdir()
             (source/'item').write_bytes(b'synthetic')
             os.link(source/'item',source/'alias')
             with self.assertRaisesRegex(ConfigError,'Linked'):
