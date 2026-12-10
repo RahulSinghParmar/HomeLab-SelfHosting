@@ -1,11 +1,13 @@
 """Kuma contract and backup guards. No real Docker daemon is used by these tests."""
 from contextlib import nullcontext
 import copy
+import io
 import json
 from pathlib import Path
 import secrets
 import sqlite3
 import tempfile
+import tarfile
 import unittest
 from unittest.mock import patch
 
@@ -237,6 +239,29 @@ class KumaBackupTests(unittest.TestCase):
         value = k.verify_backup(self.root)
         self.assertEqual(value['summary']['heartbeats'], {'0': 1, '1': 2})
         self.assertEqual(value['summary']['monitor_count'], 2)
+
+    def test_recovery_archive_sets_container_ownership_without_changing_snapshot(self):
+        before=k.verify_backup(self.root)
+        stream=io.BytesIO()
+        k.recovery_archive(self.root/'data',stream)
+        stream.seek(0)
+        with tarfile.open(fileobj=stream,mode='r:') as archive:
+            self.assertEqual(set(archive.getnames()),{'.','kuma.db'})
+            for member in archive.getmembers():
+                self.assertEqual((member.uid,member.gid),(0,0))
+                self.assertEqual(member.mode,0o700 if member.isdir() else 0o600)
+                self.assertFalse(member.issym() or member.islnk())
+            self.assertEqual(archive.extractfile('kuma.db').read(),(self.root/'data/kuma.db').read_bytes())
+        self.assertEqual(k.verify_backup(self.root),before)
+
+    def test_historical_recovery_selects_old_image_and_unknown_image_is_refused(self):
+        historical=k.load_json(ROOT/'modules/releases/security-upgrades.json')['modules']['kuma']['before_services']['kuma']
+        manifest={**self.manifest,'image':historical}
+        atomic_json(self.root/'manifest.json',manifest,replace=True)
+        runtime={'context':'test','endpoint':'unix:///test/docker.sock','engine_id':'test'}
+        self.assertEqual(k.make_plan(self.root.parent/'old-image',13002,runtime,self.root)['image'],historical)
+        atomic_json(self.root/'manifest.json',{**manifest,'image':'louislam/uptime-kuma@sha256:'+'f'*64},replace=True)
+        with self.assertRaisesRegex(ConfigError,'image/format'):k.verify_backup(self.root)
 
     def test_legacy_v1_synthetic_backup_remains_verifiable(self):
         legacy = {**self.manifest, 'kind': 'kuma-stopped-backup-v1',

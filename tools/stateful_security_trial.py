@@ -17,7 +17,7 @@ import urllib.request
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from homelab import glance, releases, security_upgrades, vaultwarden as current_vaultwarden
+from homelab import glance, releases, security_upgrades, vaultwarden as current_vaultwarden, kuma as current_kuma
 from homelab.config import load_json, need
 from homelab.io import write_private
 from homelab.privatefs import atomic_json, create_private_directory, read_private, safe_path
@@ -92,7 +92,8 @@ class Trial:
             sock.bind(('127.0.0.1',0));return sock.getsockname()[1]
 
     def action(self,plan,action):
-        return self.module.operate(plan,action,confirmation=plan['plan_id'])
+        module=current_kuma if self.args.module=='kuma' and plan.get('recovery') else self.module
+        return module.operate(plan,action,confirmation=plan['plan_id'])
 
     def wait(self,plan):
         if self.args.module=='kuma':
@@ -284,7 +285,8 @@ class Trial:
         self.remove_candidate()
         need(hashlib.sha256((backup/'manifest.json').read_bytes()).hexdigest()==backup_hash
              and self.module.verify_backup(backup)==backup_manifest,'Historical backup changed during upgrade')
-        recovered=self.module.make_plan(self.work/'old-version-recovery',self.free_port(),self.runtime,backup)
+        recovery_module=current_kuma if self.args.module=='kuma' else self.module
+        recovered=recovery_module.make_plan(self.work/'old-version-recovery',self.free_port(),self.runtime,backup)
         self.plans.append(recovered)
         self.action(recovered,'up');self.wait(recovered)
         # Recovery is a different, fully validated historical module project.

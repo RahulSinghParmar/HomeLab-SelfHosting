@@ -8,6 +8,9 @@ import re
 import secrets
 import sqlite3
 import stat
+import subprocess
+import tarfile
+import tempfile
 import uuid
 
 from .config import ROOT, ConfigError, canonical, keys, load_json, need
@@ -35,7 +38,7 @@ def make_plan(root, port, runtime, backup=None):
         recovery = {'path': str(source), 'manifest_id': digest(manifest)}
     plan = {'kind': 'homelab-kuma-plan', 'contract': 'kuma-isolated-v1', 'platform': host_platform(),
             'root': str(root), 'port': port, 'runtime': runtime,
-            'image': load_json(MODULE / 'image.json')['image'], 'recovery': recovery,
+            'image': manifest['image'] if backup is not None else load_json(MODULE / 'image.json')['image'], 'recovery': recovery,
             'limits': {'kuma_memory_mib': 512, 'fixture_memory_mib': 64, 'kuma_cpus': 1, 'fixture_cpus': 0.25},
             'access': 'loopback', 'network': 'dedicated-bridge-outbound-allowed', 'docker_socket': False}
     plan['plan_id'] = digest(plan)
@@ -190,7 +193,7 @@ def operate(plan, action, confirmation=None):
                 need(not any(c['State']['Running'] for c in containers.values()), 'Recovery must target never-started containers')
                 state['status'] = 'restore-copying'
                 atomic_json(root / 'state.json', state, replace=True)
-                docker(['cp', str(Path(plan['recovery']['path']) / 'data') + '/.', containers['kuma']['Id'] + ':/app/data/'], context=context)
+                restore_data(plan, containers['kuma']['Id'])
                 state['status'] = 'ready'
                 atomic_json(root / 'state.json', state, replace=True)
             for role in ('fixture', 'kuma'):
@@ -363,14 +366,56 @@ def verify_backup(root):
     verify_private(root, directory=True)
     manifest = read_private(root / 'manifest.json')
     keys(manifest, {'kind', 'image', 'files', 'credential_hash', 'summary'}, 'Kuma backup manifest')
+    historical=load_json(ROOT/'modules/releases/security-upgrades.json')['modules']['kuma']['before_services']['kuma']
+    accepted={load_json(MODULE/'image.json')['image'],historical}
     need(manifest['kind'] in ('kuma-stopped-backup-v1', 'kuma-stopped-backup-v2')
-         and manifest['image'] == load_json(MODULE / 'image.json')['image'], 'Backup image/format mismatch')
+         and manifest['image'] in accepted, 'Backup image/format mismatch')
     need(tree_files(root / 'data') == manifest['files'], 'Backup content checksum mismatch')
     need(digest(read_private(root / 'credentials.json')) == manifest['credential_hash'], 'Backup credential mismatch')
     summary = (legacy_database_summary(root / 'data') if manifest['kind'] == 'kuma-stopped-backup-v1'
                else database_summary(root / 'data'))
     need(summary == manifest['summary'], 'Backup content evidence mismatch')
     return manifest
+
+
+def recovery_archive(data, stream):
+    """Keep host snapshots private; explicitly assign restored container files to root."""
+    files=tree_files(data)
+    with tarfile.open(fileobj=stream,mode='w',format=tarfile.PAX_FORMAT) as archive:
+        for path in [data,*sorted(data.rglob('*'))]:
+            safe_path(path)
+            info=path.stat()
+            need(not path.is_symlink() and (path.is_dir() or stat.S_ISREG(info.st_mode) and info.st_nlink==1),
+                 'Recovery archive refuses linked or special files')
+            member=archive.gettarinfo(str(path),arcname='.' if path==data else path.relative_to(data).as_posix())
+            member.uid=member.gid=0;member.uname=member.gname=''
+            member.mode=0o700 if path.is_dir() else 0o600
+            if path.is_dir():archive.addfile(member)
+            else:
+                with path.open('rb') as source:archive.addfile(member,source)
+    need(tree_files(data)==files,'Snapshot changed while preparing recovery copy')
+
+
+def restore_data(plan, container_id):
+    need(re.fullmatch('[a-f0-9]{64}',container_id),'Recovery container identity missing')
+    source=Path(plan['recovery']['path'])
+    manifest=verify_backup(source)
+    with tempfile.TemporaryFile() as stream:
+        recovery_archive(source/'data',stream)
+        need(tree_files(source/'data')==manifest['files'],'Recovery source changed')
+        stream.seek(0)
+        # local_runtime enforces the endpoint and refuses inherited endpoint/TLS overrides.
+        need(local_runtime()==plan['runtime'],'Docker runtime changed before recovery copy')
+        environment={key:value for key,value in os.environ.items() if not key.startswith('COMPOSE_')}
+        environment['COMPOSE_DISABLE_ENV_FILE']='true'
+        try:
+            result=subprocess.run(['docker','--context',plan['runtime']['context'],'cp','-a','-',
+                                   container_id+':/app/data/'],stdin=stream,env=environment,
+                                  capture_output=True,timeout=180)
+        except (OSError,subprocess.TimeoutExpired) as error:
+            raise ConfigError('Kuma recovery copy interrupted; use a fresh target') from error
+        need(result.returncode==0,'Kuma recovery copy failed; use a fresh target')
+    verify_backup(source)
 
 
 def backup(plan, destination, confirmation):
