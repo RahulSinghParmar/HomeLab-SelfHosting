@@ -32,6 +32,8 @@ The isolated Portainer adapter previously used `CERT_NONE` for its self-signed H
 
 The generated certificate may not name `127.0.0.1`; identity is the exact owned-container leaf rather than DNS hostname matching. A different leaf, unavailable certificate, changed ownership or verification failure refuses without an insecure fallback. The dedicated hosted trial exercises correct-pin authentication and nested-engine create/inspect/delete, and deliberately rejects a wrong pin. Unit tests assert that mismatched identity transmits no HTTP credentials. This covers the isolated default self-signed adapter, not arbitrary public/custom-certificate deployments.
 
+The real Linux trial also exposed a startup permission failure: file-backed Compose secrets kept their host UID and private mode, while the root application had all capabilities dropped. The Linux-only plan now explicitly retains `DAC_OVERRIDE` for those read-only private binds and rejects any other added capability. Host permissions are not relaxed. Windows/macOS plans are unchanged. This exception is visible in the plan and requires a new Linux plan; it never adopts or modifies an existing production deployment. See the [module permission boundary](portainer-module.md).
+
 ## Privacy and documentation
 
 Reusable Matrix policy and TURN examples use `example.com` placeholders; copying an example must never rename an existing Matrix identity. Dated historical validation records retain their original scope and attribution. The maintainer's intentionally public project-contact email is separate from deployment secrets. Private settings, reports, backups, personal accounts and storage contents remain outside the source kit.

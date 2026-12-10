@@ -70,6 +70,11 @@ def make_plan(root, port, runtime, grant, backup=None):
         'network': 'published-frontend-plus-internal-control',
         'host_docker_socket': False,
     }
+    if plan['platform']=='linux':
+        # File-backed Compose secrets retain the private host owner's UID/mode.
+        # The root app needs this single normal Docker capability to read them.
+        plan['contract']='portainer-isolated-control-v5-linux-private-secrets'
+        plan['permission']['portainer_capabilities']=['DAC_OVERRIDE']
     plan['plan_id'] = digest(plan)
     return plan
 
@@ -137,6 +142,8 @@ def compose(plan, owner):
         'pids_limit': PORTAINER_PIDS,
         'logging': {'driver': 'json-file', 'options': {'max-size': '10m', 'max-file': '2'}},
     }
+    if plan['platform']=='linux':
+        portainer['cap_add']=['DAC_OVERRIDE']
     engine = {
         'image': plan['images']['engine'], 'labels': labels, 'pull_policy': 'never',
         'command': engine_command(),
@@ -174,6 +181,13 @@ def expected_engine_tmpfs():
             '/var/run': 'rw,nosuid,size=64m'}
 
 
+def portainer_capabilities_match(plan, capabilities):
+    expected=['DAC_OVERRIDE'] if plan['platform']=='linux' else []
+    actual=capabilities or []
+    return (isinstance(actual,list) and all(isinstance(value,str) for value in actual)
+            and [value.removeprefix('CAP_') for value in actual]==expected)
+
+
 def inventory(plan, owner):
     context = plan['runtime']['context']
     found = {'containers': {}, 'networks': [], 'volumes': []}
@@ -203,7 +217,8 @@ def inventory(plan, owner):
                 need(not host.get('Devices') and not host.get('DeviceRequests'), 'Device drift')
                 if role == 'portainer':
                     need(host['ReadonlyRootfs'] and not host['Privileged'] and host['CapDrop'] == ['ALL']
-                         and not host.get('CapAdd') and 'no-new-privileges:true' in host['SecurityOpt'],
+                         and portainer_capabilities_match(plan,host.get('CapAdd'))
+                         and 'no-new-privileges:true' in host['SecurityOpt'],
                          'Portainer privilege drift')
                     need(host['Memory'] == PORTAINER_MEMORY_MIB * 1024**2
                          and host['NanoCpus'] == int(PORTAINER_CPUS * 1_000_000_000)

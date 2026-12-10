@@ -14,7 +14,7 @@ isolated-engine-only
 
 The resulting deployment has these properties:
 
-- Portainer receives no host Docker socket, host path or device.
+- Portainer receives no host Docker socket or device; its only host binds are its two private, read-only secret files.
 - Portainer can control one disposable nested Docker daemon over a private internal network.
 - The nested daemon has no published host port and uses ephemeral tmpfs storage.
 - The nested daemon is privileged because Docker-in-Docker requires it. This is a real security boundary and is why the module is opt-in, loopback-only and not a production workload engine.
@@ -28,6 +28,8 @@ The reviewed `linux/amd64` images are pinned by digest in [the image manifest](.
 
 - Portainer CE 2.39.8
 - Docker-in-Docker 29.9.0
+
+On native Linux, the plan explicitly retains only `DAC_OVERRIDE` after dropping all capabilities. File-backed Compose secrets retain the host owner's UID and permissions; without that capability, the root application cannot read owner-only files created by a different host UID and restarts before HTTPS starts. Host files remain private and mounts remain read-only. Windows/macOS Docker Desktop plans add no capability. Linux plans use a new explicit contract and must be reviewed again; existing deployments are never silently changed. See [Docker's file-secret ownership limitation](https://docs.docker.com/reference/compose-file/container-spec/) and [capability definitions](https://docs.docker.com/engine/containers/run/).
 
 The candidate exposes only self-signed HTTPS on a chosen loopback port. Legacy HTTP 9000 and Edge tunnel 8000 are not published. The database encryption key and initial administrator password are generated into private files and mounted read-only as Compose secrets.
 

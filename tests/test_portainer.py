@@ -39,7 +39,7 @@ class PortainerTests(unittest.TestCase):
                        'Image': self.plan['images']['portainer'], 'Cmd': p.portainer_command(self.plan),
                        'Env': []},
             'HostConfig': {**common_host, 'ReadonlyRootfs': True, 'Privileged': False,
-                           'CapDrop': ['ALL'], 'CapAdd': None,
+                           'CapDrop': ['ALL'], 'CapAdd': (['DAC_OVERRIDE'] if self.plan['platform']=='linux' else None),
                            'SecurityOpt': ['no-new-privileges:true'],
                            'Memory': p.PORTAINER_MEMORY_MIB * 1024**2,
                            'NanoCpus': int(p.PORTAINER_CPUS * 1_000_000_000),
@@ -156,6 +156,28 @@ class PortainerTests(unittest.TestCase):
         self.assertFalse(any('trusted-origins' in item for item in server['command']))
         self.assertNotIn('--compact-db', server['command'])
         self.assertIn('--tls=false', engine['command'])
+
+    def test_linux_private_secret_capability_is_explicit_and_exact(self):
+        with patch.object(p,'host_platform',return_value='linux'):
+            self.plan=p.make_plan(self.base/'linux-install',19443,self.runtime,p.GRANT)
+            p.validate_plan(self.plan)
+            self.assertEqual(self.plan['permission']['portainer_capabilities'],['DAC_OVERRIDE'])
+            spec=p.compose(self.plan,self.owner)['services']['portainer']
+            self.assertEqual(spec['cap_add'],['DAC_OVERRIDE'])
+            self.assertEqual(spec['cap_drop'],['ALL'])
+            self.inspect(self.resources())
+            for caps in (None,[],['DAC_READ_SEARCH'],['SYS_ADMIN'],['DAC_OVERRIDE','NET_RAW'],['DAC_OVERRIDE','DAC_OVERRIDE']):
+                rows=self.resources()
+                rows['containers']['portainer']['HostConfig']['CapAdd']=caps
+                with self.subTest(caps=caps),self.assertRaises(ConfigError): self.inspect(rows)
+            rows=self.resources()
+            rows['containers']['portainer']['HostConfig']['CapAdd']=['CAP_DAC_OVERRIDE']
+            self.inspect(rows)
+        for platform in ('windows','macos'):
+            with patch.object(p,'host_platform',return_value=platform):
+                plan=p.make_plan(self.base/('install-'+platform),19443,self.runtime,p.GRANT)
+            self.assertNotIn('cap_add',p.compose(plan,self.owner)['services']['portainer'])
+            self.assertFalse(p.portainer_capabilities_match(plan,['DAC_OVERRIDE']))
 
     def test_inventory_accepts_exact_owned_resources(self):
         self.assertEqual(set(self.inspect(self.resources())['containers']), {'portainer', 'engine'})
