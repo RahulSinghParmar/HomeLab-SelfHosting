@@ -94,6 +94,15 @@ class Trial:
 
     def action(self,plan,action):
         module=current_kuma if self.args.module=='kuma' and plan.get('recovery') else self.module
+        if action=='up' and (Path(plan['root'])/'state.json').exists():
+            # A just-stopped TCP publication can remain in TIME_WAIT. Keep the strict
+            # port check and wait for release rather than relaxing exclusivity.
+            deadline=time.monotonic()+75
+            while True:
+                try:glance.port_free(plan['port']);break
+                except ValueError:
+                    if time.monotonic()>=deadline:raise
+                    time.sleep(2)
         return module.operate(plan,action,confirmation=plan['plan_id'])
 
     def wait(self,plan):
