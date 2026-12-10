@@ -25,6 +25,9 @@ def validate_phase10(root=ROOT):
     for required in ('contents: read','ubuntu-latest, windows-latest, macos-latest','persist-credentials: false',
                      'tools/release_user_trial.py','v0.10.0-rc.1','--pattern phase9-readiness.json'):
         if required not in workflow: raise ValueError('First-run workflow scope drift')
+    security=(root/'.github/workflows/security-review.yml').read_text(encoding='utf-8')
+    if security.count('fetch-depth: 0')!=2:
+        raise ValueError('Source scanning and historical triage verification require full Git history')
     return 'PASS: Phase 10 source preparation contract; stable acceptance remains blocked.'
 
 
