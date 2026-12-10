@@ -257,7 +257,8 @@ class PortainerTests(unittest.TestCase):
     def test_api_transport_error_is_sanitized(self):
         opener = unittest.mock.Mock()
         opener.open.side_effect = urllib.error.URLError('private response content')
-        with (patch.object(p.urllib.request, 'build_opener', return_value=opener),
+        with (patch.object(p, 'owned_tls', return_value=(p.ssl.SSLContext(p.ssl.PROTOCOL_TLS_CLIENT),'a'*64)),
+              patch.object(p.urllib.request, 'build_opener', return_value=opener),
               self.assertRaisesRegex(ConfigError, '^Portainer API request failed') as raised):
             p.api(self.plan, '/api/system/status')
         self.assertNotIn('private response', str(raised.exception))

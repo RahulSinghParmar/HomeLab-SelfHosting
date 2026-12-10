@@ -63,6 +63,8 @@ def assess(review_path: Path):
             'blocking_gates': review['blocking_gates'] + [
                 {'id': name, 'status': 'unverified'} for name in ADDITIONAL_GATES],
             'phase9_complete': False, 'phase10_complete': False,
+            'security_review_evidence_supplied': False,
+            'assessment_scope': 'base prerequisites; current security review is a separate explicit report',
             'production_recovery_certified': False, 'mutations_to_services': False}
 
 

@@ -66,9 +66,34 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  portainer-tls:
+    name: Owned Portainer certificate pin and authenticated nested control
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Pull only digest-pinned disposable test images
+        run: |
+          jq -r '.portainer_image, .engine_image' modules/portainer/images.json | while IFS= read -r image; do docker pull "$image"; done
+      - name: Validate real TLS identity and synthetic authenticated control
+        run: >-
+          python -I -B tools/portainer_tls_trial.py --controller-sha "${{ github.sha }}"
+          --root "${{ runner.temp }}/owned-portainer-tls" --output "${{ runner.temp }}/portainer-tls.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: portainer-tls-proof
+          path: ${{ runner.temp }}/portainer-tls.json
+          if-no-files-found: error
+          retention-days: 30
+
   verify:
     name: Require explicit coverage and retain blocked security assessment
-    needs: [source, images]
+    needs: [source, images, portainer-tls]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -82,6 +107,10 @@ jobs:
         with:
           pattern: security-*
           path: ${{ runner.temp }}/security-proofs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: portainer-tls-proof
+          path: ${{ runner.temp }}/security-proofs/portainer-tls
       - name: Verify reduced reports without treating findings as clearance
         run: >-
           python -I -B tools/security_review_trial.py verify --controller-sha "${{ github.sha }}"

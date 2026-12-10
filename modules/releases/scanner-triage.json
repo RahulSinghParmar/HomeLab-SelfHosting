@@ -1,0 +1,9 @@
+{
+  "contract": "release-security-review-v1",
+  "purpose": "Exact reviewed documentation sentences; no scanner rules are disabled",
+  "documentation": [
+    {"path":"docs/platform-support.md","commit":"29f398f2c8e7935c601a590b6213850215b286da","line":47,"blob_sha256":"2397b836bfec2e5f07e5cabbf3bc2c5d17f7f8d9c6135d569f1bab77115a0519","line_sha256":"ed9dcfb76b2560f28b2d221da51b1e83fbbd7153229325168cd248d3b24bbe49"},
+    {"path":"docs/platform-support.md","commit":"0f368de8527c8ba21706c016126c0c122822a5a7","line":47,"blob_sha256":"0948a149eb73c63a68cb18a39f8cd664bb9c95b2420df371d3ab143c5ebd7f54","line_sha256":"7f21bc0834ddfe701cbd9531e1ce86e063ba85e43e3e4dc3bc4d8e5e281a8d5f"},
+    {"path":"docs/platform-support.md","commit":"","line":55,"blob_sha256":"f72a80f9fa355f7d3f2a3028248b9f2b641317fb6e27347fa939967bee44b2fc","line_sha256":"ed9dcfb76b2560f28b2d221da51b1e83fbbd7153229325168cd248d3b24bbe49"}
+  ]
+}

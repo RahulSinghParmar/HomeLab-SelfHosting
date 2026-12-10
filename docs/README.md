@@ -4,6 +4,9 @@ Use this page as the entry point for the HomeLab-SelfHosting blueprint. Start wi
 
 ## Start safely
 
+Read [the security, privacy, dependency and documentation review](security-review.md) for current scanner findings and release blockers.
+
+
 Begin with [First run](first-run.md), then use [daily operations](operations.md), [troubleshooting](troubleshooting.md) and [controlled updates/rollback](upgrade-rollback.md). [Production preparation](production-release.md) explains source kits and the remaining stable-release gates.
 
 

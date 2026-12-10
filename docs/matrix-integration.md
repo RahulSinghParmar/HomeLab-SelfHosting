@@ -35,7 +35,7 @@ python -m homelab matrix-integration validate-audit `
   --audit C:\private\matrix-integration-audit.json
 
 python -m homelab matrix-integration plan `
-  --policy modules\matrix\integration.example.json `
+  --policy C:\private\matrix-integration-policy.json `
   --audit C:\private\matrix-integration-audit.json `
   --output C:\private\matrix-integration-plan.json
 ```

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
+import io
 import json
 import os
 from pathlib import Path
@@ -9,6 +11,8 @@ import re
 import secrets
 import ssl
 import stat
+import subprocess
+import tarfile
 import time
 import urllib.error
 import urllib.request
@@ -472,6 +476,64 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+class PinnedHTTPSConnection(http.client.HTTPSConnection):
+    """Complete TLS verification and the owned leaf pin before sending HTTP."""
+    def __init__(self, *args, expected_digest, **kwargs):
+        self.expected_digest = expected_digest
+        super().__init__(*args, **kwargs)
+
+    def connect(self):
+        super().connect()
+        actual = hashlib.sha256(self.sock.getpeercert(binary_form=True)).hexdigest()
+        if actual != self.expected_digest:
+            self.close()
+            raise ssl.SSLCertVerificationError('Owned Portainer certificate pin mismatch')
+
+
+class PinnedHTTPSHandler(urllib.request.HTTPSHandler):
+    def __init__(self, context, expected_digest):
+        super().__init__(context=context)
+        self.expected_digest = expected_digest
+
+    def https_open(self, request):
+        return self.do_open(PinnedHTTPSConnection, request, context=self._context,
+                            expected_digest=self.expected_digest)
+
+
+def owned_tls(plan):
+    """Read only the public certificate from the validated owned container."""
+    validate_plan(plan)
+    need(local_runtime() == plan['runtime'], 'Local Docker context/engine changed')
+    state = state_read(plan)
+    resources = inventory(plan, state['owner'])
+    container = resources['containers'].get('portainer')
+    need(container is not None and container['State']['Running'], 'Owned Portainer must be running before TLS trust')
+    command = ['docker', '--context', plan['runtime']['context'], 'cp',
+               container['Id'] + ':/data/certs/cert.pem', '-']
+    try:
+        result = subprocess.run(command, capture_output=True, stdin=subprocess.DEVNULL,
+                                timeout=30, shell=False)
+        need(result.returncode == 0 and len(result.stdout) <= 1024*1024,
+             'Owned public certificate unavailable; no insecure TLS fallback')
+        with tarfile.open(fileobj=io.BytesIO(result.stdout), mode='r:*') as archive:
+            members = archive.getmembers()
+            need(len(members) == 1 and members[0].isfile()
+                 and Path(members[0].name).name == 'cert.pem' and members[0].size <= 65536,
+                 'Invalid owned certificate archive')
+            pem = archive.extractfile(members[0]).read().decode('ascii')
+        need(pem.count('-----BEGIN CERTIFICATE-----') == 1, 'Require exactly one owned leaf certificate')
+        der = ssl.PEM_cert_to_DER_cert(pem)
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        # The installation-generated leaf may not name 127.0.0.1. Identity is
+        # its exact Docker-owned certificate, not a disabled TLS trust check.
+        context.check_hostname = False
+        context.load_verify_locations(cadata=pem)
+        need(context.verify_mode == ssl.CERT_REQUIRED, 'TLS chain verification must remain enabled')
+        return context, hashlib.sha256(der).hexdigest()
+    except (OSError, subprocess.TimeoutExpired, tarfile.TarError, UnicodeError, ValueError) as error:
+        raise ConfigError('Cannot establish owned Portainer TLS trust; no insecure fallback') from error
+
+
 def api(plan, path, *, method='GET', payload=None, token=None, expected=(200,), limit=1_000_000):
     need(path.startswith('/api/') and not path.startswith('//'), 'Invalid Portainer API path')
     data = None if payload is None else json.dumps(payload, separators=(',', ':')).encode()
@@ -483,11 +545,9 @@ def api(plan, path, *, method='GET', payload=None, token=None, expected=(200,), 
         headers['Authorization'] = 'Bearer ' + token
     request = urllib.request.Request(f"https://127.0.0.1:{plan['port']}{path}", data=data,
                                      method=method, headers=headers)
-    context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
-    context.check_hostname = False
-    context.verify_mode = ssl.CERT_NONE
+    context, certificate_digest = owned_tls(plan)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect(),
-                                         urllib.request.HTTPSHandler(context=context))
+                                         PinnedHTTPSHandler(context, certificate_digest))
     try:
         with opener.open(request, timeout=30) as response:
             body = response.read(limit + 1)

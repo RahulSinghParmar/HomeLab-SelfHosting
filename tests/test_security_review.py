@@ -42,6 +42,8 @@ class SecurityReviewTests(unittest.TestCase):
         for field,value in [('vulnerability_counts',dict.fromkeys(module.SEVERITIES,0)),('filters_or_suppressions_applied',True)]:
             result=module.reduce_trivy(trivy()); result[field]=value
             with self.assertRaises(ConfigError): module.validate_reduced(result)
+        result=module.reduce_trivy(trivy()); result['raw_environment']={'SYNTHETIC':'private'}
+        with self.assertRaises(ConfigError): module.validate_reduced(result)
 
     def test_all_image_shards_and_real_source_are_required(self):
         with mock.patch.object(module,'images',return_value=['example@sha256:'+'a'*64]):
@@ -51,6 +53,33 @@ class SecurityReviewTests(unittest.TestCase):
         value=module.policy()
         self.assertFalse(value['raw_reports_public'])
         self.assertFalse(value['automatic_image_updates'])
+
+    def test_reviewed_documentation_binding_refuses_changed_bytes(self):
+        from homelab.config import ROOT
+        file='docs/platform-support.md'
+        blob=(ROOT/file).read_bytes()
+        row={'rule_id':'generic-api-key','path':file,'line':55,'commit':'','fingerprint_sha256':'f'*64}
+        scan={'finding_count':1,'secrets_redacted':True,'findings':[row]}
+        result=module.classify_secret_findings(scan,{file:blob},'a'*40)
+        self.assertEqual(result['reviewed_false_positive_count'],1)
+        changed=module.classify_secret_findings(scan,{file:blob+b'changed bytes\n'},'a'*40)
+        self.assertEqual(changed['unreviewed_finding_count'],1)
+
+    def test_generated_checksum_triage_only_accepts_actual_manifest_entries(self):
+        import hashlib
+        from homelab import __version__,releases
+        files={'secret-feature.py':b'public synthetic source'}
+        manifest={'kind':'homelab-source-release-manifest','contract':releases.CONTRACT,'version':__version__,
+                  'source_commit':'a'*40,'stable_publication_allowed':False,
+                  'files':{name:hashlib.sha256(data).hexdigest() for name,data in files.items()}}
+        lines=releases.json_bytes(manifest).decode().splitlines()
+        line=next(index+1 for index,value in enumerate(lines) if 'secret-feature.py' in value)
+        row={'rule_id':'generic-api-key','path':f'HomeLab-SelfHosting-{__version__}.zip!HomeLab-SelfHosting-{__version__}/RELEASE-MANIFEST.json',
+             'line':line,'commit':'','fingerprint_sha256':'f'*64}
+        scan={'finding_count':1,'secrets_redacted':True,'findings':[row]}
+        self.assertEqual(module.classify_secret_findings(scan,files,'a'*40)['reviewed_false_positive_count'],1)
+        scan['findings'][0]['path']='ordinary-config.json'
+        self.assertEqual(module.classify_secret_findings(scan,files,'a'*40)['unreviewed_finding_count'],1)
 
 
 if __name__=='__main__': unittest.main()

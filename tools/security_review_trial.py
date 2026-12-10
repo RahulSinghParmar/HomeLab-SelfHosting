@@ -123,9 +123,15 @@ def run(args):
         if kind=='git': command+=['--log-opts=--all --full-history']
         result=execute(command)
         need(result.returncode in (0,1) and report.is_file(),'Secret scanner did not complete')
-        scans[label]=review.reduce_gitleaks(json.loads(report.read_bytes()),target)
+        scans[label]=review.classify_secret_findings(review.reduce_gitleaks(json.loads(report.read_bytes()),target),files,args.controller_sha)
         print(json.dumps({'secret_surface':label,'finding_count':scans[label]['finding_count']}),flush=True)
     dependencies=trivy_scan(snapshot,work/'source-dependencies.json')
+    if dependencies['status']=='scanned':
+        expected=[row['source'] for row in releases.inventory(files)['package_locks']]
+        raw=json.loads((work/'source-dependencies.json').read_bytes())
+        targets=[row.get('Target','').replace('\\','/') for row in raw.get('Results',[])]
+        dependencies['lockfiles_expected']=expected
+        dependencies['lockfiles_observed']=[name for name in expected if any(target==name or target.endswith('/'+name) for target in targets)]
     return {**metadata,'kind':'homelab-source-security-proof','full_history':True,
             'history_commits':int(releases.git(ROOT,'rev-list','--count','--all')),
             'secret_scans':scans,'dependencies':dependencies,'raw_reports_public':False}
@@ -144,7 +150,9 @@ if __name__=='__main__':
     try:
         if args.action=='verify':
             proofs=[json.loads(path.read_bytes()) for path in args.reports.rglob('security-proof.json')]
-            result=review.verify(proofs,args.controller_sha)
+            tls_files=list(args.reports.rglob('portainer-tls.json'))
+            need(len(tls_files)==1,'One actual Portainer TLS proof required')
+            result=review.verify(proofs,args.controller_sha,json.loads(tls_files[0].read_bytes()))
         else: result=run(args)
         write_private(args.output,result)
         print(json.dumps({'report_written':True,'kind':result['kind'],'stable_publication_allowed':False}))

@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 
 from .config import ROOT, load_json, need
+from . import __version__
+from . import releases
 from .releases import inventory, source_files
 
 CONTRACT = 'release-security-review-v1'
@@ -73,8 +75,39 @@ def reduce_trivy(report):
     return {'status':'scanned','vulnerability_counts':{name:severities[name] for name in SEVERITIES},
             'vulnerabilities':vulnerabilities,'package_count':len(packages),
             'license_occurrences':dict(sorted(licenses.items())), 'license_legal_clearance':False,
-            'raw_report_sha256':hashlib.sha256(json.dumps(report,sort_keys=True).encode()).hexdigest(),
+            'canonical_report_sha256':hashlib.sha256(json.dumps(report,sort_keys=True).encode()).hexdigest(),
             'filters_or_suppressions_applied':False}
+
+
+def classify_secret_findings(scan, files, controller_sha):
+    """Retain every observation; recognize only exact reviewed text/computed hashes."""
+    rules=load_json(ROOT/'modules/releases/scanner-triage.json')
+    need(rules['contract']==CONTRACT,'Triage policy mismatch')
+    manifest={'kind':'homelab-source-release-manifest','contract':releases.CONTRACT,'version':__version__,
+              'source_commit':controller_sha,'stable_publication_allowed':False,
+              'files':{name:hashlib.sha256(payload).hexdigest() for name,payload in sorted(files.items())}}
+    payload=releases.json_bytes(manifest); lines=payload.splitlines()
+    archive_path=f'HomeLab-SelfHosting-{__version__}.zip!HomeLab-SelfHosting-{__version__}/RELEASE-MANIFEST.json'
+    output=[]
+    for source in scan['findings']:
+        item={key:source[key] for key in ('rule_id','path','line','commit','fingerprint_sha256')}
+        classification='unreviewed'; binding=''
+        if item['rule_id']=='generic-api-key':
+            for rule in rules['documentation']:
+                if (item['path'],item['commit'],item['line'])!=(rule['path'],rule['commit'],rule['line']): continue
+                blob=(releases.git(ROOT,'show',item['commit']+':'+item['path']) if item['commit'] else files.get(item['path'],b''))
+                contents=blob.splitlines()
+                if (hashlib.sha256(blob).hexdigest()==rule['blob_sha256'] and 0<item['line']<=len(contents)
+                    and hashlib.sha256(contents[item['line']-1]).hexdigest()==rule['line_sha256']):
+                    classification='reviewed-documentation'; binding=rule['line_sha256']
+            if item['path']==archive_path and item['commit']=='' and 0<item['line']<=len(lines):
+                line=lines[item['line']-1].decode()
+                match=re.fullmatch(r'\s*"([^"]+)": "([a-f0-9]{64})",?\s*',line)
+                if match and manifest['files'].get(match[1])==match[2]:
+                    classification='verified-generated-file-checksum'; binding=hashlib.sha256(payload).hexdigest()
+        output.append({**item,'classification':classification,'review_binding_sha256':binding})
+    return {**scan,'findings':output,'reviewed_false_positive_count':sum(row['classification']!='unreviewed' for row in output),
+            'unreviewed_finding_count':sum(row['classification']=='unreviewed' for row in output)}
 
 
 def validate_reduced(row):
@@ -83,21 +116,41 @@ def validate_reduced(row):
         need(set(row)<= {'image','status','error_class'} and row.get('error_class') in
              ('scanner-failed','scanner-timeout','report-invalid','insufficient-scratch-space'), 'Unreviewed failure payload')
         return
+    need(set(row)<= {'image','status','vulnerability_counts','vulnerabilities','package_count','license_occurrences',
+                     'license_legal_clearance','canonical_report_sha256','filters_or_suppressions_applied','database',
+                     'lockfiles_expected','lockfiles_observed'}, 'Unreviewed raw scanner fields are forbidden')
     need(row.get('filters_or_suppressions_applied') is False and row.get('license_legal_clearance') is False,
          'Suppressions or legal clearance require explicit review')
     need(type(row.get('package_count')) is int and row['package_count']>=0
          and isinstance(row.get('vulnerabilities'),list) and isinstance(row.get('license_occurrences'),dict), 'Incomplete scanner reduction')
     counts=Counter()
     for vulnerability in row['vulnerabilities']:
+        need(set(vulnerability)=={'id','severity','package','installed','fixed'},'Raw vulnerability fields are forbidden')
         need(vulnerability.get('severity') in SEVERITIES,'Invalid vulnerability')
         for key in ('id','package','installed','fixed'): text(vulnerability[key])
         counts[vulnerability['severity']]+=1
     need(row['vulnerability_counts']=={name:counts[name] for name in SEVERITIES},'Vulnerability totals do not match evidence')
+    for identifier,count in row['license_occurrences'].items():
+        text(identifier)
+        need(type(count) is int and count>=0,'Invalid license count')
+    need(isinstance(row.get('canonical_report_sha256'),str) and re.fullmatch('[a-f0-9]{64}',row['canonical_report_sha256']), 'Raw report digest missing')
 
 
-def verify(reports, controller_sha):
+def verify(reports, controller_sha, tls_proof=None):
     specification=policy()
     need(re.fullmatch('[a-f0-9]{40}',controller_sha),'Exact security controller required')
+    need(isinstance(reports,list) and len(reports)==7,'All seven scanner source/shard reports required')
+    need(isinstance(tls_proof,dict) and tls_proof.get('kind')=='homelab-portainer-pinned-tls-proof'
+         and set(tls_proof)=={'kind','controller_commit','certificate_from_owned_container','chain_verification_required',
+                              'wrong_peer_pin_refused','authenticated_nested_control_passed','host_engine_access',
+                              'production_data_used','public_access_tested'}
+         and tls_proof.get('controller_commit')==controller_sha
+         and all(tls_proof.get(name) is True for name in ('certificate_from_owned_container','chain_verification_required',
+                                                        'wrong_peer_pin_refused','authenticated_nested_control_passed'))
+         and all(tls_proof.get(name) is False for name in ('host_engine_access','production_data_used','public_access_tested')),
+         'Actual scoped Portainer TLS evidence is required')
+    current,files,_=source_files()
+    need(current==controller_sha,'Review must bind the current exact source')
     expected=images(); found={}; source=None; shard_ids=set()
     tool_hash=hashlib.sha256((ROOT/'modules/releases/security-tools.json').read_bytes()).hexdigest()
     for report in reports:
@@ -111,8 +164,18 @@ def verify(reports, controller_sha):
             for row in report['secret_scans'].values():
                 need(row.get('secrets_redacted') is True and row['finding_count']==len(row['findings']), 'Secret reduction incomplete')
                 for finding in row['findings']:
-                    need(set(finding)=={'rule_id','path','line','commit','fingerprint_sha256'}, 'Raw secret material is forbidden')
+                    need(set(finding)=={'rule_id','path','line','commit','fingerprint_sha256','classification','review_binding_sha256'}, 'Raw secret material is forbidden')
+                    for name in ('rule_id','path','commit','fingerprint_sha256'): text(finding[name])
+                    need(type(finding['line']) is int and finding['line']>0 and not finding['path'].startswith('/')
+                         and re.fullmatch('[a-f0-9]{64}',finding['fingerprint_sha256'])
+                         and (finding['commit']=='' or re.fullmatch('[a-f0-9]{40}',finding['commit'])), 'Invalid secret observation identifiers')
+                need(row==classify_secret_findings(row,files,controller_sha),'Secret triage is not bound to reviewed source bytes')
             validate_reduced(report['dependencies']); source=report
+            if source['dependencies']['status']=='scanned':
+                expected_locks=[row['source'] for row in inventory(files)['package_locks']]
+                need(source['dependencies'].get('lockfiles_expected')==expected_locks
+                     and isinstance(source['dependencies'].get('lockfiles_observed'),list)
+                     and set(source['dependencies']['lockfiles_observed'])<=set(expected_locks), 'Source lockfile coverage missing')
         elif report.get('kind')=='homelab-image-security-proof':
             shard=report['shard']
             need(type(shard) is int and 0<=shard<6 and shard not in shard_ids,'Duplicate or invalid image shard')
@@ -125,16 +188,26 @@ def verify(reports, controller_sha):
         else: need(False,'Unknown security proof')
     need(source is not None and shard_ids==set(range(6)) and set(found)==set(expected),'Security coverage incomplete')
     secret_count=sum(row['finding_count'] for row in source['secret_scans'].values())
+    unreviewed=sum(row['unreviewed_finding_count'] for row in source['secret_scans'].values())
     counts=Counter(); errors=0
     for row in [source['dependencies'],*found.values()]:
         if row['status']=='error': errors+=1
         else: counts.update(row['vulnerability_counts'])
+    observed=[item for row in [source['dependencies'],*found.values()] if row['status']=='scanned' for item in row['vulnerabilities']]
     return {'kind':'homelab-release-security-review','contract':CONTRACT,'controller_commit':controller_sha,
             'tool_policy_sha256':tool_hash,'scanner_versions':{name:specification[name]['version'] for name in ('gitleaks','trivy')},
-            'secret_findings':secret_count,'full_history_and_release_secret_scan_passed':secret_count==0,
+            'secret_findings':secret_count,'reviewed_false_positive_count':secret_count-unreviewed,
+            'unreviewed_secret_findings':unreviewed,'full_history_and_release_secret_scan_passed':unreviewed==0,
             'image_references_expected':len(expected),'image_references_scanned':sum(row['status']=='scanned' for row in found.values()),
             'operational_scan_errors':errors,'vulnerability_counts':{name:counts[name] for name in SEVERITIES},
+            'distinct_critical_advisory_ids':len({row['id'] for row in observed if row['severity']=='CRITICAL'}),
+            'critical_occurrences_with_reported_fix':sum(row['severity']=='CRITICAL' and bool(row['fixed']) for row in observed),
+            'count_scope':'package/advisory occurrences across image references; not distinct exploitable production issues',
             'images':list(found.values()),'source_dependencies':source['dependencies'],
+            'source_history_commits':source['history_commits'],'source_scan_time_utc':source['scan_time_utc'],
+            'source_lockfile_coverage_complete':source['dependencies'].get('lockfiles_observed')==source['dependencies'].get('lockfiles_expected')
+                if source['dependencies']['status']=='scanned' else False,
+            'portainer_tls':tls_proof,
             'secret_scans':source['secret_scans'],'status':'blocked','stable_publication_allowed':False,
             'licenses_legally_cleared':False,'custom_builds_scanned':False,'non_amd64_images_scanned':False,
             'services_changed':False,'phase10_complete':False,'raw_reports_public':False}

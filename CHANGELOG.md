@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-alpha.2
+
+- Add pinned full-history/source/release Gitleaks scans and six-shard remote image/source Trivy review with reduced public evidence.
+- Preserve raw finding counts, narrow byte-bound false-positive decisions, database timestamps and explicit dependency/license blockers.
+- Replace disabled Portainer HTTPS verification with an owned-container certificate and exact pre-request peer pin; add real hosted validation.
+- Sanitize reusable Matrix hostnames and review current documentation, source ZIP names and operational boundaries.
+
 ## 1.0.0-alpha.1
 
 - Start Phase 10 with newcomer/operations/troubleshooting and controlled rollback guides.

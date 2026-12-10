@@ -1,0 +1,13 @@
+# Phase 10 final review evidence
+
+Prepared 2026-12-10 for `1.0.0-alpha.2`.
+
+The review uses SHA256-pinned Gitleaks 8.30.1 and Trivy 0.77.0 on disposable hosted Linux. It requires full non-shallow Git history, exported source and release-kit secret scans, source dependency observations, six exact image-digest shards and the real scoped Portainer TLS test. Only reduced public-source evidence leaves the runner. Tool checksum verification is distinct from independent signature verification.
+
+All scanner findings remain represented. The initial run completed 45/45 source image scans with zero operational errors, source package-lock vulnerability counts of zero, and blocking critical/high image occurrences. Its raw Gitleaks observations were traced to exact documentation sentences and generated source checksums. The final pipeline verifies narrow byte-bound triage instead of hiding those observations. A clean reviewed secret component does not clear dependencies, licenses or production recovery.
+
+The Portainer code review found disabled HTTPS verification in the isolated adapter. The correction requires a certificate copied from the validated owned container, `CERT_REQUIRED` and an exact peer-leaf fingerprint before HTTP transmission. Unit tests cover mismatch-before-send, a matching identity and failure-before-request. The real hosted test must authenticate with the correct pin, reject a deliberately wrong pin and complete synthetic nested-engine network creation/deletion without host-engine access. Existing live Portainer and other production containers are unchanged.
+
+Privacy review replaced reusable Matrix domains with placeholders and preserved dated reference evidence. Documentation review covers current ZIP filenames, navigation, supported scope, troubleshooting and update/rollback limitations. Upstream root/package license metadata remains evidence for manual review, not legal clearance. The 39 unversioned code-server build packages, actual custom image builds/extensions, non-amd64 image variants, unsupported fresh-machine recovery cases, external policy acceptance and application screenshots remain explicit gaps.
+
+Publication requires the exact final commit's full regression/bootstrap matrix, eight native compatibility cases, three-platform reproducible first-run review and all security-review jobs. The public artifact set must pass reduced-field review, source manifest/checksum verification and post-publication byte comparison. Green workflow status validates the review contract and coverage; the security result remains blocked rather than mislabelling image findings as a clean production release. `v0.8.0` remains latest stable.

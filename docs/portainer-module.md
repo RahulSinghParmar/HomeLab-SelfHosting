@@ -100,7 +100,7 @@ Run `up`, `status`, and `exercise` against the new plan. Recovery is not accepte
 ## Security and operational notes
 
 - Keep the candidate on loopback. Public exposure, reverse-proxy headers, trusted origins and external certificates are not certified here.
-- The self-signed certificate is expected; the module's validator disables certificate verification only for its loopback API probe.
+- The installation-generated certificate is expected. The adapter reads its public leaf through the validated owned container, requires TLS verification and checks that exact peer fingerprint before transmitting HTTP credentials. It refuses unavailable or changed trust without an insecure fallback; see [the security review](security-review.md).
 - The private nested-engine TCP API is intentionally non-TLS because only the two owned containers can reach the internal Docker network. It still represents root-equivalent control of that disposable engine.
 - Do not use the nested engine for persistent workloads. Its Docker data is ephemeral by design and is excluded from backup.
 - `--compact-db` is not a normal startup flag in this module. Database compaction must be a separate stopped-backup maintenance procedure.

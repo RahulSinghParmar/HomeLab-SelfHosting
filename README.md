@@ -2,7 +2,7 @@
 
 Build a local-first homelab with understandable service selection, private configuration, controlled operations and tested recovery boundaries.
 
-**Current preparation release: 1.0.0-alpha.1. Latest stable milestone: 0.8.0.** Phase 10 is preparing a production release; the wider recovery matrix, external-access acceptance and final security/user reviews remain open. This is a versioned blueprint with separately bounded module adapters. The general planner does not install the complete catalog or take over an existing server.
+**Current preparation release: 1.0.0-alpha.2. Latest stable milestone: 0.8.0.** Phase 10 is preparing a production release; the wider recovery matrix, external-access acceptance and final security/user reviews remain open. This is a versioned blueprint with separately bounded module adapters. The general planner does not install the complete catalog or take over an existing server.
 
 ## Start here
 
@@ -45,7 +45,7 @@ Choose installation/data/database/backup storage through private settings and re
 
 ## Release status and contribution
 
-[Production release preparation](docs/production-release.md) describes reproducible source kits, checksums, static dependency inventory and the blocked stable-release assessment. Source ZIPs contain no container images, installed applications or private server data. The first-run rehearsal is an offline CLI exercise, separate from full application installation and hardware recovery.
+[Security, privacy and dependency review](docs/security-review.md) records maintained scans, the Portainer TLS correction and current blockers. [Production release preparation](docs/production-release.md) describes reproducible source kits, checksums, static dependency inventory and the blocked stable-release assessment. Source ZIPs contain no container images, installed applications or private server data. The first-run rehearsal is an offline CLI exercise, separate from full application installation and hardware recovery.
 
 See [the roadmap](docs/roadmap.md), [phase commands](docs/phase-prompts.md), [release history](docs/releases/README.md), [changelog](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md). Report security issues through [the security policy](SECURITY.md).
 

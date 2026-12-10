@@ -32,3 +32,7 @@ Report vulnerabilities through the repository's private vulnerability reporting 
 The repository validator performs structural checks. `python tools/check_publication.py --history` checks the staged index and locally reachable history for a small explicit set of credential patterns and prohibited artifact paths, without printing matched values. It requires a Git checkout and intentionally fails on unreviewed binary artifacts. A synthetic credentialed-URL fixture has one narrow allowlist entry.
 
 These tools are not a complete secret detector, vulnerability scanner, or security audit. Manual staged-diff review and installation-specific private-identifier checks remain mandatory. A dedicated maintained secret scanner and dependency/image checks are release gates in later phases. No raw private reports are uploaded by CI.
+
+## Maintained release review
+
+The [Phase 10 review](docs/security-review.md) runs pinned Gitleaks and Trivy on isolated hosted workers, retains every reduced finding and refuses mixed/incomplete evidence. The isolated Portainer adapter now requires an owned-container certificate and exact peer-leaf pin before HTTP credentials. Current image findings, manual licensing/custom-build review and wider acceptance gates still block stable production approval. The small publication guard remains an additional check, not a substitute for these reviews.

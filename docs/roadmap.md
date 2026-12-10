@@ -207,6 +207,8 @@ Exit: declared recovery-point and recovery-time measurements, content checksums,
 
 Preparation milestone `1.0.0-alpha.1` adds [newcomer and operations guides](first-run.md), [reproducible tracked-source release kits](production-release.md), a dependency-reference inventory, blocked acceptance assessment and extracted-source CLI trials. Starting preparation does not waive Phase 8/9 acceptance or complete Phase 10. [The validation record](validation/production-release.md) preserves current evidence and pending review gates.
 
+Review milestone `1.0.0-alpha.2` adds [maintained secret/dependency scanning, privacy and documentation findings](security-review.md), fixes the Portainer TLS trust path and records current blocking image findings. No existing hardware/access gate is waived.
+
 Finalize install and operations guides, troubleshooting, annotated screenshots with synthetic data, upgrade/rollback policy, release checksums, dependency review and secret scans. Test the instructions as a new user.
 
 Only label a platform/module combination supported when its evidence is complete. A stable core may coexist with clearly labeled experimental modules. Production readiness means defined support, tested recovery and observable failure handling—not a guarantee of zero bugs.

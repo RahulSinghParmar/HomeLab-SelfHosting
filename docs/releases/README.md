@@ -77,3 +77,5 @@ Never reuse a version or move an existing tag. If a published release needs corr
 - [0.10.0-alpha.3](v0.10.0-alpha.3.md) — Native Linux/macOS compatibility
 - [0.10.0-rc.1](v0.10.0-rc.1.md) — Failure recovery and hardware support review
 - [1.0.0-alpha.1](v1.0.0-alpha.1.md) — Production source release preparation
+
+- [1.0.0-alpha.2](v1.0.0-alpha.2.md) - Security, privacy, dependency and documentation review

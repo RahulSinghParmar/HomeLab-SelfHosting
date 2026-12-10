@@ -71,6 +71,10 @@ def main(arguments=None) -> int:
     verification.add_argument('--reports', type=Path, required=True)
     verification.add_argument('--controller-sha', required=True)
     verification.add_argument('--output', type=Path, required=True)
+    security_check = release_actions.add_parser('verify-security')
+    security_check.add_argument('--reports', type=Path, required=True)
+    security_check.add_argument('--controller-sha', required=True)
+    security_check.add_argument('--output', type=Path, required=True)
     sandbox = sub.add_parser("sandbox", help="Synthetic local files only; no Docker or real applications")
     actions = sandbox.add_subparsers(dest="action", required=True)
     proposal = actions.add_parser("plan", help="Propose dedicated synthetic storage; save private plan")
@@ -1086,7 +1090,14 @@ def main(arguments=None) -> int:
             return 0
         if args.command == 'release':
             from . import releases as module
-            if args.action == 'verify-first-run':
+            if args.action == 'verify-security':
+                from . import security_review
+                reports=[load_json(path) for path in sorted(args.reports.rglob('security-proof.json'))]
+                tls_files=list(args.reports.rglob('portainer-tls.json'))
+                if len(tls_files)!=1: raise ConfigError('Select one scoped Portainer TLS proof')
+                result=security_review.verify(reports,args.controller_sha,load_json(tls_files[0]))
+                write_private(args.output,result)
+            elif args.action == 'verify-first-run':
                 reports = [load_json(path) for path in sorted(args.reports.rglob('release-first-run.json'))]
                 result = module.verify_first_run(reports, args.controller_sha)
                 write_private(args.output, result)

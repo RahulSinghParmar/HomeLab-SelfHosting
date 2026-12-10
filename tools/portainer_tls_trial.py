@@ -1,0 +1,58 @@
+"""Actual pinned-TLS Portainer exercise on one owned disposable hosted project."""
+import argparse
+import json
+import os
+from pathlib import Path
+import ssl
+import sys
+import urllib.error
+import urllib.request
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from homelab import portainer
+from homelab.config import need
+from homelab.io import write_private
+from homelab.releases import git
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root',type=Path,required=True)
+    parser.add_argument('--controller-sha',required=True)
+    parser.add_argument('--output',type=Path,required=True)
+    args=parser.parse_args()
+    stage='initialize'
+    try:
+        need(sys.platform=='linux' and os.environ.get('GITHUB_ACTIONS')=='true'
+             and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted','Disposable hosted Linux required')
+        need(git(ROOT,'rev-parse','HEAD').decode().strip()==args.controller_sha,'Exact source required')
+        plan=portainer.make_plan(args.root,19443,portainer.local_runtime(),portainer.GRANT)
+        stage='owned-start'
+        portainer.operate(plan,'up',plan['plan_id'])
+        stage='certificate-trust'
+        context,digest=portainer.owned_tls(plan)
+        need(context.verify_mode==ssl.CERT_REQUIRED,'TLS verification disabled')
+        portainer.authenticated(plan)  # First prove the correct pinned channel is ready.
+        bad=urllib.request.build_opener(urllib.request.ProxyHandler({}),portainer.NoRedirect(),
+                                      portainer.PinnedHTTPSHandler(context,'0'*64))
+        refused=False
+        try: bad.open('https://127.0.0.1:19443/api/status',timeout=15)
+        except ssl.SSLCertVerificationError as error:
+            refused='Owned Portainer certificate pin mismatch' in str(error)
+        except urllib.error.URLError as error:
+            refused=isinstance(error.reason,ssl.SSLCertVerificationError) and 'Owned Portainer certificate pin mismatch' in str(error.reason)
+        need(refused,'Mismatched pin was accepted')
+        stage='authenticated-owned-exercise'
+        result=portainer.exercise(plan,plan['plan_id'])
+        need(result['status']=='passed' and result['host_engine_access'] is False,'Owned exercise failed')
+        portainer.operate(plan,'stop',plan['plan_id'])
+        portainer.operate(plan,'remove',plan['plan_id'])
+        write_private(args.output,{'kind':'homelab-portainer-pinned-tls-proof','controller_commit':args.controller_sha,
+                      'certificate_from_owned_container':True,'chain_verification_required':True,
+                      'wrong_peer_pin_refused':True,'authenticated_nested_control_passed':True,
+                      'host_engine_access':False,'production_data_used':False,'public_access_tested':False})
+        print(json.dumps({'passed':True,'scope':'owned-disposable-portainer-tls'}))
+    except Exception as error:
+        print(json.dumps({'passed':False,'stage':stage,'error_class':type(error).__name__}),file=sys.stderr)
+        raise SystemExit(2)

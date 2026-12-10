@@ -4,17 +4,23 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from homelab import __version__, releases
+from homelab import __version__, releases, security_review
 
 
 def validate_phase10(root=ROOT):
     if __version__ != '1.0.0-alpha.2': raise ValueError('Phase 10 version drift')
     releases.policy()
+    security_review.policy()
     for relative in ('homelab/releases.py','modules/releases/production.json','tests/test_release_preparation.py',
                      'tools/release_user_trial.py','.github/workflows/release-readiness.yml',
                      'docs/first-run.md','docs/operations.md','docs/troubleshooting.md','docs/upgrade-rollback.md',
                      'docs/production-release.md','docs/validation/production-release.md','docs/releases/v1.0.0-alpha.1.md'):
         if not (root/relative).is_file(): raise ValueError('Missing Phase 10 preparation artifact')
+    for relative in ('homelab/security_review.py','tools/security_review_trial.py','tools/portainer_tls_trial.py',
+                     'modules/releases/security-tools.json','modules/releases/scanner-triage.json',
+                     '.github/workflows/security-review.yml','tests/test_security_review.py','tests/test_portainer_tls.py',
+                     'docs/security-review.md','docs/validation/security-review.md','docs/releases/v1.0.0-alpha.2.md'):
+        if not (root/relative).is_file(): raise ValueError('Missing Phase 10 review artifact')
     workflow=(root/'.github/workflows/release-readiness.yml').read_text()
     for required in ('contents: read','ubuntu-latest, windows-latest, macos-latest','persist-credentials: false',
                      'tools/release_user_trial.py','v0.10.0-rc.1','--pattern phase9-readiness.json'):
