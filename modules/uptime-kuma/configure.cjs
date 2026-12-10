@@ -1,4 +1,4 @@
-// Bounded desired-state client for the pinned Uptime Kuma 2.5.5 Socket.IO API.
+// Bounded desired-state client for the pinned Uptime Kuma 2.5.13 Socket.IO API.
 // Credentials and notification secrets arrive on stdin. Never print endpoints,
 // credentials, provider responses, or server error text.
 const request = JSON.parse(require('fs').readFileSync(0, 'utf8'));

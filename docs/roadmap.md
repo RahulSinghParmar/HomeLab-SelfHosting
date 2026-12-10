@@ -213,6 +213,8 @@ Finalize install and operations guides, troubleshooting, annotated screenshots w
 
 Selected application milestone `1.0.0-alpha.3` adds the [new-user walkthrough](new-user-walkthrough.md), an actual Glance install/browser/export/restore rehearsal and a separate operator-managed image upgrade with injected health failure and fresh-root recovery. [Its evidence record](validation/operator-walkthrough.md) preserves the initial complete Linux execution and requires final-source evidence. It does not close independent human, full-catalog, fresh-machine or database-migration acceptance.
 
+Stateful remediation milestone `1.0.0-alpha.4` adds [official-image comparisons and four bounded application upgrades](security-remediation.md), exact-version old-image recovery, Linux restore/restart corrections and current-default install/backup/recovery checks. The [validation contract](validation/security-upgrades.md) requires final-source hosted evidence. Upstream findings, untested candidate upgrades and wider acceptance remain open; the running homelab is unchanged.
+
 Only label a platform/module combination supported when its evidence is complete. A stable core may coexist with clearly labeled experimental modules. Production readiness means defined support, tested recovery and observable failure handling—not a guarantee of zero bugs.
 
 ## Rules shared by every phase

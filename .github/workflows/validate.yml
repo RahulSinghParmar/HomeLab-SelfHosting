@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: blueprint-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   static-validation:
     name: Static checks (${{ matrix.os }}, Python ${{ matrix.python }})

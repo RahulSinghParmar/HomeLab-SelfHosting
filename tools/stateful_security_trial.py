@@ -73,6 +73,7 @@ class Trial:
         self.candidate=None;self.references=None;self.candidate_active=False
         self.stage='initialize';self.completed=[]
         self.diagnostics=[]
+        self.controllers={}
 
     def mark(self,value):
         self.stage=value
@@ -93,8 +94,7 @@ class Trial:
             sock.bind(('127.0.0.1',0));return sock.getsockname()[1]
 
     def action(self,plan,action):
-        module=({'kuma':current_kuma,'vaultwarden':current_vaultwarden}.get(self.args.module,self.module)
-                if plan.get('recovery') else self.module)
+        module=self.controllers.get(plan['plan_id'],self.module)
         if action=='up' and (Path(plan['root'])/'state.json').exists():
             # A just-stopped TCP publication can remain in TIME_WAIT. Keep the strict
             # port check and wait for release rather than relaxing exclusivity.
@@ -134,7 +134,8 @@ class Trial:
     def evidence(self,plan,label):
         if self.args.module=='kuma':return self.kuma_evidence(plan)
         if self.args.module=='vaultwarden':
-            expected=read_private(Path(self.source_plan['root'])/'browser-fixture.json')
+            expected=(self.controllers.get(plan['plan_id'],self.module).verify_backup(Path(plan['recovery']['path']))['browser']
+                      if plan.get('recovery') else read_private(Path(plan['root'])/'browser-fixture.json'))
             value=current_vaultwarden.browser_validate(plan,'verify',expected,label)
             return {key:value[key] for key in ('item_id','title_sha256','body_sha256','attachment')}
         if self.args.module=='paperless':return self.module.content_inventory(plan)
@@ -238,6 +239,7 @@ class Trial:
         self.module=load_baseline(source,self.args.module)
         self.source_plan=self.module.make_plan(self.work/'source',self.free_port(),self.runtime)
         self.plans.append(self.source_plan)
+        self.controllers[self.source_plan['plan_id']]=self.module
         old_images=[self.source_plan['image']] if self.args.module=='kuma' else list(self.source_plan['images'].values())
         if self.args.module=='vaultwarden':old_images.append(self.module.browser_specification()['image'])
         for image in sorted(set(old_images+list(selected['services'].values()))):
@@ -299,6 +301,7 @@ class Trial:
         recovery_module={'kuma':current_kuma,'vaultwarden':current_vaultwarden}.get(self.args.module,self.module)
         recovered=recovery_module.make_plan(self.work/'old-version-recovery',self.free_port(),self.runtime,backup)
         self.plans.append(recovered)
+        self.controllers[recovered['plan_id']]=recovery_module
         self.action(recovered,'up');self.wait(recovered)
         # Recovery is a different, fully validated historical module project.
         self.module.inventory(recovered,read_private(Path(recovered['root'])/'state.json')['owner'])
@@ -309,6 +312,7 @@ class Trial:
         self.compare(expected,self.evidence(recovered,'old-version-recovery-restart'))
         self.completed.extend(['fresh-root-old-version-content-recovery','recovered-restart-persistence'])
         self.action(recovered,'stop');self.action(recovered,'remove')
+        self.verify_current_defaults(selected)
         need(self.snapshot()==before,'Unrelated container state changed')
         self.completed.append('unrelated-containers-unchanged')
         return {'kind':'homelab-stateful-security-upgrade','contract':policy['contract'],
@@ -321,6 +325,39 @@ class Trial:
                 'checks':self.completed,'production_services_changed':False,'credentials_published':False,
                 'database_migration_interruption_tested':False,'old_binary_on_migrated_data':False,
                 'universal_compatibility_claimed':False,'stable_production_approval':False}
+
+    def verify_current_defaults(self,selected):
+        """Also test new installation and same-version backup/restore under current guards."""
+        current=importlib.import_module('homelab.'+self.args.module)
+        self.mark('current-default-fresh-install-and-content')
+        source=current.make_plan(self.work/'current-default',self.free_port(),self.runtime)
+        images=({'kuma':source['image'],'fixture':source['image']} if self.args.module=='kuma' else source['images'])
+        need(images==selected['services'],'Promoted defaults must match the tested candidate')
+        self.plans.append(source);self.controllers[source['plan_id']]=current
+        self.action(source,'up');self.wait(source)
+        need(self.version(source)==selected['version'].split('-')[0],'Fresh default binary mismatch')
+        if self.args.module=='kuma':
+            self.action(source,'seed');time.sleep(23)
+        else:current.exercise(source,source['plan_id'])
+        expected=self.evidence(source,'current-source')
+        self.completed.append('current-default-fresh-install')
+        self.mark('current-default-consistent-backup')
+        if self.args.module=='kuma':self.action(source,'stop')
+        backup=self.work/'current-default-backup'
+        current.backup(source,backup,source['plan_id']);current.verify_backup(backup)
+        if self.args.module!='kuma':self.action(source,'stop')
+        self.completed.append('current-default-consistent-backup')
+        self.mark('current-default-independent-recovery')
+        restored=current.make_plan(self.work/'current-default-recovery',self.free_port(),self.runtime,backup)
+        self.plans.append(restored);self.controllers[restored['plan_id']]=current
+        self.action(restored,'up');self.wait(restored)
+        self.compare(expected,self.evidence(restored,'current-recovery'))
+        self.completed.append('current-default-content-recovery')
+        self.action(restored,'stop');self.action(restored,'up');self.wait(restored)
+        self.compare(expected,self.evidence(restored,'current-recovery-restart'))
+        self.completed.append('current-default-restart-persistence')
+        for plan in (restored,source):
+            self.action(plan,'stop');self.action(plan,'remove')
 
     def compare(self,expected,actual):
         if self.args.module=='kuma':

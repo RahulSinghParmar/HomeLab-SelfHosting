@@ -7,7 +7,9 @@ CHECKS={'baseline-nonempty-content','application-consistent-pre-upgrade-backup',
         'different-application-binary-version','upgraded-content-preserved',
         'upgraded-restart-persistence','controlled-candidate-outage',
         'fresh-root-old-version-content-recovery','recovered-restart-persistence',
-        'unrelated-containers-unchanged'}
+        'unrelated-containers-unchanged','current-default-fresh-install',
+        'current-default-consistent-backup','current-default-content-recovery',
+        'current-default-restart-persistence'}
 REFUSALS={'production_services_changed','credentials_published','database_migration_interruption_tested',
           'old_binary_on_migrated_data','universal_compatibility_claimed','stable_production_approval'}
 

@@ -4,7 +4,7 @@ Version **0.6.0-alpha.10** adds a bounded Vaultwarden recovery adapter for gener
 
 ## What the module proves
 
-- exact Vaultwarden 1.37.1 and Playwright/Chromium images are pinned by digest;
+- exact Vaultwarden 1.37.5-alpine and Playwright/Chromium images are pinned by digest;
 - one app container runs on an internal bridge with only a loopback HTTP port;
 - the long-running container drops all capabilities, uses a read-only root filesystem, enables `no-new-privileges`, and has CPU, memory, PID and log limits;
 - a real rendered Web Vault registers a generated account, creates an encrypted secure note, uploads a 49-byte attachment, reloads/unlocks, opens the item from an independent browser context and downloads exact bytes;

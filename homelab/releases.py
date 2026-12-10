@@ -156,7 +156,10 @@ def inventory(files):
     build = json.loads(files.get('modules/code-server/build.json', b'{}'))
     return {'kind': 'homelab-source-dependency-inventory', 'contract': CONTRACT,
             'python_cli_third_party_packages_required': [],
-            'digest_references': [{'reference': image, 'sources': sorted(set(paths))} for image, paths in sorted(images.items())],
+            'digest_references': [{'reference': image, 'sources': sorted(set(paths)),
+                                   'usage':('module-or-build' if any(not path.startswith('modules/releases/') for path in paths)
+                                            else 'recovery-or-candidate-only')}
+                                  for image, paths in sorted(images.items())],
             'ci_actions': [{'reference': action, 'sources': sorted(set(paths))} for action, paths in sorted(actions.items())],
             'unpinned_ci_actions': unlocked_actions, 'package_locks': package_locks,
             'unversioned_build_packages': build.get('apt_packages', []),

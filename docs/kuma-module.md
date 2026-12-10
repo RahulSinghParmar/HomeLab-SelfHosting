@@ -20,7 +20,7 @@ These commands run from the repository root. The examples use a pre-created priv
 If the reviewed image is not already cached, this is a separate, explicit download:
 
 ```sh
-docker pull louislam/uptime-kuma@sha256:c74379ac4509ce2d2c2633f509e67003ee2e45b6e995c5e43fc101f45a0e1fbe
+docker pull louislam/uptime-kuma@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa
 ```
 
 ```sh
@@ -99,4 +99,4 @@ Repeat against the restore plan with its own hash. Removal requires stopped serv
 - The hardened image can log `Failed to start nscd`; the optional DNS cache daemon cannot write normally with this root filesystem. Tested HTTP/Docker DNS, monitoring and health checks still passed. Do not weaken privileges merely to hide the warning; other DNS-dependent workloads need their own validation.
 - App readiness, valid authentication and live checks matter more than container status. `status` intentionally says `requires-application-verification`.
 
-The client targets the [pinned 2.5.5 source interface](https://github.com/louislam/uptime-kuma/tree/2.5.5) and [upstream internal API](https://github.com/louislam/uptime-kuma/wiki/Internal-API), not a promised stable public management API. Image upgrades, database migrations and rollback need a new compatibility/recovery rehearsal; no update command is supplied. Digest pinning is reproducibility, not security certification. See [release evidence](releases/v0.5.0-alpha.2.md) and [platform support](platform-support.md).
+The client targets the [pinned 2.5.13 source interface](https://github.com/louislam/uptime-kuma/tree/2.5.13) and [upstream internal API](https://github.com/louislam/uptime-kuma/wiki/Internal-API), not a promised stable public management API. Image upgrades, database migrations and rollback need a new compatibility/recovery rehearsal; no update command is supplied. Digest pinning is reproducibility, not security certification. See [release evidence](releases/v0.5.0-alpha.2.md) and [platform support](platform-support.md).

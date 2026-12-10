@@ -4,7 +4,7 @@ Version `0.6.0-alpha.8` adds a bounded Firefly III recovery candidate for new sy
 
 ## Release boundary
 
-The module uses exact image digests for Firefly III 6.6.6, MariaDB 10.11.18 and Alpine 3.22. It creates separate app, database and cron services. Only the app is published, on a loopback address; MariaDB and cron remain on an internal network. Generated APP_KEY, database password and 32-character cron token are stored in private files and are excluded from plans and command output. The Docker socket, host devices, GPU access, SMTP delivery and external integrations are absent.
+The module uses exact image digests for Firefly III 6.7.15, a reviewed MariaDB 10.11 refresh and Alpine 3.22. It creates separate app, database and cron services. Only the app is published, on a loopback address; MariaDB and cron remain on an internal network. Generated APP_KEY, database password and 32-character cron token are stored in private files and are excluded from plans and command output. The Docker socket, host devices, GPU access, SMTP delivery and external integrations are absent.
 
 Resource ceilings are 1024 MiB and two CPUs for the app, 512 MiB and one CPU for MariaDB, and 64 MiB and one quarter CPU for cron. These are limits, not idle reservations. During the Windows recovery rehearsal, the source used about 130 MiB app, 138 MiB database and under 1 MiB cron; the recently restarted recovery project used about 75 MiB app, 95 MiB database and under 1 MiB cron.
 

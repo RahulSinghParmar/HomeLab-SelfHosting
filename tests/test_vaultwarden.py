@@ -117,6 +117,12 @@ class VaultwardenPlanTests(unittest.TestCase):
         with patch.object(v, 'local_runtime') as runtime, self.assertRaises(ConfigError):
             v.operate(self.plan, 'stop', 'wrong')
         runtime.assert_not_called()
+        with patch.object(v, 'local_runtime') as runtime, self.assertRaises(ConfigError):
+            v.exercise(self.plan, 'wrong')
+        runtime.assert_not_called()
+        with patch.object(v, 'local_runtime') as runtime, self.assertRaises(ConfigError):
+            v.backup(self.plan, self.base / 'backup', 'wrong')
+        runtime.assert_not_called()
 
     def test_recovered_restart_does_not_overwrite_exclusive_browser_evidence(self):
         plan={**self.plan,'recovery':{'path':str(self.base/'backup'),'manifest_id':'b'*64}}
@@ -132,12 +138,6 @@ class VaultwardenPlanTests(unittest.TestCase):
             result=v.operate(plan,'up',plan['plan_id'])
         browser.assert_not_called()
         self.assertTrue(result['recovery']['verified'])
-        with patch.object(v, 'local_runtime') as runtime, self.assertRaises(ConfigError):
-            v.exercise(self.plan, 'wrong')
-        runtime.assert_not_called()
-        with patch.object(v, 'local_runtime') as runtime, self.assertRaises(ConfigError):
-            v.backup(self.plan, self.base / 'backup', 'wrong')
-        runtime.assert_not_called()
 
 
 def browser_evidence():

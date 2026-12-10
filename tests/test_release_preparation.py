@@ -72,6 +72,16 @@ class ReleasePreparationTests(unittest.TestCase):
         self.assertFalse(result['vulnerabilities_checked'])
         self.assertFalse(result['third_party_licenses_cleared'])
 
+    def test_recovery_references_are_labelled_and_retained_not_suppressed(self):
+        current='example/app@sha256:'+'a'*64
+        old='example/app@sha256:'+'b'*64
+        files={'modules/example/images.json':json.dumps({'app':current}).encode(),
+               'modules/releases/upgrade.json':json.dumps({'before':old,'after':current}).encode()}
+        rows={row['reference']:row for row in module.inventory(files)['digest_references']}
+        self.assertEqual(set(rows),{current,old})
+        self.assertEqual(rows[current]['usage'],'module-or-build')
+        self.assertEqual(rows[old]['usage'],'recovery-or-candidate-only')
+
     def test_windows_acl_helper_is_hidden_bounded_and_verifies_result(self):
         with mock.patch('homelab.privatefs.subprocess.run', return_value=subprocess.CompletedProcess([],0,'acl-ok','')) as call:
             windows_acl(Path('synthetic-path'))

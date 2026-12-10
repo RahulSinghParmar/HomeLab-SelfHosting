@@ -400,12 +400,18 @@ def restore_data(plan, container_id):
     need(re.fullmatch('[a-f0-9]{64}',container_id),'Recovery container identity missing')
     source=Path(plan['recovery']['path'])
     manifest=verify_backup(source)
+    need(digest(manifest)==plan['recovery']['manifest_id'],'Recovery manifest changed')
     with tempfile.TemporaryFile() as stream:
         recovery_archive(source/'data',stream)
         need(tree_files(source/'data')==manifest['files'],'Recovery source changed')
         stream.seek(0)
         # local_runtime enforces the endpoint and refuses inherited endpoint/TLS overrides.
         need(local_runtime()==plan['runtime'],'Docker runtime changed before recovery copy')
+        state=state_read(plan)
+        resources=inventory(plan,state['owner'])
+        need(state['status']=='restore-copying' and resources['containers']['kuma']['Id']==container_id
+             and not any(row['State']['Running'] for row in resources['containers'].values()),
+             'Recovery copy requires the exact stopped owned project')
         environment={key:value for key,value in os.environ.items() if not key.startswith('COMPOSE_')}
         environment['COMPOSE_DISABLE_ENV_FILE']='true'
         try:
@@ -415,7 +421,7 @@ def restore_data(plan, container_id):
         except (OSError,subprocess.TimeoutExpired) as error:
             raise ConfigError('Kuma recovery copy interrupted; use a fresh target') from error
         need(result.returncode==0,'Kuma recovery copy failed; use a fresh target')
-    verify_backup(source)
+    need(digest(verify_backup(source))==plan['recovery']['manifest_id'],'Recovery manifest changed during copy')
 
 
 def backup(plan, destination, confirmation):

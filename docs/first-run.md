@@ -11,12 +11,12 @@ On Windows without Python, follow [private Windows setup](windows-clean-install.
 Obtain the reviewed source ZIP and `SHA256SUMS` from [the releases page](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/releases). Verify the ZIP before extraction:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\HomeLab-SelfHosting-1.0.0-alpha.3.zip
+Get-FileHash -Algorithm SHA256 .\HomeLab-SelfHosting-1.0.0-alpha.4.zip
 ```
 
 ```sh
-sha256sum HomeLab-SelfHosting-1.0.0-alpha.3.zip
-# macOS: shasum -a 256 HomeLab-SelfHosting-1.0.0-alpha.3.zip
+sha256sum HomeLab-SelfHosting-1.0.0-alpha.4.zip
+# macOS: shasum -a 256 HomeLab-SelfHosting-1.0.0-alpha.4.zip
 ```
 
 Compare the result with the matching `SHA256SUMS` line from the same trusted release. A checksum detects changed bytes; it does not establish the publisher's identity by itself. The ZIP contains a per-file `RELEASE-MANIFEST.json`. Source archives exclude your server settings, data, container images and recovery keys.

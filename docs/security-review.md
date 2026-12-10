@@ -20,6 +20,8 @@ Gitleaks initially flagged a Paperless documentation row containing the words â€
 
 Vulnerability totals are **package/advisory occurrences across image references**, not distinct exploitable issues in a running server. Shared base packages and repeated advisories can occur in several images. The report also counts distinct critical advisory IDs and critical occurrences with a reported fixed version. A successful remote scan is an observation, not an application upgrade approval. An error or unavailable registry is recorded explicitly and never converted to zero findings.
 
+The inventory labels references used by current module/build files separately from references found only in release recovery/candidate policies. The final report shows both groups' counts. All groups remain scanned and included in the total; retaining an old rollback image does not make that image safe. These source roles do not assert which images are installed on a private server.
+
 ## Findings and safe remediation
 
 The next [remediation investigation](security-remediation.md) compares official candidate images and requires isolated application upgrade/recovery evidence before a runtime pin is promoted.

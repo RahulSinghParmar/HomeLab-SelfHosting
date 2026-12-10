@@ -21,3 +21,5 @@ Do not assume that changing the image tag back reverses database migrations. Do 
 ## Rehearsed selected scope
 
 The [Glance walkthrough](new-user-walkthrough.md) separates source/settings compatibility, a real image-version upgrade, an injected HTTP 503 health failure and a fresh-root recovery from the pre-upgrade backup. The [evidence record](validation/operator-walkthrough.md) states which host and checks actually passed. It does not reverse a database migration or certify another application.
+
+The [four stateful security rehearsals](validation/security-upgrades.md) add specific application/version pairs. Kuma and Vaultwarden's current controllers accept only the exact documented historical image sets for rollback and choose those images from a verified backup; other historical pairs use the matching archived toolkit. Existing saved plans remain bound to their reviewed source/pins. Keep the old source kit and private inputs, create a new plan for a changed pin, and never edit a saved plan or backup manifest to bypass drift checks. No live cutover is performed by publishing this source release.

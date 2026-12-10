@@ -9,7 +9,7 @@ This unreleased Phase 4 extension manages the **isolated Kuma module only**. It 
 - One named status page with up to 16 groups and explicit monitor membership.
 - Up to 16 webhook or SMTP notification profiles.
 - Exact secret references stored in a separate owner-private JSON file outside Git.
-- Reconcile, drift inspection and explicit notification delivery tests against pinned Uptime Kuma 2.5.5.
+- Reconcile, drift inspection and explicit notification delivery tests against pinned Uptime Kuma 2.5.13-slim.
 
 Docker, push, ping, DNS, database, browser and certificate-only monitors are not implemented. Notification schedules, maintenance windows, tags, proxy credentials, custom webhook bodies, OAuth providers and provider-specific integrations are also outside this contract. Configure those manually only if you accept that the desired-state inspection will refuse the resulting foreign state.
 

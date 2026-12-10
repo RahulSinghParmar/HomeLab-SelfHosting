@@ -4,7 +4,7 @@ Version **0.6.0-alpha.3** retains the isolated Paperless-ngx application workflo
 
 ## Boundary and component set
 
-- Paperless-ngx 3.2.1, PostgreSQL 18 and Valkey 9 are pinned by immutable image digests in `modules/paperless-ngx/images.json` and must already be cached.
+- Paperless-ngx 3.5.1, PostgreSQL 18 and Valkey 9 are pinned by immutable image digests in `modules/paperless-ngx/images.json` and must already be cached.
 - Only the Paperless web application is published, on a chosen `127.0.0.1` port. PostgreSQL and Valkey have no host ports and use an internal backend network.
 - There is no Docker socket, device, GPU, host namespace, SMTP configuration, public domain or automatic signup.
 - Ceilings match the measured reference deployment: Paperless 1792 MiB / 2 CPUs / 512 processes, PostgreSQL 512 MiB / 1 CPU / 128 processes, and Valkey 128 MiB / 0.25 CPU / 64 processes.
@@ -85,4 +85,4 @@ Certified on the recorded Windows Docker Desktop/Linux amd64 trials: fresh healt
 
 Not certified: the existing personal deployment, real records, public access, user/API-token recovery, SMTP/mail consumption, scanners, large libraries, concurrent ingestion, OCR quality/languages, ARM64, macOS runtime, durable production off-host media, real offline-key custody, scheduled retention, retention pruning in the live trial, upgrade/rollback or household hardware-failure recovery. Continue using the existing production backup schedule until it is separately reviewed; do not replace it with this candidate.
 
-Upstream references: [Paperless administration and exporter/importer](https://github.com/paperless-ngx/paperless-ngx/blob/dev/docs/administration.md) and [Paperless-ngx v3.2.1](https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.2.1).
+Upstream references: [Paperless administration and exporter/importer](https://github.com/paperless-ngx/paperless-ngx/blob/dev/docs/administration.md) and [Paperless-ngx v3.5.1](https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.5.1).

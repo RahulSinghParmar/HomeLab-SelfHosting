@@ -211,6 +211,15 @@ def verify(reports, controller_sha, tls_proof=None):
         if row['status']=='error': errors+=1
         else: counts.update(row['vulnerability_counts'])
     observed=[item for row in [source['dependencies'],*found.values()] if row['status']=='scanned' for item in row['vulnerabilities']]
+    usage={item['reference']:item['usage'] for item in inventory(files)['digest_references']}
+    scoped={}
+    for scope in ('module-or-build','recovery-or-candidate-only'):
+        selected=[row for image,row in found.items() if usage[image]==scope]
+        totals=Counter()
+        for row in selected:
+            if row['status']=='scanned':totals.update(row['vulnerability_counts'])
+        scoped[scope]={'image_references':len(selected),'operational_scan_errors':sum(row['status']=='error' for row in selected),
+                       'vulnerability_counts':{name:totals[name] for name in SEVERITIES}}
     return {'kind':'homelab-release-security-review','contract':CONTRACT,'controller_commit':controller_sha,
             'tool_policy_sha256':tool_hash,'scanner_versions':{name:specification[name]['version'] for name in ('gitleaks','trivy')},
             'secret_findings':secret_count,'reviewed_false_positive_count':secret_count-unreviewed,
@@ -220,6 +229,7 @@ def verify(reports, controller_sha, tls_proof=None):
             'distinct_critical_advisory_ids':len({row['id'] for row in observed if row['severity']=='CRITICAL'}),
             'critical_occurrences_with_reported_fix':sum(row['severity']=='CRITICAL' and bool(row['fixed']) for row in observed),
             'count_scope':'package/advisory occurrences across image references; not distinct exploitable production issues',
+            'image_counts_by_reference_usage':scoped,
             'images':list(found.values()),'source_dependencies':source['dependencies'],
             'source_history_commits':source['history_commits'],'source_scan_time_utc':source['scan_time_utc'],
             'source_lockfile_coverage_complete':source['dependencies'].get('lockfiles_observed')==source['dependencies'].get('lockfiles_expected')

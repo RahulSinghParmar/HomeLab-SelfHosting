@@ -6,6 +6,8 @@ The `1.0.0-alpha.2` [security/privacy/dependency review](security-review.md) add
 
 The `1.0.0-alpha.3` [selected-application walkthrough](new-user-walkthrough.md) adds actual installation, browser checks and Glance image upgrade/health-failure recovery. Toolkit source/settings compatibility is tested separately from application state. Its automated and reference-host evidence cannot clear independent human, fresh-machine or database-migration gates.
 
+The `1.0.0-alpha.4` [stateful security remediation](security-remediation.md) selects tested official image refreshes for Kuma, Vaultwarden, Firefly III and Paperless. It adds explicit historical-image recovery, restore fixes and separate current/rollback reference counts. Its [validation record](validation/security-upgrades.md) requires real new-version installation/backup/recovery as well as upgrade and old-version rollback. Production services are unchanged and stable acceptance remains blocked.
+
 ## Assess the current gates
 
 Download **`phase9-readiness.json` from `v0.10.0-rc.1`**, not a similarly named later file. Choose a private output parent outside Git:
@@ -28,7 +30,7 @@ python -I -B homelab_cli.py release package --recovery-review /absolute/private/
 
 The kit contains:
 
-- `HomeLab-SelfHosting-1.0.0-alpha.3.zip`: tracked source plus a per-file hash manifest, with sorted members, fixed timestamps/modes and stored ZIP entries for byte reproducibility across supported Python runtimes.
+- `HomeLab-SelfHosting-1.0.0-alpha.4.zip`: tracked source plus a per-file hash manifest, with sorted members, fixed timestamps/modes and stored ZIP entries for byte reproducibility across supported Python runtimes.
 - `dependency-inventory.json`: digest references, pinned CI actions, browser package-lock identities and explicitly unversioned build packages.
 - `release-readiness.json`: source commit and unresolved production gates.
 - `SHA256SUMS`: hashes of those exact three artifacts.

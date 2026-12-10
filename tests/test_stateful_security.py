@@ -21,7 +21,7 @@ class StatefulSecurityTests(unittest.TestCase):
                'observed_application_versions':{'before':item['before_version'],'after':item['version'].split('-')[0],
                                                 'recovered':item['before_version']},
                **{key:False for key in security_upgrades.REFUSALS}}
-        self.assertEqual(security_upgrades.verify(proof,sha)['checks_passed'],9)
+        self.assertEqual(security_upgrades.verify(proof,sha)['checks_passed'],13)
         changes=[{'checks':proof['checks'][:-1]},{'controller_commit':'c'*40},
                  {'after_images':item['before_services']},{'credentials_published':True},
                  {'observed_application_versions':{**proof['observed_application_versions'],'recovered':'99.0.0'}}]

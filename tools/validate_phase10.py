@@ -8,10 +8,16 @@ from homelab import __version__, releases, security_review, operator_walkthrough
 
 
 def validate_phase10(root=ROOT):
-    if __version__ != '1.0.0-alpha.3': raise ValueError('Phase 10 version drift')
+    if __version__ != '1.0.0-alpha.4': raise ValueError('Phase 10 version drift')
     releases.policy()
     security_review.policy()
     operator_walkthrough.policy()
+    for relative in ('homelab/security_upgrades.py','tools/security_candidate_trial.py',
+                     'tools/stateful_security_trial.py','modules/releases/security-upgrades.json',
+                     '.github/workflows/security-candidates.yml','.github/workflows/stateful-security-upgrades.yml',
+                     'tests/test_stateful_security.py','docs/validation/security-upgrades.md',
+                     'docs/validation/security-candidates.md','docs/releases/v1.0.0-alpha.4.md'):
+        if not (root/relative).is_file():raise ValueError('Missing stateful remediation artifact')
     for relative in ('homelab/releases.py','modules/releases/production.json','tests/test_release_preparation.py',
                      'tools/release_user_trial.py','.github/workflows/release-readiness.yml',
                      'docs/first-run.md','docs/operations.md','docs/troubleshooting.md','docs/upgrade-rollback.md',

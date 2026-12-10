@@ -11,3 +11,13 @@ The first investigation covers the complete published `1.0.0-alpha.3` image inve
 Some publishers have no newer fixed image. FlareSolverr's official `v3.5.2` tag still resolves to the previously flagged digest as of 2026-12-11. Such findings remain blocked; a moving tag, an unreviewed fork or disabled scanner rules are not a remediation. Candidates that lack an available fix or pass security scanning but fail compatibility/recovery must not be promoted.
 
 Final evidence must identify the exact source, immutable before/after images, CVE database, scan errors, application tests and remaining findings. Stable production acceptance stays blocked while its security/recovery requirements remain unresolved. See [the security review](security-review.md) and [upgrade/rollback policy](upgrade-rollback.md).
+
+The [complete candidate comparison](validation/security-candidates.md) records safer candidates, unchanged upstream images, worse candidates and unpromoted compatibility work. The [stateful workflow](../.github/workflows/stateful-security-upgrades.yml) runs only on disposable hosted Linux. It accepts `all`, `kuma`, `vaultwarden`, `firefly` or `paperless`, uses checksum-locked historical source, and tests synthetic content rather than household data:
+
+```sh
+gh workflow run stateful-security-upgrades.yml --ref main --field module=all
+```
+
+The test never edits a historical plan, Compose file or backup manifest to disguise an image change. It writes a separate explicit upgrade fixture, permits only reviewed same-publisher digest replacements, and compares effective permissions, commands, environment, ports, mounts, network attachments and resource limits. A controlled stop establishes an outage; it does not simulate an interrupted schema migration. Recovery uses the original backup in a different root/project and verifies the old binary and actual content after restart.
+
+Kuma and Vaultwarden recovery explicitly recognize only the exact historical image sets recorded in the policy plus their current pins. An accepted historical backup chooses its original image. Kuma's recovery archive sets container ownership without changing owner-private host backup permissions or adding runtime capabilities. Vaultwarden preserves verified recovery state across subsequent starts, rather than overwriting exclusively created browser evidence. All other historical application recovery uses its matching archived toolkit source. These are bounded version pairs, not arbitrary downgrade support.

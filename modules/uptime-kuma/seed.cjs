@@ -1,4 +1,4 @@
-// Original bounded client for the pinned 2.5.5 Socket.IO interface.
+// Original bounded client for the pinned 2.5.13 Socket.IO interface.
 // Credentials arrive on stdin only. Never echo server errors or auth tokens.
 const request = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 const { io } = require('socket.io-client');

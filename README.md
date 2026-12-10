@@ -2,7 +2,7 @@
 
 Build a local-first homelab with understandable service selection, private configuration, controlled operations and tested recovery boundaries.
 
-**Current preparation release: 1.0.0-alpha.3. Latest stable milestone: 0.8.0.** Phase 10 is preparing a production release; the wider recovery matrix, external-access acceptance and final security/user reviews remain open. This is a versioned blueprint with separately bounded module adapters. The general planner does not install the complete catalog or take over an existing server.
+**Current preparation release: 1.0.0-alpha.4. Latest stable milestone: 0.8.0.** Phase 10 is preparing a production release; the wider recovery matrix, external-access acceptance and final security/user reviews remain open. This is a versioned blueprint with separately bounded module adapters. The general planner does not install the complete catalog or take over an existing server.
 
 ## Start here
 

@@ -1,6 +1,6 @@
 {
-  "version": "2.5.5",
-  "image": "louislam/uptime-kuma@sha256:c74379ac4509ce2d2c2633f509e67003ee2e45b6e995c5e43fc101f45a0e1fbe",
+  "version": "2.5.13-slim",
+  "image": "louislam/uptime-kuma@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa",
   "tested_architecture": "amd64",
-  "upstream": "https://github.com/louislam/uptime-kuma/tree/2.5.5"
+  "upstream": "https://github.com/louislam/uptime-kuma/tree/2.5.13"
 }
