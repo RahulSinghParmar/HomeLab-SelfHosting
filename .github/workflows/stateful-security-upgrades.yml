@@ -10,7 +10,7 @@ on:
         type: choice
         options: [all, kuma, vaultwarden, firefly, paperless]
       install_probe:
-        description: Vaultwarden-only short UI diagnostic; never upgrade/recovery acceptance
+        description: Vaultwarden/Firefly fresh-install diagnostic; never upgrade/recovery acceptance
         required: true
         default: false
         type: boolean

@@ -361,23 +361,25 @@ class Trial:
 
     def install_probe(self):
         """Short UI diagnostic only; it cannot satisfy the upgrade/recovery contract."""
-        need(self.args.module=='vaultwarden' and sys.platform=='linux'
+        need(self.args.module in ('vaultwarden','firefly') and sys.platform=='linux'
              and os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted',
-             'Fresh UI probe requires disposable hosted Vaultwarden')
+             'Fresh installation probe requires disposable hosted Vaultwarden or Firefly')
         need(releases.git(ROOT,'rev-parse','HEAD').decode().strip()==self.args.controller_sha,'Probe source mismatch')
         need(not self.work.exists() and self.work.parent.is_dir(),'Use an absent private probe root')
-        create_private_directory(self.work);before=self.snapshot();self.module=current_vaultwarden
-        self.mark('diagnostic-fresh-vault-install')
+        create_private_directory(self.work);before=self.snapshot();self.module=importlib.import_module('homelab.'+self.args.module)
+        self.mark('diagnostic-fresh-install')
         plan=self.module.make_plan(self.work/'fresh-ui',self.free_port(),self.runtime)
         self.plans.append(plan);self.controllers[plan['plan_id']]=self.module
-        for image in (plan['images']['app'],self.module.browser_specification()['image']):
+        images=list(plan['images'].values())
+        if self.args.module=='vaultwarden':images.append(self.module.browser_specification()['image'])
+        for image in images:
             self.docker(['pull','--platform','linux/amd64',image],timeout=600)
         self.action(plan,'up');self.original=read_private(Path(plan['root'])/'compose.json')
-        self.mark('diagnostic-fresh-note-and-attachment')
+        self.mark('diagnostic-fresh-content-and-attachment')
         self.module.exercise(plan,plan['plan_id'])
         self.action(plan,'stop');self.action(plan,'remove')
         need(self.snapshot()==before,'Unrelated containers changed during probe')
-        return {'kind':'homelab-vaultwarden-install-probe','controller_commit':self.args.controller_sha,
+        return {'kind':'homelab-application-install-probe','controller_commit':self.args.controller_sha,
                 'module':self.args.module,'status':'passed','checks':['fresh-note-and-attachment','owned-cleanup'],
                 'upgrade_recovery_acceptance':False,'production_services_changed':False,'stable_production_approval':False}
 
@@ -432,10 +434,21 @@ if __name__=='__main__':
                    'Download','Edit item','newItemDropdown','attachment bytes mismatch')
         hints=[value for value in selectors if value in str(error)]
         browser_stages=re.findall(r'"stage"\s*:\s*"([a-z-]{1,50})"',str(error))
+        firefly_stages=re.findall(r'Firefly synthetic authentication failed at ([a-z-]+) \(([A-Za-z\\]+)\)',str(error))
+        browser_details=[]
+        for line in str(error).splitlines():
+            try:
+                value=json.loads(line[line.index('{'):])
+                if value.get('kind')=='vaultwarden-browser-error-v1':
+                    details=value.get('details',{})
+                    if set(details)<= {'visible_actions','toggles'}:browser_details.append(details)
+            except (ValueError,TypeError,AttributeError):pass
         proof={'kind':'homelab-stateful-security-upgrade','contract':'stateful-security-upgrade-v1',
                'controller_commit':args.controller_sha,'module':args.module,'status':'failed',
                'stage':trial.stage,'error_class':type(error).__name__,'checks':trial.completed,
                'diagnostics':trial.diagnostics,'browser_action_hints':hints,'browser_stages':browser_stages,
+               'firefly_stages':firefly_stages,
+               'browser_details':browser_details,
                'locations':[{'file':Path(frame.filename).name,'function':frame.name,'line':frame.lineno}
                             for frame in traceback.extract_tb(error.__traceback__)[-5:]],
                'production_services_changed':False,'stable_production_approval':False}

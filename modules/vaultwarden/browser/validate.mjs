@@ -5,11 +5,29 @@ import tls from 'node:tls';
 import { chromium } from 'playwright';
 
 let stage = 'initialize';
-const reportFailure = error => {
+let diagnosticPage = null;
+const reportFailure = async error => {
+  let details = {};
+  try {
+    details = await Promise.race([diagnosticPage?.evaluate(() => {
+      const actions = ['Attachments', 'Add attachment', 'Edit', 'Clone', 'Delete', 'View',
+        'Move to folder', 'Move to organization', 'Log out', 'Lock now', 'Save', 'Cancel'];
+      const nodes = [...document.querySelectorAll('button,a,[role="menuitem"]')]
+        .filter(node => node.getClientRects().length > 0);
+      const visible_actions = actions.filter(name => nodes.some(node =>
+        (node.textContent || '').trim().startsWith(name) || node.getAttribute('aria-label') === name));
+      const toggles = nodes.filter(node => ['Options', 'More options'].includes(node.getAttribute('aria-label')))
+        .slice(-4).map((node, index) => ({ index, label: node.getAttribute('aria-label'),
+          legacy_visible: node.offsetParent !== null, disabled: Boolean(node.disabled),
+          parent: /^[A-Z][A-Z0-9-]{0,40}$/.test(node.parentElement?.tagName || '') ? node.parentElement.tagName : 'OTHER' }));
+      return { visible_actions, toggles };
+    }), new Promise(resolve => setTimeout(() => resolve({}), 2000))]) || {};
+  } catch { /* No raw page contents or exception message is reported. */ }
   process.stdout.write(JSON.stringify({
     kind: 'vaultwarden-browser-error-v1',
     stage,
     error_class: error?.name === 'TimeoutError' ? 'timeout' : 'browser-operation',
+    details,
   }) + '\n');
   process.exit(1);
 };
@@ -227,6 +245,7 @@ try {
   const first = await browser.newContext({ ignoreHTTPSErrors: true,
     viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
   const firstPage = await first.newPage();
+  diagnosticPage = firstPage;
   if (action === 'seed') await register(firstPage); else await login(firstPage);
   if (action === 'seed') await createFixture(firstPage);
   const firstResult = await verifyFixture(firstPage);
@@ -235,6 +254,7 @@ try {
   const second = await browser.newContext({ ignoreHTTPSErrors: true,
     viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
   const secondPage = await second.newPage();
+  diagnosticPage = secondPage;
   await login(secondPage);
   const secondResult = await verifyFixture(secondPage);
   requireInput(firstResult.itemId === secondResult.itemId, 'independent session item mismatch');

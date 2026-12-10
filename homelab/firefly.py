@@ -392,7 +392,7 @@ def wait_health(plan, roles, deadline_seconds=480):
 def _php_payload(plan, *, create_user):
     flag = 'true' if create_user else 'false'
     script = (
-        'require "vendor/autoload.php"; '
+        '$stage="bootstrap"; try { require "vendor/autoload.php"; '
         '$app=require "bootstrap/app.php"; '
         '$kernel=$app->make(Illuminate\\Contracts\\Console\\Kernel::class); '
         '$kernel->bootstrap(); '
@@ -400,32 +400,39 @@ def _php_payload(plan, *, create_user):
         '$count=(int)$repo->count(); '
         f'$create={flag}; '
         'if($create && $count!==0){throw new RuntimeException("fixture-not-empty");} '
-        'if($create){$user=$repo->store(["blocked"=>false,"blocked_code"=>null,'
+        'if($create){$stage="create-user"; $user=$repo->store(["blocked"=>false,"blocked_code"=>null,'
         f'"email"=>"{FIXTURE_EMAIL}","role"=>"owner"]); '
         '$user->password=Illuminate\\Support\\Facades\\Hash::make(bin2hex(random_bytes(24))); '
         '$user->save(); $user->setRememberToken(bin2hex(random_bytes(30))); '
-        '$owner=new FireflyIII\\Notifications\\Notifiables\\OwnerNotifiable(); '
+        '$stage="registration-event"; $owner=new FireflyIII\\Notifications\\Notifiables\\OwnerNotifiable(); '
         'event(new FireflyIII\\Events\\Security\\System\\NewUserRegistered($owner,$user));} '
         '$users=$repo->all(); if($users->count()!==1){throw new RuntimeException("fixture-user-count");} '
         '$user=$users->first(); '
-        '$clients=app(Laravel\\Passport\\ClientRepository::class); '
+        '$stage="oauth-client"; $clients=app(Laravel\\Passport\\ClientRepository::class); '
         'try{$clients->personalAccessClient("users");}'
         'catch(Throwable $e){$clients->createPersonalAccessGrantClient('
         '"HomeLab Phase 5 synthetic client",null);} '
-        '$result=$user->createToken("HomeLab Phase 5 synthetic token"); '
+        '$stage="oauth-token"; $result=$user->createToken("HomeLab Phase 5 synthetic token"); '
+        '$stage="preference"; '
         '$pref=FireflyIII\\Support\\Facades\\Preferences::getForUser($user,"access_token"); '
         'if(null===$pref){$pref=FireflyIII\\Support\\Facades\\Preferences::setForUser('
         '$user,"access_token",$user->generateAccessToken());} '
         '$payload=["token"=>$result->accessToken,"cli_token"=>$pref->data,'
         '"user_id"=>(int)$user->id,'
         '"email"=>$user->email,"created"=>$create]; '
-        'echo base64_encode(json_encode($payload,JSON_UNESCAPED_SLASHES));')
+        'echo base64_encode(json_encode($payload,JSON_UNESCAPED_SLASHES)); '
+        '} catch(Throwable $e){echo base64_encode(json_encode(['
+        '"error_stage"=>$stage,"exception_class"=>get_class($e)]));}')
     encoded = docker(compose_args(plan) + ['exec', '-T', 'app', 'php', '-r', script],
                      context=plan['runtime']['context'], timeout=180)
     try:
         value = json.loads(base64.b64decode(encoded, validate=True).decode('utf-8'))
     except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as error:
         raise ConfigError('Could not create bounded Firefly API authentication') from error
+    if isinstance(value,dict) and set(value)=={'error_stage','exception_class'}:
+        need(value['error_stage'] in ('bootstrap','create-user','registration-event','oauth-client','oauth-token','preference')
+             and re.fullmatch(r'[A-Za-z\\]{1,150}',value['exception_class']), 'Invalid synthetic authentication error')
+        raise ConfigError('Firefly synthetic authentication failed at '+value['error_stage']+' ('+value['exception_class']+')')
     keys(value, {'token', 'cli_token', 'user_id', 'email', 'created'},
          'Firefly API authentication')
     need(isinstance(value['token'], str) and len(value['token']) >= 64
