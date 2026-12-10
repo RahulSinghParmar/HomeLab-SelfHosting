@@ -1,0 +1,14 @@
+{
+  "contract": "phase10-operator-walkthrough-v1",
+  "baseline_release": "v1.0.0-alpha.2",
+  "baseline_commit": "83b963a06b0559d775077b9ccd1e364ec6a52a1c",
+  "baseline_archive_sha256": "bd281f0c058a70eb838a7729083023458d4f674b7585824cf6cbb41e7cee0955",
+  "source_image": "glanceapp/glance@sha256:9dfb09470b207dcb67ac715994bdb1929374ba3f9c0d7df7462c24adf10fd073",
+  "source_version": "0.8.6",
+  "target_image": "glanceapp/glance@sha256:4d7445bc7971836858ffddee5d7501f1efbabb6e694a45b1dde1a789bb1943bb",
+  "target_version": "0.8.8",
+  "application": "glance",
+  "database_migration_tested": false,
+  "production_services_changed": false,
+  "stable_publication_allowed": false
+}

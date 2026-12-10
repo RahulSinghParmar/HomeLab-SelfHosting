@@ -15,6 +15,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
 from .config import ConfigError
+from .privatefs import atomic_json, create_private_directory, safe_path, verify_private
 
 
 CONTRACT = 1
@@ -161,10 +162,15 @@ def inspect_remote(reference: str) -> dict:
         return {"image": reference, **digest, "platform": "unknown"}
 
 
-def audit(policy: dict, *, online: bool = False, workers: int = 4) -> dict:
+def audit(policy: dict, *, online: bool = False, workers: int = 4, project: str | None = None) -> dict:
+    if project is not None and not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,62}', project):
+        raise ConfigError('Select one valid Compose project name')
     _run(["docker", "info", "--format", "{{json .ServerVersion}}"], timeout=30)
     projects = _json_rows(_run(["docker", "compose", "ls", "--all", "--format", "json"]))
-    container_ids = [row for row in _run(["docker", "ps", "-aq"]).splitlines() if row]
+    if project is not None:
+        projects = [row for row in projects if row.get('Name') == project]
+    query = ['docker', 'ps', '-aq'] + (['--filter', 'label=com.docker.compose.project='+project] if project is not None else [])
+    container_ids = [row for row in _run(query).splitlines() if row]
     containers = json.loads(_run(["docker", "inspect", *container_ids])) if container_ids else []
     by_project: dict[str, list[dict]] = {}
     image_cache: dict[str, dict] = {}
@@ -327,6 +333,7 @@ def make_plan(audit_report: dict, policy: dict, project: str, service: str,
         "state_root": policy["state_root"],
         "automatic": False,
     }
+    validate_backup_storage(body)
     return {**body, "plan_id": _sha(body)}
 
 
@@ -338,7 +345,17 @@ def validate_plan(plan: dict) -> dict:
         raise ConfigError("Docker update plan changed after review")
     if plan.get("automatic") is not False or not _exact_target(plan.get("target_image", "")):
         raise ConfigError("Docker update plan is not explicit and bounded")
+    validate_backup_storage(plan)
     return plan
+
+
+def validate_backup_storage(plan: dict) -> Path:
+    state = safe_path(Path(plan['state_root']))
+    for raw in plan['backup_paths']:
+        source = safe_path(Path(raw))
+        if state.is_relative_to(source) or source.is_relative_to(state):
+            raise ConfigError('Update recovery storage and application backup paths must not overlap')
+    return state
 
 
 def replace_service_image(text: str, service: str, target: str) -> str:
@@ -414,6 +431,11 @@ def _healthy(plan: dict) -> bool:
 
 
 def _path_manifest(path: Path) -> dict[str, str]:
+    safe_path(path)
+    for entry in ([path] if path.is_file() else [path, *path.rglob('*')]):
+        if (entry.is_symlink() or (hasattr(entry, 'is_junction') and entry.is_junction())
+                or (entry.is_file() and entry.stat().st_nlink != 1)):
+            raise ConfigError('Linked application backup paths require manual review')
     if path.is_file():
         return {".": _file_sha(path)}
     return {
@@ -432,8 +454,11 @@ def apply(plan: dict, confirmation: str) -> dict:
     item = _container_for(plan["project"], plan["service"])
     if not item or item.get("Image") != plan["source_image_id"]:
         raise ConfigError("Running service image changed after the audit")
-    state_root = Path(plan["state_root"])
-    state_root.mkdir(parents=True, exist_ok=True)
+    state_root = validate_backup_storage(plan)
+    if state_root.exists():
+        verify_private(state_root, directory=True)
+    else:
+        create_private_directory(state_root)
     lock = state_root / f".{plan['project']}-{plan['service']}.lock"
     try:
         descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
@@ -442,7 +467,7 @@ def apply(plan: dict, confirmation: str) -> dict:
         raise ConfigError("Another update for this service is already active") from error
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     recovery = state_root / f"{stamp}-{plan['project']}-{plan['service']}-{plan['plan_id'][:12]}"
-    recovery.mkdir(parents=True)
+    create_private_directory(recovery)
     compose_backup = recovery / compose_file.name
     shutil.copy2(compose_file, compose_backup)
     journal = {"plan_id": plan["plan_id"], "status": "started", "recovery": str(recovery)}
@@ -457,17 +482,17 @@ def apply(plan: dict, confirmation: str) -> dict:
         if plan["backup_paths"]:
             _run(["docker", "compose", "-f", str(compose_file), "stop", "-t", "60", plan["service"]])
             backup_root = recovery / "application-backup"
-            backup_root.mkdir()
+            create_private_directory(backup_root)
             for index, raw in enumerate(plan["backup_paths"]):
                 source = Path(raw)
                 if not source.exists():
                     raise ConfigError(f"Backup path is missing: {source}")
                 destination = backup_root / f"{index:02d}-{source.name}"
+                source_manifest = _path_manifest(source)
                 if source.is_dir():
                     shutil.copytree(source, destination)
                 else:
                     shutil.copy2(source, destination)
-                source_manifest = _path_manifest(source)
                 backup_manifest = _path_manifest(destination)
                 if source_manifest != backup_manifest:
                     raise ConfigError(f"Backup verification failed: {source}")
@@ -490,7 +515,7 @@ def apply(plan: dict, confirmation: str) -> dict:
         if not _healthy(plan):
             journal["status"] = "manual-recovery-required"
             journal["reason"] = "updated service did not pass health validation"
-            (recovery / "journal.json").write_text(json.dumps(journal, indent=2), encoding="utf-8")
+            atomic_json(recovery / "journal.json", journal)
             raise ConfigError(
                 "Updated service failed health validation; it was not auto-downgraded because "
                 f"data may have migrated. Recovery set: {recovery}"
@@ -498,13 +523,13 @@ def apply(plan: dict, confirmation: str) -> dict:
         final = _container_for(plan["project"], plan["service"])
         journal.update({"status": "complete", "target_image": plan["target_image"],
                         "target_image_id": (final or {}).get("Image")})
-        (recovery / "journal.json").write_text(json.dumps(journal, indent=2), encoding="utf-8")
+        atomic_json(recovery / "journal.json", journal)
         return journal
     except Exception:
         if journal["status"] == "started" and not update_attempted:
             shutil.copy2(compose_backup, compose_file)
             journal["status"] = "failed-before-validated-start"
-            (recovery / "journal.json").write_text(json.dumps(journal, indent=2), encoding="utf-8")
+            atomic_json(recovery / "journal.json", journal)
             try:
                 _run(["docker", "compose", "-f", str(compose_file), "up", "-d", "--no-deps",
                       "--pull", "never", plan["service"]], timeout=300)
@@ -513,7 +538,7 @@ def apply(plan: dict, confirmation: str) -> dict:
         elif journal["status"] == "started":
             journal["status"] = "manual-recovery-required"
             journal["reason"] = "update start failed after a possible application migration"
-            (recovery / "journal.json").write_text(json.dumps(journal, indent=2), encoding="utf-8")
+            atomic_json(recovery / "journal.json", journal)
         raise
     finally:
         lock.unlink(missing_ok=True)

@@ -2,7 +2,7 @@
 
 Build a local-first homelab with understandable service selection, private configuration, controlled operations and tested recovery boundaries.
 
-**Current preparation release: 1.0.0-alpha.2. Latest stable milestone: 0.8.0.** Phase 10 is preparing a production release; the wider recovery matrix, external-access acceptance and final security/user reviews remain open. This is a versioned blueprint with separately bounded module adapters. The general planner does not install the complete catalog or take over an existing server.
+**Current preparation release: 1.0.0-alpha.3. Latest stable milestone: 0.8.0.** Phase 10 is preparing a production release; the wider recovery matrix, external-access acceptance and final security/user reviews remain open. This is a versioned blueprint with separately bounded module adapters. The general planner does not install the complete catalog or take over an existing server.
 
 ## Start here
 
@@ -36,6 +36,7 @@ Support depends on the module, platform and declared evidence. An image pin or s
 
 - [Daily operations](docs/operations.md)
 - [Troubleshooting](docs/troubleshooting.md)
+- [New-user application walkthrough](docs/new-user-walkthrough.md)
 - [Controlled updates and rollback](docs/upgrade-rollback.md)
 - [Central Docker update manager](docs/docker-update-manager.md)
 - [Application-aware recovery](docs/recovery.md) and [owner-operated backup design](docs/owner-operated-backups.md)

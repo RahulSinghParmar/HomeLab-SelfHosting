@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-alpha.3
+
+- Add an actual extracted-source Glance installation, rendered-page and fresh-root recovery walkthrough.
+- Rehearse a pinned 0.8.6 to 0.8.8 image upgrade, injected HTTP 503 health failure and old-version recovery from the pre-upgrade backup.
+- Add no-overwrite private-directory creation and selected-project update audits.
+- Run native Linux Glance as the invoking UID/GID; enforce private, disjoint update recovery storage and refuse linked backup content.
+- Keep database migration, independent human, clean-machine and wider production gates open.
+
 ## 1.0.0-alpha.2
 
 - Add pinned full-history/source/release Gitleaks scans and six-shard remote image/source Trivy review with reduced public evidence.

@@ -11,7 +11,7 @@ from homelab.config import load_json
 
 
 def validate_phase8(root: Path = ROOT) -> str:
-    if __version__ != "1.0.0-alpha.2":
+    if __version__ != "1.0.0-alpha.3":
         raise ValueError("Phase 8 release version drift")
     for relative in (
         "homelab/remote_access.py", "tests/test_remote_access.py",

@@ -7,10 +7,14 @@ This is a bounded Phase 4 experiment, not a replacement for an existing dashboar
 - Python 3.12+, local Docker context, Linux **amd64** engine, Compose CLI.
 - Windows Docker Desktop live-tested. Linux/macOS unit tests do not certify their Docker runtime behavior. ARM/emulation and remote contexts are refused.
 - Fresh, absent installation directory outside Git, with an existing parent. No adoption, shared database, named volume or arbitrary Compose input.
-- Glance v0.8.6 reference image pinned in [image metadata](../modules/glance/image.json). This uses the reproducible reference version, not a claim that it is the latest or vulnerability-free.
+- Glance v0.8.8 reference image pinned in [image metadata](../modules/glance/image.json). This uses the reproducible reference version, not a claim that it is the latest or vulnerability-free.
 - A private plan binds the root, selected port, template, image and exact local engine. Plans are machine-specific and must not be committed.
 
-Read [upstream configuration documentation](https://github.com/glanceapp/glance/blob/v0.8.6/docs/configuration.md) for the application itself. The original starter is stored as JSON, which Glance accepts as YAML. General custom-template execution is deliberately not yet supported.
+Read [upstream configuration documentation](https://github.com/glanceapp/glance/blob/v0.8.8/docs/configuration.md) for the application itself. The original starter is stored as JSON, which Glance accepts as YAML. General custom-template execution is deliberately not yet supported.
+
+Native Linux plans now bind the container user to the invoking UID/GID. This permits reading owner-only configuration without restoring root capabilities or broadening file permissions. Existing Linux plans require explicit replanning; Windows/macOS plan permissions are preserved. The certified starter template retains its historical documentation bookmark so existing certified exports remain byte-compatible. The separate operations profile retains its independent version pin.
+
+The [Phase 10 walkthrough](new-user-walkthrough.md) adds a selected-application installation and upgrade/recovery rehearsal. It does not certify every platform or introduce an in-place update command for existing starter deployments.
 
 ## New installation example (PowerShell)
 
@@ -24,7 +28,7 @@ python -m homelab glance plan --root 'D:\HomeLab-Trials\glance' --port 18081 --o
 Review the returned plan, including the network policy. Download the exact reviewed digest if it is not already cached (this explicit step contacts the upstream registry):
 
 ```powershell
-docker pull --platform linux/amd64 glanceapp/glance@sha256:9dfb09470b207dcb67ac715994bdb1929374ba3f9c0d7df7462c24adf10fd073
+docker pull --platform linux/amd64 glanceapp/glance@sha256:4d7445bc7971836858ffddee5d7501f1efbabb6e694a45b1dde1a789bb1943bb
 python -m homelab glance up --plan 'D:\HomeLab-Trials\glance-plan.json' --confirm '<full-plan-id>'
 python -m homelab glance status --plan 'D:\HomeLab-Trials\glance-plan.json'
 ```

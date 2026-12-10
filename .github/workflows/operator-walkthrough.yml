@@ -1,0 +1,51 @@
+name: New-user application and upgrade recovery walkthrough
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  walkthrough:
+    name: Fresh Glance install, image upgrade and fresh-root rollback
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Fetch only locked public source and recovery baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -m 700 "${{ runner.temp }}/walkthrough-inputs"
+          gh release download v1.0.0-alpha.2 --repo RahulSinghParmar/HomeLab-SelfHosting --pattern HomeLab-SelfHosting-1.0.0-alpha.2.zip --dir "${{ runner.temp }}/walkthrough-inputs"
+          gh release download v0.10.0-rc.1 --repo RahulSinghParmar/HomeLab-SelfHosting --pattern phase9-readiness.json --dir "${{ runner.temp }}/walkthrough-inputs"
+      - name: Execute documented CLI steps using synthetic data only
+        run: >-
+          python -I -B tools/operator_walkthrough_trial.py --execute
+          --work-root "${{ runner.temp }}/operator-rehearsal"
+          --baseline-zip "${{ runner.temp }}/walkthrough-inputs/HomeLab-SelfHosting-1.0.0-alpha.2.zip"
+          --recovery-review "${{ runner.temp }}/walkthrough-inputs/phase9-readiness.json"
+          --output "${{ runner.temp }}/operator-walkthrough.json"
+      - name: Verify scoped proof without waiving production acceptance
+        run: >-
+          python -I -B homelab_cli.py release verify-walkthrough
+          --report "${{ runner.temp }}/operator-walkthrough.json"
+          --controller-sha "${{ github.sha }}"
+          --output "${{ runner.temp }}/operator-walkthrough-review.json"
+      - name: Stage only reduced evidence and synthetic screenshots
+        run: |
+          mkdir -m 700 "${{ runner.temp }}/walkthrough-public"
+          cp "${{ runner.temp }}/operator-walkthrough.json" "${{ runner.temp }}/operator-walkthrough-review.json" "${{ runner.temp }}/walkthrough-public/"
+          cp "${{ runner.temp }}/operator-rehearsal/screenshots/installation.png" "${{ runner.temp }}/operator-rehearsal/screenshots/upgrade.png" "${{ runner.temp }}/operator-rehearsal/screenshots/recovery.png" "${{ runner.temp }}/walkthrough-public/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: operator-walkthrough-linux
+          path: ${{ runner.temp }}/walkthrough-public/*
+          if-no-files-found: error
+          retention-days: 30

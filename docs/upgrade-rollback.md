@@ -17,3 +17,7 @@ For applications, use the [central Docker update manager](docker-update-manager.
 Stop the affected write path through its controller, preserve logs and the failed target, and identify whether a migration ran. Restore the pre-change consistent backup into a fresh reviewed root using its matching application/database versions. Verify exact content and user access before a separately reviewed cutover. Retain the failed target and original backup until recovery is accepted.
 
 Do not assume that changing the image tag back reverses database migrations. Do not merge old/new authoritative directories, overwrite a partial restore or remove named volumes to reset an incident. The current [Phase 9 review](phase9-recovery-review.md) explicitly leaves interrupted database upgrade/rollback unverified. This policy documents the procedure; it is not evidence that every application's upgrade path has passed.
+
+## Rehearsed selected scope
+
+The [Glance walkthrough](new-user-walkthrough.md) separates source/settings compatibility, a real image-version upgrade, an injected HTTP 503 health failure and a fresh-root recovery from the pre-upgrade backup. The [evidence record](validation/operator-walkthrough.md) states which host and checks actually passed. It does not reverse a database migration or certify another application.

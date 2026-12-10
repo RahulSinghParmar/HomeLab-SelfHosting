@@ -26,7 +26,7 @@ class GlanceTests(unittest.TestCase):
     def rows(self):
         tags = {**g.labels(self.plan, self.owner), 'com.docker.compose.service': 'dashboard'}
         ports = {'8080/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '18081'}]}
-        container = {'Id': 'test-container', 'Config': {'Labels': tags, 'Image': self.plan['image']},
+        container = {'Id': 'test-container', 'Config': {'Labels': tags, 'Image': self.plan['image'], 'User': self.plan.get('container_user', '')},
                      'HostConfig': {'ReadonlyRootfs': True, 'Memory': 134217728, 'NanoCpus': 500000000,
                                     'PidsLimit': 100, 'PortBindings': ports, 'CapDrop': ['ALL'],
                                     'SecurityOpt': ['no-new-privileges:true'], 'Privileged': False,
@@ -85,6 +85,20 @@ class GlanceTests(unittest.TestCase):
 
     def test_inventory_accepts_exact_owned_resources(self):
         self.assertEqual(len(self.inspect()['containers']), 1)
+
+    def test_linux_uses_private_file_owner_without_extra_capabilities(self):
+        with (patch.object(g, 'host_platform', return_value='linux'),
+              patch.object(g.os, 'getuid', return_value=1001, create=True),
+              patch.object(g.os, 'getgid', return_value=1001, create=True)):
+            self.plan = g.make_plan(self.base / 'linux', 18081, self.runtime)
+            g.validate_plan(self.plan)
+            self.assertEqual(g.compose(self.plan, self.owner)['services']['dashboard']['user'], '1001:1001')
+            self.assertNotIn('cap_add', g.compose(self.plan, self.owner)['services']['dashboard'])
+            self.inspect()
+            container, network = self.rows()
+            container['Config']['User'] = '0:0'
+            with self.assertRaisesRegex(ConfigError, 'user drift'):
+                self.inspect(container, network)
 
     def test_foreign_owner_rejected(self):
         with self.assertRaises(ConfigError):

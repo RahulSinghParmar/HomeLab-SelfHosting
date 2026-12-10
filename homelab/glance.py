@@ -54,12 +54,16 @@ def make_plan(root: Path, port: int, runtime: dict) -> dict:
             'root': str(root), 'port': port, 'runtime': runtime, 'image': image, 'dashboard': dashboard,
             'limits': {'memory_mib': 128, 'cpus': 0.5, 'pids': 100}, 'access': 'loopback', 'docker_socket': False,
             'network': 'dedicated-bridge-outbound-allowed'}
+    if plan['platform'] == 'linux':
+        plan['contract'] = 'glance-loopback-v3-private-user'
+        plan['container_user'] = f'{os.getuid()}:{os.getgid()}'
     plan['plan_id'] = digest(plan)
     return plan
 
 
 def validate_plan(plan):
-    keys(plan, {'kind', 'contract', 'platform', 'root', 'port', 'runtime', 'image', 'dashboard', 'limits', 'access', 'docker_socket', 'network', 'plan_id'}, 'Glance plan')
+    fields = {'kind', 'contract', 'platform', 'root', 'port', 'runtime', 'image', 'dashboard', 'limits', 'access', 'docker_socket', 'network', 'plan_id'}
+    keys(plan, fields | ({'container_user'} if plan.get('platform') == 'linux' else set()), 'Glance plan')
     need(canonical(plan) == canonical(make_plan(Path(plan['root']), plan['port'], plan['runtime'])), 'Plan/template drift; recreate and review the plan')
     return plan
 
@@ -74,7 +78,7 @@ def labels(plan, owner):
 
 def compose(plan, owner):
     tags = labels(plan, owner)
-    return {'services': {'dashboard': {
+    result = {'services': {'dashboard': {
         'image': plan['image'], 'labels': tags, 'pull_policy': 'never', 'restart': 'unless-stopped',
         'ports': [{'target': 8080, 'published': str(plan['port']), 'host_ip': '127.0.0.1', 'protocol': 'tcp'}],
         'volumes': [{'type': 'bind', 'source': str(Path(plan['root']) / 'glance.yml'), 'target': '/app/config/glance.yml', 'read_only': True, 'bind': {'create_host_path': False}}],
@@ -82,6 +86,9 @@ def compose(plan, owner):
         'mem_limit': '128m', 'cpus': 0.5, 'pids_limit': 100,
         'logging': {'driver': 'json-file', 'options': {'max-size': '5m', 'max-file': '2'}}
     }}, 'networks': {'default': {'driver': 'bridge', 'internal': False, 'labels': tags}}}
+    if plan['platform'] == 'linux':
+        result['services']['dashboard']['user'] = plan['container_user']
+    return result
 
 
 def inventory(plan, owner):
@@ -96,6 +103,7 @@ def inventory(plan, owner):
             need(owner is not None and all(actual.get(key) == value for key, value in labels(plan, owner).items()), 'Foreign project resource; refusing adoption')
             if resource == 'containers':
                 need(actual.get('com.docker.compose.service') == 'dashboard' and row['Config']['Image'] == plan['image'], 'Container specification drift')
+                need(row['Config'].get('User', '') == plan.get('container_user', ''), 'Container user drift')
                 host = row['HostConfig']
                 need(host['ReadonlyRootfs'] and host['Memory'] == 128 * 1024 * 1024 and host['NanoCpus'] == 500000000 and host['PidsLimit'] == 100, 'Container security/resource drift')
                 need(host['PortBindings'] == {'8080/tcp': [{'HostIp': '127.0.0.1', 'HostPort': str(plan['port'])}]}, 'Container binding drift')

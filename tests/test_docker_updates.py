@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from homelab.config import ConfigError
@@ -153,6 +154,32 @@ class DockerUpdateManagerTests(unittest.TestCase):
                 encoding="utf-8")
             with self.assertRaisesRegex(ConfigError, "absolute"):
                 updates.load_policy(policy_file)
+
+    def test_project_audit_inspects_only_the_exact_requested_project(self):
+        with patch.object(updates,'_run',side_effect=['"test"','[{"Name":"chosen","ConfigFiles":""},{"Name":"other","ConfigFiles":""}]','']) as run:
+            result=updates.audit({'projects':{}},project='chosen')
+        self.assertEqual([row['name'] for row in result['projects']],['chosen'])
+        self.assertIn(['docker','ps','-aq','--filter','label=com.docker.compose.project=chosen'],
+                      [call.args[0] for call in run.call_args_list])
+        with patch.object(updates,'_run') as run, self.assertRaises(ConfigError):
+            updates.audit({},project='--all')
+        run.assert_not_called()
+
+    def test_overlapping_backup_storage_refused_before_update(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder); source=root/'config'; source.mkdir()
+            for state in (source,source/'nested',root):
+                with self.assertRaisesRegex(ConfigError,'overlap'):
+                    updates.validate_backup_storage({'state_root':str(state),'backup_paths':[str(source)]})
+
+    def test_hard_linked_backup_content_refused(self):
+        import os
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder); source=root/'config'; source.mkdir()
+            (source/'item').write_bytes(b'synthetic')
+            os.link(source/'item',source/'alias')
+            with self.assertRaisesRegex(ConfigError,'Linked'):
+                updates._path_manifest(source)
 
 
 if __name__ == "__main__":

@@ -33,7 +33,8 @@ def trial(work_root, review):
     for relative, expected in manifest['files'].items():
         assert hashlib.sha256((source/relative).read_bytes()).hexdigest() == expected
     platform = 'windows' if sys.platform == 'win32' else 'macos' if sys.platform == 'darwin' else 'linux'
-    settings = work_root/'settings.json'
+    private_parent = work_root/'private-settings'
+    settings = private_parent/'settings.json'
     def cli(*arguments, expected=0):
         result = subprocess.run([sys.executable,'-I','-B',str(source/'homelab_cli.py'),*map(str,arguments)],
                                 cwd=source,capture_output=True,timeout=90)
@@ -45,6 +46,10 @@ def trial(work_root, review):
     catalog = json.loads(cli('catalog','--json'))
     assert catalog
     checks['catalog'] = True
+    cli('private-dir','--path',private_parent)
+    checks['private_parent_created'] = True
+    cli('private-dir','--path',private_parent,expected=2)
+    checks['existing_parent_refused'] = True
     cli('configure','--from',source/'examples'/f'{platform}.settings.example.json','--output',settings)
     checks['configure_from_example'] = True
     cli('validate','--config',settings)

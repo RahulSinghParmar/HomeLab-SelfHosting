@@ -75,6 +75,12 @@ def main(arguments=None) -> int:
     security_check.add_argument('--reports', type=Path, required=True)
     security_check.add_argument('--controller-sha', required=True)
     security_check.add_argument('--output', type=Path, required=True)
+    walkthrough_check = release_actions.add_parser('verify-walkthrough')
+    walkthrough_check.add_argument('--report', type=Path, required=True)
+    walkthrough_check.add_argument('--controller-sha', required=True)
+    walkthrough_check.add_argument('--output', type=Path, required=True)
+    private_directory = sub.add_parser('private-dir', help='Create one new owner-restricted directory outside Git')
+    private_directory.add_argument('--path', type=Path, required=True)
     sandbox = sub.add_parser("sandbox", help="Synthetic local files only; no Docker or real applications")
     actions = sandbox.add_subparsers(dest="action", required=True)
     proposal = actions.add_parser("plan", help="Propose dedicated synthetic storage; save private plan")
@@ -741,6 +747,7 @@ def main(arguments=None) -> int:
     docker_update_audit = docker_update_actions.add_parser('audit')
     docker_update_audit.add_argument('--policy', type=Path, required=True)
     docker_update_audit.add_argument('--online', action='store_true')
+    docker_update_audit.add_argument('--project', help='Inspect only this exact Compose project')
     docker_update_audit.add_argument('--workers', type=int, default=4)
     docker_update_audit.add_argument('--output', type=Path, required=True)
     docker_update_inspect = docker_update_actions.add_parser('inspect-remote')
@@ -1088,12 +1095,21 @@ def main(arguments=None) -> int:
                     ('vpn_online', 'serve_route_matches', 'funnel_disabled', 'origin_responded')):
                 return 2
             return 0
+        if args.command == 'private-dir':
+            from .privatefs import create_private_directory
+            create_private_directory(args.path)
+            print(json.dumps({'private_directory_created':True,'existing_directory_modified':False}))
+            return 0
         if args.command == 'release':
             from . import releases as module
             if args.action == 'verify-security':
                 from . import security_review
                 reports,tls=security_review.read_proofs(args.reports)
                 result=security_review.verify(reports,args.controller_sha,tls)
+                write_private(args.output,result)
+            elif args.action == 'verify-walkthrough':
+                from . import operator_walkthrough
+                result=operator_walkthrough.verify(load_json(args.report),args.controller_sha)
                 write_private(args.output,result)
             elif args.action == 'verify-first-run':
                 reports = [load_json(path) for path in sorted(args.reports.rglob('release-first-run.json'))]
@@ -1170,7 +1186,7 @@ def main(arguments=None) -> int:
             from . import docker_updates as module
             if args.action == 'audit':
                 result = module.audit(
-                    module.load_policy(args.policy), online=args.online, workers=args.workers)
+                    module.load_policy(args.policy), online=args.online, workers=args.workers, project=args.project)
                 write_private(args.output, result)
             elif args.action == 'inspect-remote':
                 result = module.inspect_remote(args.image)

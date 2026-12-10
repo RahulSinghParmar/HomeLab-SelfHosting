@@ -12,6 +12,12 @@ The Docker update manager separates **checking**, **approval** and **deployment*
 
 An unhealthy updated service is left in place for operator diagnosis and its recovery set is retained. The tool does not automatically downgrade or delete the container after a possible data migration. Restore the application backup and original Compose file together after reviewing the recovery journal.
 
+Recovery roots are created owner-restricted outside Git; an existing broad-permission directory is refused without repair. Backup sources and recovery storage must be disjoint. Linked backup content is refused before copying. Parents must already exist. These protections preserve ambiguous state rather than silently changing existing permissions.
+
+Use `audit --project EXACT_NAME` to inspect just one Compose project. Container inspection and registry comparisons are restricted to that selection. Omit the filter only when intentionally auditing the whole engine.
+
+The [new-user walkthrough](new-user-walkthrough.md) rehearses Glance 0.8.6 to 0.8.8 in a separate operator-managed YAML stack, injects an explicit HTTP 503 health failure and verifies old-version recovery from the pre-upgrade backup into a fresh project. This does not authorize database downgrades or takeover of module-owned `compose.json` installations.
+
 ## Workflow
 
 Copy and edit [`modules/docker-updates/policy.example.json`](../modules/docker-updates/policy.example.json) outside Git. Only enable services with a reviewed application-consistent backup path and health check.

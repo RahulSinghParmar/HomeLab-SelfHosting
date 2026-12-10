@@ -11,12 +11,12 @@ On Windows without Python, follow [private Windows setup](windows-clean-install.
 Obtain the reviewed source ZIP and `SHA256SUMS` from [the releases page](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/releases). Verify the ZIP before extraction:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\HomeLab-SelfHosting-1.0.0-alpha.2.zip
+Get-FileHash -Algorithm SHA256 .\HomeLab-SelfHosting-1.0.0-alpha.3.zip
 ```
 
 ```sh
-sha256sum HomeLab-SelfHosting-1.0.0-alpha.2.zip
-# macOS: shasum -a 256 HomeLab-SelfHosting-1.0.0-alpha.2.zip
+sha256sum HomeLab-SelfHosting-1.0.0-alpha.3.zip
+# macOS: shasum -a 256 HomeLab-SelfHosting-1.0.0-alpha.3.zip
 ```
 
 Compare the result with the matching `SHA256SUMS` line from the same trusted release. A checksum detects changed bytes; it does not establish the publisher's identity by itself. The ZIP contains a per-file `RELEASE-MANIFEST.json`. Source archives exclude your server settings, data, container images and recovery keys.
@@ -37,14 +37,14 @@ The catalog lists selectable planning modules. It does not mean every module is 
 Create a new private parent outside Git. On Windows, choose a location whose access permissions you have reviewed:
 
 ```powershell
-New-Item -ItemType Directory -Path C:\HomelabPrivate
+python -I -B homelab_cli.py private-dir --path C:\HomelabPrivate
 python -I -B homelab_cli.py configure --from examples/windows.settings.example.json --output C:\HomelabPrivate\settings.json
 ```
 
 On Linux/macOS, choose an unused canonical directory:
 
 ```sh
-mkdir -m 700 "$HOME/HomelabPrivate"
+python -I -B homelab_cli.py private-dir --path "$HOME/HomelabPrivate"
 python -I -B homelab_cli.py configure --from examples/linux.settings.example.json --output "$HOME/HomelabPrivate/settings.json"
 ```
 
@@ -68,4 +68,6 @@ Open [the documentation hub](README.md) and read the selected module's guide, va
 
 Follow [daily operations](operations.md), [troubleshooting](troubleshooting.md) and [controlled updates/rollback](upgrade-rollback.md). Public routing is a separate opt-in step in [public access](public-access.md). The [production release checklist](production-release.md) explains why stable `1.0.0` remains blocked.
 
-The automated [first-run rehearsal](../tools/release_user_trial.py) packages the exact clean commit twice, verifies the extracted bytes and runs version, catalog, configure, validation, deterministic planning, no-overwrite and blocked-release checks on Windows/Linux/macOS. It does not install Docker applications, test a GUI, reboot or replace the required independent new-user installation exercise.
+For an actual selected application install, rendered browser checks and controlled recovery, continue with [the new-user application walkthrough](new-user-walkthrough.md).
+
+The automated [first-run rehearsal](../tools/release_user_trial.py) packages the exact clean commit twice, verifies the extracted bytes and runs version, catalog, private parent creation/refusal, configure, validation, deterministic planning, no-overwrite and blocked-release checks on Windows/Linux/macOS. It does not install Docker applications, test a GUI, reboot or replace the required independent new-user installation exercise.

@@ -4,13 +4,14 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from homelab import __version__, releases, security_review
+from homelab import __version__, releases, security_review, operator_walkthrough
 
 
 def validate_phase10(root=ROOT):
-    if __version__ != '1.0.0-alpha.2': raise ValueError('Phase 10 version drift')
+    if __version__ != '1.0.0-alpha.3': raise ValueError('Phase 10 version drift')
     releases.policy()
     security_review.policy()
+    operator_walkthrough.policy()
     for relative in ('homelab/releases.py','modules/releases/production.json','tests/test_release_preparation.py',
                      'tools/release_user_trial.py','.github/workflows/release-readiness.yml',
                      'docs/first-run.md','docs/operations.md','docs/troubleshooting.md','docs/upgrade-rollback.md',
@@ -25,6 +26,12 @@ def validate_phase10(root=ROOT):
     for required in ('contents: read','ubuntu-latest, windows-latest, macos-latest','persist-credentials: false',
                      'tools/release_user_trial.py','v0.10.0-rc.1','--pattern phase9-readiness.json'):
         if required not in workflow: raise ValueError('First-run workflow scope drift')
+    for relative in ('homelab/operator_walkthrough.py','tools/operator_walkthrough_trial.py',
+                     'tools/operator_browser.mjs','.github/workflows/operator-walkthrough.yml',
+                     'modules/releases/walkthrough.json','tests/test_operator_walkthrough.py',
+                     'docs/new-user-walkthrough.md','docs/validation/operator-walkthrough.md',
+                     'docs/releases/v1.0.0-alpha.3.md'):
+        if not (root/relative).is_file(): raise ValueError('Missing scoped operator walkthrough artifact')
     security=(root/'.github/workflows/security-review.yml').read_text(encoding='utf-8')
     if security.count('fetch-depth: 0')!=2:
         raise ValueError('Source scanning and historical triage verification require full Git history')

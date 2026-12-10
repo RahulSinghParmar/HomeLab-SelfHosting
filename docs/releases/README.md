@@ -79,3 +79,4 @@ Never reuse a version or move an existing tag. If a published release needs corr
 - [1.0.0-alpha.1](v1.0.0-alpha.1.md) — Production source release preparation
 
 - [1.0.0-alpha.2](v1.0.0-alpha.2.md) - Security, privacy, dependency and documentation review
+- [1.0.0-alpha.3](v1.0.0-alpha.3.md) - New-user application walkthrough and upgrade recovery validation

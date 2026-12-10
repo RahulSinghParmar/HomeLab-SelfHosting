@@ -27,7 +27,7 @@ ADDITIONAL_GATES = [
     'annotated-synthetic-application-screenshots',
     'independent-new-user-full-installation-and-operations',
 ]
-FIRST_RUN_CHECKS = {'source_archive_reproducible', 'extracted_source_checksums', 'extracted_version', 'catalog',
+FIRST_RUN_CHECKS = {'private_parent_created', 'existing_parent_refused', 'source_archive_reproducible', 'extracted_source_checksums', 'extracted_version', 'catalog',
                     'configure_from_example', 'validate_private_settings', 'deterministic_nonexecuting_plan',
                     'settings_no_overwrite', 'production_gate_preserved'}
 
