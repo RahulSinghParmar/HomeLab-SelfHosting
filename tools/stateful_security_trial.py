@@ -63,6 +63,7 @@ class Trial:
         self.runtime=glance.local_runtime();self.plans=[];self.original=None
         self.candidate=None;self.references=None;self.candidate_active=False
         self.stage='initialize';self.completed=[]
+        self.diagnostics=[]
 
     def mark(self,value):
         self.stage=value
@@ -130,7 +131,8 @@ class Trial:
                             '$kernel=$app->make(Illuminate\\Contracts\\Console\\Kernel::class); '
                             '$kernel->bootstrap(); echo config("firefly.version");']}[self.args.module]
         output=self.docker(['exec',rows[role]['Id'],*command],timeout=180)
-        versions=re.findall(r'(?<![\d.])\d+\.\d+\.\d+(?![\d.])',output)
+        versions=(re.findall(r'(?im)^vaultwarden\s+v?(\d+\.\d+\.\d+)',output)
+                  if self.args.module=='vaultwarden' else re.findall(r'(?<![\d.])\d+\.\d+\.\d+(?![\d.])',output))
         need(len(versions)==1,'Application must report one actual binary version')
         return versions[0]
 
@@ -156,7 +158,13 @@ class Trial:
             image=self.candidate['services'][role]['image']
             expected=json.loads(self.docker(['image','inspect',image]))[0]
             need(row['Config']['Image']==image and row['Image']==expected['Id'],'Candidate image drift')
-            need(static_container(row)==self.references[role],'Candidate permissions/storage/resources drift')
+            actual=static_container(row);reference=self.references[role]
+            if actual!=reference:
+                differences=[field for field in actual['host'] if actual['host'][field]!=reference['host'].get(field)]
+                self.diagnostics.append({'role':role,'host_fields':differences,
+                    'mounts_differ':actual['mounts']!=reference['mounts'],
+                    'networks_differ':actual['networks']!=reference['networks']})
+            need(actual==reference,'Candidate permissions/storage/resources drift')
             spec=self.candidate['services'][role]
             need(all(key+'='+str(value) in row['Config']['Env'] for key,value in spec.get('environment',{}).items()),
                  'Candidate explicit environment drift')
@@ -324,9 +332,14 @@ if __name__=='__main__':
     try:proof=trial.run()
     except Exception as error:
         trial.cleanup_failure()
+        # Identify only fixed, non-sensitive browser actions/selectors; never echo an exception body.
+        selectors=('#email','#masterPassword','#notes','#file','Continue','Log in','Attachments',
+                   'Download','Edit item','newItemDropdown','attachment bytes mismatch')
+        hints=[value for value in selectors if value in str(error)]
         proof={'kind':'homelab-stateful-security-upgrade','contract':'stateful-security-upgrade-v1',
                'controller_commit':args.controller_sha,'module':args.module,'status':'failed',
                'stage':trial.stage,'error_class':type(error).__name__,'checks':trial.completed,
+               'diagnostics':trial.diagnostics,'browser_action_hints':hints,
                'locations':[{'file':Path(frame.filename).name,'function':frame.name,'line':frame.lineno}
                             for frame in traceback.extract_tb(error.__traceback__)[-5:]],
                'production_services_changed':False,'stable_production_approval':False}
