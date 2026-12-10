@@ -359,6 +359,28 @@ class Trial:
         for plan in (restored,source):
             self.action(plan,'stop');self.action(plan,'remove')
 
+    def install_probe(self):
+        """Short UI diagnostic only; it cannot satisfy the upgrade/recovery contract."""
+        need(self.args.module=='vaultwarden' and sys.platform=='linux'
+             and os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted',
+             'Fresh UI probe requires disposable hosted Vaultwarden')
+        need(releases.git(ROOT,'rev-parse','HEAD').decode().strip()==self.args.controller_sha,'Probe source mismatch')
+        need(not self.work.exists() and self.work.parent.is_dir(),'Use an absent private probe root')
+        create_private_directory(self.work);before=self.snapshot();self.module=current_vaultwarden
+        self.mark('diagnostic-fresh-vault-install')
+        plan=self.module.make_plan(self.work/'fresh-ui',self.free_port(),self.runtime)
+        self.plans.append(plan);self.controllers[plan['plan_id']]=self.module
+        for image in (plan['images']['app'],self.module.browser_specification()['image']):
+            self.docker(['pull','--platform','linux/amd64',image],timeout=600)
+        self.action(plan,'up');self.original=read_private(Path(plan['root'])/'compose.json')
+        self.mark('diagnostic-fresh-note-and-attachment')
+        self.module.exercise(plan,plan['plan_id'])
+        self.action(plan,'stop');self.action(plan,'remove')
+        need(self.snapshot()==before,'Unrelated containers changed during probe')
+        return {'kind':'homelab-vaultwarden-install-probe','controller_commit':self.args.controller_sha,
+                'module':self.args.module,'status':'passed','checks':['fresh-note-and-attachment','owned-cleanup'],
+                'upgrade_recovery_acceptance':False,'production_services_changed':False,'stable_production_approval':False}
+
     def compare(self,expected,actual):
         if self.args.module=='kuma':
             need(expected['monitor_count']==actual['monitor_count'] and actual['selected_public_monitor_count']==1,
@@ -399,8 +421,9 @@ if __name__=='__main__':
     parser.add_argument('--baseline-zip',type=Path,required=True)
     parser.add_argument('--work-root',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--install-probe',action='store_true')
     args=parser.parse_args();trial=Trial(args)
-    try:proof=trial.run()
+    try:proof=trial.install_probe() if args.install_probe else trial.run()
     except Exception as error:
         trial.failure_diagnostics()
         trial.cleanup_failure()
@@ -419,6 +442,6 @@ if __name__=='__main__':
         write_private(args.output,proof)
         print(json.dumps(proof),file=sys.stderr)
         raise SystemExit(2)
-    security_upgrades.verify(proof,args.controller_sha)
+    if not args.install_probe:security_upgrades.verify(proof,args.controller_sha)
     write_private(args.output,proof)
     print(json.dumps({'module':args.module,'status':proof['status'],'checks':len(proof['checks'])}))

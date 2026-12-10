@@ -9,6 +9,11 @@ on:
         default: all
         type: choice
         options: [all, kuma, vaultwarden, firefly, paperless]
+      install_probe:
+        description: Vaultwarden-only short UI diagnostic; never upgrade/recovery acceptance
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -43,6 +48,7 @@ jobs:
           --baseline-zip "${{ runner.temp }}/upgrade-inputs/HomeLab-SelfHosting-1.0.0-alpha.3.zip"
           --work-root "${{ runner.temp }}/stateful-upgrade"
           --output "${{ runner.temp }}/stateful-upgrade.json"
+          ${{ inputs.install_probe && '--install-probe' || '' }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:

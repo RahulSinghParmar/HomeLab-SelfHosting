@@ -129,17 +129,13 @@ async function unlockIfLocked(page) {
 async function openAttachments(page) {
   stage = 'attachment-menu-toggle';
   const clicked = await page.evaluate(() => {
-    // Use the smallest visible item subtree, avoiding a vault-row or account menu.
-    let scope = [...document.querySelectorAll('#notes')]
-      .find(node => node.offsetParent !== null)?.parentElement;
-    while (scope) {
-      const buttons = [...scope.querySelectorAll(
-        'button[aria-label="Options"], button[aria-label="More options"]')]
-        .filter(node => node.offsetParent !== null);
-      if (buttons.length === 1) { buttons[0].click(); return true; }
-      scope = scope.parentElement;
-    }
-    return false;
+    const buttons = [...document.querySelectorAll(
+      'button[aria-label="Options"], button[aria-label="More options"]')]
+      .filter(node => node.offsetParent !== null);
+    const button = buttons.at(-1);
+    if (!button) return false;
+    button.click();
+    return true;
   });
   requireInput(clicked, 'visible item options action unavailable');
   await page.waitForTimeout(500);
