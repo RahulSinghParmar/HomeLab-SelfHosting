@@ -1104,8 +1104,8 @@ def main(arguments=None) -> int:
                 write_private(args.output, result)
             else:
                 result = module.package(args.output_dir, args.recovery_review)
-            display=security_review.console_summary(result) if args.action=='verify-security' else result
-            print(json.dumps(display, indent=2, sort_keys=True))
+            release_display=security_review.console_summary(result) if args.action=='verify-security' else result
+            print(json.dumps(release_display, indent=2, sort_keys=True))
             return 2 if result.get('status') == 'blocked' else 0
         if args.command == 'portability':
             from . import portability as module
