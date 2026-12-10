@@ -1,4 +1,5 @@
 import copy
+from contextlib import nullcontext
 import hashlib
 import json
 from pathlib import Path
@@ -116,6 +117,21 @@ class VaultwardenPlanTests(unittest.TestCase):
         with patch.object(v, 'local_runtime') as runtime, self.assertRaises(ConfigError):
             v.operate(self.plan, 'stop', 'wrong')
         runtime.assert_not_called()
+
+    def test_recovered_restart_does_not_overwrite_exclusive_browser_evidence(self):
+        plan={**self.plan,'recovery':{'path':str(self.base/'backup'),'manifest_id':'b'*64}}
+        state={'status':'stopped','owner':self.owner,'recovery':{
+            'manifest_id':'b'*64,'verified':True,'browser_fingerprint':'c'*64}}
+        resources={'containers':{'app':{'Id':'synthetic','State':{
+            'Running':False,'Paused':False,'Status':'running','Health':{'Status':'healthy'}}}}}
+        with patch.object(v,'validate_plan'),patch.object(v,'local_runtime',return_value=self.runtime), \
+             patch.object(v,'prepare'),patch.object(v,'operation_lock',return_value=nullcontext()), \
+             patch.object(v,'state_read',return_value=state),patch.object(v,'inventory',return_value=resources), \
+             patch.object(v,'port_free'),patch.object(v,'docker'),patch.object(v,'wait_health'), \
+             patch.object(v,'read_private',return_value=state),patch.object(v,'browser_validate') as browser:
+            result=v.operate(plan,'up',plan['plan_id'])
+        browser.assert_not_called()
+        self.assertTrue(result['recovery']['verified'])
         with patch.object(v, 'local_runtime') as runtime, self.assertRaises(ConfigError):
             v.exercise(self.plan, 'wrong')
         runtime.assert_not_called()

@@ -93,7 +93,8 @@ class Trial:
             sock.bind(('127.0.0.1',0));return sock.getsockname()[1]
 
     def action(self,plan,action):
-        module=current_kuma if self.args.module=='kuma' and plan.get('recovery') else self.module
+        module=({'kuma':current_kuma,'vaultwarden':current_vaultwarden}.get(self.args.module,self.module)
+                if plan.get('recovery') else self.module)
         if action=='up' and (Path(plan['root'])/'state.json').exists():
             # A just-stopped TCP publication can remain in TIME_WAIT. Keep the strict
             # port check and wait for release rather than relaxing exclusivity.
@@ -295,7 +296,7 @@ class Trial:
         self.remove_candidate()
         need(hashlib.sha256((backup/'manifest.json').read_bytes()).hexdigest()==backup_hash
              and self.module.verify_backup(backup)==backup_manifest,'Historical backup changed during upgrade')
-        recovery_module=current_kuma if self.args.module=='kuma' else self.module
+        recovery_module={'kuma':current_kuma,'vaultwarden':current_vaultwarden}.get(self.args.module,self.module)
         recovered=recovery_module.make_plan(self.work/'old-version-recovery',self.free_port(),self.runtime,backup)
         self.plans.append(recovered)
         self.action(recovered,'up');self.wait(recovered)

@@ -72,7 +72,7 @@ def make_plan(root, port, runtime, backup=None):
         'contract': 'vaultwarden-isolated-recovery-v1',
         'platform': host_platform(), 'root': str(root), 'port': port,
         'runtime_user': runtime_user(),
-        'runtime': runtime, 'images': images(), 'recovery': recovery,
+        'runtime': runtime, 'images': manifest['images'] if backup is not None else images(), 'recovery': recovery,
         'limits': {'memory_mib': MEMORY_MIB, 'cpus': CPUS, 'pids': PIDS},
         'access': 'loopback', 'network': 'internal-dedicated-bridge',
         'docker_socket': False, 'admin': 'disabled', 'mail': 'disabled',
@@ -250,6 +250,12 @@ def state_read(plan):
          'Invalid Vaultwarden owner')
     need(state['status'] in ('prepared', 'running', 'stopped', 'removing', 'removed'),
          'Invalid Vaultwarden state')
+    if state['recovery'] is not None:
+        keys(state['recovery'],{'manifest_id','verified','browser_fingerprint'},'Vaultwarden recovered state')
+        need(plan['recovery'] is not None and state['recovery']['verified'] is True
+             and state['recovery']['manifest_id']==plan['recovery']['manifest_id']
+             and re.fullmatch('[a-f0-9]{64}',state['recovery']['browser_fingerprint']),
+             'Vaultwarden recovery verification drift')
     validate_credentials(read_private(root / 'credentials.json'))
     need(read_private(root / 'compose.json') == compose(plan, state['owner']),
          'Vaultwarden Compose modified; refusing execution')
@@ -496,7 +502,7 @@ def operate(plan, action, confirmation=None):
                 port_free(plan['port'])
                 docker(compose_args(plan) + ['start', SERVICE], context=context, timeout=180)
             wait_health(plan)
-            if plan['recovery']:
+            if plan['recovery'] and state['recovery'] is None:
                 source = verify_backup(Path(plan['recovery']['path']))
                 restored = browser_validate(plan, 'verify', source['browser'], 'restored')
                 docker(compose_args(plan) + ['restart', SERVICE], context=context, timeout=180)
@@ -610,8 +616,9 @@ def verify_backup(root):
                     'credentials_hash', 'configuration_sha256', 'database_sha256',
                     'database_bytes', 'data_tree', 'browser_sha256', 'browser', 'summary'},
          'Vaultwarden backup manifest')
+    historical=load_json(ROOT/'modules/releases/security-upgrades.json')['modules']['vaultwarden']['before_services']
     need(manifest['kind'] == 'vaultwarden-consistent-backup-v1'
-         and manifest['images'] == images()
+         and manifest['images'] in (images(),historical)
          and manifest['method'] == 'sqlite-vacuum-filesystem-restore',
          'Vaultwarden backup image/format mismatch')
     need(manifest['authoritative_material'] == ['sqlite-vacuum-snapshot', 'rsa-keys',
