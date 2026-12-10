@@ -269,6 +269,8 @@ try {
     rendered_title: true, decrypted_body: true, attachment_downloaded: true,
     reload_persistence: true, independent_sessions: true,
   }) + '\n');
+} catch (error) {
+  await reportFailure(error);
 } finally {
   await browser.close();
   await new Promise(resolve => proxy.close(resolve));
