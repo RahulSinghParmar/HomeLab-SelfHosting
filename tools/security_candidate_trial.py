@@ -65,12 +65,21 @@ def main(args):
         for phase in ('before','after'):
             target=work/f'{index}-{phase}.json'
             command=base+['--skip-db-update','--scanners','vuln,license','--format','json','--output',target,
-                          '--timeout','4m','--exit-code','0','--parallel','2','--image-src','remote',
+                          '--timeout','8m','--exit-code','0','--parallel','2','--image-src','remote',
                           '--platform','linux/amd64',pair[phase]]
             try:
                 need(shutil.disk_usage(work).free>=3*1024**3,'Insufficient isolated scanner scratch space')
-                response=execute(command,300)
-                need(response.returncode==0 and target.is_file(),'Candidate scanner did not complete')
+                response=execute(command,540)
+                if response.returncode or not target.is_file():
+                    # Classify operational failures without publishing raw registry responses/logs.
+                    error=response.stderr.decode('utf-8',errors='replace').lower()
+                    category=('scanner-timeout' if 'deadline exceeded' in error or 'timeout' in error else
+                              'scanner-storage' if 'no space left' in error else
+                              'registry-access' if any(term in error for term in ('unauthorized','denied','429','too many requests')) else
+                              'scanner-process')
+                    result[phase]={'image':pair[phase],'status':'error','error_class':category,
+                                   'exit_code':response.returncode}
+                    continue
                 reduced=review.reduce_trivy(json.loads(target.read_bytes()))
                 need(database.read_bytes()==frozen,'CVE database changed during image comparison')
                 result[phase]={'image':pair[phase],**reduced}

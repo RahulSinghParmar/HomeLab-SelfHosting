@@ -1,0 +1,45 @@
+name: Stateful security upgrade and old-version recovery
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upgrade:
+    name: Synthetic ${{ matrix.module }} upgrade and recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        module: [kuma, vaultwarden, firefly, paperless]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Fetch checksum-locked historical source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -m 700 "${{ runner.temp }}/upgrade-inputs"
+          gh release download v1.0.0-alpha.3 --repo RahulSinghParmar/HomeLab-SelfHosting --pattern HomeLab-SelfHosting-1.0.0-alpha.3.zip --dir "${{ runner.temp }}/upgrade-inputs"
+      - name: Test real migration, preserved content, restart and independent old-version restore
+        run: >-
+          python -I -B tools/stateful_security_trial.py --module ${{ matrix.module }}
+          --controller-sha "${{ github.sha }}"
+          --baseline-zip "${{ runner.temp }}/upgrade-inputs/HomeLab-SelfHosting-1.0.0-alpha.3.zip"
+          --work-root "${{ runner.temp }}/stateful-upgrade"
+          --output "${{ runner.temp }}/stateful-upgrade.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: stateful-upgrade-${{ matrix.module }}
+          path: ${{ runner.temp }}/stateful-upgrade.json
+          if-no-files-found: error
+          retention-days: 30
