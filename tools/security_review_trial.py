@@ -78,12 +78,12 @@ def run(args):
         if shutil.disk_usage(work).free<3*1024**3:
             return {'status':'error','error_class':'insufficient-scratch-space'}
         command=[trivy,'image' if image else 'fs','--config',empty_config,'--ignorefile',ignore,
-                 '--scanners','vuln,license','--format','json','--output',destination,'--timeout','4m',
+                 '--scanners','vuln,license','--format','json','--output',destination,'--timeout','8m',
                  '--exit-code','0','--no-progress','--parallel','2']
         if image: command+=['--image-src','remote','--platform','linux/amd64']
         command+=[target]
         try:
-            result=execute(command,timeout=300)
+            result=execute(command,timeout=540)
             if result.returncode!=0 or not destination.is_file():
                 return {'status':'error','error_class':'scanner-failed'}
             reduced=review.reduce_trivy(json.loads(destination.read_bytes()))
