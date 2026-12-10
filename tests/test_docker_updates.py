@@ -181,6 +181,21 @@ class DockerUpdateManagerTests(unittest.TestCase):
             with self.assertRaisesRegex(ConfigError,'Linked'):
                 updates._path_manifest(source)
 
+    def test_existing_unverified_recovery_directory_blocks_before_pull(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder).resolve(); compose=root/'compose.yml'
+            compose.write_text(COMPOSE,encoding='utf-8')
+            (root/'seerr-config').mkdir(); (root/'state').mkdir()
+            plan=updates.make_plan(self.audit(compose),self.policy(root),'arr-stack','seerr',
+                                   'ghcr.io/seerr-team/seerr:v3.5.2',REMOTE)
+            with (patch.object(updates,'_container_for',return_value={'Image':plan['source_image_id']}),
+                  patch.object(updates,'verify_private',side_effect=ConfigError('Unverified existing permissions')),
+                  patch.object(updates,'_run') as command,
+                  self.assertRaisesRegex(ConfigError,'Unverified')):
+                updates.apply(plan,plan['plan_id'])
+            command.assert_not_called()
+            self.assertEqual(compose.read_text(encoding='utf-8'),COMPOSE)
+
 
 if __name__ == "__main__":
     unittest.main()

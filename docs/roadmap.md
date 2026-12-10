@@ -211,6 +211,8 @@ Review milestone `1.0.0-alpha.2` adds [maintained secret/dependency scanning, pr
 
 Finalize install and operations guides, troubleshooting, annotated screenshots with synthetic data, upgrade/rollback policy, release checksums, dependency review and secret scans. Test the instructions as a new user.
 
+Selected application milestone `1.0.0-alpha.3` adds the [new-user walkthrough](new-user-walkthrough.md), an actual Glance install/browser/export/restore rehearsal and a separate operator-managed image upgrade with injected health failure and fresh-root recovery. [Its evidence record](validation/operator-walkthrough.md) preserves the initial complete Linux execution and requires final-source evidence. It does not close independent human, full-catalog, fresh-machine or database-migration acceptance.
+
 Only label a platform/module combination supported when its evidence is complete. A stable core may coexist with clearly labeled experimental modules. Production readiness means defined support, tested recovery and observable failure handling—not a guarantee of zero bugs.
 
 ## Rules shared by every phase
