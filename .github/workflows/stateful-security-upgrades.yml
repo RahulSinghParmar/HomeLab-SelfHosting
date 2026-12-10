@@ -2,6 +2,13 @@ name: Stateful security upgrade and old-version recovery
 
 on:
   workflow_dispatch:
+    inputs:
+      module:
+        description: Isolated module to rehearse
+        required: true
+        default: all
+        type: choice
+        options: [all, kuma, vaultwarden, firefly, paperless]
 
 permissions:
   contents: read
@@ -15,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        module: [kuma, vaultwarden, firefly, paperless]
+        module: ${{ fromJSON(inputs.module == 'all' && '["kuma","vaultwarden","firefly","paperless"]' || format('["{0}"]', inputs.module)) }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:

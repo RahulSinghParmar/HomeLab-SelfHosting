@@ -320,6 +320,19 @@ class Trial:
                     if (Path(plan['root'])/'state.json').exists():self.action(plan,'stop')
         except Exception:pass
 
+    def failure_diagnostics(self):
+        for plan in self.plans:
+            try:
+                for role,row in self.rows(plan).items():
+                    logs=self.docker(['logs','--tail','100',row['Id']])
+                    codes=('EACCES','ENOENT','EROFS','SQLITE_CANTOPEN','SQLITE_READONLY','SQLITE_ERROR',
+                           'SQLITE_CORRUPT','permission denied','database is locked','migration failed',
+                           'Cannot find module','unsupported','FATAL')
+                    self.diagnostics.append({'role':role,'recovery':plan.get('recovery') is not None,
+                        'status':row['State']['Status'],'exit_code':row['State']['ExitCode'],
+                        'oom_killed':row['State']['OOMKilled'],'log_codes':[code for code in codes if code in logs]})
+            except Exception:pass
+
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
@@ -331,6 +344,7 @@ if __name__=='__main__':
     args=parser.parse_args();trial=Trial(args)
     try:proof=trial.run()
     except Exception as error:
+        trial.failure_diagnostics()
         trial.cleanup_failure()
         # Identify only fixed, non-sensitive browser actions/selectors; never echo an exception body.
         selectors=('#email','#masterPassword','#notes','#file','Continue','Log in','Attachments',
