@@ -4,10 +4,12 @@ import net from 'node:net';
 import tls from 'node:tls';
 import { chromium } from 'playwright';
 
+let stage = 'initialize';
 const reportFailure = error => {
   process.stdout.write(JSON.stringify({
     kind: 'vaultwarden-browser-error-v1',
-    message: String(error?.message || error).slice(0, 800),
+    stage,
+    error_class: error?.name === 'TimeoutError' ? 'timeout' : 'browser-operation',
   }) + '\n');
   process.exit(1);
 };
@@ -67,6 +69,7 @@ await new Promise((resolve, reject) => {
 const baseUrl = `https://localhost:${localPort}`;
 
 async function finishOnboarding(page) {
+  stage = 'onboarding';
   await page.waitForFunction(() => /#\/(vault|setup-extension)/.test(location.hash),
     null, { timeout: 60_000 });
   if (page.url().includes('#/setup-extension')) {
@@ -84,6 +87,7 @@ async function finishOnboarding(page) {
 }
 
 async function register(page) {
+  stage = 'registration';
   await page.goto(`${baseUrl}/#/signup`, { waitUntil: 'domcontentloaded', timeout: 60_000 });
   await page.locator('#register-start_form_input_email').fill(email);
   await page.locator('#register-start_form_input_name').fill('Phase 5 Vaultwarden');
@@ -97,9 +101,11 @@ async function register(page) {
 }
 
 async function login(page) {
+  stage = 'login-email';
   await page.goto(`${baseUrl}/#/login`, { waitUntil: 'domcontentloaded', timeout: 60_000 });
   await page.locator('#email').fill(email);
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  stage = 'login-password';
   await page.locator('#masterPassword').waitFor({ state: 'visible', timeout: 30_000 });
   await page.locator('#masterPassword').fill(password);
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
@@ -107,6 +113,7 @@ async function login(page) {
 }
 
 async function unlockIfLocked(page) {
+  stage = 'unlock';
   await page.waitForFunction(() => location.hash.startsWith('#/lock'),
     null, { timeout: 15_000 }).catch(() => null);
   if (!page.url().includes('#/lock')) return;
@@ -120,6 +127,7 @@ async function unlockIfLocked(page) {
 }
 
 async function openAttachments(page) {
+  stage = 'attachment-menu';
   const clicked = await page.evaluate(() => {
     const buttons = [...document.querySelectorAll('button[aria-label="Options"]')]
       .filter(node => node.offsetParent !== null);
@@ -134,6 +142,7 @@ async function openAttachments(page) {
 }
 
 async function createFixture(page) {
+  stage = 'create-note';
   await page.locator('#newItemDropdown').click();
   await visibleClick(page, 'button', 'Note');
   const nameField = page.locator('input[formcontrolname="name"]:visible').last();
@@ -156,6 +165,7 @@ async function createFixture(page) {
 }
 
 async function verifyFixture(page) {
+  stage = 'verify-note';
   await page.goto(`${baseUrl}/#/vault`, { waitUntil: 'domcontentloaded', timeout: 60_000 });
   await page.reload({ waitUntil: 'domcontentloaded', timeout: 60_000 });
   await unlockIfLocked(page);
@@ -171,10 +181,12 @@ async function verifyFixture(page) {
   const itemId = (await items.first().getAttribute('id') || '').replace(/^cipher-btn-/, '');
   requireInput(/^[0-9a-f-]{36}$/.test(itemId), 'vault item identifier unavailable');
   await items.first().click({ force: true });
+  stage = 'decrypt-note';
   const notes = page.locator('#notes');
   await notes.waitFor({ state: 'visible', timeout: 30_000 });
   requireInput(await notes.inputValue() === BODY, 'decrypted secure note body mismatch');
   await openAttachments(page);
+  stage = 'download-attachment';
   const downloadButton = page.locator(
     `button[aria-label="Download ${ATTACHMENT}"]:visible`).first();
   await downloadButton.waitFor({ state: 'visible', timeout: 30_000 });
@@ -187,6 +199,7 @@ async function verifyFixture(page) {
   requireInput(bytes.equals(ATTACHMENT_BODY), 'decrypted attachment bytes mismatch');
   await page.reload({ waitUntil: 'domcontentloaded', timeout: 60_000 });
   await unlockIfLocked(page);
+  stage = 'verify-reloaded-note';
   const reloaded = page.locator('#notes');
   if (!await reloaded.isVisible().catch(() => false)) {
     await page.goto(`${baseUrl}/#/vault?itemId=${itemId}&action=view`, {

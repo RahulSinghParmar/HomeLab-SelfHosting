@@ -17,7 +17,7 @@ import urllib.request
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from homelab import glance, releases, security_upgrades
+from homelab import glance, releases, security_upgrades, vaultwarden as current_vaultwarden
 from homelab.config import load_json, need
 from homelab.io import write_private
 from homelab.privatefs import atomic_json, create_private_directory, read_private, safe_path
@@ -39,10 +39,18 @@ def handoff(original, replacements):
 
 def static_container(row):
     """Runtime permissions, ports, resources, storage and networks cannot drift."""
-    return {'host':row['HostConfig'],
+    host=copy.deepcopy(row['HostConfig'])
+    # Compose may reorder equivalent volume bindings while recreating a service.
+    if host.get('Binds'):host['Binds']=sorted(host['Binds'])
+    return {'host':host,
             'mounts':sorted(({key:mount.get(key) for key in ('Type','Name','Source','Destination','RW')}
                             for mount in row['Mounts']),key=lambda m:m['Destination']),
             'networks':sorted(row['NetworkSettings']['Networks'])}
+
+
+def compose_literal(value):
+    """Compose turns $$ into a literal dollar before setting Cmd/Entrypoint."""
+    return [item.replace('$$','$') for item in value] if isinstance(value,list) else value.replace('$$','$')
 
 
 def load_baseline(source,name):
@@ -115,7 +123,7 @@ class Trial:
         if self.args.module=='kuma':return self.kuma_evidence(plan)
         if self.args.module=='vaultwarden':
             expected=read_private(Path(self.source_plan['root'])/'browser-fixture.json')
-            value=self.module.browser_validate(plan,'verify',expected,label)
+            value=current_vaultwarden.browser_validate(plan,'verify',expected,label)
             return {key:value[key] for key in ('item_id','title_sha256','body_sha256','attachment')}
         if self.args.module=='paperless':return self.module.content_inventory(plan)
         auth=self.module._php_payload(plan,create_user=False)
@@ -171,7 +179,7 @@ class Trial:
             need(row['Config']['User']==spec.get('user',expected['Config'].get('User','')),'Candidate user drift')
             for name in ('command','entrypoint'):
                 if name in spec:
-                    need(row['Config']['Cmd' if name=='command' else 'Entrypoint']==spec[name],'Candidate command drift')
+                    need(row['Config']['Cmd' if name=='command' else 'Entrypoint']==compose_literal(spec[name]),'Candidate command drift')
             for mount in row['Mounts']:
                 if mount['Type']=='volume':
                     attached=set(self.docker(['ps','-aq','--no-trunc','--filter','volume='+mount['Name']]).split())
@@ -350,10 +358,11 @@ if __name__=='__main__':
         selectors=('#email','#masterPassword','#notes','#file','Continue','Log in','Attachments',
                    'Download','Edit item','newItemDropdown','attachment bytes mismatch')
         hints=[value for value in selectors if value in str(error)]
+        browser_stages=re.findall(r'"stage"\s*:\s*"([a-z-]{1,50})"',str(error))
         proof={'kind':'homelab-stateful-security-upgrade','contract':'stateful-security-upgrade-v1',
                'controller_commit':args.controller_sha,'module':args.module,'status':'failed',
                'stage':trial.stage,'error_class':type(error).__name__,'checks':trial.completed,
-               'diagnostics':trial.diagnostics,'browser_action_hints':hints,
+               'diagnostics':trial.diagnostics,'browser_action_hints':hints,'browser_stages':browser_stages,
                'locations':[{'file':Path(frame.filename).name,'function':frame.name,'line':frame.lineno}
                             for frame in traceback.extract_tb(error.__traceback__)[-5:]],
                'production_services_changed':False,'stable_production_approval':False}

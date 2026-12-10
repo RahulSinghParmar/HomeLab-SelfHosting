@@ -4,10 +4,12 @@ import unittest
 from homelab.config import ConfigError
 from homelab import security_upgrades
 from homelab.config import ROOT, load_json
-from tools.stateful_security_trial import handoff, static_container
+from tools.stateful_security_trial import handoff, static_container, compose_literal
 
 
 class StatefulSecurityTests(unittest.TestCase):
+    def test_compose_literal_dollar_is_compared_without_environment_expansion(self):
+        self.assertEqual(compose_literal(['sh','-c','echo $$TOKEN $UNEXPANDED']),['sh','-c','echo $TOKEN $UNEXPANDED'])
     def test_evidence_refuses_missing_checks_wrong_source_image_and_overclaim(self):
         policy=load_json(ROOT/'modules/releases/security-upgrades.json')
         item=policy['modules']['kuma'];sha='a'*40
