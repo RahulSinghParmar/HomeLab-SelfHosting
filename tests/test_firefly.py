@@ -70,6 +70,17 @@ class FireflyTests(unittest.TestCase):
             with self.assertRaises(ConfigError):
                 f.validate_credentials(changed)
 
+    def test_authentication_error_protocol_cannot_become_a_token_or_leak_details(self):
+        error={'error_stage':'preference','exception_class':'FireflyIII\\Exceptions\\FireflyException'}
+        encoded=base64.b64encode(json.dumps(error).encode()).decode()
+        with patch.object(f,'docker',return_value=encoded),self.assertRaisesRegex(ConfigError,'failed at preference'):
+            f._php_payload(self.plan,create_user=True)
+        for changed in ({**error,'error_stage':'private fixture credential'},
+                        {**error,'exception_class':'error with private details'}):
+            encoded=base64.b64encode(json.dumps(changed).encode()).decode()
+            with patch.object(f,'docker',return_value=encoded),self.assertRaisesRegex(ConfigError,'Invalid synthetic authentication error'):
+                f._php_payload(self.plan,create_user=True)
+
     def test_compose_secret_is_readable_only_through_private_parent_on_posix(self):
         root = self.base / 'installation'
         create_private_directory(root)

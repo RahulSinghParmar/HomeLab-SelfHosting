@@ -416,7 +416,9 @@ def _php_payload(plan, *, create_user):
         '$stage="preference"; '
         '$pref=FireflyIII\\Support\\Facades\\Preferences::getForUser($user,"access_token"); '
         'if(null===$pref){$pref=FireflyIII\\Support\\Facades\\Preferences::setForUser('
-        '$user,"access_token",$user->generateAccessToken());} '
+        # Same internal system-preference API as upstream correction:access-tokens.
+        # Only the guarded, single synthetic invalid-domain account is in scope.
+        '$user,"access_token",$user->generateAccessToken(),true);} '
         '$payload=["token"=>$result->accessToken,"cli_token"=>$pref->data,'
         '"user_id"=>(int)$user->id,'
         '"email"=>$user->email,"created"=>$create]; '
