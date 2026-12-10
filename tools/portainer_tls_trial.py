@@ -1,5 +1,6 @@
 """Actual pinned-TLS Portainer exercise on one owned disposable hosted project."""
 import argparse
+import ast
 import json
 import os
 from pathlib import Path
@@ -77,11 +78,19 @@ if __name__=='__main__':
                  'Require exactly one owned leaf certificate':'certificate-format-invalid',
                  'Owned Portainer must be running before TLS trust':'owned-service-not-running',
                  'Owned Portainer certificate pin mismatch':'certificate-pin-mismatch'}
+        # Static source messages only: never print arbitrary subprocess/log text.
+        tree=ast.parse((ROOT/'homelab/portainer.py').read_text(encoding='utf-8'))
+        static_messages={node.args[1].value for node in ast.walk(tree)
+                         if isinstance(node,ast.Call) and isinstance(node.func,ast.Name)
+                         and node.func.id=='need' and len(node.args)>1
+                         and isinstance(node.args[1],ast.Constant) and isinstance(node.args[1].value,str)}
         causes=[]; current=error
         for _ in range(5):
             if current is None: break
             item={'class':type(current).__name__}
             if str(current) in allowed: item['code']=allowed[str(current)]
+            if isinstance(current,portainer.ConfigError) and str(current) in static_messages:
+                item['static_contract_message']=str(current)
             if isinstance(current,ssl.SSLCertVerificationError): item['verify_code']=getattr(current,'verify_code',None)
             causes.append(item); current=current.__cause__
         diagnostics={}
