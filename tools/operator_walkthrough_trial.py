@@ -230,7 +230,7 @@ networks:
         need(old_manifest['source_commit']==self.spec['baseline_commit'],'Baseline source commit changed')
         settings=self.work/'settings.json'
         platform='windows' if os.name=='nt' else 'linux'
-        self.cli('configure','--from',baseline/'examples'/f'{platform}.settings.example.json','--output',settings,source=baseline)
+        self.cli('configure','--from',baseline/'examples'/f'{platform}.settings.example.json','--output',settings,source=baseline,json_result=False)
         saved=settings.read_bytes()
         self.cli('validate','--config',settings,json_result=False)
         plan=self.cli('plan','--config',settings,'--json')
