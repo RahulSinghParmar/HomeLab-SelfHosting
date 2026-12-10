@@ -144,7 +144,24 @@ async function unlockIfLocked(page) {
   await page.locator('#newItemDropdown').waitFor({ state: 'visible', timeout: 30_000 });
 }
 
-async function openAttachments(page) {
+async function visibleElements(locator) {
+  const result = [];
+  for (let index = 0; index < await locator.count(); index += 1) {
+    if (await locator.nth(index).isVisible()) result.push(locator.nth(index));
+  }
+  return result;
+}
+
+function attachmentActions(page) {
+  return page.getByRole('menuitem', { name: /^Attachments\b/ })
+    .or(page.getByRole('button', { name: /^Attachments\b/ }))
+    .or(page.getByRole('link', { name: /^Attachments\b/ }));
+}
+
+async function openAttachments(page, allowEdit = false) {
+  let visible = await visibleElements(attachmentActions(page));
+  requireInput(visible.length <= 1, 'ambiguous attachment action');
+  if (visible.length === 1) { await visible[0].click(); return false; }
   stage = 'attachment-menu-toggle';
   const clicked = await page.evaluate(() => {
     const buttons = [...document.querySelectorAll(
@@ -158,15 +175,25 @@ async function openAttachments(page) {
   requireInput(clicked, 'visible item options action unavailable');
   await page.waitForTimeout(500);
   stage = 'attachment-menu-action';
-  const actions = page.getByRole('menuitem', { name: /^Attachments\b/ })
-    .or(page.getByRole('button', { name: /^Attachments\b/ }))
-    .or(page.getByRole('link', { name: /^Attachments\b/ }));
-  const visible = [];
-  for (let index = 0; index < await actions.count(); index += 1) {
-    if (await actions.nth(index).isVisible()) visible.push(actions.nth(index));
+  visible = await visibleElements(attachmentActions(page));
+  requireInput(visible.length <= 1, 'ambiguous attachment menu action');
+  if (visible.length === 1) { await visible[0].click(); return false; }
+  if (allowEdit) {
+    stage = 'attachment-edit-item';
+    const edit = await visibleElements(page.getByRole('menuitem', { name: 'Edit', exact: true })
+      .or(page.getByRole('button', { name: 'Edit', exact: true }))
+      .or(page.getByRole('link', { name: 'Edit', exact: true })));
+    requireInput(edit.length === 1, 'one visible item edit action required');
+    await edit[0].click();
+    const name = page.locator('input[formcontrolname="name"]:visible').last();
+    const notes = page.locator('textarea[formcontrolname="notes"]:visible').last();
+    await notes.waitFor({ state: 'visible', timeout: 30_000 });
+    requireInput(await name.inputValue() === TITLE && await notes.inputValue() === BODY,
+      'attachment editor does not contain the intended decrypted note');
+    await openAttachments(page, false);
+    return true;
   }
-  requireInput(visible.length === 1, 'one visible attachment action required');
-  await visible[0].click();
+  throw new Error('one visible attachment action required');
 }
 
 async function createFixture(page) {
@@ -184,12 +211,18 @@ async function createFixture(page) {
   await page.waitForTimeout(1500);
   await page.locator(`button[title="Edit item - ${TITLE}"]`).click({ force: true });
   await page.locator('#notes').waitFor({ state: 'visible', timeout: 30_000 });
-  await openAttachments(page);
+  const edited = await openAttachments(page, true);
   const path = '/tmp/' + ATTACHMENT;
   fs.writeFileSync(path, ATTACHMENT_BODY, { mode: 0o600 });
-  await page.locator('#file').setInputFiles(path);
+  stage = 'upload-attachment';
+  const file = await page.locator('#file').count() ? page.locator('#file') : page.locator('input[type="file"]');
+  await file.setInputFiles(path);
   await visibleClick(page, 'button[type="submit"]', 'Upload');
   await page.getByText('Attachment saved', { exact: false }).waitFor({ timeout: 60_000 });
+  if (edited) {
+    stage = 'save-attachment-item';
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+  }
 }
 
 async function verifyFixture(page) {
@@ -213,7 +246,9 @@ async function verifyFixture(page) {
   const notes = page.locator('#notes');
   await notes.waitFor({ state: 'visible', timeout: 30_000 });
   requireInput(await notes.inputValue() === BODY, 'decrypted secure note body mismatch');
-  await openAttachments(page);
+  if (!await page.locator(`button[aria-label="Download ${ATTACHMENT}"]:visible`).isVisible().catch(() => false)) {
+    await openAttachments(page);
+  }
   stage = 'download-attachment';
   const downloadButton = page.locator(
     `button[aria-label="Download ${ATTACHMENT}"]:visible`).first();
