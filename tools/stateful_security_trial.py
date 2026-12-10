@@ -196,10 +196,13 @@ class Trial:
         self.source_plan=self.module.make_plan(self.work/'source',self.free_port(),self.runtime)
         self.plans.append(self.source_plan)
         old_images=[self.source_plan['image']] if self.args.module=='kuma' else list(self.source_plan['images'].values())
+        if self.args.module=='vaultwarden':old_images.append(self.module.browser_specification()['image'])
         for image in sorted(set(old_images+list(selected['services'].values()))):
             self.docker(['pull','--platform','linux/amd64',image],timeout=600)
         self.mark('baseline-real-nonempty-content')
-        self.action(self.source_plan,'up');self.wait(self.source_plan)
+        self.action(self.source_plan,'up')
+        self.original=read_private(Path(self.source_plan['root'])/'compose.json')
+        self.wait(self.source_plan)
         if self.args.module=='kuma':
             self.action(self.source_plan,'seed');time.sleep(23)
             self.action(self.source_plan,'fixture-down');time.sleep(25)
