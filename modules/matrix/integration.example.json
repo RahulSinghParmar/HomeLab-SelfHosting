@@ -8,13 +8,13 @@
     "native_tunnel_service": "Cloudflared"
   },
   "identity": {
-    "server_name": "matrix.parmar.homes",
+    "server_name": "matrix.example.com",
     "immutable": true
   },
   "endpoints": {
-    "matrix": "https://matrix.parmar.homes/",
-    "element": "https://chat.parmar.homes/",
-    "turn": "turn.parmar.homes"
+    "matrix": "https://matrix.example.com/",
+    "element": "https://chat.example.com/",
+    "turn": "turn.example.com"
   },
   "runtime": {
     "synapse": {

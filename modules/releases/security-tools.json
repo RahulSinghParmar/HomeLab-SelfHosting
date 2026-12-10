@@ -1,0 +1,23 @@
+{
+  "contract": "release-security-review-v1",
+  "gitleaks": {
+    "version": "8.30.1",
+    "repository": "gitleaks/gitleaks",
+    "archive": "gitleaks_8.30.1_linux_x64.tar.gz",
+    "sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+    "checksums": "gitleaks_8.30.1_checksums.txt",
+    "checksums_sha256": "061476c21adaf5441516f96f185c1a4706a83cd6329b9b38762271b3d4a52fae"
+  },
+  "trivy": {
+    "version": "0.77.0",
+    "repository": "aquasecurity/trivy",
+    "archive": "trivy_0.77.0_Linux-64bit.tar.gz",
+    "sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6",
+    "checksums": "trivy_0.77.0_checksums.txt",
+    "checksums_sha256": "8bae635124385ea8e63dfbf5308ea30df8de6326a01be38368360b67de65977a"
+  },
+  "image_platform": "linux/amd64",
+  "image_shards": 6,
+  "raw_reports_public": false,
+  "automatic_image_updates": false
+}

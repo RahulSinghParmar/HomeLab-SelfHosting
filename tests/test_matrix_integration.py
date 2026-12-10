@@ -17,8 +17,8 @@ def sample_audit() -> dict:
         "contract": integration.CONTRACT,
         "platform": "windows-docker-desktop-amd64",
         "identity": {
-            "server_name": "matrix.parmar.homes",
-            "element_server_name": "matrix.parmar.homes",
+            "server_name": "matrix.example.com",
+            "element_server_name": "matrix.example.com",
             "unchanged": True,
         },
         "runtime": {

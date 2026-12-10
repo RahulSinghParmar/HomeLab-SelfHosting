@@ -14,7 +14,7 @@ from homelab import (code_server, code_server_migration, coolify_adapter,
                      matrix_integration, native_lifecycle)
 
 
-RELEASE = "1.0.0-alpha.1"
+RELEASE = "1.0.0-alpha.2"
 
 
 def require(condition: bool, message: str) -> None:
@@ -202,7 +202,7 @@ def validate_phase7(root: Path = ROOT) -> str:
     integration_policy = matrix_integration.load_policy(
         root / "modules/matrix/integration.example.json")
     require(integration_policy["identity"] == {
-        "server_name": "matrix.parmar.homes", "immutable": True}
+        "server_name": "matrix.example.com", "immutable": True}
         and integration_policy["network"]["matrix_target_binding"]
             == "127.0.0.1:8008"
         and integration_policy["network"]["element_target_binding"]

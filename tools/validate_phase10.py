@@ -8,7 +8,7 @@ from homelab import __version__, releases
 
 
 def validate_phase10(root=ROOT):
-    if __version__ != '1.0.0-alpha.1': raise ValueError('Phase 10 version drift')
+    if __version__ != '1.0.0-alpha.2': raise ValueError('Phase 10 version drift')
     releases.policy()
     for relative in ('homelab/releases.py','modules/releases/production.json','tests/test_release_preparation.py',
                      'tools/release_user_trial.py','.github/workflows/release-readiness.yml',

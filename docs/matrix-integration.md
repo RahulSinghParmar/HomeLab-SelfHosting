@@ -12,7 +12,7 @@ This Phase 7 adapter validates the existing Matrix family-chat deployment withou
 | TURN listener | UDP and TCP | Direct DNS-only record and router/firewall forwarding on `3478` |
 | TURN relay | UDP | Direct forwarding of `49160-49200` |
 
-Cloudflare Tunnel carries the Matrix and Element HTTP routes. It does not replace a public UDP TURN endpoint. `turn.parmar.homes` must therefore remain a direct, unproxied DNS record that follows the current public address.
+Cloudflare Tunnel carries the Matrix and Element HTTP routes. It does not replace a public UDP TURN endpoint. Your chosen TURN hostname must therefore remain a direct, unproxied DNS record that follows the current public address.
 
 Element must be served over HTTPS for browser security and WebRTC. Synapse's TURN integration uses short-lived credentials derived from a secret shared with coturn. The public adapter never stores or prints that secret. See the upstream [Element installation security notes](https://github.com/element-hq/element-web/blob/develop/docs/install.md) and [Synapse TURN guide](https://element-hq.github.io/synapse/latest/turn-howto.html).
 
@@ -21,9 +21,8 @@ Element must be served over HTTPS for browser security and WebRTC. Synapse's TUR
 - Synapse `1.164.2`.
 - Element Web `1.12.33`.
 - coturn `4.18.0`.
-- Server identity `matrix.parmar.homes`.
-- Element origin `https://chat.parmar.homes/`.
-- Matrix origin `https://matrix.parmar.homes/`.
+- Dated reference identity/endpoints are recorded in [the validation record](validation/matrix-integration.md).
+- The public policy uses `example.com` placeholders. Copy it privately and supply the existing server identity/endpoints before reviewing a plan; never rename a running Matrix identity to match an example.
 
 The reference policy records the resolved live image IDs because the private Compose file still uses floating tags. Recording an image is not the same as approving an update. A later production image migration still needs a consistent Matrix backup, exact candidate images and rollback evidence.
 
@@ -49,12 +48,12 @@ The credential-free probe sends a standards-based STUN binding request and delib
 
 ```powershell
 python tools\matrix_turn_probe.py `
-  --host turn.parmar.homes `
+  --host turn.example.com `
   --port 3478 `
   --transport udp
 
 python tools\matrix_turn_probe.py `
-  --host turn.parmar.homes `
+  --host turn.example.com `
   --port 3478 `
   --transport tcp
 ```
