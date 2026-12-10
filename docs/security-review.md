@@ -22,6 +22,8 @@ Vulnerability totals are **package/advisory occurrences across image references*
 
 ## Findings and safe remediation
 
+The next [remediation investigation](security-remediation.md) compares official candidate images and requires isolated application upgrade/recovery evidence before a runtime pin is promoted.
+
 The [initial diagnostic run](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48487654539), on source `43b5d1c20b644957ad35d521320b0bb16cddff44`, scanned 45/45 image references without operational scan errors. It reported 589 critical and 13,782 high package/advisory occurrences. Uptime Kuma, FlareSolverr, Firefly III, Paperless, Karakeep and the Immich PostgreSQL image were among the first review priorities. These are dated diagnostics of the blueprint's pinned public images, not a scan of the current private server. Use the final release's JSON report for its exact observed counts and timestamps.
 
 The dependency gate remains blocked. Review each relevant advisory, upstream fixed release, application/database migration path and effective exposure. Rebuild custom images before scanning their installed toolchains/extensions. Rehearse application-aware backup, exact content restore and upgrades before changing a tested pin. The [controlled update manager](docker-update-manager.md) and [rollback policy](upgrade-rollback.md) preserve those requirements. This review never runs `compose pull`, updates production or treats a tag change as a database rollback.

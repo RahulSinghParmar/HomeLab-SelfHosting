@@ -1,0 +1,43 @@
+name: Public image security candidate comparison
+
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: Public repository digest pairs only; no server inventory or credentials
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: Compare candidate images shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Scan before and after with the same frozen CVE database
+        env:
+          PUBLIC_IMAGE_CANDIDATES: ${{ inputs.plan }}
+        run: >-
+          python -I -B tools/security_candidate_trial.py --controller-sha "${{ github.sha }}"
+          --shard ${{ matrix.shard }} --work-root "${{ runner.temp }}/candidate-scan"
+          --output "${{ runner.temp }}/candidate-comparison.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: candidate-comparison-${{ matrix.shard }}
+          path: ${{ runner.temp }}/candidate-comparison.json
+          if-no-files-found: error
+          retention-days: 30
