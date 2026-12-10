@@ -17,7 +17,7 @@ import urllib.request
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from homelab import glance, releases
+from homelab import glance, releases, security_upgrades
 from homelab.config import load_json, need
 from homelab.io import write_private
 from homelab.privatefs import atomic_json, create_private_directory, read_private, safe_path
@@ -120,17 +120,32 @@ class Trial:
         auth=self.module._php_payload(plan,create_user=False)
         return self.module.fixture_inventory(plan,auth['token'])
 
+    def version(self,plan):
+        rows=self.rows(plan)
+        role='kuma' if self.args.module=='kuma' else 'paperless' if self.args.module=='paperless' else 'app'
+        command={'kuma':['node','-p',"require('./package.json').version"],
+                 'vaultwarden':['/vaultwarden','--version'],
+                 'paperless':['python3','-c','from paperless.version import __full_version_str__; print(__full_version_str__)'],
+                 'firefly':['php','-r','require "vendor/autoload.php"; $app=require "bootstrap/app.php"; '
+                            '$kernel=$app->make(Illuminate\\Contracts\\Console\\Kernel::class); '
+                            '$kernel->bootstrap(); echo config("firefly.version");']}[self.args.module]
+        output=self.docker(['exec',rows[role]['Id'],*command],timeout=180)
+        versions=re.findall(r'(?<![\d.])\d+\.\d+\.\d+(?![\d.])',output)
+        need(len(versions)==1,'Application must report one actual binary version')
+        return versions[0]
+
     def rows(self,plan):
+        original=read_private(Path(plan['root'])/'compose.json')
         ids=self.docker(['ps','-aq','--filter','label=com.docker.compose.project='+self.module.project(plan)]).split()
         rows=json.loads(self.docker(['inspect',*ids])) if ids else []
         result={}
         for row in rows:
             labels=row['Config']['Labels'];role=labels.get('com.docker.compose.service')
-            need(role not in result and role in self.original['services'],'Unexpected test container')
-            need(all(labels.get(k)==v for k,v in self.original['services'][role]['labels'].items()),
+            need(role not in result and role in original['services'],'Unexpected test container')
+            need(all(labels.get(k)==v for k,v in original['services'][role]['labels'].items()),
                  'Test container ownership drift')
             result[role]=row
-        need(set(result)==set(self.original['services']),'Incomplete upgrade test project')
+        need(set(result)==set(original['services']),'Incomplete upgrade test project')
         return result
 
     def candidate_owned(self):
@@ -203,6 +218,7 @@ class Trial:
         self.action(self.source_plan,'up')
         self.original=read_private(Path(self.source_plan['root'])/'compose.json')
         self.wait(self.source_plan)
+        observed_versions={'before':self.version(self.source_plan)}
         if self.args.module=='kuma':
             self.action(self.source_plan,'seed');time.sleep(23)
             self.action(self.source_plan,'fixture-down');time.sleep(25)
@@ -234,6 +250,10 @@ class Trial:
                      'up','-d','--pull','never','--no-build'],timeout=600)
         self.candidate_active=True
         self.candidate_owned();self.wait(self.source_plan)
+        observed_versions['after']=self.version(self.source_plan)
+        need(observed_versions['after']==selected['version'].split('-')[0]
+             and observed_versions['before']!=observed_versions['after'],'Actual upgraded binary version mismatch')
+        self.completed.append('different-application-binary-version')
         upgraded=self.evidence(self.source_plan,'upgraded')
         self.compare(expected,upgraded)
         self.completed.append('upgraded-content-preserved')
@@ -251,6 +271,10 @@ class Trial:
         recovered=self.module.make_plan(self.work/'old-version-recovery',self.free_port(),self.runtime,backup)
         self.plans.append(recovered)
         self.action(recovered,'up');self.wait(recovered)
+        # Recovery is a different, fully validated historical module project.
+        self.module.inventory(recovered,read_private(Path(recovered['root'])/'state.json')['owner'])
+        observed_versions['recovered']=self.version(recovered)
+        need(observed_versions['recovered']==observed_versions['before'],'Recovery did not run the old binary')
         self.compare(expected,self.evidence(recovered,'old-version-recovery'))
         self.action(recovered,'stop');self.action(recovered,'up');self.wait(recovered)
         self.compare(expected,self.evidence(recovered,'old-version-recovery-restart'))
@@ -261,6 +285,7 @@ class Trial:
         return {'kind':'homelab-stateful-security-upgrade','contract':policy['contract'],
                 'controller_commit':self.args.controller_sha,'module':self.args.module,'status':'passed',
                 'platform':'linux/amd64','candidate_version':selected['version'],
+                'observed_application_versions':observed_versions,
                 'before_images':{role:spec['image'] for role,spec in self.original['services'].items()},
                 'after_images':{role:spec['image'] for role,spec in self.candidate['services'].items()},
                 'baseline_source_sha256':policy['baseline']['sha256'],'backup_manifest_sha256':backup_hash,
@@ -308,5 +333,6 @@ if __name__=='__main__':
         write_private(args.output,proof)
         print(json.dumps(proof),file=sys.stderr)
         raise SystemExit(2)
+    security_upgrades.verify(proof,args.controller_sha)
     write_private(args.output,proof)
     print(json.dumps({'module':args.module,'status':proof['status'],'checks':len(proof['checks'])}))
