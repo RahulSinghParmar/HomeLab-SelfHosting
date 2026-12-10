@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -30,13 +31,25 @@ if __name__=='__main__':
         plan=portainer.make_plan(args.root,19443,portainer.local_runtime(),portainer.GRANT)
         stage='owned-start'
         portainer.operate(plan,'up',plan['plan_id'])
-        stage='certificate-trust'
-        context,digest=portainer.owned_tls(plan)
+        stage='certificate-readiness'
+        deadline=time.monotonic()+90
+        ready=False
+        while time.monotonic()<deadline:
+            try:
+                context,digest=portainer.owned_tls(plan)
+                connection=portainer.PinnedHTTPSConnection('127.0.0.1',19443,context=context,expected_digest=digest,timeout=10)
+                connection.connect(); connection.close()
+                ready=True; break
+            except (portainer.ConfigError,OSError):
+                time.sleep(2)
+        need(ready,'Owned TLS endpoint did not become ready')
         need(context.verify_mode==ssl.CERT_REQUIRED,'TLS verification disabled')
+        stage='pinned-authentication'
         portainer.authenticated(plan)  # First prove the correct pinned channel is ready.
         bad=urllib.request.build_opener(urllib.request.ProxyHandler({}),portainer.NoRedirect(),
                                       portainer.PinnedHTTPSHandler(context,'0'*64))
         refused=False
+        stage='wrong-peer-pin'
         try: bad.open('https://127.0.0.1:19443/api/status',timeout=15)
         except ssl.SSLCertVerificationError as error:
             refused='Owned Portainer certificate pin mismatch' in str(error)
