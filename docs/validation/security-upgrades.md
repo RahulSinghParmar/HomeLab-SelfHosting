@@ -21,6 +21,12 @@ Kuma's Linux recovery originally copied owner-private host files into a root con
 
 Vaultwarden's new Web Vault renamed the item menu from Options to More options. The browser validator accepts those exact labels and still requires real decryption, attachment download and two independent sessions. Its errors expose a fixed stage and error category rather than page contents. A recovered restart previously attempted to overwrite exclusively created browser evidence. The controller now preserves validated recovery state and refuses malformed recovery metadata.
 
+The current Web Vault also adds first-time attachments from the item's Edit view. The fixture follows [that supported workflow](https://bitwarden.com/help/attachments/), verifies the intended decrypted note before entering its attachment editor, saves the item and verifies downloaded bytes after reload. Existing attachments and the historical UI retain their separate supported paths.
+
+Firefly 6.7 protects the CLI export token as a system preference. Its guarded single synthetic account initializer uses the same internal API as upstream's [access-token correction command](https://github.com/firefly-iii/firefly-iii/blob/v6.7.15/app/Console/Commands/Correction/CreatesAccessTokens.php). Server preference policy and existing private accounts are not changed. Authentication failures report a bounded stage/class rather than token or exception-body contents.
+
+An optional short fresh-install diagnostic supports Vaultwarden and Firefly through `--field module=vaultwarden --field install_probe=true` (or `module=firefly`). Its different proof kind and explicit refusal of upgrade/recovery acceptance prevent that faster check from replacing the complete thirteen-check gate.
+
 The explicit test handoff compares effective Compose settings, including its literal-dollar escaping and equivalent bind/mount ordering. Normalizing order does not omit bind options, source/target paths, credentials, resource limits or security settings. Restart tests wait for a just-stopped TCP publication to clear without relaxing port exclusivity.
 
 ## Scope and remaining findings

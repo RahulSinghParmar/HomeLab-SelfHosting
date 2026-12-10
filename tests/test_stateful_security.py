@@ -23,6 +23,7 @@ class StatefulSecurityTests(unittest.TestCase):
                **{key:False for key in security_upgrades.REFUSALS}}
         self.assertEqual(security_upgrades.verify(proof,sha)['checks_passed'],13)
         changes=[{'checks':proof['checks'][:-1]},{'controller_commit':'c'*40},
+                 {'kind':'homelab-application-install-probe'},
                  {'after_images':item['before_services']},{'credentials_published':True},
                  {'observed_application_versions':{**proof['observed_application_versions'],'recovered':'99.0.0'}}]
         for change in changes:
