@@ -8,9 +8,19 @@ from unittest import mock
 from homelab.config import ConfigError
 from security.personal_data import policy, functional, runtime, trial
 from security.personal_data import verify as intake
+from security.personal_data.browser_overlay import compatible_program
 
 
 class PersonalDataSecurityTests(unittest.TestCase):
+    def test_browser_compatibility_keeps_password_login_and_exact_controls(self):
+        original=(policy.HERE.parents[1]/'modules/karakeep/browser/validate.mjs').read_text(encoding='utf-8')
+        updated=compatible_program('karakeep',original)
+        self.assertIn("getByLabel('Password', {exact:true}).fill(credentials.fixture_password)",updated)
+        self.assertIn("{name: /^Sign in$/i}",updated)
+        self.assertIn('await login(page)',updated)
+        self.assertIn('await reindex()',updated)
+        with self.assertRaises(ConfigError):compatible_program('karakeep','unreviewed browser helper')
+
     def complete_unchanged_profile(self):
         from homelab.security_review import SEVERITIES
         row=policy.read_policy()['profiles']['vaultwarden']; producer='a'*40

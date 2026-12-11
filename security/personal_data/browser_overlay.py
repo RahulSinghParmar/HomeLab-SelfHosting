@@ -6,6 +6,20 @@ from homelab.config import need
 from homelab.privatefs import create_private_directory
 
 
+def compatible_program(name,program):
+    if name=='karakeep':
+        # 0.36 adds an accessible password-visibility control. A partial
+        # label matches both controls; keep real password login with an exact
+        # input label and accept the publisher's changed button capitalization.
+        old="page.getByLabel('Password').fill(credentials.fixture_password)"
+        need(program.count(old)==1,'Karakeep password helper contract changed')
+        program=program.replace(old,"page.getByLabel('Password', {exact:true}).fill(credentials.fixture_password)")
+        old="{name: 'Sign In', exact: true}"
+        need(program.count(old)==1,'Karakeep sign-in helper contract changed')
+        program=program.replace(old,"{name: /^Sign in$/i}")
+    return program
+
+
 def install(runtime,module,name):
     root=runtime.work/(name+'-browser-context')
     source=Path(__file__).resolve().parents[2]/'modules'
@@ -14,7 +28,7 @@ def install(runtime,module,name):
     if not root.exists():
         create_private_directory(root)
         for filename in ('package.json','package-lock.json'):(root/filename).write_bytes((assets/filename).read_bytes())
-        program=(original/'validate.mjs').read_text(encoding='utf-8')
+        program=compatible_program(name,(original/'validate.mjs').read_text(encoding='utf-8'))
         (root/'validate.mjs').write_text("import './personal-diagnostics.mjs';\n"+program,encoding='utf-8')
         recipe=(original/'Dockerfile').read_text(encoding='utf-8')
         if name=='karakeep':
