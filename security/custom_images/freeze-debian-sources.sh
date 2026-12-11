@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 snapshot="${DEBIAN_SNAPSHOT:?A reviewed Debian snapshot is required}"
-case "$snapshot" in 20261210T000000Z) ;; *) exit 64 ;; esac
+case "$snapshot" in 20261211T000000Z) ;; *) exit 64 ;; esac
 . /etc/os-release
 case "$VERSION_CODENAME" in bookworm|trixie) ;; *) exit 65 ;; esac
 test -f /usr/share/keyrings/debian-archive-keyring.gpg

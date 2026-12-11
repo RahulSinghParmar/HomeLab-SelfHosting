@@ -1,7 +1,7 @@
 {
   "contract": "custom-image-security-v1",
   "platform": "linux/amd64",
-  "snapshot": "20261210T000000Z",
+  "snapshot": "20261211T000000Z",
   "baseline_context_sha256": {
     "Dockerfile": "6cea58744d2d82d5616a6dbfef239cbd27748d1b6534e24cb502ade4a8d97f3c",
     "install-extensions.sh": "5b54c8ca616847487c06d2dc380152d51eb6c101135f8c3c72a8be01b80bec14",

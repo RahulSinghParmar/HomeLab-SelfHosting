@@ -161,7 +161,7 @@ class CustomImageTests(unittest.TestCase):
 
     def test_pinned_snapshot_keeps_signature_checks_and_rejects_other_dates(self):
         script = (builder.HERE/'freeze-debian-sources.sh').read_text(encoding='utf-8')
-        self.assertIn('20261210T000000Z', script)
+        self.assertIn('20261211T000000Z', script)
         self.assertIn('Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg', script)
         self.assertNotIn('trusted=yes', script)
         self.assertNotIn('AllowUnauthenticated', script)
