@@ -1,6 +1,7 @@
 """Build and scan public custom contexts on a disposable GitHub Linux runner."""
 from __future__ import annotations
 from datetime import datetime, timezone
+import ast
 import hashlib
 import json
 import os
@@ -28,6 +29,20 @@ def file_sha(path):
     with path.open('rb') as source:
         for block in iter(lambda: source.read(1024*1024), b''): value.update(block)
     return value.hexdigest()
+
+
+def safe_reason(error):
+    """Only an exact literal message already present in public source may leave."""
+    allowed = set()
+    paths = [ROOT/'homelab'/name for name in ('nextcloud.py', 'privatefs.py', 'config.py', 'glance.py')]
+    paths += [HERE/name for name in ('builder.py', 'functional.py', 'trial.py')]
+    for path in paths:
+        for node in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+                index = 1 if node.func.id == 'need' else 0 if node.func.id in ('ConfigError', 'RuntimeError') else None
+                if index is not None and len(node.args) > index and isinstance(node.args[index], ast.Constant) and isinstance(node.args[index].value, str):
+                    allowed.add(node.args[index].value)
+    return str(error) if str(error) in allowed else 'detail-withheld'
 
 
 def policy():

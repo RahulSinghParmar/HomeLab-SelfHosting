@@ -13,7 +13,7 @@ import socket
 import sys
 import time
 
-from security.custom_images.builder import ROOT, HERE, sha
+from security.custom_images.builder import ROOT, HERE, sha, safe_reason
 from homelab import glance
 from homelab.config import need
 from homelab.privatefs import create_private_directory, read_private
@@ -40,6 +40,10 @@ class Functional:
         return self.docker('compose', '-p', project, '-f', path, *arguments, **kwargs)
 
     def save_compose(self, name, specification, project=None):
+        if 'code-server' in specification.get('services', {}) and 'ports' not in specification['services']['code-server']:
+            with socket.socket() as sock:
+                sock.bind(('127.0.0.1', 0)); port = sock.getsockname()[1]
+            specification['services']['code-server']['ports'] = [{'target': 8080, 'published': str(port), 'host_ip': '127.0.0.1', 'protocol': 'tcp'}]
         path = self.work/(name+'.compose.json')
         path.write_text(json.dumps(specification), encoding='utf-8')
         project = project or self.prefix+'-'+name
@@ -127,6 +131,7 @@ class Functional:
                     'cp /seed/main.c /home/coder/project/main.c; cp /seed/marker.txt /home/coder/.secure/marker.txt; '
                     'cp /seed/marker.txt /home/coder/.local/marker.txt; '
                     'chown -R 1000:1000 /home/coder/.config /home/coder/.local /home/coder/.secure /home/coder/project; '
+                    'chmod 0700 /home/coder/.secure; '
                     'chmod 0600 /home/coder/.config/code-server/config.yaml', mounts=[(seed, '/seed', True)])
         self.compose(*compose, 'up', '-d', '--no-build'); self.wait(self.identity(compose, 'code-server'))
         return password
@@ -163,10 +168,12 @@ class Functional:
             self.browser_image = json.loads((ROOT/'modules/affine/browser.json').read_bytes())['image']
             self.docker('run', '--rm', '--mount', f'type=bind,source={self.browser_root},target=/validation',
                         '-w', '/validation', self.browser_image, 'npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund', timeout=300)
-        result = self.build.run(['docker', 'run', '--rm', '-i', '--network', compose[1]+'_editor',
+        selected = json.loads(compose[0].read_bytes())['services']['code-server']['ports'][0]
+        origin = 'http://127.0.0.1:'+selected['published']
+        result = self.build.run(['docker', 'run', '--rm', '-i', '--network', 'host',
                     '--mount', f'type=bind,source={self.browser_root},target=/validation,readonly',
                     '-w', '/validation', self.browser_image, 'node', '/validation/editor.mjs'],
-                    timeout=240, data=json.dumps({'password': password}).encode(), check=False)
+                    timeout=240, data=json.dumps({'password': password, 'origin': origin}).encode(), check=False)
         lines = result.stdout.decode().splitlines()
         value = json.loads(next(line for line in reversed(lines) if line.startswith('{')))
         if result.returncode:
@@ -352,11 +359,54 @@ class Functional:
 
     def run(self):
         started = self.baseline()
+        failed = False
         try:
             if self.build.module == 'code-server': self.code()
             else: self.nc()
             need(self.reference_state(self.prefix+'-unrelated') == started, 'Unrelated reference container changed')
             self.passed('unrelated-container-unchanged')
             return self.checks, self.details
+        except Exception as error:
+            failed = True
+            diagnostic = []
+            for path, project in self.composes:
+                if not path.exists(): continue
+                try:
+                    for container in self.compose(path, project, 'ps', '-aq', check=False).split():
+                        row = self.row(container)
+                        diagnostic.append({'role': row['Config']['Labels'].get('com.docker.compose.service'),
+                                           'image': row['Config']['Image'], 'status': row['State']['Status'],
+                                           'exit_code': row['State']['ExitCode'], 'health': row['State'].get('Health', {}).get('Status')})
+                except Exception: pass
+            self.build.failure_diagnostics = diagnostic
+            print(json.dumps({'module': self.build.module, 'reason': safe_reason(error), 'synthetic_service_states': diagnostic}), flush=True)
+            raise
+        finally:
+            try: self.cleanup()
+            except Exception as error:
+                if not failed: raise
+                print(json.dumps({'module': self.build.module, 'cleanup_error': safe_reason(error)}), flush=True)
+
+    def baseline_probe(self):
+        """Fresh-install diagnostics only; never accepted as upgrade/recovery proof."""
+        self.baseline()
+        try:
+            if self.build.module == 'code-server':
+                self.mark('probe-baseline-editor')
+                source = self.save_compose('probe-source', self.code_spec('before'))
+                password = self.initialize_code(source, 'before', 'probe')
+                self.code_content(source, 'before', compile_name='baseline-artifact')
+                self.browser(source, password)
+            else:
+                self.mark('probe-baseline-nextcloud')
+                self.nc_before = self.nc_controller('before')
+                for key, image in json.loads((ROOT/'modules/nextcloud/images.json').read_bytes()).items():
+                    if key != 'app': self.docker('pull', '--platform', 'linux/amd64', image, timeout=480)
+                plan = self.nc_plan(self.nc_before, 'probe-source')
+                self.nc_action(self.nc_before, plan, 'up')
+                self.nc_before.exercise(plan, plan['plan_id'])
+                self.nc_fixture(self.nc_before, plan)
+                compose = (Path(plan['root'])/'compose.json', self.nc_before.project(plan))
+                self.smb(plan, self.identity(compose, 'app'))
         finally:
             self.cleanup()

@@ -13,6 +13,10 @@ from security.custom_images import builder, functional
 
 
 class CustomImageTests(unittest.TestCase):
+    def test_diagnostic_only_repeats_exact_public_literal_messages(self):
+        self.assertEqual(builder.safe_reason(ConfigError('Image drift')), 'Image drift')
+        self.assertEqual(builder.safe_reason(RuntimeError('synthetic-private-token-do-not-publish')), 'detail-withheld')
+
     def test_valid_default_engine_byte_output_is_accepted(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

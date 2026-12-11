@@ -5,7 +5,9 @@ let stage = 'input';
 const chunks = [];
 for await (const chunk of process.stdin) chunks.push(chunk);
 const input = JSON.parse(Buffer.concat(chunks).toString());
-const origin = 'http://code-server:8080';
+const address = new URL(input.origin);
+if (address.protocol !== 'http:' || address.hostname !== '127.0.0.1' || !/^\d+$/.test(address.port)) throw new Error('synthetic-loopback-only');
+const origin = address.origin;
 const browser = await chromium.launch({ headless: true });
 try {
   const context = await browser.newContext({ viewport: { width: 1360, height: 900 }, serviceWorkers: 'block' });
@@ -14,13 +16,15 @@ try {
   stage = 'anonymous-boundary';
   await page.goto(origin+'/?folder=/home/coder/project');
   await page.waitForURL(/\/login(?:\?|$)/);
-  stage = 'login';
+  stage = 'password-field';
   await page.locator('input[type="password"]').fill(input.password);
-  await page.locator('button[type="submit"]').click();
+  stage = 'submit-login';
+  await page.getByRole('button', { name: /Submit|Log in|Sign in/i }).first().click();
   stage = 'workbench';
   await page.locator('.monaco-workbench').waitFor({ timeout: 90000 });
   const trust = page.getByRole('button', { name: /Yes, I trust/i });
-  if (await trust.count()) await trust.first().click();
+  try { await trust.first().waitFor({ timeout: 5000 }); await trust.first().click(); }
+  catch (error) { if (!(error?.constructor?.name || '').startsWith('TimeoutError')) throw error; }
   stage = 'editor';
   await page.keyboard.press('Control+KeyP');
   await page.keyboard.type('main.c');

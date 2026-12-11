@@ -8,6 +8,10 @@ on:
         type: choice
         options: [all, nextcloud, code-server]
         default: all
+      baseline_probe:
+        description: Baseline installation diagnostic only; never upgrade/recovery acceptance
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -40,6 +44,7 @@ jobs:
           python -I -B security/custom_images/trial.py --module ${{ matrix.module }}
           --controller-sha "${{ github.sha }}" --work-root "${{ runner.temp }}/custom-images-${{ matrix.module }}"
           --output "${{ runner.temp }}/custom-${{ matrix.module }}.json"
+          ${{ inputs.baseline_probe && '--baseline-probe' || '' }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
