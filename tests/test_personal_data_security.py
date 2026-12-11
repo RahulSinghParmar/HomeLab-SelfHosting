@@ -12,6 +12,16 @@ from security.personal_data.browser_overlay import compatible_program
 
 
 class PersonalDataSecurityTests(unittest.TestCase):
+    def test_affine_cold_authentication_waits_for_a_supported_form(self):
+        original=(policy.HERE.parents[1]/'modules/affine/browser/validate.mjs').read_text(encoding='utf-8')
+        updated=compatible_program('affine',original)
+        self.assertNotIn('email.isVisible',updated)
+        self.assertIn("await email.waitFor({ state: 'visible', timeout: 60_000 })",updated)
+        self.assertIn("await email.fill(EMAIL)",updated)
+        self.assertIn("getByTestId('sign-in-button').click()",updated)
+        self.assertIn('verifyIndependentSession(browser, workspaceId, docId)',updated)
+        with self.assertRaises(ConfigError):compatible_program('affine','unreviewed helper')
+
     def test_browser_compatibility_keeps_password_login_and_exact_controls(self):
         original=(policy.HERE.parents[1]/'modules/karakeep/browser/validate.mjs').read_text(encoding='utf-8')
         updated=compatible_program('karakeep',original)

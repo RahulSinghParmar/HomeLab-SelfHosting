@@ -8,6 +8,17 @@ from homelab.privatefs import create_private_directory
 
 
 def compatible_program(name,program):
+    if name=='affine':
+        # Playwright isVisible() ignores its timeout argument. The original
+        # fallback can reject a cold form before it renders. Wait for either
+        # supported control instead; do not skip authentication or its results.
+        start="  let email = page.getByPlaceholder('Enter your email address');"
+        end="  await email.waitFor({ state: 'visible', timeout: 60_000 });"
+        need(program.count(start)==program.count(end)==1,'AFFiNE sign-in helper contract changed')
+        begin=program.index(start);finish=program.index(end,begin)+len(end)
+        replacement='''  const email = page.locator('input[placeholder="Enter your email address"], form input[name="username"][type="email"]').first();
+  await email.waitFor({ state: 'visible', timeout: 60_000 });'''
+        program=program[:begin]+replacement+program[finish:]
     if name=='karakeep':
         # 0.36 adds an accessible password-visibility control. A partial
         # label matches both controls; keep real password login with an exact
