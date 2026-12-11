@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 import traceback
+import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -40,6 +41,9 @@ def main(args):
         print(json.dumps({'module': args.module, 'checks_passed': len(checks),
                           'before': before, 'after': after, 'production_services_changed': False}))
     except Exception as error:
+        screenshot = build.work/'browser-evidence/browser.png' if build else None
+        if screenshot is not None and screenshot.is_file():
+            shutil.copyfile(screenshot, args.output.with_name('custom-'+args.module+'-browser.png'))
         failure = {'kind': 'homelab-custom-image-security-failure', 'contract': 'custom-image-security-v1',
                    'controller_commit': args.controller_sha, 'module': args.module, 'stage': build.stage if build else 'initialize-hosted-guard',
                    'error_class': type(error).__name__, 'reason': safe_reason(error), 'completed': False, 'production_services_changed': False,

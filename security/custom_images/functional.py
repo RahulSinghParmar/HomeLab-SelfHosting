@@ -170,14 +170,16 @@ class Functional:
                         '-w', '/validation', self.browser_image, 'npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund', timeout=300)
         selected = json.loads(compose[0].read_bytes())['services']['code-server']['ports'][0]
         origin = 'http://127.0.0.1:'+selected['published']
+        evidence = self.work/'browser-evidence'; evidence.mkdir(exist_ok=True)
         result = self.build.run(['docker', 'run', '--rm', '-i', '--network', 'host',
                     '--mount', f'type=bind,source={self.browser_root},target=/validation,readonly',
+                    '--mount', f'type=bind,source={evidence},target=/evidence',
                     '-w', '/validation', self.browser_image, 'node', '/validation/editor.mjs'],
                     timeout=240, data=json.dumps({'password': password, 'origin': origin}).encode(), check=False)
         lines = result.stdout.decode().splitlines()
         value = json.loads(next(line for line in reversed(lines) if line.startswith('{')))
         if result.returncode:
-            print(json.dumps({'browser_stage': value.get('stage'), 'error_class': value.get('error_class')}), flush=True)
+            print(json.dumps({'browser_stage': value.get('stage'), 'state': value.get('state'), 'error_class': value.get('error_class')}), flush=True)
             raise RuntimeError('Synthetic editor browser acceptance failed')
         need(value['synthetic_source_rendered'] and value['logout_protected'], 'Browser acceptance incomplete')
         return value
@@ -203,6 +205,7 @@ class Functional:
         password = self.initialize_code(source, 'before', 'source')
         content = self.code_content(source, 'before', compile_name='baseline-artifact')
         browser = self.browser(source, password)
+        content = self.code_content(source, 'before')
         self.passed('baseline-nonempty-content-and-compiler'); self.passed('baseline-authenticated-rendered-editor')
         self.mark('baseline-consistent-backup')
         backup = self.code_backup(source, 'before', 'pre-upgrade-backup')
@@ -233,7 +236,8 @@ class Functional:
         self.passed('old-recovery-restart-persistence')
         self.mark('fresh-candidate-install-and-independent-recovery')
         fresh = self.save_compose('fresh', self.code_spec('after')); fresh_password = self.initialize_code(fresh, 'after', 'fresh')
-        fresh_content = self.code_content(fresh, 'after', compile_name='baseline-artifact'); self.browser(fresh, fresh_password)
+        self.code_content(fresh, 'after', compile_name='baseline-artifact'); self.browser(fresh, fresh_password)
+        fresh_content = self.code_content(fresh, 'after')
         self.passed('current-candidate-fresh-install')
         fresh_backup = self.code_backup(fresh, 'after', 'candidate-backup'); self.passed('current-candidate-consistent-backup')
         current = self.code_restore('after', fresh_backup, 'candidate-recovered')

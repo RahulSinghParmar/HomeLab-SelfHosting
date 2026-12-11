@@ -49,6 +49,8 @@ jobs:
         if: always()
         with:
           name: custom-image-${{ matrix.module }}
-          path: ${{ runner.temp }}/custom-${{ matrix.module }}*.json
+          path: |
+            ${{ runner.temp }}/custom-${{ matrix.module }}*.json
+            ${{ runner.temp }}/custom-${{ matrix.module }}-browser.png
           if-no-files-found: error
           retention-days: 14
