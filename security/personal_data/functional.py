@@ -49,6 +49,16 @@ def derived_reference(reference, old, new):
     return reference
 
 
+def postgres_observation(payload, family):
+    value = json.loads(payload)
+    need(isinstance(value,dict) and set(value)=={'version','extensions'} and isinstance(value['version'],str)
+         and value['version'].startswith(family+'.') and isinstance(value['extensions'],dict),
+         'PostgreSQL major family changed')
+    need(all(isinstance(key,str) and isinstance(version,str) for key,version in value['extensions'].items()),
+         'PostgreSQL extension version evidence missing')
+    return value
+
+
 class Functional:
     def __init__(self, runtime):
         self.r = runtime; self.name = runtime.profile; self.checks = []; self.details = {'versions': {}, 'databases': {}}
@@ -95,10 +105,10 @@ class Functional:
                 need(version.startswith(family+'.'), 'Database major/minor family changed')
                 observed = {'version': version, 'extensions': {}}
             else:
-                script = 'export PGPASSWORD="${POSTGRES_PASSWORD:-}"; if [ -n "${POSTGRES_PASSWORD_FILE:-}" ]; then PGPASSWORD="$(cat "$POSTGRES_PASSWORD_FILE")"; export PGPASSWORD; fi; exec psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SHOW server_version; SELECT extname||\'|\'||extversion FROM pg_extension ORDER BY extname;"'
-                output = self.execute(database, 'sh', '-ec', script).splitlines()
-                need(output[0].startswith(family+'.'), 'PostgreSQL major family changed')
-                observed = {'version': output[0], 'extensions': dict(line.split('|', 1) for line in output[1:])}
+                # One result set also works with older psql clients, whose -c
+                # multi-statement execution returns only the last result.
+                script = '''export PGPASSWORD="${POSTGRES_PASSWORD:-}"; if [ -n "${POSTGRES_PASSWORD_FILE:-}" ]; then PGPASSWORD="$(cat "$POSTGRES_PASSWORD_FILE")"; export PGPASSWORD; fi; exec psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT json_build_object('version',current_setting('server_version'),'extensions',(SELECT json_object_agg(extname,extversion) FROM pg_extension));"'''
+                observed = postgres_observation(self.execute(database, 'sh', '-ec', script),family)
                 if self.name == 'affine': need('vector' in observed['extensions'], 'Required pgvector extension missing')
                 if self.name == 'immich': need('vector' in observed['extensions'] and 'vchord' in observed['extensions'], 'Immich vector extensions missing')
             self.details['databases'][phase] = observed

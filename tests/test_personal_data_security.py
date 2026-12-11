@@ -10,6 +10,13 @@ from security.personal_data import policy, functional, runtime, trial
 
 
 class PersonalDataSecurityTests(unittest.TestCase):
+    def test_postgres_json_metadata_preserves_family_and_extension_boundaries(self):
+        value={'version':'14.20 (Debian build)','extensions':{'vector':'0.8.0','vchord':'0.4.3'}}
+        self.assertEqual(functional.postgres_observation(json.dumps(value),'14'),value)
+        for changed in ({**value,'version':'15.1'}, {**value,'version':'140.1'},
+                        {**value,'extensions':{'vector':None}}, {'version':'14.20'}):
+            with self.assertRaises(ConfigError):functional.postgres_observation(json.dumps(changed),'14')
+
     def test_pinned_same_publisher_profiles_preserve_module_defaults(self):
         record=policy.read_policy()
         self.assertEqual(set(record['profiles']),set(policy.DIRECTORIES))
