@@ -36,8 +36,6 @@ def main(args):
         before, after = (build.scans[phase]['vulnerability_counts'] for phase in ('before', 'after'))
         report['security_counts_improved'] = after['CRITICAL'] <= before['CRITICAL'] and after['HIGH'] < before['HIGH']
         write_private(args.output, report)
-        for phase, sbom in build.sboms.items():
-            write_private(args.output.with_name('custom-'+args.module+'-'+phase+'-sbom.json'), sbom)
         print(json.dumps({'module': args.module, 'checks_passed': len(checks),
                           'before': before, 'after': after, 'production_services_changed': False}))
     except Exception as error:

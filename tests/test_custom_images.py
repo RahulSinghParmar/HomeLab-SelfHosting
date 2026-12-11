@@ -6,14 +6,34 @@ from pathlib import Path
 import tempfile
 import subprocess
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 from homelab.config import ConfigError
-from security.custom_images import builder, functional
+from security.custom_images import builder, functional, trial
 from security.custom_images import verify as evidence
 
 
 class CustomImageTests(unittest.TestCase):
+    def test_success_report_does_not_overwrite_already_emitted_sboms(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); fake = mock.Mock(); fake.work = root
+            fake.scans = {phase: {'vulnerability_counts': {'CRITICAL': 1, 'HIGH': count}}
+                          for phase, count in (('before', 2), ('after', 1))}
+            fake.sboms = {phase: {'synthetic': phase} for phase in ('before', 'after')}
+            fake.report.return_value = {'status': 'passed-with-remaining-findings'}
+            application = mock.Mock(); application.run.return_value = (['synthetic-check'], {})
+            args = SimpleNamespace(module='nextcloud', work_root=root/'work', controller_sha='a'*40,
+                                   baseline_probe=False, output=root/'custom-nextcloud.json')
+            def exclusive(path, value):
+                with path.open('x', encoding='utf-8') as target: json.dump(value, target)
+            with mock.patch.object(trial, 'Build', return_value=fake), \
+                 mock.patch.object(trial, 'Functional', return_value=application), \
+                 mock.patch.object(trial, 'write_private', side_effect=exclusive), mock.patch('builtins.print'):
+                trial.main(args)
+            self.assertTrue(json.loads(args.output.read_bytes())['security_counts_improved'])
+            self.assertEqual(len(list(root.glob('*.json'))), 3)
+
     def complete_evidence(self, module):
         producer = 'a'*40; record = builder.policy()
         proof = {key: False for key in evidence.FALSE_FLAGS}
