@@ -23,7 +23,8 @@ CHECKS = {
                            'different-application-binary-version', 'upgraded-webdav-cron-and-smb'},
     'code-server': COMMON | {'baseline-nonempty-content-and-compiler', 'baseline-authenticated-rendered-editor',
                              'different-application-and-node-version', 'upgraded-original-content-and-compiler',
-                             'upgraded-authenticated-editor', 'candidate-access-configuration-not-baked'},
+                             'upgraded-authenticated-editor', 'candidate-access-configuration-not-baked',
+                             'candidate-unused-privileged-uid-helper-absent', 'upgraded-go-compiler-and-github-cli'},
 }
 FALSE_FLAGS = {'production_services_changed', 'production_data_used', 'deployed_image_exported',
                'private_configuration_uploaded', 'application_defaults_promoted', 'stable_production_approval',
@@ -72,6 +73,8 @@ def verify(proof, sboms, module, producer):
     if module == 'code-server':
         need(proof['image_hygiene']['after']['baked_access_configuration_present'] is False,
              'Candidate image contains baked access configuration')
+        need(proof['image_hygiene']['after']['unused_privileged_uid_helper_and_passwordless_sudo_configuration_absent'] is True,
+             'Candidate unused privileged UID helper remains')
     need(proof['base_inputs'] == record[module] and proof['images']['before'] != proof['images']['after'], 'Base/version inputs changed')
     need(set(proof['frozen_database_files_sha256']) == {'db', 'java-db'}
          and all(hashes and all(re.fullmatch(r'[a-f0-9]{64}', value) for value in hashes.values())
@@ -95,6 +98,10 @@ def verify(proof, sboms, module, producer):
         if module == 'nextcloud': need(observed == record[module][phase]['version'], 'Actual Nextcloud binary mismatch')
         else: need(observed == {'code_server': record[module][phase]['version'], 'node': 'v'+record[module][phase]['node']['version']},
                    'Actual IDE/Node binaries mismatch')
+        if module == 'code-server':
+            selected = record[module][phase]
+            tools = selected['developer_tool_versions'] if phase == 'before' else {key: selected[key]['version'] for key in ('go','github_cli')}
+            need(proof['details']['observed_developer_tool_versions'][phase] == tools, 'Actual developer tool binaries mismatch')
     return {'kind': 'homelab-custom-image-security-review', 'module': module, 'producer_controller_commit': producer,
             'checks_passed': len(proof['checks']), 'status': 'validated-candidate-with-open-security-gates',
             'actual_output_image_ids': proof['images'], 'counts': {phase: scans[phase]['vulnerability_counts'] for phase in scans},

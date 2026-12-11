@@ -48,9 +48,10 @@ class CustomImageTests(unittest.TestCase):
                      controller_commit=producer, module=module, status='passed-with-remaining-findings',
                      actual_output_scanned=True, platform='linux/amd64', checks=sorted(evidence.CHECKS[module]),
                      base_inputs=record[module], images={}, contexts={}, scans={},
-                     details={'observed_versions': {}},
+                     details={'observed_versions': {}, 'observed_developer_tool_versions': {}},
                      frozen_database_files_sha256={key: {'metadata.json': 'b'*64} for key in ('db', 'java-db')},
-                     image_hygiene={'after': {'baked_access_configuration_present': False}})
+                     image_hygiene={'after': {'baked_access_configuration_present': False,
+                                             'unused_privileged_uid_helper_and_passwordless_sudo_configuration_absent': True}})
         sboms = {}
         for phase, digit in (('before', 'c'), ('after', 'd')):
             image = 'sha256:'+digit*64; context = evidence.expected_context(module, phase)
@@ -62,6 +63,10 @@ class CustomImageTests(unittest.TestCase):
                 'canonical_report_sha256': 'e'*64}
             proof['details']['observed_versions'][phase] = record[module][phase]['version'] if module == 'nextcloud' else {
                 'code_server': record[module][phase]['version'], 'node': 'v'+record[module][phase]['node']['version']}
+            if module == 'code-server':
+                selected = record[module][phase]
+                proof['details']['observed_developer_tool_versions'][phase] = selected['developer_tool_versions'] if phase == 'before' else {
+                    key: selected[key]['version'] for key in ('go','github_cli')}
             sboms[phase] = {'kind': 'homelab-custom-image-sbom', 'controller_commit': producer, 'module': module,
                 'variant': phase, 'built_image_id': image, 'context_sha256': context['sha256'],
                 'production_data_used': False, 'legal_clearance': False,

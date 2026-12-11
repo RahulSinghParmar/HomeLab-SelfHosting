@@ -134,6 +134,10 @@ class Build:
                           CODE_SERVER_PLATFORM_DIGEST=selected['platform_digest'], NODE_VERSION=node['version'],
                           NODE_ARCHIVE_SHA256=node['archives']['amd64']['sha256'],
                           NODE_SHA256_AMD64=node['archives']['amd64']['sha256'], NODE_SHA256_ARM64=node['archives']['arm64']['sha256'])
+            if phase == 'after':
+                for key, prefix in (('go', 'GO'), ('github_cli', 'GH')):
+                    tool = selected[key]; values[prefix+'_VERSION'] = tool['version']
+                    for arch in ('amd64', 'arm64'): values[prefix+'_SHA256_'+arch.upper()] = tool['archives'][arch]['sha256']
         for key, value in values.items(): arguments += ['--build-arg', key+'='+value]
         arguments.append(self.context(phase))
         result = self.run(arguments, timeout=2400, check=False)
@@ -155,6 +159,12 @@ class Build:
             if not hasattr(self, 'image_hygiene'): self.image_hygiene = {}
             self.image_hygiene[phase] = {'baked_access_configuration_present': present.returncode == 0}
             if phase == 'after': need(present.returncode == 1, 'Candidate must not bake an access configuration into the image')
+            if phase == 'after':
+                helper = self.run(['docker', 'run', '--rm', '--network', 'none', '--cap-drop', 'ALL',
+                                   '--entrypoint', '/bin/sh', image, '-ec',
+                                   'test ! -e /usr/local/bin/fixuid && test ! -e /etc/sudoers.d/nopasswd'], check=False)
+                need(helper.returncode == 0, 'Unused privileged UID helper or passwordless sudo configuration remains')
+                self.image_hygiene[phase]['unused_privileged_uid_helper_and_passwordless_sudo_configuration_absent'] = True
         return image
 
     def prepare_scanner(self):

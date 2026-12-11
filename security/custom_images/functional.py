@@ -124,6 +124,7 @@ class Functional:
         password = secrets.token_urlsafe(32)
         (seed/'config.yaml').write_text('bind-addr: 0.0.0.0:8080\nauth: password\npassword: '+password+'\ncert: false\n')
         (seed/'main.c').write_text('// HOMELAB_ISOLATED_COMPILER_FIXTURE\n#include <stdio.h>\nint main(void){ puts("42"); return 0; }\n')
+        (seed/'main.go').write_text('package main\nimport "fmt"\nfunc main(){fmt.Println(42)}\n')
         (seed/'marker.txt').write_text('Synthetic identity/state marker; not a real credential\n')
         settings_seed = ''
         if phase == 'before':
@@ -135,7 +136,8 @@ class Functional:
         self.helper(compose, self.build.images[phase],
                     'mkdir -p /home/coder/.config/code-server /home/coder/.local /home/coder/.secure /home/coder/project; '
                     'cp /seed/config.yaml /home/coder/.config/code-server/config.yaml; '
-                    'cp /seed/main.c /home/coder/project/main.c; cp /seed/marker.txt /home/coder/.secure/marker.txt; '
+                    'cp /seed/main.c /home/coder/project/main.c; cp /seed/main.go /home/coder/project/main.go; '
+                    'cp /seed/marker.txt /home/coder/.secure/marker.txt; '
                     'cp /seed/marker.txt /home/coder/.local/marker.txt; '
                     +settings_seed+
                     'chown -R 1000:1000 /home/coder/.config /home/coder/.local /home/coder/.secure /home/coder/project; '
@@ -154,6 +156,14 @@ class Functional:
         node = self.exec(container, 'node', '--version')
         need(node == 'v'+selected['node']['version'], 'Actual Node version mismatch')
         self.details.setdefault('observed_versions', {})[phase] = {'code_server': version, 'node': node}
+        go = re.fullmatch(r'go version go([0-9.]+) linux/amd64', self.exec(container, 'go', 'version'))
+        github = re.match(r'gh version ([0-9.]+)\b', self.exec(container, 'gh', '--version'))
+        need(go is not None and github is not None, 'Developer tool version output missing')
+        tools = {'go': go[1], 'github_cli': github[1]}
+        wanted = selected['developer_tool_versions'] if phase == 'before' else {key: selected[key]['version'] for key in ('go','github_cli')}
+        need(tools == wanted, 'Actual Go or GitHub CLI version differs from reviewed input')
+        self.details.setdefault('observed_developer_tool_versions', {})[phase] = tools
+        self.exec(container, 'gh', 'help', 'repo', 'create')
         extensions = sorted(line for line in self.exec(container, 'code-server', '--extensions-dir',
                             '/home/coder/.local/share/code-server/extensions', '--list-extensions', '--show-versions').splitlines() if '@' in line)
         expected = {row['id']+'@'+row['version'] for row in self.build.policy['code-server']['extensions']}
@@ -166,7 +176,11 @@ class Functional:
         if compile_name:
             self.exec(container, 'gcc', '-O2', '/home/coder/project/main.c', '-o', '/home/coder/project/'+compile_name)
             need(self.exec(container, '/home/coder/project/'+compile_name) == '42', 'Server-side compiled output mismatch')
-        paths = ['/home/coder/project/main.c', '/home/coder/project/baseline-artifact',
+            self.exec(container, 'env', 'GOTOOLCHAIN=local', 'GOPROXY=off', 'GOSUMDB=off', 'GOCACHE=/tmp/go-build',
+                      'go', 'build', '-trimpath', '-o', '/home/coder/project/'+compile_name+'-go', '/home/coder/project/main.go', timeout=360)
+            need(self.exec(container, '/home/coder/project/'+compile_name+'-go') == '42', 'Go compiled output mismatch')
+        paths = ['/home/coder/project/main.c', '/home/coder/project/main.go', '/home/coder/project/baseline-artifact',
+                 '/home/coder/project/baseline-artifact-go',
                  '/home/coder/.config/code-server/config.yaml', '/home/coder/.secure/marker.txt', '/home/coder/.local/marker.txt',
                  '/home/coder/.local/share/code-server/User/settings.json']
         values = self.exec(container, 'sha256sum', *paths).splitlines()
@@ -216,6 +230,9 @@ class Functional:
         need(self.build.image_hygiene['after']['baked_access_configuration_present'] is False,
              'Candidate access configuration was baked into the image')
         self.passed('candidate-access-configuration-not-baked')
+        need(self.build.image_hygiene['after']['unused_privileged_uid_helper_and_passwordless_sudo_configuration_absent'] is True,
+             'Candidate unused privileged UID helper remains')
+        self.passed('candidate-unused-privileged-uid-helper-absent')
         self.mark('baseline-actual-editor-and-content')
         original = self.code_spec('before'); source = self.save_compose('source', original)
         password = self.initialize_code(source, 'before', 'source')
@@ -239,6 +256,7 @@ class Functional:
         self.code_content(candidate, 'after', compile_name='candidate-artifact'); self.browser(candidate, password)
         self.passed('different-application-and-node-version'); self.passed('upgraded-original-content-and-compiler')
         self.passed('runtime-permissions-storage-limits-preserved'); self.passed('upgraded-authenticated-editor')
+        self.passed('upgraded-go-compiler-and-github-cli')
         self.compose(*candidate, 'restart'); self.wait(self.identity(candidate, 'code-server'))
         need(self.code_content(candidate, 'after') == content, 'Upgraded restart lost original content')
         self.passed('upgraded-restart-persistence')
