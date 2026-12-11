@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 import traceback
+import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -79,6 +80,12 @@ def main(args):
         write_private(args.output, record)
         print(json.dumps({'profile':args.profile,'checks_passed':len(checks),'production_services_changed':False}),flush=True)
     except Exception as error:
+        if runtime is not None and hasattr(runtime,'work') and runtime.work.is_dir():
+            screenshots=list(runtime.work.glob('**/browser-evidence/error-*.png'))
+            if screenshots:
+                screenshot=max(screenshots,key=lambda path:path.stat().st_mtime)
+                if not screenshot.is_symlink() and screenshot.stat().st_size<20_000_000:
+                    shutil.copyfile(screenshot,args.output.with_name('personal-'+args.profile+'-browser.png'))
         failure = {'kind':'homelab-personal-data-security-failure','controller_commit':args.controller_sha,'profile':args.profile,
             'stage':getattr(runtime,'stage','hosted-initialization'),'error_class':type(error).__name__,'reason':safe_reason(error),
             'completed':False,'production_services_changed':False,

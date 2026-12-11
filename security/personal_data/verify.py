@@ -31,7 +31,8 @@ def overlay_context(name,role,source,record):
                     GOSU_SOURCE_SHA256=gosu['source_archive_sha256'],GOSU_VERSION=gosu['version'],
                     OS_REFRESH='1' if option['os_refresh'] else '0',ALLOW_PGDG_DISABLE='1' if option['os_refresh'] else '0',
                     EXPECTED_POSTGRES_MAJOR=option['postgres_major'])
-    files={'Dockerfile':HERE/(option['recipe']+'.Dockerfile'),'prepare-snapshot.sh':HERE/'prepare-snapshot.sh',
+    files={'Dockerfile':HERE/(option['recipe']+'.Dockerfile'),
+           'prepare-snapshot.sh':HERE/('firefly-prepare-snapshot.sh' if option['recipe']=='firefly-os-refresh' else 'prepare-snapshot.sh'),
            'freeze-debian-sources.sh':HERE.parent/'custom_images/freeze-debian-sources.sh'}
     hashes={name:hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest() for name,path in files.items()}
     identity=hashlib.sha256(json.dumps({'files':hashes,'build_args':args},sort_keys=True).encode()).hexdigest()

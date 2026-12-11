@@ -18,7 +18,7 @@ OVERLAYS = {
     'paperless': {'paperless': {'recipe':'os-refresh'}, 'database': {'recipe':'database-refresh','os_refresh':True,'postgres_major':'18'}},
     'affine': {'affine': {'recipe':'os-refresh'}, 'database': {'recipe':'database-refresh','os_refresh':True,'postgres_major':'16'}},
     'karakeep': {'app': {'recipe':'os-refresh'}},
-    'firefly': {'app': {'recipe':'os-refresh'}, 'database': {'recipe':'database-refresh','os_refresh':False,'postgres_major':'none'}},
+    'firefly': {'app': {'recipe':'firefly-os-refresh'}, 'database': {'recipe':'database-refresh','os_refresh':False,'postgres_major':'none'}},
     'vaultwarden': {},
 }
 

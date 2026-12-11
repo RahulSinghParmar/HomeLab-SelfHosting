@@ -1,0 +1,61 @@
+"""Observe synthetic helper failures without changing application/default browser files."""
+import hashlib
+import json
+from pathlib import Path
+from homelab.config import need
+from homelab.privatefs import create_private_directory
+
+
+def install(runtime,module,name):
+    root=runtime.work/(name+'-browser-context')
+    source=Path(__file__).resolve().parents[2]/'modules'
+    assets=source/(name if name=='affine' else 'vaultwarden')/'browser'
+    original=source/name/'browser'
+    if not root.exists():
+        create_private_directory(root)
+        for filename in ('package.json','package-lock.json'):(root/filename).write_bytes((assets/filename).read_bytes())
+        program=(original/'validate.mjs').read_text(encoding='utf-8')
+        (root/'validate.mjs').write_text("import './personal-diagnostics.mjs';\n"+program,encoding='utf-8')
+        recipe=(original/'Dockerfile').read_text(encoding='utf-8')
+        if name=='karakeep':
+            need('COPY vaultwarden/browser/package.json vaultwarden/browser/package-lock.json ./' in recipe
+                 and 'COPY karakeep/browser/validate.mjs ./validate.mjs' in recipe, 'Karakeep browser source contract changed')
+            recipe=recipe.replace('COPY vaultwarden/browser/package.json vaultwarden/browser/package-lock.json ./','COPY package.json package-lock.json ./')
+            recipe=recipe.replace('COPY karakeep/browser/validate.mjs ./validate.mjs','COPY validate.mjs ./validate.mjs')
+        recipe+='\nCOPY personal-diagnostics.mjs ./personal-diagnostics.mjs\n'
+        (root/'Dockerfile').write_text(recipe,encoding='utf-8')
+        (root/'personal-diagnostics.mjs').write_bytes(Path(__file__).with_name('browser-diagnostics.mjs').read_bytes())
+    identity=hashlib.sha256(json.dumps({path.name:hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(root.iterdir())},sort_keys=True).encode()).hexdigest()
+    tag='hl-personal-'+name+'-browser:'+identity[:16]
+    def build(plan):
+        runtime.text(['docker','build','--pull=false','--tag',tag,root],timeout=900)
+        return tag
+    module.browser_source_id=lambda:identity
+    module.browser_image_tag=lambda:tag
+    module.build_browser_image=build
+    original_validate=module.browser_validate
+    def validate(plan,action,expected,evidence_name):
+        original_docker=module.docker;failed=False
+        def observed(arguments,**kwargs):
+            nonlocal failed
+            if len(arguments)==4 and arguments[:3]==['rm','-f','-v'] and failed:
+                folder=Path(plan['root'])/'browser-evidence'
+                target=folder/('error-'+action+'-'+evidence_name+'.png')
+                if not target.exists():
+                    try:
+                        copier=module.copy_browser_evidence if name=='affine' else module.copy_container_file
+                        copier(plan,arguments[3],'/evidence/'+action+'-'+evidence_name+'.png',target)
+                    except Exception:pass
+            result=original_docker(arguments,**kwargs)
+            if arguments and arguments[0]=='wait':failed=result.strip()!='0'
+            if arguments and arguments[0]=='logs':
+                for line in result.splitlines():
+                    try:value=json.loads(line)
+                    except ValueError:continue
+                    if isinstance(value,dict) and value.get('kind')=='personal-safe-browser-state':
+                        print(json.dumps({'profile':name,'safe_browser_state':value}),flush=True)
+            return result
+        module.docker=observed
+        try:return original_validate(plan,action,expected,evidence_name)
+        finally:module.docker=original_docker
+    module.browser_validate=validate

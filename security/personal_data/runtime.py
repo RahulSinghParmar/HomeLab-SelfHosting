@@ -54,6 +54,9 @@ class Runtime(Build):
         if hasattr(self.controllers['before'], 'browser_specification'):
             browser = self.controllers['before'].browser_specification()['image']
             self.mark('pull-public-browser-helper'); self.pull(browser)
+        if name in ('affine','karakeep'):
+            from security.personal_data.browser_overlay import install
+            for module in self.controllers.values():install(self,module,name)
         self.runtime = glance.local_runtime()
         need(self.runtime['context'] == 'default' and self.runtime['endpoint'] == 'unix:///var/run/docker.sock',
              'Default disposable local runtime required')
@@ -77,7 +80,7 @@ class Runtime(Build):
         context = self.work/('after-'+role+'-context');context.mkdir()
         root = Path(__file__).resolve().parent
         for source, target in ((root/(options['recipe']+'.Dockerfile'),'Dockerfile'),
-                               (root/'prepare-snapshot.sh','prepare-snapshot.sh'),
+                               (root/('firefly-prepare-snapshot.sh' if options['recipe']=='firefly-os-refresh' else 'prepare-snapshot.sh'),'prepare-snapshot.sh'),
                                (root.parent/'custom_images/freeze-debian-sources.sh','freeze-debian-sources.sh')):
             shutil.copyfile(source,context/target)
         base = self.selected['after'][role]

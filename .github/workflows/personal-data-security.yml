@@ -54,6 +54,8 @@ jobs:
         if: always()
         with:
           name: personal-data-${{ matrix.profile }}
-          path: ${{ runner.temp }}/personal-${{ matrix.profile }}*.json
+          path: |
+            ${{ runner.temp }}/personal-${{ matrix.profile }}*.json
+            ${{ runner.temp }}/personal-${{ matrix.profile }}-browser.png
           if-no-files-found: error
           retention-days: 30
