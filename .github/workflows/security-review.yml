@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       component:
-        description: Full review or TLS diagnostics only; diagnostics never satisfy release acceptance
+        description: Full review, current source only, or TLS diagnostics; partial modes never satisfy full acceptance
         type: choice
-        options: [full, tls-only]
+        options: [full, source-only, tls-only]
         default: full
 
 permissions:
@@ -46,7 +46,7 @@ jobs:
           retention-days: 30
 
   images:
-    if: inputs.component != 'tls-only'
+    if: inputs.component == 'full'
     name: Public image digest review shard ${{ matrix.shard }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -75,6 +75,7 @@ jobs:
           retention-days: 30
 
   portainer-tls:
+    if: inputs.component != 'source-only'
     name: Owned Portainer certificate pin and authenticated nested control
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -100,7 +101,7 @@ jobs:
           retention-days: 30
 
   verify:
-    if: inputs.component != 'tls-only'
+    if: inputs.component == 'full'
     name: Require explicit coverage and retain blocked security assessment
     needs: [source, images, portainer-tls]
     runs-on: ubuntu-24.04

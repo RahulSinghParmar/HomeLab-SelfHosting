@@ -5,10 +5,16 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from homelab import __version__, releases, security_review, operator_walkthrough
+from tools.release_handoff_trial import support
 
 
 def validate_phase10(root=ROOT):
-    if __version__ != '1.0.0-alpha.4': raise ValueError('Phase 10 version drift')
+    if __version__ != '1.0.0-rc.1': raise ValueError('Phase 10 version drift')
+    support(root)
+    for relative in ('docs/maintenance-guide.md','docs/release-support.md','docs/release-support.json',
+                     'docs/validation/release-handoff.md','docs/releases/v1.0.0-rc.1.md',
+                     '.github/workflows/release-handoff.yml','tests/test_release_handoff.py'):
+        if not (root/relative).is_file(): raise ValueError('Missing release handoff artifact')
     releases.policy()
     security_review.policy()
     operator_walkthrough.policy()
@@ -41,6 +47,8 @@ def validate_phase10(root=ROOT):
     security=(root/'.github/workflows/security-review.yml').read_text(encoding='utf-8')
     if security.count('fetch-depth: 0')!=2:
         raise ValueError('Source scanning and historical triage verification require full Git history')
+    if 'options: [full, source-only, tls-only]' not in security or security.count("if: inputs.component == 'full'")!=2:
+        raise ValueError('Partial security modes cannot replace the full review')
     return 'PASS: Phase 10 source preparation contract; stable acceptance remains blocked.'
 
 

@@ -2,14 +2,16 @@
 
 Build a local-first homelab with understandable service selection, private configuration, controlled operations and tested recovery boundaries.
 
-**Current preparation release: 1.0.0-alpha.4. Latest stable milestone: 0.8.0.** Phase 10 is preparing a production release; the wider recovery matrix, external-access acceptance and final security/user reviews remain open. This is a versioned blueprint with separately bounded module adapters. The general planner does not install the complete catalog or take over an existing server.
+**Current release candidate: 1.0.0-rc.1. Latest stable milestone: 0.8.0.** The [maintenance handoff](docs/maintenance-guide.md) and [21-module/platform support matrix](docs/release-support.md) are ready for review. Stable production acceptance remains blocked by security/dependency and wider recovery/access/user gates. This is a versioned blueprint with separately bounded experimental module adapters. The general planner does not install the complete catalog or take over an existing server.
 
 ## Start here
 
 1. Follow [First run](docs/first-run.md) to verify the source ZIP, choose your platform and save private settings.
-2. Review [platform support and recovery limits](docs/phase9-recovery-review.md).
+2. Review [supported profiles, experimental features and limitations](docs/release-support.md).
 3. Open [the application documentation hub](docs/README.md) and choose one module's guide and validation record.
 4. Use new isolated storage and synthetic content before considering a production migration.
+
+For ongoing operation, use the [maintenance and recovery guide](docs/maintenance-guide.md). [Release notes](docs/releases/v1.0.0-rc.1.md) distinguish new package checks from historical application evidence; no running deployment is updated by publishing this kit.
 
 With Python 3.12 or later, run these read-only commands from the reviewed extracted source directory:
 

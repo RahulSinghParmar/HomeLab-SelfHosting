@@ -1,5 +1,7 @@
 # Daily operations
 
+Use the consolidated [maintenance and recovery guide](maintenance-guide.md) for the release handoff, controller-specific commands, suggested cadence and incident procedure. Check the [module/platform matrix](release-support.md) before changing an existing installation.
+
 Keep one private operations record per application: installation and Compose location, image versions/digests, data/database locations, secret custody, backup location, restore instructions and supported access path. The [documentation hub](README.md) links the application-specific procedures. Private records and support bundles stay outside Git.
 
 ## Observe before changing

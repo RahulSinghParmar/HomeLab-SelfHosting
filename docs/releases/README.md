@@ -2,6 +2,8 @@
 
 Each published version maps to one immutable Git tag and one GitHub release created from the same reviewed commit.
 
+Current handoff: **[1.0.0-rc.1](v1.0.0-rc.1.md)**, a prerelease with [maintenance guidance](../maintenance-guide.md), [module/platform support boundaries](../release-support.md) and explicit stable blockers. Latest stable milestone: **[0.8.0](v0.8.0.md)**. A release-candidate label does not waive acceptance gates.
+
 ## Version policy
 
 | Change | Version example | Release type |
@@ -80,3 +82,5 @@ Never reuse a version or move an existing tag. If a published release needs corr
 
 - [1.0.0-alpha.2](v1.0.0-alpha.2.md) - Security, privacy, dependency and documentation review
 - [1.0.0-alpha.3](v1.0.0-alpha.3.md) - New-user application walkthrough and upgrade recovery validation
+- [1.0.0-alpha.4](v1.0.0-alpha.4.md) - Four stateful image upgrades, fresh-default recovery and security findings
+- [1.0.0-rc.1](v1.0.0-rc.1.md) - Maintenance, support and evidence-custody handoff; stable acceptance blocked

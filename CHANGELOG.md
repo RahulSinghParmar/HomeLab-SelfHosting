@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.0-rc.1 — 2026-12-11
+
+- Add one maintenance/recovery guide with controller ownership, health checks, selected updates, restore drills, retention and incident procedures.
+- Cover all 21 catalog modules and five platform boundaries in human-readable and machine-checked support records, with experimental features and known limitations explicit.
+- Verify immutable alpha.4 evidence and unchanged runtime/image/trial inputs; retain original application controllers and dated security findings instead of relabeling historical checks.
+- Add a current-source-only scanner mode that cannot satisfy full image/TLS acceptance, plus a bounded handoff workflow and refusal tests.
+- Keep stable approval and Phase 10 completion blocked; publish no private data and change no running services.
+
+## 1.0.0-alpha.4 — 2026-12-11
+
+- Select tested official Kuma 2.5.13-slim, Vaultwarden 1.37.5-alpine, Firefly III 6.7.15 and Paperless 3.5.1 image pins without changing production deployments.
+- Require 13 actual checks per application, including fresh-default installation/backup/recovery, a nonempty upgrade and fresh-root old-version recovery.
+- Correct Kuma private-backup ownership, Vaultwarden restore/restart and browser attachment handling, and Firefly 6.7 synthetic account initialization through the upstream preferences API.
+- Separate current module/build image findings from historical recovery/candidate references while preserving both in the complete scanner report. Retain blocking security, licensing and wider recovery findings.
+
 ## 1.0.0-alpha.3
 
 - Add an actual extracted-source Glance installation, rendered-page and fresh-root recovery walkthrough.

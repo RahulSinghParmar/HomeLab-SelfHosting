@@ -2,6 +2,8 @@
 
 Use this page as the entry point for the HomeLab-SelfHosting blueprint. Start with planning and safety, then open only the module you intend to test.
 
+**1.0.0-rc.1 handoff:** [Maintenance and recovery](maintenance-guide.md) · [All 21 modules, platforms and known limitations](release-support.md) · [Release notes](releases/v1.0.0-rc.1.md) · [Evidence custody](validation/release-handoff.md). Stable production acceptance remains blocked; application adapters retain their bounded experimental profiles.
+
 ## Start safely
 
 Read [the security, privacy, dependency and documentation review](security-review.md) for current scanner findings and release blockers.

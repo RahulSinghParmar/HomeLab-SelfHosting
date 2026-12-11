@@ -1,0 +1,190 @@
+{
+  "contract": "release-handoff-v1",
+  "version": "1.0.0-rc.1",
+  "stable_publication_allowed": false,
+  "phase10_complete": false,
+  "module_support": "experimental-with-recorded-profiles",
+  "general_catalog_installer": false,
+  "platforms": [
+    "windows-amd64",
+    "linux-amd64",
+    "linux-arm64",
+    "macos-amd64",
+    "macos-arm64"
+  ],
+  "modules": [
+    {
+      "id": "glance",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/glance-module.md",
+      "evidence": "docs/validation/operator-walkthrough.md"
+    },
+    {
+      "id": "uptime-kuma",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/kuma-module.md",
+      "evidence": "docs/validation/security-upgrades.md"
+    },
+    {
+      "id": "beszel",
+      "delivery": "hybrid",
+      "status": "experimental",
+      "guide": "docs/beszel-module.md",
+      "evidence": "docs/validation/beszel-windows-host.md"
+    },
+    {
+      "id": "glances",
+      "delivery": "native",
+      "status": "experimental",
+      "guide": "docs/runbooks/glances.md",
+      "evidence": "docs/validation/native-lifecycle.md"
+    },
+    {
+      "id": "host-metrics",
+      "delivery": "hybrid",
+      "status": "experimental",
+      "guide": "docs/runbooks/host-metrics.md",
+      "evidence": "docs/validation/glance-operations-layout.md"
+    },
+    {
+      "id": "affine",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/affine-module.md",
+      "evidence": "docs/validation/affine-off-host-recovery.md"
+    },
+    {
+      "id": "paperless-ngx",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/paperless-ngx-module.md",
+      "evidence": "docs/validation/security-upgrades.md"
+    },
+    {
+      "id": "nextcloud",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/nextcloud-module.md",
+      "evidence": "docs/validation/nextcloud-off-host-recovery.md"
+    },
+    {
+      "id": "firefly-iii",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/firefly-iii-module.md",
+      "evidence": "docs/validation/security-upgrades.md"
+    },
+    {
+      "id": "vaultwarden",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/vaultwarden-module.md",
+      "evidence": "docs/validation/security-upgrades.md"
+    },
+    {
+      "id": "karakeep",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/karakeep-module.md",
+      "evidence": "docs/validation/karakeep-off-host-recovery.md"
+    },
+    {
+      "id": "immich",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/immich-module.md",
+      "evidence": "docs/validation/immich-off-host-recovery.md"
+    },
+    {
+      "id": "media-management",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/media-management-module.md",
+      "evidence": "docs/validation/media-management.md"
+    },
+    {
+      "id": "jellyfin",
+      "delivery": "hybrid",
+      "status": "experimental",
+      "guide": "docs/jellyfin-module.md",
+      "evidence": "docs/validation/jellyfin-off-host-recovery.md"
+    },
+    {
+      "id": "code-server",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/code-server-module.md",
+      "evidence": "docs/validation/code-server-migration.md"
+    },
+    {
+      "id": "coolify",
+      "delivery": "adapter",
+      "status": "experimental",
+      "guide": "docs/coolify-controller.md",
+      "evidence": "docs/validation/coolify-controller.md"
+    },
+    {
+      "id": "matrix",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/matrix-module.md",
+      "evidence": "docs/validation/matrix-integration.md"
+    },
+    {
+      "id": "stirling-pdf",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/stirling-pdf-module.md",
+      "evidence": "docs/validation/stirling-pdf.md"
+    },
+    {
+      "id": "portainer",
+      "delivery": "compose",
+      "status": "experimental",
+      "guide": "docs/portainer-module.md",
+      "evidence": "docs/validation/portainer.md"
+    },
+    {
+      "id": "cloudflare-tunnel",
+      "delivery": "hybrid",
+      "status": "experimental",
+      "guide": "docs/cloudflare-tunnel.md",
+      "evidence": "docs/validation/cloudflare-tunnel.md"
+    },
+    {
+      "id": "tailscale",
+      "delivery": "native",
+      "status": "experimental",
+      "guide": "docs/optional-integrations.md",
+      "evidence": "docs/validation/optional-integrations.md"
+    }
+  ],
+  "baseline": {
+    "release": "v1.0.0-alpha.4",
+    "controller_commit": "c8260be3b540e925820efaf3ba56303dbdd7d722",
+    "assets": {
+      "HomeLab-SelfHosting-1.0.0-alpha.4.zip": "97c6e287d60b464195c67f8a7c45fa8a62f114a3bbcb8b4008529aea24fb90a4",
+      "release-evidence.json": "19f821ae6fbcd5ead97e5f145fea8e7f18f4797b44363c8b946ba7d6ecad0d8d",
+      "release-readiness.json": "c030c1821c6583f7453a9ade3feade53818ee56586e55cabb084a86124ace6be",
+      "security-review.json": "b848d9f8a2c24121ab453f87d392b24a5793d8b14b9261ab8e6ea86ea9cc6e76",
+      "stateful-upgrade-firefly.json": "c3e7c14940e688fd95830e76de4551086d9181910b0f34b1ddf6b661771a3a43",
+      "stateful-upgrade-kuma.json": "bf31a97e123a1afd2e8e4dc6e6efc29cb8b0ff031443f1475aff48fbe7b25b25",
+      "stateful-upgrade-paperless.json": "8da140e945390bbb5f6a1cadb393fb6226c35ae85700d7ded8567c3692f3041e",
+      "stateful-upgrade-vaultwarden.json": "77d8eb245acd5e821e82ab4f9b6fe8e141876f6e8b43319b8c9be923165db4dd"
+    }
+  },
+  "runtime_reuse_scope": "unchanged application implementation, pinned images and trial inputs; historical proof identities preserved; no application tests reexecuted",
+  "excluded_release_tooling": [
+    "tools/release_handoff_trial.py",
+    "tools/validate_repository.py",
+    "tools/validate_phase4.py",
+    "tools/validate_phase5.py",
+    "tools/validate_phase6.py",
+    "tools/validate_phase7.py",
+    "tools/validate_phase8.py",
+    "tools/validate_phase9.py",
+    "tools/validate_phase10.py"
+  ]
+}

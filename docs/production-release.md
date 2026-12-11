@@ -1,5 +1,7 @@
 # Phase 10 production release preparation
 
+The **1.0.0-rc.1 handoff** provides the [maintenance guide](maintenance-guide.md), [complete module/platform matrix](release-support.md) and [historical-evidence custody checks](validation/release-handoff.md). It is a prerelease, not stable production approval. Current source/package checks are separate from the unchanged alpha.4 application results and dated image findings. `phase10_complete` remains false.
+
 `1.0.0-alpha.1` starts production-release preparation. It supplies newcomer/operations guides, tracked-source packaging, a dependency-reference inventory and first-run command rehearsals. Stable `1.0.0` and full production recovery remain blocked. The [roadmap](roadmap.md) still requires actual recovery, security, licensing, screenshots and independent user evidence.
 
 The `1.0.0-alpha.2` [security/privacy/dependency review](security-review.md) adds actual maintained scanner evidence and a Portainer TLS correction. Its image findings remain blocking. The base prerequisite assessment explicitly does not auto-ingest that separate evidence.
@@ -30,7 +32,7 @@ python -I -B homelab_cli.py release package --recovery-review /absolute/private/
 
 The kit contains:
 
-- `HomeLab-SelfHosting-1.0.0-alpha.4.zip`: tracked source plus a per-file hash manifest, with sorted members, fixed timestamps/modes and stored ZIP entries for byte reproducibility across supported Python runtimes.
+- `HomeLab-SelfHosting-1.0.0-rc.1.zip`: tracked source plus a per-file hash manifest, with sorted members, fixed timestamps/modes and stored ZIP entries for byte reproducibility across supported Python runtimes.
 - `dependency-inventory.json`: digest references, pinned CI actions, browser package-lock identities and explicitly unversioned build packages.
 - `release-readiness.json`: source commit and unresolved production gates.
 - `SHA256SUMS`: hashes of those exact three artifacts.

@@ -205,6 +205,8 @@ Exit: declared recovery-point and recovery-time measurements, content checksums,
 
 ## Phase 10 — Production release
 
+Handoff candidate **1.0.0-rc.1** consolidates [maintenance/recovery](maintenance-guide.md) and [all module/platform boundaries](release-support.md). It adds checksum-locked historical evidence custody with unchanged runtime checks and fresh source/package validation. This completes the documented handoff deliverable while preserving stable security, hardware, access and independent-user acceptance gates. Phase 10 remains incomplete until those results are reviewed; no production deployment is changed by the candidate.
+
 Preparation milestone `1.0.0-alpha.1` adds [newcomer and operations guides](first-run.md), [reproducible tracked-source release kits](production-release.md), a dependency-reference inventory, blocked acceptance assessment and extracted-source CLI trials. Starting preparation does not waive Phase 8/9 acceptance or complete Phase 10. [The validation record](validation/production-release.md) preserves current evidence and pending review gates.
 
 Review milestone `1.0.0-alpha.2` adds [maintained secret/dependency scanning, privacy and documentation findings](security-review.md), fixes the Portainer TLS trust path and records current blocking image findings. No existing hardware/access gate is waived.
