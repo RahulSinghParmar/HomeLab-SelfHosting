@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
+import traceback
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -43,7 +44,9 @@ def main(args):
                    'controller_commit': args.controller_sha, 'module': args.module, 'stage': build.stage if build else 'initialize-hosted-guard',
                    'error_class': type(error).__name__, 'reason': safe_reason(error), 'completed': False, 'production_services_changed': False,
                    'partial_scans': build.scans if build else {}, 'contexts': build.contexts if build else {},
-                   'synthetic_service_states': getattr(build, 'failure_diagnostics', []) if build else []}
+                   'synthetic_service_states': getattr(build, 'failure_diagnostics', []) if build else [],
+                   'public_stack': [{'source': str(Path(frame.filename).resolve().relative_to(ROOT)), 'function': frame.name, 'line': frame.lineno}
+                                    for frame in traceback.extract_tb(error.__traceback__) if Path(frame.filename).resolve().is_relative_to(ROOT)]}
         write_private(args.output, failure)
         print(json.dumps(failure), file=sys.stderr)
         raise

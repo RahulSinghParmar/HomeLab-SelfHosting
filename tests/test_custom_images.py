@@ -15,6 +15,7 @@ from security.custom_images import builder, functional
 class CustomImageTests(unittest.TestCase):
     def test_diagnostic_only_repeats_exact_public_literal_messages(self):
         self.assertEqual(builder.safe_reason(ConfigError('Image drift')), 'Image drift')
+        self.assertEqual(builder.safe_reason(KeyError('after')), 'missing-public-field:after')
         self.assertEqual(builder.safe_reason(RuntimeError('synthetic-private-token-do-not-publish')), 'detail-withheld')
 
     def test_valid_default_engine_byte_output_is_accepted(self):
@@ -68,7 +69,7 @@ class CustomImageTests(unittest.TestCase):
         after['services']['code-server']['image'] = before['services']['code-server']['image']
         after['services']['code-server']['environment'] = before['services']['code-server']['environment']
         self.assertEqual(before, after)
-        self.assertTrue(before['networks']['editor']['internal'])
+        self.assertFalse(before['networks']['editor']['internal'])
         self.assertEqual(before['services']['code-server']['cap_drop'], ['ALL'])
 
     def test_cleanup_refuses_foreign_compose_path_before_docker(self):

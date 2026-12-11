@@ -33,15 +33,19 @@ def file_sha(path):
 
 def safe_reason(error):
     """Only an exact literal message already present in public source may leave."""
-    allowed = set()
+    allowed = set(); public_keys = set()
     paths = [ROOT/'homelab'/name for name in ('nextcloud.py', 'privatefs.py', 'config.py', 'glance.py')]
     paths += [HERE/name for name in ('builder.py', 'functional.py', 'trial.py')]
     for path in paths:
         for node in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+            if isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Constant) and isinstance(node.slice.value, str):
+                public_keys.add(node.slice.value)
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
                 index = 1 if node.func.id == 'need' else 0 if node.func.id in ('ConfigError', 'RuntimeError') else None
                 if index is not None and len(node.args) > index and isinstance(node.args[index], ast.Constant) and isinstance(node.args[index].value, str):
                     allowed.add(node.args[index].value)
+    if isinstance(error, KeyError) and error.args and error.args[0] in public_keys:
+        return 'missing-public-field:'+error.args[0]
     return str(error) if str(error) in allowed else 'detail-withheld'
 
 

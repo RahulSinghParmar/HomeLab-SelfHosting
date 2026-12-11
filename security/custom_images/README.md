@@ -10,6 +10,8 @@ The code-server baseline builds the exact five public context files recorded in 
 
 `functional.py` tests original content, consistent backup, a real version upgrade, unchanged runtime permissions/storage/limits, authenticated editor or WebDAV/cron/SMB behavior, restart persistence, a controlled outage and old-version restore into a fresh project. It separately tests candidate fresh installation, backup and independent restore/restart. An unrelated owned reference container must remain unchanged. A stopped container is not an interrupted schema migration.
 
+The browser helper uses the disposable runner's host network to reach an explicitly loopback-published editor port. The editor itself stays on a bridge and retains password authentication, dropped capabilities and fixed resource limits. Browser requests are restricted to that selected origin; no browser security/secure-context override or production TLS claim is used. The optional baseline probe is diagnostic-only and cannot substitute for full output scanning, upgrade or recovery acceptance.
+
 Nextcloud tests use the blueprint's pinned database/cache profile. They do not certify the database version or custom image already deployed on an owner's server. The original image binaries may differ from rebuilt baseline outputs because older recipes used floating packages; the live images remain unscanned by this hosted reconstruction.
 
 Run the [hosted workflow](../../.github/workflows/custom-image-security.yml), selecting one profile or both:

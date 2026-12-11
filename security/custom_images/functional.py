@@ -116,7 +116,7 @@ class Functional:
                 'healthcheck': {'test': ['CMD', 'curl', '--fail', '--silent', 'http://127.0.0.1:8080/healthz'],
                                 'interval': '5s', 'timeout': '5s', 'retries': 24, 'start_period': '30s'}}},
                 'volumes': {name: {} for name in ('config', 'local', 'secure', 'workspace')},
-                'networks': {'editor': {'internal': True}}}
+                'networks': {'editor': {'internal': False}}}
 
     def initialize_code(self, compose, phase, label):
         self.compose(*compose, 'create')
@@ -268,7 +268,7 @@ class Functional:
     def nc_fixture(self, controller, plan, compose=None):
         selected = compose or (Path(plan['root'])/'compose.json', controller.project(plan))
         app = self.identity(selected, 'app')
-        phase = 'after' if compose or plan['images']['app'] == self.build.images['after'] else 'before'
+        phase = 'after' if compose or plan['images']['app'] == self.build.images.get('after') else 'before'
         status = json.loads(self.docker('exec', '--user', '33:33', app, 'php', 'occ', 'status', '--output=json'))
         need(status['versionstring'] == self.build.policy['nextcloud'][phase]['version'] and not status['maintenance'],
              'Actual Nextcloud version/status mismatch')
@@ -276,6 +276,7 @@ class Functional:
         return controller.fixture_evidence(plan, read_private(Path(plan['root'])/'credentials.json'))
 
     def smb(self, plan, app):
+        network = self.nc_before.project(plan)+'_backend'
         if not hasattr(self, 'samba'):
             context = self.work/'smb-context'; context.mkdir()
             (context/'Dockerfile').write_bytes((HERE/'samba-fixture.Dockerfile').read_bytes())
@@ -283,9 +284,9 @@ class Functional:
             self.build.run(['docker', 'build', '--build-arg', 'NEXTCLOUD_BASE='+self.build.policy['nextcloud']['before']['base'],
                             '--iidfile', iid, context], timeout=900)
             self.samba = self.prefix+'-smb'; self.helpers.append(self.samba)
-            self.docker('run', '--rm', '-d', '--name', self.samba, '--network', 'none', iid.read_text().strip())
-        network = self.nc_before.project(plan)+'_backend'
-        self.docker('network', 'connect', '--alias', 'smb-fixture', network, self.samba, check=False)
+            self.docker('run', '--rm', '-d', '--name', self.samba, '--network', network, '--network-alias', 'smb-fixture', iid.read_text().strip())
+        else:
+            self.docker('network', 'connect', '--alias', 'smb-fixture', network, self.samba, check=False)
         deadline = time.monotonic()+60
         while time.monotonic() < deadline:
             result = self.build.run(['docker', 'exec', app, 'smbclient', '//smb-fixture/synthetic', '-N', '-m', 'SMB3',
