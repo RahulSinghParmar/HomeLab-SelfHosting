@@ -1,0 +1,222 @@
+{
+  "contract": "release-security-review-v1",
+  "controller_commit": "694b83f184c4d45f3d9e10e7872502fc09a27c41",
+  "tool_policy_sha256": "ba1d052ea317cc1511ef29572cfc8594792cedce176f554ad07aabaac19825cb",
+  "services_changed": false,
+  "scan_time_utc": "2026-12-11T13:36:55.132739+00:00",
+  "kind": "homelab-source-security-proof",
+  "full_history": true,
+  "history_commits": 128,
+  "secret_scans": {
+    "git-history": {
+      "findings": [
+        {
+          "rule_id": "generic-api-key",
+          "path": "docs/platform-support.md",
+          "line": 47,
+          "commit": "29f398f2c8e7935c601a590b6213850215b286da",
+          "fingerprint_sha256": "2af392a98a8c4de85c1bf06ee526eb7ba25d1b27f4c314c7b918bcd7695a8403",
+          "classification": "reviewed-documentation",
+          "review_binding_sha256": "ed9dcfb76b2560f28b2d221da51b1e83fbbd7153229325168cd248d3b24bbe49"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "docs/platform-support.md",
+          "line": 47,
+          "commit": "0f368de8527c8ba21706c016126c0c122822a5a7",
+          "fingerprint_sha256": "3552efaba3fb2345d738515b9b2fe07d28ebf84fa79179768835f35fb4411a35",
+          "classification": "reviewed-documentation",
+          "review_binding_sha256": "7f21bc0834ddfe701cbd9531e1ce86e063ba85e43e3e4dc3bc4d8e5e281a8d5f"
+        }
+      ],
+      "finding_count": 2,
+      "secrets_redacted": true,
+      "reviewed_false_positive_count": 2,
+      "unreviewed_finding_count": 0
+    },
+    "source-tree": {
+      "findings": [
+        {
+          "rule_id": "generic-api-key",
+          "path": "docs/platform-support.md",
+          "line": 55,
+          "commit": "",
+          "fingerprint_sha256": "e48656051215f3eb2a05461317d699762001836f7b6e4107275769433f76d081",
+          "classification": "reviewed-documentation",
+          "review_binding_sha256": "ed9dcfb76b2560f28b2d221da51b1e83fbbd7153229325168cd248d3b24bbe49"
+        }
+      ],
+      "finding_count": 1,
+      "secrets_redacted": true,
+      "reviewed_false_positive_count": 1,
+      "unreviewed_finding_count": 0
+    },
+    "release-kit": {
+      "findings": [
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 22,
+          "commit": "",
+          "fingerprint_sha256": "b617a4d92989d579720545acc842c622b126c07349201789ad37c2084b702f46",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 42,
+          "commit": "",
+          "fingerprint_sha256": "cdc4e44f420df171244a3292b455c235df094ec546d6cf570ec5e3e702f934f1",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 100,
+          "commit": "",
+          "fingerprint_sha256": "b027cd01accb2c802b85f6ba823ab7062d368b10126d4c5027c79c9dcb1988e2",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 157,
+          "commit": "",
+          "fingerprint_sha256": "4c2f432cd797238e5e01cee86d66a5e4c19d1d3d12b6a4192c2ebe6f0a4d4d3e",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 187,
+          "commit": "",
+          "fingerprint_sha256": "7fe51c5f7d2d041d8080fec914ec4f106488442c9ae830ea15af48dd2d782b13",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 234,
+          "commit": "",
+          "fingerprint_sha256": "fb24f5910f0b2de9d296b64bd5d7d2bd52deff77e6fb3d83b2a78673cf21ef83",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 253,
+          "commit": "",
+          "fingerprint_sha256": "b0f14a3028bcedd1f037ca88f43241efabccf6bac09e897ada03e37c706fe0a3",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 301,
+          "commit": "",
+          "fingerprint_sha256": "77e694277fb67971c6a7379ca24a675eebce9bad0c964e596337af48c367fd18",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 350,
+          "commit": "",
+          "fingerprint_sha256": "ca3a761b747e2a4ed3a513a3e5b3cd75f08d028f4f56a133e1d1c5c31206b4fe",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 397,
+          "commit": "",
+          "fingerprint_sha256": "3e4ac52b2a86881890672e669301f4da9bd6f14a6260c743b100c1683f1d4794",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 423,
+          "commit": "",
+          "fingerprint_sha256": "afee27e70b1d8132be692c4e02aec57d91e3a2e599b99e2e4ce5856c58ad7bc2",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 479,
+          "commit": "",
+          "fingerprint_sha256": "df86284efb9a2b19e74e930ec06626de5fc0e4c3172dd80eb6c3baae1c8686f6",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/RELEASE-MANIFEST.json",
+          "line": 490,
+          "commit": "",
+          "fingerprint_sha256": "cdda53ace27d2146206073d9ce19f748902a669dcec4b2d88f585b881b4a3e34",
+          "classification": "verified-generated-file-checksum",
+          "review_binding_sha256": "b95a3afc2dde452ac4099188cde349bd308b4ab434454cfbbc3c2c83a8f07f75"
+        },
+        {
+          "rule_id": "generic-api-key",
+          "path": "HomeLab-SelfHosting-1.0.0-rc.1.zip!HomeLab-SelfHosting-1.0.0-rc.1/docs/platform-support.md",
+          "line": 55,
+          "commit": "",
+          "fingerprint_sha256": "d185d92dbedb5724573aca377762ae10b0d1a4b87f5d753b261a1c12b8e59002",
+          "classification": "reviewed-documentation",
+          "review_binding_sha256": "ed9dcfb76b2560f28b2d221da51b1e83fbbd7153229325168cd248d3b24bbe49"
+        }
+      ],
+      "finding_count": 14,
+      "secrets_redacted": true,
+      "reviewed_false_positive_count": 14,
+      "unreviewed_finding_count": 0
+    }
+  },
+  "dependencies": {
+    "status": "scanned",
+    "vulnerability_counts": {
+      "UNKNOWN": 0,
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    "vulnerabilities": [],
+    "package_count": 2,
+    "license_occurrences": {
+      "Apache-2.0": 4
+    },
+    "license_legal_clearance": false,
+    "canonical_report_sha256": "b755750c483909c4efc5d61ee7fdbee4ad8292eec30779f62f3475416900cf84",
+    "filters_or_suppressions_applied": false,
+    "database": {
+      "Version": 2,
+      "UpdatedAt": "2026-12-11T07:12:25.5619691Z",
+      "NextUpdate": "2026-12-12T07:12:25.561968387Z",
+      "DownloadedAt": "2026-12-11T13:37:03.690039287Z"
+    },
+    "lockfiles_expected": [
+      "modules/affine/browser/package-lock.json",
+      "modules/vaultwarden/browser/package-lock.json"
+    ],
+    "lockfiles_observed": [
+      "modules/affine/browser/package-lock.json",
+      "modules/vaultwarden/browser/package-lock.json"
+    ]
+  },
+  "raw_reports_public": false
+}

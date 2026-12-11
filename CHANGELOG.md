@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased — Acceptance reconciliation
+## Unreleased — Security candidates and acceptance reconciliation
 
 - Add isolated Nextcloud SMB and code-server custom-image candidates, actual-output scans/SBOMs and upgrade/fresh-root recovery trials. Candidate results do not replace module defaults or production images.
+- Validate 16 Nextcloud and 20 code-server checks under their original producer commits; retain actual-output critical/high findings of 19/747 → 5/211 and 18/423 → 9/245 without clearing the blocking security/licensing gate.
+- Require patched Apache and checksum-pinned Node/Go/GitHub CLI, remove generated editor access configuration and the unused privileged UID helper, and keep extension updates explicit with version-aware disabled settings.
+- Add an independent proof consumer, public reduced findings/source evidence and maintenance guidance; keep live deployments unchanged and existing release assets immutable.
 
 - Reconcile eight locked public RC1 assets into a separate, reproducible acceptance report; preserve the original prerequisite assessment and all historical source identities.
 - Recognize the completed source/history/release scanner gate for RC1 only, while retaining one blocked, two partial and six unverified gates.

@@ -39,7 +39,7 @@ The 45 module/build references break down as follows. None of these counts is su
 | Isolated nested validation engine | 1 | 4 | 60 |
 | Browser validation image | 1 | 0 | 42 |
 
-Actual custom outputs are **unscanned**, not zero. Installed compilers, package managers and custom dependencies can differ from their base image. A scanner's reported fixed package version also does not prove a compatible publisher image exists. Registry candidates and fixes must be refreshed in the next investigation, not inferred from this dated snapshot.
+Actual custom outputs were **unscanned in that original snapshot**, not zero. The later [Nextcloud/code-server custom-image batch](validation/custom-image-security.md) supplies separate rebuilt-output and recovery evidence while retaining open findings, unchanged defaults and unscanned live image bytes. Installed compilers, package managers and custom dependencies can differ from their base image. A scanner's reported fixed package version also does not prove a compatible publisher image exists. Registry candidates and fixes must be refreshed rather than inferred from the dated snapshot.
 
 Proceed in these batches, on disposable infrastructure:
 
@@ -74,5 +74,5 @@ When new evidence becomes available, review its original source, bytes, platform
 Recommended next command:
 
 ```text
-Continue Phase 10 — Security batch 1: scan and harden Nextcloud and code-server custom builds on isolated infrastructure, with application recovery tests and no production changes.
+Continue Phase 10 — Security batch 2: review personal-data application and database images, validate compatible upgrades and recovery in isolation, and keep running services unchanged.
 ```

@@ -58,6 +58,8 @@ python -I -B homelab_cli.py docker-updates audit --policy /absolute/private/upda
 
 Create the private policy through that guide first. The audit does not deploy. Application-consistent backup gates, explicit selection and controller handoff still apply. Avoid blanket `docker compose pull` across the server. A database rollback restores the old consistent data into a fresh root; starting an old binary on a migrated database is not rollback. Writes accepted after the backup need a separate reconciliation decision and may otherwise be lost. See [upgrade and rollback](upgrade-rollback.md).
 
+For custom images, preserve the build context, base/platform digests, tool archive checksums and extension manifest alongside the image ID. Use the [Nextcloud/code-server custom-output procedure](validation/custom-image-security.md) to rebuild, scan and verify actual content/recovery in isolation; its candidates do not automatically replace module defaults. The developer candidate uses explicit extension updates, with both legacy `false` and canonical `"off"` recognized as disabled.
+
 ## Backup contents and restore path
 
 The [support matrix](release-support.md#application-recovery-map) links each module's procedure. A source ZIP, Compose export, Docker volume copy or successful encryption command alone does not prove application recovery.

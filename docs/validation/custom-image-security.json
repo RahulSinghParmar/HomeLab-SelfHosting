@@ -1,0 +1,5082 @@
+{
+  "automatic_promotion_allowed": false,
+  "contract": "custom-image-security-v1",
+  "full_artifact_retention_days": 14,
+  "kind": "homelab-security-batch-1-summary",
+  "live_images_scanned": false,
+  "modules": {
+    "code-server": {
+      "actual_output_image_ids": {
+        "after": "sha256:5150ec357e1e62ea52f5bce0262e1d744b5a114f9f3715a10206bff3adecf4e6",
+        "before": "sha256:4af7a28816766343944cf36be9934c08a2693104f4b79d0cc75fdb2d6ab1850f"
+      },
+      "artifact_members_sha256": {
+        "custom-code-server-after-sbom.json": "bd0a3b38b770e5e71d33867004195801d70fbf6dd682505a37975b4035812e71",
+        "custom-code-server-before-sbom.json": "79f86a6dcc086f1ad91f4d83ec5a0f0a91a6df9d2618a6550984c09188c40efc",
+        "custom-code-server.json": "3bdb3b61d8da4e8dd0bec1f7415a7b0e1de7eeb6d9514e8ec425e3b22c89c744"
+      },
+      "artifact_zip_sha256": "95a0341041042542be8a6e2843e24b8fd039cca4b5c39303fd160ce21d99eaf5",
+      "base_inputs": {
+        "after": {
+          "base": "ghcr.io/coder/code-server:4.150.0@sha256:7d9dc40e24bc3629179e3faf6902b3878b2947897e1c0ffa57e4f9b4fe201ceb",
+          "github_cli": {
+            "archives": {
+              "amd64": {
+                "file": "gh_2.107.0_linux_amd64.tar.gz",
+                "sha256": "3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
+              },
+              "arm64": {
+                "file": "gh_2.107.0_linux_arm64.tar.gz",
+                "sha256": "2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f"
+              }
+            },
+            "release_url": "https://github.com/cli/cli/releases/tag/v2.107.0",
+            "version": "2.107.0"
+          },
+          "go": {
+            "archives": {
+              "amd64": {
+                "file": "go1.27.5.linux-amd64.tar.gz",
+                "sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
+              },
+              "arm64": {
+                "file": "go1.27.5.linux-arm64.tar.gz",
+                "sha256": "6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb"
+              }
+            },
+            "version": "1.27.5"
+          },
+          "node": {
+            "archives": {
+              "amd64": {
+                "file": "node-v24.24.0-linux-x64.tar.xz",
+                "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17"
+              },
+              "arm64": {
+                "file": "node-v24.24.0-linux-arm64.tar.xz",
+                "sha256": "1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31"
+              }
+            },
+            "date": "2026-12-07",
+            "lts": "Krypton",
+            "version": "24.24.0"
+          },
+          "platform_digest": "sha256:445c38bd2c00d15eaba9d75d71e017fc2ce966d163bdc04dee49a59482691098",
+          "version": "4.150.0"
+        },
+        "before": {
+          "base": "ghcr.io/coder/code-server:4.145.0@sha256:992796b850b8b7ec6f7393b8dd2295840a65cf5071981990ff41ef52dd566c43",
+          "developer_tool_versions": {
+            "github_cli": "2.46.0",
+            "go": "1.24.4"
+          },
+          "node": {
+            "archives": {
+              "amd64": {
+                "file": "node-v24.19.0-linux-x64.tar.xz",
+                "sha256": "14b342e71204f811bde6153be8e04b62aef63c236fef92b55f9c83154b409647"
+              },
+              "arm64": {
+                "file": "node-v24.19.0-linux-arm64.tar.xz",
+                "sha256": "01443c1e1a29e531ccad5a46fefa6df490d2189c49f7955904aecdbb0fe86fdc"
+              }
+            },
+            "version": "24.19.0"
+          },
+          "platform_digest": "sha256:b1da9efc3f8ca7ec9d772c4a81024b2dfa8a418644ea8db26924c649cc9be96c",
+          "version": "4.145.0"
+        },
+        "extensions": [
+          {
+            "id": "dbaeumer.vscode-eslint",
+            "version": "3.0.34"
+          },
+          {
+            "id": "eamodio.gitlens",
+            "version": "19.0.1"
+          },
+          {
+            "id": "editorconfig.editorconfig",
+            "version": "0.18.2"
+          },
+          {
+            "id": "esbenp.prettier-vscode",
+            "version": "12.4.0"
+          },
+          {
+            "id": "github.vscode-github-actions",
+            "version": "0.32.3"
+          },
+          {
+            "id": "golang.go",
+            "version": "0.56.0"
+          },
+          {
+            "id": "llvm-vs-code-extensions.vscode-clangd",
+            "version": "0.6.0"
+          },
+          {
+            "id": "ms-azuretools.vscode-docker",
+            "version": "2.0.0"
+          },
+          {
+            "id": "ms-python.debugpy",
+            "version": "2026.6.0"
+          },
+          {
+            "id": "ms-python.python",
+            "version": "2026.4.0"
+          },
+          {
+            "id": "ms-vscode.makefile-tools",
+            "version": "0.12.17"
+          },
+          {
+            "id": "redhat.java",
+            "version": "1.55.0"
+          },
+          {
+            "id": "redhat.vscode-xml",
+            "version": "0.29.3"
+          },
+          {
+            "id": "redhat.vscode-yaml",
+            "version": "1.24.0"
+          },
+          {
+            "id": "rust-lang.rust-analyzer",
+            "version": "0.3.3016"
+          },
+          {
+            "id": "streetsidesoftware.code-spell-checker",
+            "version": "4.5.6"
+          },
+          {
+            "id": "tamasfe.even-better-toml",
+            "version": "0.21.2"
+          },
+          {
+            "id": "usernamehw.errorlens",
+            "version": "3.28.0"
+          }
+        ]
+      },
+      "candidate_automatically_promoted": false,
+      "candidate_high_and_critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "bsdextrautils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "bsdextrautils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "bsdextrautils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "bsdextrautils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "1:2.41.5-0+deb13u1",
+          "package": "bsdutils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "1:2.41.5-0+deb13u1",
+          "package": "bsdutils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "1:2.41.5-0+deb13u1",
+          "package": "bsdutils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "1:2.41.5-0+deb13u1",
+          "package": "bsdutils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-12064",
+          "installed": "8.14.1-2+deb13u7",
+          "package": "curl",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-8458",
+          "installed": "8.14.1-2+deb13u7",
+          "package": "curl",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-121716",
+          "installed": "0.60.3-1+b2",
+          "package": "fzf",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-105437",
+          "installed": "1:2.47.3-0+deb13u1",
+          "package": "git",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-111760",
+          "installed": "1:2.47.3-0+deb13u1",
+          "package": "git",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-114466",
+          "installed": "1:2.47.3-0+deb13u1",
+          "package": "git",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-105803",
+          "installed": "3.6.1-1+deb13u1",
+          "package": "git-lfs",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-69260",
+          "installed": "3.6.1-1+deb13u1",
+          "package": "git-lfs",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-105437",
+          "installed": "1:2.47.3-0+deb13u1",
+          "package": "git-man",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-111760",
+          "installed": "1:2.47.3-0+deb13u1",
+          "package": "git-man",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-114466",
+          "installed": "1:2.47.3-0+deb13u1",
+          "package": "git-man",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-54369",
+          "installed": "2.3.2-2+b1",
+          "package": "libacl1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libblkid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libblkid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libblkid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libblkid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-12064",
+          "installed": "8.14.1-2+deb13u7",
+          "package": "libcurl3t64-gnutls",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-8458",
+          "installed": "8.14.1-2+deb13u7",
+          "package": "libcurl3t64-gnutls",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-12064",
+          "installed": "8.14.1-2+deb13u7",
+          "package": "libcurl4t64",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-8458",
+          "installed": "8.14.1-2+deb13u7",
+          "package": "libcurl4t64",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-113351",
+          "installed": "2.9.0-1~deb13u1",
+          "package": "libexpat1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115506",
+          "installed": "2.9.0-1~deb13u1",
+          "package": "libexpat1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-117610",
+          "installed": "2.9.0-1~deb13u1",
+          "package": "libexpat1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-118370",
+          "installed": "2.9.0-1~deb13u1",
+          "package": "libexpat1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-137992",
+          "installed": "2.9.0-1~deb13u1",
+          "package": "libexpat1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-102554",
+          "installed": "32.0.1-1",
+          "package": "libguava-java",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-75140",
+          "installed": "1.15.3-1",
+          "package": "libjsoup-java",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "liblastlog2-2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "liblastlog2-2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "liblastlog2-2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "liblastlog2-2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-101679",
+          "installed": "1:11.8.9+ds-0+deb13u1",
+          "package": "libmariadb3",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-101775",
+          "installed": "1:11.8.9+ds-0+deb13u1",
+          "package": "libmariadb3",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-101796",
+          "installed": "1:11.8.9+ds-0+deb13u1",
+          "package": "libmariadb3",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedcrypto16",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedcrypto16",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedtls21",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedtls21",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedx509-7",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedx509-7",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libmount1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libmount1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libmount1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libmount1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-69720",
+          "installed": "6.5+20250216-2",
+          "package": "libncurses6",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-69720",
+          "installed": "6.5+20250216-2",
+          "package": "libncursesw6",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-9538",
+          "installed": "5.40.1-6+deb13u1",
+          "package": "libperl5.40",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-67030",
+          "installed": "3.4.2-1",
+          "package": "libplexus-utils2-java",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115791",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-15308",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19445",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19553",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-7210",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-82049",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115791",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-15308",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19445",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19553",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-7210",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-82049",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115791",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-stdlib",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-15308",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-stdlib",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19445",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-stdlib",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19553",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-stdlib",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-7210",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-stdlib",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-82049",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-stdlib",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libsmartcols1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libsmartcols1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libsmartcols1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libsmartcols1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-119373",
+          "installed": "3.46.1-7+deb13u2",
+          "package": "libsqlite3-0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-119374",
+          "installed": "3.46.1-7+deb13u2",
+          "package": "libsqlite3-0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-119379",
+          "installed": "3.46.1-7+deb13u2",
+          "package": "libsqlite3-0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-16742",
+          "installed": "257.13-1~deb13u1",
+          "package": "libsystemd0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-69720",
+          "installed": "6.5+20250216-2",
+          "package": "libtinfo6",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-16742",
+          "installed": "257.13-1~deb13u1",
+          "package": "libudev1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libuuid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libuuid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libuuid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libuuid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-88806",
+          "installed": "2:1.8.12-1",
+          "package": "libx11-6",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-88806",
+          "installed": "2:1.8.12-1",
+          "package": "libx11-data",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-74860",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-86138",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-86140",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-86142",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-86143",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-86144",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143060",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2013-7445",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-19449",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-19814",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2021-3847",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2021-3864",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2024-21803",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2024-58015",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-0004",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-139082",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-139120",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-139310",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-139706",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-139738",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-139795",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-142930",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143188",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143230",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143240",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143286",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143400",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143467",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143470",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143471",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143483",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143506",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143579",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143633",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143661",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143763",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-23102",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-31568",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-46279",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-72042",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-89675",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-90315",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-98118",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-98364",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-99906",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "package": "login",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "package": "login",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "package": "login",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "package": "login",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-101679",
+          "installed": "1:11.8.9+ds-0+deb13u1",
+          "package": "mariadb-client",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-101775",
+          "installed": "1:11.8.9+ds-0+deb13u1",
+          "package": "mariadb-client",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-101796",
+          "installed": "1:11.8.9+ds-0+deb13u1",
+          "package": "mariadb-client",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-101679",
+          "installed": "1:11.8.9+ds-0+deb13u1",
+          "package": "mariadb-client-core",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-101775",
+          "installed": "1:11.8.9+ds-0+deb13u1",
+          "package": "mariadb-client-core",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-101796",
+          "installed": "1:11.8.9+ds-0+deb13u1",
+          "package": "mariadb-client-core",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-101679",
+          "installed": "1:11.8.9+ds-0+deb13u1",
+          "package": "mariadb-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-101775",
+          "installed": "1:11.8.9+ds-0+deb13u1",
+          "package": "mariadb-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-101796",
+          "installed": "1:11.8.9+ds-0+deb13u1",
+          "package": "mariadb-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "mount",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "mount",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "mount",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "mount",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-69720",
+          "installed": "6.5+20250216-2",
+          "package": "ncurses-base",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-69720",
+          "installed": "6.5+20250216-2",
+          "package": "ncurses-bin",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-60002",
+          "installed": "1:10.0p1-7+deb13u4",
+          "package": "openssh-client",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-106553",
+          "installed": "1:10.0p1-7+deb13u4",
+          "package": "openssh-client",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-106555",
+          "installed": "1:10.0p1-7+deb13u4",
+          "package": "openssh-client",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-106583",
+          "installed": "1:10.0p1-7+deb13u4",
+          "package": "openssh-client",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-59999",
+          "installed": "1:10.0p1-7+deb13u4",
+          "package": "openssh-client",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-60000",
+          "installed": "1:10.0p1-7+deb13u4",
+          "package": "openssh-client",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-9538",
+          "installed": "5.40.1-6+deb13u1",
+          "package": "perl",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-9538",
+          "installed": "5.40.1-6+deb13u1",
+          "package": "perl-base",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-9538",
+          "installed": "5.40.1-6+deb13u1",
+          "package": "perl-modules-5.40",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-7246",
+          "installed": "8.2.0+0.really.8.1.8-1",
+          "package": "python3-click",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-23949",
+          "installed": "78.1.1-0.1",
+          "package": "python3-setuptools-whl",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115791",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-15308",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19445",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19553",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-7210",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-82049",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115791",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-15308",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19445",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19553",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-7210",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-82049",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115791",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-venv",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-15308",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-venv",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19445",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-venv",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19553",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-venv",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-7210",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-venv",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-82049",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-venv",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-92925",
+          "installed": "5:8.0.2-3+deb13u3",
+          "package": "redis-tools",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-61594",
+          "installed": "3.6.7-2",
+          "package": "ruby-rubygems",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-119373",
+          "installed": "3.46.1-7+deb13u2",
+          "package": "sqlite3",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-119374",
+          "installed": "3.46.1-7+deb13u2",
+          "package": "sqlite3",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-119379",
+          "installed": "3.46.1-7+deb13u2",
+          "package": "sqlite3",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "util-linux",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "util-linux",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "util-linux",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "util-linux",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-58471",
+          "installed": "1.25.0-2",
+          "package": "wget",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-58472",
+          "installed": "1.25.0-2",
+          "package": "wget",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "33.7.2-android",
+          "id": "CVE-2026-102554",
+          "installed": "32.0.1-jre",
+          "package": "com.google.guava:guava",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "33.7.2-android",
+          "id": "CVE-2026-102554",
+          "installed": "33.5.0-jre",
+          "package": "com.google.guava:guava",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "4.0.3, 3.6.1",
+          "id": "CVE-2025-67030",
+          "installed": "3.6.0",
+          "package": "org.codehaus.plexus:plexus-utils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "1.23.2",
+          "id": "CVE-2026-75140",
+          "installed": "1.14.2",
+          "package": "org.jsoup:jsoup",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "1.23.2",
+          "id": "CVE-2026-75140",
+          "installed": "1.19.1",
+          "package": "org.jsoup:jsoup",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "5.0.10, 3.0.7, 2.1.5, 1.1.19",
+          "id": "CVE-2026-102276",
+          "installed": "5.0.5",
+          "package": "brace-expansion",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "5.0.11, 3.0.8, 2.1.6, 1.1.20",
+          "id": "CVE-2026-102278",
+          "installed": "5.0.5",
+          "package": "brace-expansion",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "5.0.7, 1.1.16, 2.1.2",
+          "id": "CVE-2026-13149",
+          "installed": "5.0.5",
+          "package": "brace-expansion",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "5.0.8, 3.0.3, 2.1.3, 1.1.17",
+          "id": "CVE-2026-14257",
+          "installed": "5.0.5",
+          "package": "brace-expansion",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "1.1.18, 2.1.4, 3.0.6, 5.0.9",
+          "id": "CVE-2026-69152",
+          "installed": "5.0.5",
+          "package": "brace-expansion",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140118",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140118",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140119",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140119",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140229",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140229",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140230",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140230",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140231",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140231",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140234",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140234",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140235",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140235",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140236",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140236",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140238",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140238",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140239",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140239",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.2",
+          "id": "CVE-2026-140240",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.2",
+          "id": "CVE-2026-140240",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140241",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140241",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "7.5.24",
+          "id": "CVE-2026-140242",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "7.5.24",
+          "id": "CVE-2026-140242",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140244",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140244",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140245",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140245",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140246",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140246",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140247",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140247",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140248",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140248",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140249",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140249",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140250",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140250",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140251",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140251",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140252",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "8.0.0",
+          "id": "CVE-2026-140252",
+          "installed": "7.5.22",
+          "package": "tar",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "6.29.1, 7.30.1, 8.12.2",
+          "id": "CVE-2026-109383",
+          "installed": "7.29.1",
+          "package": "undici",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "7.30.1, 8.12.2",
+          "id": "CVE-2026-109829",
+          "installed": "7.29.1",
+          "package": "undici",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "6.29.1, 7.30.1, 8.12.2",
+          "id": "CVE-2026-109869",
+          "installed": "7.29.1",
+          "package": "undici",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "6.29.1, 7.30.1, 8.12.2",
+          "id": "CVE-2026-87018",
+          "installed": "7.29.1",
+          "package": "undici",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "5.2.8, 6.2.7, 7.5.14, 8.23.0",
+          "id": "CVE-2026-140009",
+          "installed": "8.21.0",
+          "package": "ws",
+          "severity": "HIGH"
+        }
+      ],
+      "checks": [
+        "candidate-access-configuration-not-baked",
+        "candidate-unused-privileged-uid-helper-absent",
+        "baseline-nonempty-content-and-compiler",
+        "baseline-authenticated-rendered-editor",
+        "application-consistent-pre-upgrade-backup",
+        "different-application-and-node-version",
+        "upgraded-original-content-and-compiler",
+        "runtime-permissions-storage-limits-preserved",
+        "upgraded-authenticated-editor",
+        "upgraded-go-compiler-and-github-cli",
+        "upgraded-restart-persistence",
+        "controlled-candidate-outage",
+        "fresh-root-old-version-content-recovery",
+        "old-recovery-restart-persistence",
+        "current-candidate-fresh-install",
+        "current-candidate-consistent-backup",
+        "current-candidate-independent-content-recovery",
+        "current-candidate-recovered-restart-persistence",
+        "unrelated-container-unchanged",
+        "owned-test-resources-cleaned"
+      ],
+      "checks_passed": 20,
+      "contexts": {
+        "after": {
+          "files": {
+            "Dockerfile": "1e526de8dd2f60c6b97bda8aad784bf0c4239bfa9cb1d7db97af39aa39fcee0a",
+            "extensions.txt": "d48e651fdd536d4193e07b24e40c1bdb383accfaeafef7c04e6852d94f3c0a9c",
+            "freeze-debian-sources.sh": "14099b8f49055fc873a59422c6aaebcb5421671456350e7941084bf15486a8d3",
+            "install-extensions.sh": "5b54c8ca616847487c06d2dc380152d51eb6c101135f8c3c72a8be01b80bec14",
+            "settings.json": "41e56c5592c13cbc8ca2757374784dda8003c31e8f36123f925e17c0922b6c34",
+            "start-code-server.sh": "2e5ed366a3c4fae8d10ae6719f5cc1f8c42a35cca8aab18fa641f1d35cd012f7"
+          },
+          "sha256": "e6f53131e3f203dcecabb46a1ce6c0919d4f36421f66d82096bdfb9f49e4859e"
+        },
+        "before": {
+          "files": {
+            "Dockerfile": "6cea58744d2d82d5616a6dbfef239cbd27748d1b6534e24cb502ade4a8d97f3c",
+            "extensions.txt": "d48e651fdd536d4193e07b24e40c1bdb383accfaeafef7c04e6852d94f3c0a9c",
+            "install-extensions.sh": "5b54c8ca616847487c06d2dc380152d51eb6c101135f8c3c72a8be01b80bec14",
+            "settings.json": "41e56c5592c13cbc8ca2757374784dda8003c31e8f36123f925e17c0922b6c34",
+            "start-code-server.sh": "2e5ed366a3c4fae8d10ae6719f5cc1f8c42a35cca8aab18fa641f1d35cd012f7"
+          },
+          "sha256": "fa4a7ead6a2edc6cf94d75a097be48039796f06d62960eb20256ff25efb991f7"
+        }
+      },
+      "counts": {
+        "after": {
+          "CRITICAL": 9,
+          "HIGH": 245,
+          "LOW": 1105,
+          "MEDIUM": 854,
+          "UNKNOWN": 130
+        },
+        "before": {
+          "CRITICAL": 18,
+          "HIGH": 423,
+          "LOW": 1136,
+          "MEDIUM": 1073,
+          "UNKNOWN": 142
+        }
+      },
+      "critical_package_fix_reported": 0,
+      "details": {
+        "baseline_fixture_disables_extension_auto_updates": true,
+        "browser": {
+          "anonymous_login_required": true,
+          "authenticated_workbench": true,
+          "http_only_cookie": true,
+          "kind": "custom-code-server-browser",
+          "logout_protected": true,
+          "private_content_used": false,
+          "reload_passed": true,
+          "synthetic_source_rendered": true
+        },
+        "candidate_fresh_default_disables_extension_auto_updates": true,
+        "compiler_output_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "declared_extensions": 18,
+        "observed_developer_tool_versions": {
+          "after": {
+            "github_cli": "2.107.0",
+            "go": "1.27.5"
+          },
+          "before": {
+            "github_cli": "2.46.0",
+            "go": "1.24.4"
+          }
+        },
+        "observed_versions": {
+          "after": {
+            "code_server": "4.150.0",
+            "node": "v24.24.0"
+          },
+          "before": {
+            "code_server": "4.145.0",
+            "node": "v24.19.0"
+          }
+        },
+        "persistent_scopes": [
+          "config",
+          "local",
+          "secure",
+          "workspace"
+        ]
+      },
+      "frozen_database_files_sha256": {
+        "db": {
+          "metadata.json": "22b72f144189df3d5178702c945392b3c0f89753de2f2036409822486211cbb7",
+          "trivy.db": "432099b4d195ac132386e795b2acacece2e47a31019bdc32c72c7674192464d7"
+        },
+        "java-db": {
+          "metadata.json": "5cd70f67141f32922cfdadbe82a573a2274f89a5e824e962683dbfa339fd3a56",
+          "trivy-java.db": "e325e6c0e762e1dbc5e121e87e392ab4470595517073ccc18af1cb38e0f22e10"
+        }
+      },
+      "full_reports_retained_in_git": false,
+      "image_hygiene": {
+        "after": {
+          "baked_access_configuration_present": false,
+          "unused_privileged_uid_helper_and_passwordless_sudo_configuration_absent": true
+        },
+        "before": {
+          "baked_access_configuration_present": true
+        }
+      },
+      "kind": "homelab-custom-image-security-review",
+      "licenses": {
+        "after": {
+          "(BSD-2-Clause OR MIT OR Apache-2.0)": 1,
+          "(MIT OR WTFPL)": 1,
+          "../LICENSE": 1,
+          "0BSD": 10,
+          "0BSD OR MIT OR Apache-2.0": 4,
+          "3C-BSD": 4,
+          "AFL-2.0": 1,
+          "APACHE-2-LLVM-EXCEPTIONS": 9,
+          "All-permissive": 1,
+          "AllPermissions": 4,
+          "Apache-1.1": 2,
+          "Apache-2.0": 141,
+          "Apache-2.0 OR BSD-2": 2,
+          "Apache-2.0 OR BSD-2-Clause": 2,
+          "Apache-2.0 OR MIT": 4,
+          "Apache-2.0 with LLVM exception": 5,
+          "Apache-2.0 with LLVM exception OR Apache-2.0 OR MIT": 4,
+          "Artistic-1": 5,
+          "Artistic-2": 4,
+          "Artistic-2.0": 36,
+          "Artistic-dist": 4,
+          "BSD-0-Clause": 2,
+          "BSD-1-Clause-fiat-crypto": 4,
+          "BSD-1-clause-UCB": 1,
+          "BSD-124-clause-UCB": 1,
+          "BSD-2-Clause": 89,
+          "BSD-2-Clause OR Apache-2.0 OR MIT": 4,
+          "BSD-2-Clause-Chemeris": 1,
+          "BSD-2-Clause-NetBSD": 3,
+          "BSD-2-clause-author": 1,
+          "BSD-2-clause-libmagic": 1,
+          "BSD-2-clause-verbatim": 1,
+          "BSD-2.2-clause": 3,
+          "BSD-3-Clause": 128,
+          "BSD-3-Clause-Attribution": 3,
+          "BSD-3-Clause-Google": 1,
+          "BSD-3-Clause-Hiroshima-University": 1,
+          "BSD-3-Clause-Variant": 1,
+          "BSD-3-clause-Aaron-D-Gifford": 1,
+          "BSD-3-clause-Berkeley": 6,
+          "BSD-3-clause-California": 2,
+          "BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception": 2,
+          "BSD-3-clause-Carnegie": 6,
+          "BSD-3-clause-GENERIC": 4,
+          "BSD-3-clause-JANET": 3,
+          "BSD-3-clause-John-Birrell": 1,
+          "BSD-3-clause-Oracle": 6,
+          "BSD-3-clause-PADL": 3,
+          "BSD-3-clause-Regents": 1,
+          "BSD-3-clause-UCB": 1,
+          "BSD-3-clause-WIDE": 6,
+          "BSD-3-clause-author": 1,
+          "BSD-3-clause-cssselect": 5,
+          "BSD-3-clause-fjord": 1,
+          "BSD-3-clause-modified": 1,
+          "BSD-3-clause-variant": 2,
+          "BSD-3-clause-with-weird-numbering": 4,
+          "BSD-3-clause-zend": 5,
+          "BSD-4-Clause": 17,
+          "BSD-4-Clause-CMU": 1,
+          "BSD-4-Clause-UC": 9,
+          "BSD-4-clause-California": 2,
+          "BSD-4-clause-POWERDOG": 4,
+          "BSD-4-clause-UCB": 1,
+          "BSD-5-clause-Peter-Wemm": 1,
+          "BSD-BY-LC-NE": 1,
+          "BSD-Cruisecontrol": 1,
+          "BSD-Indiana": 1,
+          "BSD-TSRM": 1,
+          "BSD-like-Spencer": 6,
+          "BSD-tcp_wrappers": 4,
+          "BSL-1": 1,
+          "BSL-1.0": 13,
+          "BSLA": 10,
+          "BZIP": 4,
+          "Beerware": 8,
+          "BlueOak-1.0.0": 17,
+          "CC-BY": 4,
+          "CC-BY-3.0": 4,
+          "CC-BY-3.0-famfamfam": 4,
+          "CC-BY-4.0": 1,
+          "CC-BY-SA-2.5": 1,
+          "CC-BY-SA-3.0": 7,
+          "CC-BY-SA-4.0": 1,
+          "CC0-1.0": 23,
+          "CC0-1.0 OR Apache-2.0 OR Apache-2.0 with LLVM exception": 4,
+          "CC0-1.0 OR MIT-0 OR Apache-2.0": 4,
+          "CORE-MATH": 6,
+          "CUSTOM License: * Permission to...": 3,
+          "CUSTOM License: BSD-3-Clause-Attribution and IBM-as-is...": 3,
+          "CUSTOM License: By obtaining, using,...": 3,
+          "CUSTOM License: IBM-as-is...": 3,
+          "CUSTOM License: Permission  is...": 3,
+          "CUSTOM License: Permission is hereby...": 3,
+          "CUSTOM License: Permission to use,...": 9,
+          "CUSTOM License: Redistribution and use...": 3,
+          "CUSTOM License: This software is...": 6,
+          "Carnegie": 6,
+          "Chromium": 1,
+          "Compaq": 3,
+          "Custom": 1,
+          "Custom-Unicode": 2,
+          "Custom-pg_dump": 2,
+          "Custom-regex": 2,
+          "DEC": 6,
+          "DONT-CHANGE-THE-GPL": 4,
+          "DualExpatPD": 1,
+          "EDL-1": 3,
+          "EPL-1.0": 2,
+          "EPL-2.0": 14,
+          "Expat-ISC": 2,
+          "Expat-UNM": 2,
+          "Expat-nginx": 1,
+          "Expat-with-advertising-restriction": 1,
+          "F5": 2,
+          "FSF-manpages": 1,
+          "FSF-unlimited": 2,
+          "FSFAP": 19,
+          "FSFUL": 8,
+          "FSFULLR": 18,
+          "FSFULLR-No-Warranty": 1,
+          "FreeSoftware": 1,
+          "GAP": 2,
+          "GD": 1,
+          "GFDL-1.2-only": 3,
+          "GFDL-1.2-or-later": 1,
+          "GFDL-1.3+-no-invariant": 1,
+          "GFDL-1.3-no-invariants-only": 7,
+          "GFDL-1.3-no-invariants-or-later": 6,
+          "GFDL-1.3-only": 12,
+          "GFDL-1.3-or-later": 7,
+          "GFDL-3": 1,
+          "GFDL-NIV+": 1,
+          "GPL with automake exception": 1,
+          "GPL-1.0-only": 34,
+          "GPL-1.0-or-later": 27,
+          "GPL-2 with Linux-syscall-note exception": 2,
+          "GPL-2 with linking exception": 1,
+          "GPL-2+ with Autoconf generic exception": 3,
+          "GPL-2+ with Autoconf-data exception": 5,
+          "GPL-2+ with Bison exception": 2,
+          "GPL-2+ with Libtool Exception": 3,
+          "GPL-2+ with Libtool exception": 5,
+          "GPL-2+ with Texinfo exception": 1,
+          "GPL-2+ with distribution exception": 1,
+          "GPL-2+-autoconf-exception": 1,
+          "GPL-2+-or-X11": 1,
+          "GPL-2+-with-link-exception": 6,
+          "GPL-2.0-only": 171,
+          "GPL-2.0-or-later": 143,
+          "GPL-2.0-with-autoconf-exception+": 2,
+          "GPL-2.0-with-bison-exception+": 8,
+          "GPL-2.0-with-classpath-exception": 2,
+          "GPL-3+ with Autoconf generic exception": 3,
+          "GPL-3+ with Autoconf-data exception": 5,
+          "GPL-3+ with Bison exception": 15,
+          "GPL-3+ with Bison-2.2 exception": 1,
+          "GPL-3+ with GCC-Runtime-3.1 exception": 1,
+          "GPL-3+ with Libtool exception": 2,
+          "GPL-3+ with texinfo exception": 1,
+          "GPL-3+-autoconf-exception": 1,
+          "GPL-3.0-only": 88,
+          "GPL-3.0-or-later": 69,
+          "GPL-3.0-or-later-WITH-Autoconf-exception-macro": 2,
+          "GPL-3.0-with-autoconf-exception+": 6,
+          "GPL2 with Classpath exception": 1,
+          "GPL3+ with autoconf exception": 1,
+          "IBM": 6,
+          "IJG": 1,
+          "ISC": 142,
+          "ISC-Original": 1,
+          "ISC-no-attribution": 2,
+          "Iconv-PD": 1,
+          "Inner-Net": 6,
+          "JCG": 2,
+          "Janik-permissive": 1,
+          "Kazlib": 1,
+          "Kuchling-PD": 1,
+          "LGPL-2.0-only": 40,
+          "LGPL-2.0-or-later": 49,
+          "LGPL-2.1+-with-link-exception": 6,
+          "LGPL-2.1-only": 71,
+          "LGPL-2.1-or-later": 60,
+          "LGPL-3.0-only": 32,
+          "LGPL-3.0-or-later": 33,
+          "Latex2e": 2,
+          "Less": 1,
+          "MIT": 613,
+          "MIT OR Apache-2.0": 5,
+          "MIT OR Apache-2.0 OR BSD-1-Clause-fiat-crypto": 4,
+          "MIT OR Apache-2.0 OR LGPL-2.1+": 4,
+          "MIT-0": 4,
+          "MIT-1": 1,
+          "MIT-CMU": 3,
+          "MIT-Export": 3,
+          "MIT-OpenVision": 3,
+          "MIT-US-export": 1,
+          "MIT-XC": 2,
+          "MIT-like-Lord": 6,
+          "MIT-old": 1,
+          "MIT/X11": 5,
+          "MPL-1.1": 3,
+          "MPL-2.0": 12,
+          "MPL-2.0+": 4,
+          "MS-PL": 1,
+          "Mazieres-BSD-style": 1,
+          "Mingw-PD": 1,
+          "NTP": 1,
+          "NeoSoft-permissive": 2,
+          "OFL-1.1": 5,
+          "OLDAP-2.8": 3,
+          "OPL-1+": 3,
+          "OpenLDAP": 4,
+          "OpenLDAP-2.8": 2,
+          "OpenSSH": 1,
+          "OpenSSL": 1,
+          "OpenSSL+SSLeay": 1,
+          "PCRE": 6,
+          "PD": 3,
+          "PD-debian": 2,
+          "PHP-3.0": 1,
+          "PHP-3.01": 1,
+          "PSF-2.0": 5,
+          "PWS-Zsh-FAQ": 2,
+          "PartialGplArtisticAndRuby": 4,
+          "Permissive": 4,
+          "Plumb-PD": 1,
+          "PostgreSQL": 2,
+          "Powell-BSD-style": 1,
+          "PreserveNotice": 4,
+          "Public-Domain": 1,
+          "PublicDomain": 5,
+          "Python-2.0": 11,
+          "REGCOMP": 4,
+          "RSA-MD": 3,
+          "Ruby": 12,
+          "SDBM-PUBLIC-DOMAIN": 4,
+          "SEE LICENSE": 1,
+          "SEE LICENSE IN LICENSE": 1,
+          "SEE LICENSE IN LICENSE.md": 3,
+          "SEE LICENSE IN LICENSE.txt": 2,
+          "SIL-1.1": 4,
+          "SIL-OPEN-FONT": 4,
+          "SMAIL-GPL": 1,
+          "SSLeay": 1,
+          "SWsoft": 4,
+          "Sleepycat": 1,
+          "Spencer-86": 1,
+          "SunPro": 6,
+          "TCL": 2,
+          "TCL-like": 1,
+          "TEXT-TABS": 4,
+          "UC": 3,
+          "UMich": 2,
+          "Unicode": 9,
+          "Unicode-DFS-2016": 8,
+          "Unicode-Data-Files-and-Software-License": 4,
+          "Unicode-data": 1,
+          "Univ-Coimbra": 6,
+          "Unlicense": 8,
+          "Unlicense OR MIT": 4,
+          "Vim": 3,
+          "Vim-Regexp": 3,
+          "X11": 24,
+          "XPM": 3,
+          "Xen-interface": 1,
+          "Zend-Engine-2.00": 1,
+          "Zlib": 19,
+          "Zsh": 2,
+          "ad-hoc": 1,
+          "all-permissive": 1,
+          "bzip2-1.0.6": 1,
+          "cmph": 1,
+          "configure": 1,
+          "curl": 6,
+          "customFSFUL": 1,
+          "customFSFULLRWD": 1,
+          "dlmalloc": 2,
+          "double-metaphone": 2,
+          "gnulib": 1,
+          "installsh": 1,
+          "mingw-runtime": 2,
+          "nagaysau-ishii": 2,
+          "noderivs": 2,
+          "none": 2,
+          "old-glib-tests": 1,
+          "origin admission": 1,
+          "other": 2,
+          "pcre": 1,
+          "permissive": 2,
+          "permissive-autoconf-m4": 1,
+          "permissive-autoconf-m4-no-warranty": 1,
+          "permissive-configure": 1,
+          "permissive-fsf": 1,
+          "permissive-makefile-in": 1,
+          "permissive-nowarranty": 2,
+          "public-domain": 56,
+          "public-domain-md4": 1,
+          "public-domain-md5": 1,
+          "public-domain-s-s-d": 3,
+          "public-domain-sha1": 1,
+          "solar-public-domain": 9,
+          "unlimited-free-doc": 4,
+          "verbatim": 1,
+          "zlib-acknowledgement": 8
+        },
+        "before": {
+          "(BSD-2-Clause OR MIT OR Apache-2.0)": 1,
+          "(MIT OR WTFPL)": 1,
+          "../LICENSE": 1,
+          "0BSD": 10,
+          "0BSD OR MIT OR Apache-2.0": 4,
+          "3C-BSD": 4,
+          "AFL-2.0": 1,
+          "APACHE-2-LLVM-EXCEPTIONS": 9,
+          "All-permissive": 1,
+          "AllPermissions": 4,
+          "Apache-1.1": 2,
+          "Apache-2.0": 143,
+          "Apache-2.0 OR BSD-2": 2,
+          "Apache-2.0 OR BSD-2-Clause": 2,
+          "Apache-2.0 OR MIT": 4,
+          "Apache-2.0 with LLVM exception": 5,
+          "Apache-2.0 with LLVM exception OR Apache-2.0 OR MIT": 4,
+          "Artistic-1": 5,
+          "Artistic-2": 4,
+          "Artistic-2.0": 36,
+          "Artistic-dist": 4,
+          "BSD-0-Clause": 2,
+          "BSD-1-Clause-fiat-crypto": 4,
+          "BSD-1-clause-UCB": 1,
+          "BSD-124-clause-UCB": 1,
+          "BSD-2-Clause": 89,
+          "BSD-2-Clause OR Apache-2.0 OR MIT": 4,
+          "BSD-2-Clause-Chemeris": 1,
+          "BSD-2-Clause-NetBSD": 3,
+          "BSD-2-clause-author": 1,
+          "BSD-2-clause-libmagic": 1,
+          "BSD-2-clause-verbatim": 1,
+          "BSD-2.2-clause": 3,
+          "BSD-3-Clause": 134,
+          "BSD-3-Clause-Attribution": 3,
+          "BSD-3-Clause-Google": 1,
+          "BSD-3-Clause-Hiroshima-University": 1,
+          "BSD-3-Clause-Variant": 1,
+          "BSD-3-clause-Aaron-D-Gifford": 1,
+          "BSD-3-clause-Berkeley": 6,
+          "BSD-3-clause-California": 2,
+          "BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception": 2,
+          "BSD-3-clause-Carnegie": 6,
+          "BSD-3-clause-GENERIC": 4,
+          "BSD-3-clause-JANET": 3,
+          "BSD-3-clause-John-Birrell": 1,
+          "BSD-3-clause-Oracle": 6,
+          "BSD-3-clause-PADL": 3,
+          "BSD-3-clause-Regents": 1,
+          "BSD-3-clause-UCB": 1,
+          "BSD-3-clause-WIDE": 6,
+          "BSD-3-clause-author": 1,
+          "BSD-3-clause-cssselect": 5,
+          "BSD-3-clause-fjord": 1,
+          "BSD-3-clause-modified": 1,
+          "BSD-3-clause-svgpan": 2,
+          "BSD-3-clause-variant": 2,
+          "BSD-3-clause-with-weird-numbering": 4,
+          "BSD-3-clause-zend": 5,
+          "BSD-4-Clause": 17,
+          "BSD-4-Clause-CMU": 1,
+          "BSD-4-Clause-UC": 9,
+          "BSD-4-clause-California": 2,
+          "BSD-4-clause-POWERDOG": 4,
+          "BSD-4-clause-UCB": 1,
+          "BSD-5-clause-Peter-Wemm": 1,
+          "BSD-BY-LC-NE": 1,
+          "BSD-Cruisecontrol": 1,
+          "BSD-Indiana": 1,
+          "BSD-TSRM": 1,
+          "BSD-like-Spencer": 6,
+          "BSD-tcp_wrappers": 4,
+          "BSL-1": 1,
+          "BSL-1.0": 13,
+          "BSLA": 10,
+          "BZIP": 4,
+          "Beerware": 8,
+          "BlueOak-1.0.0": 17,
+          "CC-BY": 4,
+          "CC-BY-3.0": 4,
+          "CC-BY-3.0-famfamfam": 4,
+          "CC-BY-4.0": 1,
+          "CC-BY-SA-2.5": 1,
+          "CC-BY-SA-3.0": 7,
+          "CC-BY-SA-4.0": 1,
+          "CC0-1.0": 23,
+          "CC0-1.0 OR Apache-2.0 OR Apache-2.0 with LLVM exception": 4,
+          "CC0-1.0 OR MIT-0 OR Apache-2.0": 4,
+          "CORE-MATH": 6,
+          "CUSTOM License: * Permission to...": 3,
+          "CUSTOM License: BSD-3-Clause-Attribution and IBM-as-is...": 3,
+          "CUSTOM License: By obtaining, using,...": 3,
+          "CUSTOM License: IBM-as-is...": 3,
+          "CUSTOM License: Permission  is...": 3,
+          "CUSTOM License: Permission is hereby...": 3,
+          "CUSTOM License: Permission to use,...": 9,
+          "CUSTOM License: Redistribution and use...": 3,
+          "CUSTOM License: This software is...": 6,
+          "Carnegie": 6,
+          "Chromium": 1,
+          "Compaq": 3,
+          "Custom": 1,
+          "Custom-Unicode": 2,
+          "Custom-pg_dump": 2,
+          "Custom-regex": 2,
+          "DEC": 6,
+          "DONT-CHANGE-THE-GPL": 4,
+          "DualExpatPD": 1,
+          "EDL-1": 3,
+          "EPL-1.0": 2,
+          "EPL-2.0": 14,
+          "Expat-ISC": 2,
+          "Expat-UNM": 2,
+          "Expat-nginx": 1,
+          "Expat-with-advertising-restriction": 1,
+          "F5": 2,
+          "FSF-manpages": 1,
+          "FSF-unlimited": 2,
+          "FSFAP": 19,
+          "FSFUL": 8,
+          "FSFULLR": 18,
+          "FSFULLR-No-Warranty": 1,
+          "FreeBSD": 2,
+          "FreeSoftware": 1,
+          "GAP": 2,
+          "GD": 1,
+          "GFDL-1.2-only": 3,
+          "GFDL-1.2-or-later": 1,
+          "GFDL-1.3+-no-invariant": 1,
+          "GFDL-1.3-no-invariants-only": 7,
+          "GFDL-1.3-no-invariants-or-later": 6,
+          "GFDL-1.3-only": 12,
+          "GFDL-1.3-or-later": 7,
+          "GFDL-3": 1,
+          "GFDL-NIV+": 1,
+          "GPL with automake exception": 1,
+          "GPL-1.0-only": 34,
+          "GPL-1.0-or-later": 27,
+          "GPL-2 with Linux-syscall-note exception": 2,
+          "GPL-2 with linking exception": 1,
+          "GPL-2+ with Autoconf generic exception": 3,
+          "GPL-2+ with Autoconf-data exception": 5,
+          "GPL-2+ with Bison exception": 2,
+          "GPL-2+ with Libtool Exception": 3,
+          "GPL-2+ with Libtool exception": 5,
+          "GPL-2+ with Texinfo exception": 1,
+          "GPL-2+ with distribution exception": 1,
+          "GPL-2+-autoconf-exception": 1,
+          "GPL-2+-or-X11": 1,
+          "GPL-2+-with-link-exception": 6,
+          "GPL-2.0-only": 171,
+          "GPL-2.0-or-later": 143,
+          "GPL-2.0-with-autoconf-exception+": 2,
+          "GPL-2.0-with-bison-exception+": 8,
+          "GPL-2.0-with-classpath-exception": 2,
+          "GPL-3+ with Autoconf generic exception": 3,
+          "GPL-3+ with Autoconf-data exception": 5,
+          "GPL-3+ with Bison exception": 15,
+          "GPL-3+ with Bison-2.2 exception": 1,
+          "GPL-3+ with GCC-Runtime-3.1 exception": 1,
+          "GPL-3+ with Libtool exception": 2,
+          "GPL-3+ with texinfo exception": 1,
+          "GPL-3+-autoconf-exception": 1,
+          "GPL-3.0-only": 88,
+          "GPL-3.0-or-later": 69,
+          "GPL-3.0-or-later-WITH-Autoconf-exception-macro": 2,
+          "GPL-3.0-with-autoconf-exception+": 6,
+          "GPL2 with Classpath exception": 1,
+          "GPL3+ with autoconf exception": 1,
+          "IBM": 6,
+          "IJG": 1,
+          "ISC": 142,
+          "ISC-Original": 1,
+          "ISC-no-attribution": 2,
+          "Iconv-PD": 1,
+          "Inner-Net": 6,
+          "JCG": 2,
+          "Janik-permissive": 1,
+          "Kazlib": 1,
+          "Kuchling-PD": 1,
+          "LGPL-2.0-only": 40,
+          "LGPL-2.0-or-later": 49,
+          "LGPL-2.1+-with-link-exception": 6,
+          "LGPL-2.1-only": 71,
+          "LGPL-2.1-or-later": 60,
+          "LGPL-3.0-only": 32,
+          "LGPL-3.0-or-later": 33,
+          "Latex2e": 2,
+          "Less": 1,
+          "MIT": 613,
+          "MIT OR Apache-2.0": 5,
+          "MIT OR Apache-2.0 OR BSD-1-Clause-fiat-crypto": 4,
+          "MIT OR Apache-2.0 OR LGPL-2.1+": 4,
+          "MIT-0": 4,
+          "MIT-1": 1,
+          "MIT-CMU": 3,
+          "MIT-Export": 3,
+          "MIT-OpenVision": 3,
+          "MIT-US-export": 1,
+          "MIT-XC": 2,
+          "MIT-like-Lord": 6,
+          "MIT-old": 1,
+          "MIT/X11": 5,
+          "MPEG": 2,
+          "MPL-1.1": 3,
+          "MPL-2.0": 12,
+          "MPL-2.0+": 4,
+          "MS-PL": 1,
+          "Mazieres-BSD-style": 1,
+          "Mingw-PD": 1,
+          "NTP": 1,
+          "NeoSoft-permissive": 2,
+          "OFL-1.1": 5,
+          "OLDAP-2.8": 3,
+          "OPL-1+": 3,
+          "OpenLDAP": 4,
+          "OpenLDAP-2.8": 2,
+          "OpenSSH": 1,
+          "OpenSSL": 1,
+          "OpenSSL+SSLeay": 1,
+          "PCRE": 6,
+          "PD": 3,
+          "PD-debian": 2,
+          "PHP-3.0": 1,
+          "PHP-3.01": 1,
+          "PSF-2.0": 5,
+          "PWS-Zsh-FAQ": 2,
+          "PartialGplArtisticAndRuby": 4,
+          "Permissive": 4,
+          "Plumb-PD": 1,
+          "PostgreSQL": 2,
+          "Powell-BSD-style": 1,
+          "PreserveNotice": 4,
+          "Public-Domain": 1,
+          "PublicDomain": 5,
+          "Python-2.0": 11,
+          "REGCOMP": 4,
+          "RSA-MD": 3,
+          "Ruby": 12,
+          "SDBM-PUBLIC-DOMAIN": 4,
+          "SEE LICENSE": 1,
+          "SEE LICENSE IN LICENSE": 1,
+          "SEE LICENSE IN LICENSE.md": 4,
+          "SEE LICENSE IN LICENSE.txt": 2,
+          "SIL-1.1": 4,
+          "SIL-OPEN-FONT": 4,
+          "SMAIL-GPL": 1,
+          "SSLeay": 1,
+          "SWsoft": 4,
+          "Sleepycat": 1,
+          "Spencer-86": 1,
+          "SunPro": 6,
+          "TCL": 2,
+          "TCL-like": 1,
+          "TEXT-TABS": 4,
+          "UC": 3,
+          "UMich": 2,
+          "Unicode": 9,
+          "Unicode-DFS-2016": 8,
+          "Unicode-Data-Files-and-Software-License": 4,
+          "Unicode-data": 1,
+          "Univ-Coimbra": 6,
+          "Unlicense": 9,
+          "Unlicense OR MIT": 4,
+          "Vim": 3,
+          "Vim-Regexp": 3,
+          "X11": 26,
+          "XPM": 3,
+          "Xen-interface": 1,
+          "Zend-Engine-2.00": 1,
+          "Zlib": 19,
+          "Zsh": 2,
+          "ad-hoc": 1,
+          "all-permissive": 1,
+          "bzip2-1.0.6": 1,
+          "cmph": 1,
+          "configure": 1,
+          "curl": 6,
+          "customFSFUL": 1,
+          "customFSFULLRWD": 1,
+          "dlmalloc": 2,
+          "double-metaphone": 2,
+          "gnulib": 1,
+          "installsh": 1,
+          "mingw-runtime": 2,
+          "nagaysau-ishii": 2,
+          "noderivs": 4,
+          "none": 2,
+          "old-glib-tests": 1,
+          "origin admission": 1,
+          "other": 2,
+          "pcre": 1,
+          "permissive": 2,
+          "permissive-autoconf-m4": 1,
+          "permissive-autoconf-m4-no-warranty": 1,
+          "permissive-configure": 1,
+          "permissive-fsf": 1,
+          "permissive-makefile-in": 1,
+          "permissive-nowarranty": 2,
+          "public-domain": 56,
+          "public-domain-md4": 1,
+          "public-domain-md5": 1,
+          "public-domain-s-s-d": 3,
+          "public-domain-sha1": 1,
+          "solar-public-domain": 9,
+          "unlimited-free-doc": 4,
+          "verbatim": 1,
+          "zlib-acknowledgement": 8
+        }
+      },
+      "live_images_scanned": false,
+      "module": "code-server",
+      "package_counts": {
+        "after": 1322,
+        "before": 1180
+      },
+      "producer_controller_commit": "694b83f184c4d45f3d9e10e7872502fc09a27c41",
+      "profile_job_conclusion": "success",
+      "profile_job_id": 150012781096,
+      "profile_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48793591686/job/150012781096",
+      "remaining_candidate_critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedcrypto16",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedcrypto16",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedtls21",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedtls21",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedx509-7",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedx509-7",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143060",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-60002",
+          "installed": "1:10.0p1-7+deb13u4",
+          "package": "openssh-client",
+          "severity": "CRITICAL"
+        }
+      ],
+      "run_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48793591686",
+      "sbom_canonical_sha256": {
+        "after": "713f9f515f6783879916acf286007f285a9b98d5ea24f6183bc50a00d2adeb89",
+        "before": "4cd7e4565b4e5901185f01bdeed764c5f775d0ec5e1b7b6755f3964058445a2f"
+      },
+      "scan_time_utc": "2026-12-11T13:45:56.631648+00:00",
+      "scanner_version": "0.77.0",
+      "stable_production_approval": false,
+      "status": "validated-candidate-with-open-security-gates",
+      "workflow_conclusion_at_collection": "success"
+    },
+    "nextcloud": {
+      "actual_output_image_ids": {
+        "after": "sha256:240f98fd7f2396bb70e33270a86efbdc32b62ce941c9b44ae3b60d99ed0a8a05",
+        "before": "sha256:5dc882e30f4eaf691cf27a6a0625e591fd815a8040c7c2aa02a90b0d4b11db69"
+      },
+      "artifact_members_sha256": {
+        "custom-nextcloud-after-sbom.json": "9feefafed9d3c5654a9d682606cd1fc86b85076c1ad401ebc0ad1f4a85039e9a",
+        "custom-nextcloud-before-sbom.json": "65d1763157aaf0235269b1d904fdd9bb4b27c3b9b59299f160f781867bc6a7e2",
+        "custom-nextcloud.json": "538c73d7642edda66db7322d1d05d3554a9f0d602e269f8d2398ea017d9b0b0a"
+      },
+      "artifact_zip_sha256": "f592af575d26f3ec62da3cdeddee6e7c29369f362e2a1f35f881ec5a4bb86c36",
+      "base_inputs": {
+        "after": {
+          "base": "docker.io/library/nextcloud:34.0.7-apache@sha256:ddd37367d2ffa33a9d7d832e6006081d46a5d0f52e68f72c8c43e4ef071b0ffb",
+          "version": "34.0.7"
+        },
+        "before": {
+          "base": "docker.io/library/nextcloud:34.0.5-apache@sha256:6fa4abe69092501914598949276b60ef0774c0efa5fa14672fd0993107de95dd",
+          "version": "34.0.5"
+        }
+      },
+      "candidate_automatically_promoted": false,
+      "candidate_high_and_critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "1:2.41.5-0+deb13u1",
+          "package": "bsdutils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "1:2.41.5-0+deb13u1",
+          "package": "bsdutils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "1:2.41.5-0+deb13u1",
+          "package": "bsdutils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "1:2.41.5-0+deb13u1",
+          "package": "bsdutils",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2023-39810",
+          "installed": "1:1.37.0-6+b9",
+          "package": "busybox-static",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-124737",
+          "installed": "1:1.37.0-6+b9",
+          "package": "busybox-static",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-124739",
+          "installed": "1:1.37.0-6+b9",
+          "package": "busybox-static",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-124741",
+          "installed": "1:1.37.0-6+b9",
+          "package": "busybox-static",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-124747",
+          "installed": "1:1.37.0-6+b9",
+          "package": "busybox-static",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-26157",
+          "installed": "1:1.37.0-6+b9",
+          "package": "busybox-static",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-26158",
+          "installed": "1:1.37.0-6+b9",
+          "package": "busybox-static",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-29004",
+          "installed": "1:1.37.0-6+b9",
+          "package": "busybox-static",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-38754",
+          "installed": "1:1.37.0-6+b9",
+          "package": "busybox-static",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-88830",
+          "installed": "1:1.37.0-6+b9",
+          "package": "busybox-static",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-88832",
+          "installed": "1:1.37.0-6+b9",
+          "package": "busybox-static",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-90954",
+          "installed": "1:1.37.0-6+b9",
+          "package": "busybox-static",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-12064",
+          "installed": "8.14.1-2+deb13u7",
+          "package": "curl",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-8458",
+          "installed": "8.14.1-2+deb13u7",
+          "package": "curl",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140360",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "imagemagick-7-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140363",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "imagemagick-7-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140364",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "imagemagick-7-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140370",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "imagemagick-7-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140372",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "imagemagick-7-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140373",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "imagemagick-7-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140374",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "imagemagick-7-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140378",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "imagemagick-7-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-54369",
+          "installed": "2.3.2-2+b1",
+          "package": "libacl1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libblkid-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libblkid-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libblkid-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libblkid-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libblkid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libblkid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libblkid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libblkid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-12064",
+          "installed": "8.14.1-2+deb13u7",
+          "package": "libcurl4t64",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-8458",
+          "installed": "8.14.1-2+deb13u7",
+          "package": "libcurl4t64",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-113351",
+          "installed": "2.9.0-1~deb13u1",
+          "package": "libexpat1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115506",
+          "installed": "2.9.0-1~deb13u1",
+          "package": "libexpat1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-117610",
+          "installed": "2.9.0-1~deb13u1",
+          "package": "libexpat1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-118370",
+          "installed": "2.9.0-1~deb13u1",
+          "package": "libexpat1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-137992",
+          "installed": "2.9.0-1~deb13u1",
+          "package": "libexpat1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "liblastlog2-2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "liblastlog2-2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "liblastlog2-2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "liblastlog2-2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-125628",
+          "installed": "2:2.11.0+samba4.22.11+dfsg-0+deb13u2",
+          "package": "libldb2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135109",
+          "installed": "2:2.11.0+samba4.22.11+dfsg-0+deb13u2",
+          "package": "libldb2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-16224",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-16225",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-16227",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-16226",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-16228",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140360",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140363",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140364",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140370",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140372",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140373",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140374",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140378",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140360",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10-extra",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140363",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10-extra",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140364",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10-extra",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140370",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10-extra",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140372",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10-extra",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140373",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10-extra",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140374",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10-extra",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140378",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickcore-7.q16-10-extra",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140360",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickwand-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140363",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickwand-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140364",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickwand-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140370",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickwand-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140372",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickwand-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140373",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickwand-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140374",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickwand-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-140378",
+          "installed": "8:7.1.1.43+dfsg1-1+deb13u15",
+          "package": "libmagickwand-7.q16-10",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libmount-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libmount-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libmount-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libmount-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libmount1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libmount1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libmount1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libmount1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-69720",
+          "installed": "6.5+20250216-2",
+          "package": "libncursesw6",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-12495",
+          "installed": "3.2.12-1~deb13u2",
+          "package": "libopenexr-3-1-30",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-12839",
+          "installed": "3.2.12-1~deb13u2",
+          "package": "libopenexr-3-1-30",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-12840",
+          "installed": "3.2.12-1~deb13u2",
+          "package": "libopenexr-3-1-30",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-64181",
+          "installed": "3.2.12-1~deb13u2",
+          "package": "libopenexr-3-1-30",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-9538",
+          "installed": "5.40.1-6+deb13u1",
+          "package": "libperl5.40",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115791",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-15308",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19445",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19553",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-7210",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-82049",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115791",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-stdlib",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-15308",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-stdlib",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19445",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-stdlib",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19553",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-stdlib",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-7210",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-stdlib",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-82049",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "libpython3.13-stdlib",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libsmartcols1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libsmartcols1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libsmartcols1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libsmartcols1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-125628",
+          "installed": "2:4.22.11+dfsg-0+deb13u2",
+          "package": "libsmbclient0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135109",
+          "installed": "2:4.22.11+dfsg-0+deb13u2",
+          "package": "libsmbclient0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-119373",
+          "installed": "3.46.1-7+deb13u2",
+          "package": "libsqlite3-0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-119374",
+          "installed": "3.46.1-7+deb13u2",
+          "package": "libsqlite3-0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-119379",
+          "installed": "3.46.1-7+deb13u2",
+          "package": "libsqlite3-0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-16742",
+          "installed": "257.13-1~deb13u1",
+          "package": "libsystemd0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-125628",
+          "installed": "2:2.4.3+samba4.22.11+dfsg-0+deb13u2",
+          "package": "libtalloc2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135109",
+          "installed": "2:2.4.3+samba4.22.11+dfsg-0+deb13u2",
+          "package": "libtalloc2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-125628",
+          "installed": "2:1.4.13+samba4.22.11+dfsg-0+deb13u2",
+          "package": "libtdb1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135109",
+          "installed": "2:1.4.13+samba4.22.11+dfsg-0+deb13u2",
+          "package": "libtdb1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-125628",
+          "installed": "2:0.16.2+samba4.22.11+dfsg-0+deb13u2",
+          "package": "libtevent0t64",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135109",
+          "installed": "2:0.16.2+samba4.22.11+dfsg-0+deb13u2",
+          "package": "libtevent0t64",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-52490",
+          "installed": "4.7.0-3+deb13u3",
+          "package": "libtiff6",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-69720",
+          "installed": "6.5+20250216-2",
+          "package": "libtinfo6",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-16742",
+          "installed": "257.13-1~deb13u1",
+          "package": "libudev1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libuuid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libuuid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libuuid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "libuuid1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-125628",
+          "installed": "2:4.22.11+dfsg-0+deb13u2",
+          "package": "libwbclient0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135109",
+          "installed": "2:4.22.11+dfsg-0+deb13u2",
+          "package": "libwbclient0",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-88806",
+          "installed": "2:1.8.12-1",
+          "package": "libx11-6",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-88806",
+          "installed": "2:1.8.12-1",
+          "package": "libx11-data",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-74860",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-86138",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-86140",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-86142",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-86143",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-86144",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-88807",
+          "installed": "1:0.9.12-1",
+          "package": "libxrender1",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143060",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2013-7445",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-19449",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-19814",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2021-3847",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2021-3864",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2024-21803",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2024-58015",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-0004",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-139082",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-139120",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-139310",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-139706",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-139738",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-139795",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-142930",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143188",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143230",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143240",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143286",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143400",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143467",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143470",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143471",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143483",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143506",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143579",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143633",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143661",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143763",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-23102",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-31568",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-46279",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-72042",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-89675",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-90315",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-98118",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-98364",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-99906",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "package": "login",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "package": "login",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "package": "login",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "package": "login",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "mount",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "mount",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "mount",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "mount",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-69720",
+          "installed": "6.5+20250216-2",
+          "package": "ncurses-base",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-69720",
+          "installed": "6.5+20250216-2",
+          "package": "ncurses-bin",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-9538",
+          "installed": "5.40.1-6+deb13u1",
+          "package": "perl",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-9538",
+          "installed": "5.40.1-6+deb13u1",
+          "package": "perl-base",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-9538",
+          "installed": "5.40.1-6+deb13u1",
+          "package": "perl-modules-5.40",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115791",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-15308",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19445",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19553",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-7210",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-82049",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115791",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-15308",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19445",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-19553",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-7210",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-82049",
+          "installed": "3.13.5-2+deb13u5",
+          "package": "python3.13-minimal",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-125628",
+          "installed": "2:4.22.11+dfsg-0+deb13u2",
+          "package": "samba-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135109",
+          "installed": "2:4.22.11+dfsg-0+deb13u2",
+          "package": "samba-common",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-125628",
+          "installed": "2:4.22.11+dfsg-0+deb13u2",
+          "package": "samba-libs",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135109",
+          "installed": "2:4.22.11+dfsg-0+deb13u2",
+          "package": "samba-libs",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-125628",
+          "installed": "2:4.22.11+dfsg-0+deb13u2",
+          "package": "smbclient",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135109",
+          "installed": "2:4.22.11+dfsg-0+deb13u2",
+          "package": "smbclient",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "util-linux",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "util-linux",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "util-linux",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "util-linux",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-76642",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "uuid-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78408",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "uuid-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78409",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "uuid-dev",
+          "severity": "HIGH"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-78410",
+          "installed": "2.41.5-0+deb13u1",
+          "package": "uuid-dev",
+          "severity": "HIGH"
+        }
+      ],
+      "checks": [
+        "baseline-nonempty-webdav-and-cron",
+        "baseline-smb-transfer",
+        "application-consistent-pre-upgrade-backup",
+        "different-application-binary-version",
+        "upgraded-webdav-cron-and-smb",
+        "runtime-permissions-storage-limits-preserved",
+        "upgraded-restart-persistence",
+        "controlled-candidate-outage",
+        "fresh-root-old-version-content-recovery",
+        "old-recovery-restart-persistence",
+        "current-candidate-fresh-install",
+        "current-candidate-consistent-backup",
+        "current-candidate-independent-content-recovery",
+        "current-candidate-recovered-restart-persistence",
+        "unrelated-container-unchanged",
+        "owned-test-resources-cleaned"
+      ],
+      "checks_passed": 16,
+      "contexts": {
+        "after": {
+          "files": {
+            "Dockerfile": "3b6ce09fc5a73093ee832e1aa12ca6c281b185a0aea8c1eaedabd056dda28875",
+            "freeze-debian-sources.sh": "14099b8f49055fc873a59422c6aaebcb5421671456350e7941084bf15486a8d3"
+          },
+          "sha256": "0e71123060dd96b603d1b30a6e1df88a0bb8d0a57132c30dfdf6eb1d7faf71cd"
+        },
+        "before": {
+          "files": {
+            "Dockerfile": "7b1f622761fde7d6b00fd40a1b747ae69287759adf17205d68f387f05d74f490"
+          },
+          "sha256": "19f90269be72bf069131c6eebb55434084ca82c5f8b779c083e2f741f8a85f56"
+        }
+      },
+      "counts": {
+        "after": {
+          "CRITICAL": 5,
+          "HIGH": 211,
+          "LOW": 1064,
+          "MEDIUM": 831,
+          "UNKNOWN": 157
+        },
+        "before": {
+          "CRITICAL": 19,
+          "HIGH": 747,
+          "LOW": 1689,
+          "MEDIUM": 3234,
+          "UNKNOWN": 218
+        }
+      },
+      "critical_package_fix_reported": 0,
+      "details": {
+        "backup_method": "application-quiesced-postgres-and-authoritative-files",
+        "baseline_background_job_run": true,
+        "fixture_sha256": "ce476256f7b98256056b7509ad26b09cba63be843bc0f0ac025095681da9522d",
+        "live_database_compatibility_tested": false,
+        "observed_versions": {
+          "after": "34.0.7",
+          "before": "34.0.5"
+        },
+        "smb_php_extension_claimed": false,
+        "smb_transfer_sha256": "b005149950fc822ed6ec96161725a452985b0813ea36f071b905845ce59b0629",
+        "supporting_images": {
+          "cache": "docker.io/library/redis:8.2-alpine@sha256:b51665e66f00759be7c3152ad5ac3c66fb2f619c13ef62dea7cc1f9914524635",
+          "database": "docker.io/library/postgres:18-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873"
+        }
+      },
+      "frozen_database_files_sha256": {
+        "db": {
+          "metadata.json": "9fd2d17f911d761efd6b73b37c0c23cf59e3ab8193d54e8658a97d1d17343de6",
+          "trivy.db": "432099b4d195ac132386e795b2acacece2e47a31019bdc32c72c7674192464d7"
+        },
+        "java-db": {
+          "metadata.json": "4cca8e333cc4227c6ac2ebe24c299bd6da603866e77e4e12b0876cb75a23f7b4",
+          "trivy-java.db": "e325e6c0e762e1dbc5e121e87e392ab4470595517073ccc18af1cb38e0f22e10"
+        }
+      },
+      "full_reports_retained_in_git": false,
+      "image_hygiene": {},
+      "kind": "homelab-custom-image-security-review",
+      "licenses": {
+        "after": {
+          "0BSD": 3,
+          "AFL-2.0": 9,
+          "AFL-2.1": 1,
+          "AGPL-3 with Font exception": 1,
+          "AGPL-3.0-only": 1,
+          "AGPL-3.0-or-later": 17,
+          "All-permissive": 1,
+          "Apache-2.0": 42,
+          "Apache-2.0 with LLVM exception": 9,
+          "Artistic-2": 4,
+          "Artistic-2.0": 17,
+          "Artistic-dist": 4,
+          "BSD-1-clause-UCB": 1,
+          "BSD-124-clause-UCB": 1,
+          "BSD-2-Clause": 52,
+          "BSD-2-Clause-Darwin": 4,
+          "BSD-2-Clause-NetBSD": 5,
+          "BSD-2-Clause-Patent": 1,
+          "BSD-2-Clause-alike": 3,
+          "BSD-2-Clause-regents": 3,
+          "BSD-2-clause-author": 1,
+          "BSD-2-clause-verbatim": 1,
+          "BSD-2.2-clause": 2,
+          "BSD-3-Clause": 93,
+          "BSD-3-Clause-Attribution": 2,
+          "BSD-3-Clause-Sun": 2,
+          "BSD-3-Clause-Variant": 1,
+          "BSD-3-clause-Aaron-D-Gifford": 1,
+          "BSD-3-clause-Berkeley": 4,
+          "BSD-3-clause-California": 2,
+          "BSD-3-clause-Cambridge": 4,
+          "BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception": 5,
+          "BSD-3-clause-Carnegie": 4,
+          "BSD-3-clause-GENERIC": 4,
+          "BSD-3-clause-JANET": 2,
+          "BSD-3-clause-John-Birrell": 1,
+          "BSD-3-clause-Oracle": 4,
+          "BSD-3-clause-PADL": 2,
+          "BSD-3-clause-Regents": 1,
+          "BSD-3-clause-Smrgrav": 4,
+          "BSD-3-clause-TangentOrg": 2,
+          "BSD-3-clause-UCB": 1,
+          "BSD-3-clause-WIDE": 4,
+          "BSD-3-clause-author": 1,
+          "BSD-3-clause-fjord": 1,
+          "BSD-3-clause-generic": 1,
+          "BSD-3-clause-variant": 2,
+          "BSD-3-clause-with-weird-numbering": 4,
+          "BSD-4-Clause": 18,
+          "BSD-4-Clause-CMU": 1,
+          "BSD-4-Clause-UC": 11,
+          "BSD-4-clause-California": 2,
+          "BSD-4-clause-POWERDOG": 4,
+          "BSD-4-clause-UCB": 1,
+          "BSD-5-clause-Peter-Wemm": 1,
+          "BSD-BY-LC-NE": 1,
+          "BSD-like-Spencer": 4,
+          "BSD-like-with-advertising-clause": 1,
+          "BSD-tcp_wrappers": 4,
+          "BSD-with-FSF-change-public-domain": 4,
+          "BSL-1": 1,
+          "BSL-1.0": 8,
+          "BSLA": 12,
+          "BZIP": 4,
+          "Beerware": 8,
+          "Bitstream-Vera": 5,
+          "Bob-Jenkins": 2,
+          "CC-BY-3.0": 1,
+          "CC-BY-SA-3.0": 10,
+          "CC0-1.0": 20,
+          "CDDL-1.0": 1,
+          "CORE-MATH": 4,
+          "CUSTOM License: * Permission to...": 3,
+          "CUSTOM License: BSD-3-Clause-Attribution and IBM-as-is...": 2,
+          "CUSTOM License: By obtaining, using,...": 3,
+          "CUSTOM License: IBM-as-is...": 2,
+          "CUSTOM License: Permission  is...": 3,
+          "CUSTOM License: Permission is hereby...": 3,
+          "CUSTOM License: Permission to use,...": 9,
+          "CUSTOM License: Redistribution and use...": 3,
+          "CUSTOM License: This software is...": 6,
+          "Carnegie": 4,
+          "Chromium": 1,
+          "Chromium-BSD-style": 3,
+          "Cisco": 4,
+          "Custom": 4,
+          "Custom-Unicode": 1,
+          "Custom-pg_dump": 1,
+          "Custom-regex": 1,
+          "DEC": 4,
+          "DONT-CHANGE-THE-GPL": 4,
+          "Example": 3,
+          "Expat-ISC": 2,
+          "Expat-UNM": 2,
+          "F5": 2,
+          "FSF-manpages": 1,
+          "FSF-unlimited": 3,
+          "FSFAP": 15,
+          "FSFUL": 4,
+          "FSFULLR": 22,
+          "FTL": 1,
+          "FreeSoftware": 1,
+          "GAP": 2,
+          "GD": 1,
+          "GFDL-1.2-only": 1,
+          "GFDL-1.2-or-later": 1,
+          "GFDL-1.3+-no-invariant": 1,
+          "GFDL-1.3-no-invariants-only": 4,
+          "GFDL-1.3-no-invariants-or-later": 7,
+          "GFDL-1.3-only": 10,
+          "GFDL-1.3-or-later": 9,
+          "GFDL-3": 1,
+          "GNU-All-Permissive-License": 4,
+          "GPL with automake exception": 1,
+          "GPL-1.0-only": 22,
+          "GPL-1.0-or-later": 10,
+          "GPL-2 with Linux-syscall-note exception": 2,
+          "GPL-2+ with Autoconf generic exception": 1,
+          "GPL-2+ with Autoconf-data exception": 4,
+          "GPL-2+ with Font exception": 1,
+          "GPL-2+ with LibTool exception": 1,
+          "GPL-2+ with Libtool Exception": 1,
+          "GPL-2+ with Libtool exception": 4,
+          "GPL-2+ with Texinfo exception": 1,
+          "GPL-2+ with distribution exception": 1,
+          "GPL-2+-autoconf-exception": 1,
+          "GPL-2+-or-X11": 1,
+          "GPL-2+-with-link-exception": 4,
+          "GPL-2.0-only": 152,
+          "GPL-2.0-or-later": 129,
+          "GPL-2.0-with-autoconf-exception+": 4,
+          "GPL-2.0-with-bison-exception+": 4,
+          "GPL-3 with Autoconf-data exception": 1,
+          "GPL-3 with OpenSSL-xxhash exception": 1,
+          "GPL-3+ with Autoconf generic exception": 1,
+          "GPL-3+ with Autoconf-data exception": 4,
+          "GPL-3+ with Bison exception": 8,
+          "GPL-3+ with Bison-2.2 exception": 1,
+          "GPL-3+ with Libtool exception": 2,
+          "GPL-3+ with OpenSSL-xxhash exception": 1,
+          "GPL-3+ with Texinfo exception": 1,
+          "GPL-3+ with texinfo exception": 1,
+          "GPL-3+-autoconf-exception": 1,
+          "GPL-3.0-only": 82,
+          "GPL-3.0-or-later": 63,
+          "GPL-3.0-or-later-WITH-Autoconf-exception-macro": 2,
+          "GPL-3.0-with-autoconf-exception+": 8,
+          "GPL2+-with-Autoconf-Macros-exception": 4,
+          "GPL3+-with-Autoconf-Macros-exception": 4,
+          "GPL3+-with-Autoconf-Macros-exception-GNU": 4,
+          "Haines": 4,
+          "Hylafax": 1,
+          "IBM": 4,
+          "ICU": 3,
+          "IJG": 1,
+          "ISC": 46,
+          "ISC-Original": 1,
+          "ISC-no-attribution": 2,
+          "Iconv-PD": 9,
+          "ImageMagick": 4,
+          "ImageMagickLicensePartEZXML": 4,
+          "ImageMagickLicensePartFIG": 4,
+          "ImageMagickLicensePartGsview": 4,
+          "ImageMagickLicensePartOpenSSH": 4,
+          "ImageMagickPartGraphicsMagick": 4,
+          "ImageMagickPartlibjpeg": 4,
+          "ImageMagickPartlibsquish": 4,
+          "Inner-Net": 4,
+          "JCG": 2,
+          "Janik-permissive": 9,
+          "Kazlib": 1,
+          "Kuchling-PD": 9,
+          "LGPL-2.0-only": 45,
+          "LGPL-2.0-or-later": 52,
+          "LGPL-2.1+-with-link-exception": 4,
+          "LGPL-2.1-only": 73,
+          "LGPL-2.1-or-later": 59,
+          "LGPL-3.0-only": 55,
+          "LGPL-3.0-or-later": 53,
+          "LIBTIFF-GLARSON": 1,
+          "LIBTIFF-PIXAR": 1,
+          "Latex2e": 2,
+          "Libpng": 2,
+          "MD5": 4,
+          "MIT": 183,
+          "MIT-1": 1,
+          "MIT-CMU": 2,
+          "MIT-Export": 2,
+          "MIT-Modern-Variant": 1,
+          "MIT-Old-Style-with-legal-disclaimer-2": 3,
+          "MIT-OpenVision": 2,
+          "MIT-SMC": 1,
+          "MIT-US-export": 1,
+          "MIT-X-Consortium": 1,
+          "MIT-XC": 2,
+          "MIT-like-Lord": 4,
+          "MIT-old": 1,
+          "MIT/X11": 3,
+          "MPL-1.1": 11,
+          "MPL-2.0": 1,
+          "MS-ADSL": 9,
+          "MS-PL": 1,
+          "Magick++": 4,
+          "Makefile-in": 4,
+          "Mingw-PD": 9,
+          "Monotype": 1,
+          "NTP": 1,
+          "NeoSoft-permissive": 2,
+          "OFL-1.1": 4,
+          "OLDAP-2.8": 2,
+          "OpenGroup-MIT": 1,
+          "OpenLDAP": 2,
+          "OpenLDAP-2.8": 3,
+          "OpenSSL+SSLeay": 1,
+          "PCRE": 8,
+          "PD": 3,
+          "PD-debian": 2,
+          "PERMISSIVE": 2,
+          "PHP-3.01": 1,
+          "Paul-Hsieh": 2,
+          "Perllikelicence": 4,
+          "Plumb-PD": 9,
+          "PostgreSQL": 11,
+          "Public-Domain": 1,
+          "REGCOMP": 4,
+          "RSA-Data-Security": 2,
+          "RSA-MD": 2,
+          "SDBM-PUBLIC-DOMAIN": 4,
+          "SMAIL-GPL": 1,
+          "Sleepycat": 1,
+          "SunPro": 4,
+          "TCL": 4,
+          "TCL-like": 1,
+          "TEXT-TABS": 4,
+          "Tcl-BSDish": 1,
+          "UFL-1.0": 1,
+          "UMich": 2,
+          "Unicode": 9,
+          "Unicode-DFS-2016": 14,
+          "Unicode-data": 1,
+          "Univ-Coimbra": 4,
+          "X11": 22,
+          "Xen-interface": 1,
+          "Zend-2.00": 1,
+          "Zeus": 4,
+          "Zlib": 13,
+          "__AUTO_PERMISSIVE__": 2,
+          "aclocal": 4,
+          "ad-hoc": 1,
+          "all-permissive": 1,
+          "bzip2-1.0.6": 9,
+          "cmph": 9,
+          "configure": 1,
+          "curl": 4,
+          "custom-sil-open-font-license": 1,
+          "customFSFUL": 1,
+          "customFSFULLRWD": 1,
+          "double-metaphone": 1,
+          "g10-permissive": 1,
+          "gnulib": 1,
+          "imath": 1,
+          "installsh": 1,
+          "libpng OR Apache-2.0 OR BSD-3-clause": 1,
+          "libtiff": 1,
+          "nagaysau-ishii": 1,
+          "no-modification": 1,
+          "noderivs": 2,
+          "none": 2,
+          "old-glib-tests": 9,
+          "openexr": 1,
+          "other": 1,
+          "other-1": 1,
+          "pcre": 1,
+          "permissive": 2,
+          "permissive-autoconf-m4": 1,
+          "permissive-autoconf-m4-no-warranty": 1,
+          "permissive-configure": 1,
+          "permissive-fsf": 1,
+          "permissive-long-disclaimer": 1,
+          "permissive-makefile-in": 1,
+          "permissive-nowarranty": 2,
+          "permissive-short-disclaimer": 1,
+          "permissive-without-disclaimer": 1,
+          "permissive-without-notices-or-disclaimer": 1,
+          "public-domain": 55,
+          "public-domain-md4": 1,
+          "public-domain-md5": 1,
+          "public-domain-s-s-d": 3,
+          "public-domain-sha1": 1,
+          "snprintf": 1,
+          "verbatim": 1
+        },
+        "before": {
+          "0BSD": 3,
+          "AFL-2.0": 9,
+          "AFL-2.1": 6,
+          "AGPL-3 with Font exception": 1,
+          "AGPL-3.0-only": 1,
+          "AGPL-3.0-or-later": 16,
+          "All-permissive": 1,
+          "Apache-2.0": 45,
+          "Apache-2.0 with LLVM exception": 9,
+          "Apache-2.0-with-GPL2-LGPL2-Exception": 1,
+          "Artistic-2": 4,
+          "Artistic-2.0": 17,
+          "Artistic-dist": 4,
+          "BSD-1-clause-UCB": 1,
+          "BSD-124-clause-UCB": 1,
+          "BSD-2-Clause": 53,
+          "BSD-2-Clause-Darwin": 4,
+          "BSD-2-Clause-NetBSD": 5,
+          "BSD-2-Clause-Patent": 1,
+          "BSD-2-Clause-alike": 3,
+          "BSD-2-Clause-regents": 3,
+          "BSD-2-clause-author": 1,
+          "BSD-2-clause-verbatim": 1,
+          "BSD-2.2-clause": 2,
+          "BSD-3-Clause": 106,
+          "BSD-3-Clause-Attribution": 2,
+          "BSD-3-Clause-Sun": 2,
+          "BSD-3-Clause-Variant": 1,
+          "BSD-3-clause-Aaron-D-Gifford": 1,
+          "BSD-3-clause-Berkeley": 4,
+          "BSD-3-clause-California": 2,
+          "BSD-3-clause-Cambridge": 4,
+          "BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception": 5,
+          "BSD-3-clause-Carnegie": 4,
+          "BSD-3-clause-GENERIC": 4,
+          "BSD-3-clause-JANET": 2,
+          "BSD-3-clause-John-Birrell": 1,
+          "BSD-3-clause-Oracle": 4,
+          "BSD-3-clause-PADL": 2,
+          "BSD-3-clause-Regents": 1,
+          "BSD-3-clause-Smrgrav": 4,
+          "BSD-3-clause-TangentOrg": 2,
+          "BSD-3-clause-UCB": 1,
+          "BSD-3-clause-WIDE": 4,
+          "BSD-3-clause-author": 1,
+          "BSD-3-clause-fjord": 1,
+          "BSD-3-clause-generic": 6,
+          "BSD-3-clause-variant": 2,
+          "BSD-3-clause-with-weird-numbering": 4,
+          "BSD-4-Clause": 19,
+          "BSD-4-Clause-CMU": 1,
+          "BSD-4-Clause-UC": 10,
+          "BSD-4-clause-California": 2,
+          "BSD-4-clause-POWERDOG": 4,
+          "BSD-4-clause-UCB": 1,
+          "BSD-5-clause-Peter-Wemm": 1,
+          "BSD-BY-LC-NE": 1,
+          "BSD-like-Spencer": 4,
+          "BSD-like-with-advertising-clause": 1,
+          "BSD-tcp_wrappers": 4,
+          "BSD-with-FSF-change-public-domain": 4,
+          "BSL-1": 1,
+          "BSL-1.0": 8,
+          "BSLA": 12,
+          "BZIP": 4,
+          "Beerware": 8,
+          "Bitstream-Vera": 5,
+          "Bob-Jenkins": 2,
+          "CC-BY-3.0": 1,
+          "CC-BY-SA-3.0": 10,
+          "CC0-1.0": 20,
+          "CDDL-1.0": 1,
+          "CORE-MATH": 4,
+          "CUSTOM License: * Permission to...": 3,
+          "CUSTOM License: BSD-3-Clause-Attribution and IBM-as-is...": 2,
+          "CUSTOM License: By obtaining, using,...": 3,
+          "CUSTOM License: IBM-as-is...": 2,
+          "CUSTOM License: Permission  is...": 3,
+          "CUSTOM License: Permission is hereby...": 3,
+          "CUSTOM License: Permission to use,...": 9,
+          "CUSTOM License: Redistribution and use...": 3,
+          "CUSTOM License: This software is...": 6,
+          "Carnegie": 4,
+          "Chromium": 1,
+          "Chromium-BSD-style": 3,
+          "Cisco": 4,
+          "Custom": 4,
+          "Custom-Unicode": 1,
+          "Custom-pg_dump": 1,
+          "Custom-regex": 1,
+          "DEC": 4,
+          "DONT-CHANGE-THE-GPL": 4,
+          "Example": 3,
+          "Expat-ISC": 2,
+          "Expat-UNM": 2,
+          "F5": 2,
+          "FSF-manpages": 1,
+          "FSF-unlimited": 3,
+          "FSFAP": 15,
+          "FSFUL": 5,
+          "FSFULLR": 22,
+          "FTL": 1,
+          "FreeSoftware": 1,
+          "GAP": 2,
+          "GD": 1,
+          "GFDL-1.2-only": 1,
+          "GFDL-1.2-or-later": 1,
+          "GFDL-1.3+-no-invariant": 1,
+          "GFDL-1.3-no-invariants-only": 4,
+          "GFDL-1.3-no-invariants-or-later": 7,
+          "GFDL-1.3-only": 10,
+          "GFDL-1.3-or-later": 9,
+          "GFDL-3": 1,
+          "GNU-All-Permissive-License": 4,
+          "GPL with automake exception": 1,
+          "GPL-1.0-only": 22,
+          "GPL-1.0-or-later": 10,
+          "GPL-2 with Linux-syscall-note exception": 2,
+          "GPL-2+ with Autoconf generic exception": 1,
+          "GPL-2+ with Autoconf-data exception": 4,
+          "GPL-2+ with Font exception": 1,
+          "GPL-2+ with LibTool exception": 1,
+          "GPL-2+ with Libtool Exception": 1,
+          "GPL-2+ with Libtool exception": 4,
+          "GPL-2+ with Texinfo exception": 1,
+          "GPL-2+ with distribution exception": 1,
+          "GPL-2+-autoconf-exception": 1,
+          "GPL-2+-or-X11": 1,
+          "GPL-2+-with-link-exception": 4,
+          "GPL-2.0-only": 159,
+          "GPL-2.0-or-later": 136,
+          "GPL-2.0-with-autoconf-exception+": 4,
+          "GPL-2.0-with-bison-exception+": 4,
+          "GPL-3 with Autoconf-data exception": 1,
+          "GPL-3 with OpenSSL-xxhash exception": 1,
+          "GPL-3+ with Autoconf generic exception": 1,
+          "GPL-3+ with Autoconf-data exception": 4,
+          "GPL-3+ with Bison exception": 8,
+          "GPL-3+ with Bison-2.2 exception": 1,
+          "GPL-3+ with Libtool exception": 2,
+          "GPL-3+ with OpenSSL-xxhash exception": 1,
+          "GPL-3+ with Texinfo exception": 1,
+          "GPL-3+ with texinfo exception": 1,
+          "GPL-3+-autoconf-exception": 1,
+          "GPL-3.0-only": 92,
+          "GPL-3.0-or-later": 73,
+          "GPL-3.0-or-later-WITH-Autoconf-exception-macro": 2,
+          "GPL-3.0-with-autoconf-exception+": 8,
+          "GPL2+-with-Autoconf-Macros-exception": 4,
+          "GPL3+-with-Autoconf-Macros-exception": 4,
+          "GPL3+-with-Autoconf-Macros-exception-GNU": 4,
+          "Haines": 4,
+          "Hylafax": 1,
+          "IBM": 4,
+          "ICU": 3,
+          "IJG": 1,
+          "ISC": 53,
+          "ISC-Original": 1,
+          "ISC-no-attribution": 2,
+          "Iconv-PD": 9,
+          "ImageMagick": 4,
+          "ImageMagickLicensePartEZXML": 4,
+          "ImageMagickLicensePartFIG": 4,
+          "ImageMagickLicensePartGsview": 4,
+          "ImageMagickLicensePartOpenSSH": 4,
+          "ImageMagickPartGraphicsMagick": 4,
+          "ImageMagickPartlibjpeg": 4,
+          "ImageMagickPartlibsquish": 4,
+          "Inner-Net": 4,
+          "JCG": 2,
+          "Janik-permissive": 9,
+          "Kazlib": 1,
+          "Kuchling-PD": 9,
+          "LGPL-2.0-only": 45,
+          "LGPL-2.0-or-later": 52,
+          "LGPL-2.1+-with-link-exception": 4,
+          "LGPL-2.1-only": 79,
+          "LGPL-2.1-or-later": 64,
+          "LGPL-3.0-only": 62,
+          "LGPL-3.0-or-later": 60,
+          "LIBTIFF-GLARSON": 1,
+          "LIBTIFF-PIXAR": 1,
+          "Latex2e": 2,
+          "Libpng": 2,
+          "MD5": 4,
+          "MIT": 189,
+          "MIT-1": 1,
+          "MIT-CMU": 2,
+          "MIT-Export": 2,
+          "MIT-Modern-Variant": 1,
+          "MIT-Old-Style-with-legal-disclaimer-2": 3,
+          "MIT-OpenVision": 2,
+          "MIT-SMC": 1,
+          "MIT-US-export": 1,
+          "MIT-X-Consortium": 1,
+          "MIT-XC": 2,
+          "MIT-like-Lord": 4,
+          "MIT-old": 1,
+          "MIT/X11": 3,
+          "MPL-1.1": 11,
+          "MPL-2.0": 1,
+          "MS-ADSL": 16,
+          "MS-PL": 1,
+          "Magick++": 4,
+          "Makefile-in": 4,
+          "Mingw-PD": 9,
+          "Monotype": 1,
+          "NTP": 1,
+          "NeoSoft-permissive": 2,
+          "OFL-1.1": 4,
+          "OLDAP-2.8": 2,
+          "OpenGroup-MIT": 1,
+          "OpenLDAP": 2,
+          "OpenLDAP-2.8": 3,
+          "OpenSSL+SSLeay": 1,
+          "PCRE": 8,
+          "PD": 3,
+          "PD-debian": 2,
+          "PERMISSIVE": 2,
+          "PHP-3.01": 1,
+          "Paul-Hsieh": 2,
+          "Perllikelicence": 4,
+          "Plumb-PD": 9,
+          "PostgreSQL": 18,
+          "Public-Domain": 1,
+          "REGCOMP": 4,
+          "RSA-Data-Security": 2,
+          "RSA-MD": 2,
+          "SDBM-PUBLIC-DOMAIN": 4,
+          "SMAIL-GPL": 1,
+          "Sleepycat": 1,
+          "SunPro": 4,
+          "TCL": 4,
+          "TCL-like": 1,
+          "TEXT-TABS": 4,
+          "Tcl-BSDish": 6,
+          "UFL-1.0": 1,
+          "UMich": 2,
+          "Unicode": 9,
+          "Unicode-DFS-2016": 14,
+          "Unicode-data": 1,
+          "Univ-Coimbra": 4,
+          "X11": 22,
+          "Xen-interface": 1,
+          "Zend-2.00": 1,
+          "Zeus": 4,
+          "Zlib": 14,
+          "__AUTO_PERMISSIVE__": 2,
+          "aclocal": 4,
+          "ad-hoc": 1,
+          "all-permissive": 1,
+          "bzip2-1.0.6": 9,
+          "cmph": 9,
+          "configure": 1,
+          "curl": 4,
+          "custom-sil-open-font-license": 1,
+          "customFSFUL": 1,
+          "customFSFULLRWD": 1,
+          "double-metaphone": 1,
+          "g10-permissive": 6,
+          "gnulib": 1,
+          "imath": 1,
+          "installsh": 1,
+          "libpng OR Apache-2.0 OR BSD-3-clause": 1,
+          "libtiff": 1,
+          "nagaysau-ishii": 1,
+          "no-modification": 1,
+          "noderivs": 2,
+          "none": 2,
+          "old-glib-tests": 9,
+          "openexr": 1,
+          "other": 1,
+          "other-1": 1,
+          "pcre": 1,
+          "permissive": 2,
+          "permissive-autoconf-m4": 1,
+          "permissive-autoconf-m4-no-warranty": 1,
+          "permissive-configure": 1,
+          "permissive-fsf": 1,
+          "permissive-long-disclaimer": 1,
+          "permissive-makefile-in": 1,
+          "permissive-nowarranty": 2,
+          "permissive-short-disclaimer": 1,
+          "permissive-without-disclaimer": 1,
+          "permissive-without-notices-or-disclaimer": 1,
+          "public-domain": 54,
+          "public-domain-1": 1,
+          "public-domain-md4": 1,
+          "public-domain-md5": 1,
+          "public-domain-s-s-d": 3,
+          "public-domain-sha1": 1,
+          "snprintf": 1,
+          "verbatim": 1
+        }
+      },
+      "live_images_scanned": false,
+      "module": "nextcloud",
+      "package_counts": {
+        "after": 445,
+        "before": 460
+      },
+      "producer_controller_commit": "87eccd5d764d5ee3de547a3a81a936d25f55c0a2",
+      "profile_job_conclusion": "success",
+      "profile_job_id": 149989535210,
+      "profile_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48786909064/job/149989535210",
+      "remaining_candidate_critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2019-16224",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-16225",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-16227",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143060",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "CRITICAL"
+        }
+      ],
+      "run_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48786909064",
+      "sbom_canonical_sha256": {
+        "after": "65eb1688cebe3420813722360ce87adae3303fa3233e33bb2f57c6575739ce97",
+        "before": "1ce645dc4119302a3b9aac95f8c34faacead29884084ec9a603f6a7fb03ae919"
+      },
+      "scan_time_utc": "2026-12-11T13:13:03.300758+00:00",
+      "scanner_version": "0.77.0",
+      "stable_production_approval": false,
+      "status": "validated-candidate-with-open-security-gates",
+      "workflow_conclusion_at_collection": "failure"
+    }
+  },
+  "platform": "linux/amd64",
+  "production_services_changed": false,
+  "profile_job_conclusions": {
+    "code-server": "success",
+    "nextcloud": "success"
+  },
+  "reference_host_observation": {
+    "containers_checked": 59,
+    "fields": [
+      "identity",
+      "image",
+      "status",
+      "paused",
+      "started",
+      "restart_count"
+    ],
+    "lifecycle_fields_unchanged": true,
+    "private_identifiers_published": false
+  },
+  "source_review": {
+    "artifact_zip_sha256": "ae8d6cff30bedbe61acac8c10d54487d6c9918e5424521ae29415792cd2df46d",
+    "history_commits": 128,
+    "producer_controller_commit": "694b83f184c4d45f3d9e10e7872502fc09a27c41",
+    "proof_sha256": "1cc31d7d7f0693f4c414a6f196896b379dafb26af3ac2e3a2ea7a669623eb48c",
+    "run_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48793723458",
+    "source_dependency_counts": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "LOW": 0,
+      "MEDIUM": 0,
+      "UNKNOWN": 0
+    },
+    "source_lockfiles": [
+      "modules/affine/browser/package-lock.json",
+      "modules/vaultwarden/browser/package-lock.json"
+    ],
+    "unreviewed_secret_findings": 0
+  },
+  "stable_production_approval": false,
+  "summary_replaces_original_evidence": false,
+  "verifier_source_sha256": "127e372cf113486fbfa17a7ce0934a528107a3d3480e94be72b5c5b57f367c3b"
+}

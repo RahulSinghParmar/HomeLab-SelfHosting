@@ -6,6 +6,8 @@ Use this page as the entry point for the HomeLab-SelfHosting blueprint. Start wi
 
 Use the post-RC1 [acceptance reconciliation](production-acceptance.md) and [machine-readable report](validation/production-acceptance.json) for completed scoped checks, nine remaining gates and the security/recovery work order.
 
+The separate [Nextcloud/code-server custom-image review](validation/custom-image-security.md) records candidate build, package, upgrade and fresh-root recovery evidence. It does not change running deployments or module defaults.
+
 ## Start safely
 
 Read [the security, privacy, dependency and documentation review](security-review.md) for current scanner findings and release blockers.
