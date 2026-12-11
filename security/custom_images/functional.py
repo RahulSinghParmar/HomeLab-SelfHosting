@@ -125,11 +125,19 @@ class Functional:
         (seed/'config.yaml').write_text('bind-addr: 0.0.0.0:8080\nauth: password\npassword: '+password+'\ncert: false\n')
         (seed/'main.c').write_text('// HOMELAB_ISOLATED_COMPILER_FIXTURE\n#include <stdio.h>\nint main(void){ puts("42"); return 0; }\n')
         (seed/'marker.txt').write_text('Synthetic identity/state marker; not a real credential\n')
+        settings_seed = ''
+        if phase == 'before':
+            settings = json.loads((ROOT/'modules/code-server/image/settings.json').read_bytes())
+            settings.update({'extensions.autoUpdate': False, 'extensions.autoCheckUpdates': False})
+            (seed/'settings.json').write_text(json.dumps(settings))
+            settings_seed = ('mkdir -p /home/coder/.local/share/code-server/User; '
+                             'cp /seed/settings.json /home/coder/.local/share/code-server/User/settings.json; ')
         self.helper(compose, self.build.images[phase],
                     'mkdir -p /home/coder/.config/code-server /home/coder/.local /home/coder/.secure /home/coder/project; '
                     'cp /seed/config.yaml /home/coder/.config/code-server/config.yaml; '
                     'cp /seed/main.c /home/coder/project/main.c; cp /seed/marker.txt /home/coder/.secure/marker.txt; '
                     'cp /seed/marker.txt /home/coder/.local/marker.txt; '
+                    +settings_seed+
                     'chown -R 1000:1000 /home/coder/.config /home/coder/.local /home/coder/.secure /home/coder/project; '
                     'chmod 0700 /home/coder/.secure; '
                     'chmod 0600 /home/coder/.config/code-server/config.yaml', mounts=[(seed, '/seed', True)])
@@ -149,7 +157,12 @@ class Functional:
         extensions = sorted(line for line in self.exec(container, 'code-server', '--extensions-dir',
                             '/home/coder/.local/share/code-server/extensions', '--list-extensions', '--show-versions').splitlines() if '@' in line)
         expected = {row['id']+'@'+row['version'] for row in self.build.policy['code-server']['extensions']}
+        if not expected <= set(extensions):
+            print(json.dumps({'missing_declared_extensions': sorted(expected-set(extensions))}), flush=True)
         need(expected <= set(extensions), 'Declared extension functionality missing')
+        settings = json.loads(self.exec(container, 'cat', '/home/coder/.local/share/code-server/User/settings.json'))
+        need(settings.get('extensions.autoUpdate') is False and settings.get('extensions.autoCheckUpdates') is False,
+             'Extension updates must remain explicit and controlled')
         if compile_name:
             self.exec(container, 'gcc', '-O2', '/home/coder/project/main.c', '-o', '/home/coder/project/'+compile_name)
             need(self.exec(container, '/home/coder/project/'+compile_name) == '42', 'Server-side compiled output mismatch')
@@ -250,7 +263,8 @@ class Functional:
         need(self.code_content(current, 'after') == fresh_content, 'Candidate recovery restart lost content')
         self.passed('current-candidate-recovered-restart-persistence')
         self.details.update(compiler_output_sha256=sha(b'42\n'), declared_extensions=len(self.build.policy['code-server']['extensions']),
-                            persistent_scopes=['config', 'local', 'secure', 'workspace'], browser=browser)
+                            persistent_scopes=['config', 'local', 'secure', 'workspace'], browser=browser,
+                            baseline_fixture_disables_extension_auto_updates=True, candidate_fresh_default_disables_extension_auto_updates=True)
 
     def nc_controller(self, phase):
         alias = 'custom_nextcloud_'+phase
