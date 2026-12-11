@@ -18,6 +18,10 @@ def compatible_program(name,program):
         old="{name: 'Sign In', exact: true}"
         need(program.count(old)==1,'Karakeep sign-in helper contract changed')
         program=program.replace(old,"{name: /^Sign in$/i}")
+        for old,new in (("{ name: 'New API Key', exact: true }","{ name: /^New API key$/i }"),
+                        ("{ name: 'Create', exact: true }","{ name: /^(Create|Create API key)$/i }")):
+            need(program.count(old)==1,'Karakeep key-creation helper contract changed')
+            program=program.replace(old,new)
         # These unauthenticated forms have no streaming requests. Waiting for
         # their scripts to finish avoids typing into pre-hydration React DOM,
         # whose first render otherwise clears an already filled email field.

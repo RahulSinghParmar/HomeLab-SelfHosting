@@ -21,7 +21,8 @@ chromium.launch = async (...args) => {
       const screen = /auth|sign-in|login/.test(pathname) ? 'authentication' :
                      /workspace/.test(pathname) ? 'workspace' : 'application';
       await fs.mkdir('/evidence', { recursive:true });
-      await page.screenshot({ path:target, fullPage:false }).catch(() => {});
+      // Also hide disposable account/key fields if a key-creation step fails.
+      await page.screenshot({ path:target, fullPage:false, mask:[page.locator('input,textarea')] }).catch(() => {});
       console.log(JSON.stringify({ kind:'personal-safe-browser-state', screen, counts }));
     }
     return originalClose(...closeArgs);
