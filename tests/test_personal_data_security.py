@@ -17,6 +17,7 @@ class PersonalDataSecurityTests(unittest.TestCase):
         updated=compatible_program('karakeep',original)
         self.assertIn("getByLabel('Password', {exact:true}).fill(credentials.fixture_password)",updated)
         self.assertIn("{name: /^Sign in$/i}",updated)
+        self.assertNotIn("'/signin', {waitUntil: 'domcontentloaded'",updated)
         self.assertIn('await login(page)',updated)
         self.assertIn('await reindex()',updated)
         with self.assertRaises(ConfigError):compatible_program('karakeep','unreviewed browser helper')

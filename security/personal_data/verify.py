@@ -11,6 +11,7 @@ sys.path.insert(0,str(ROOT))
 from homelab import releases
 from homelab.config import need
 from homelab.io import write_private
+from homelab.io import write_private
 from security.custom_images.verify import scan_binding, expected_context as batch1_context
 from security.personal_data.policy import HERE, DIRECTORIES, read_policy, image_digest, changed_roles
 from security.personal_data.functional import CHECKS, postgres_observation

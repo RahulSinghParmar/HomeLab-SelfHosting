@@ -1,6 +1,7 @@
 """Observe synthetic helper failures without changing application/default browser files."""
 import hashlib
 import json
+import re
 from pathlib import Path
 from homelab.config import need
 from homelab.privatefs import create_private_directory
@@ -17,6 +18,15 @@ def compatible_program(name,program):
         old="{name: 'Sign In', exact: true}"
         need(program.count(old)==1,'Karakeep sign-in helper contract changed')
         program=program.replace(old,"{name: /^Sign in$/i}")
+        # These unauthenticated forms have no streaming requests. Waiting for
+        # their scripts to finish avoids typing into pre-hydration React DOM,
+        # whose first render otherwise clears an already filled email field.
+        for route in ('signup','signin'):
+            # Preserve the original source spacing while checking its exact
+            # navigation contract rather than changing all page navigations.
+            pattern=r"(baseUrl \+ '/"+route+r"', \{\s*waitUntil: )'domcontentloaded'(, timeout: 60_000\s*\})"
+            program,count=re.subn(pattern,r"\1'networkidle'\2",program)
+            need(count==1,'Karakeep authentication navigation contract changed')
     return program
 
 
