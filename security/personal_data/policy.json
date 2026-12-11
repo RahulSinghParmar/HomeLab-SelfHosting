@@ -183,5 +183,66 @@
       "published_at": "2026-11-01T22:16:50Z"
     }
   },
-  "immich_upstream_compose_sha256": "1455e3f474687cb96ecb2eab23a0a7268ac5515b094022c66f3902ceb7f0a564"
+  "immich_upstream_compose_sha256": "1455e3f474687cb96ecb2eab23a0a7268ac5515b094022c66f3902ceb7f0a564",
+  "gosu": {
+    "version": "1.20",
+    "source_commit": "29b939aa5bd4dc588af765b8248f6e39150d2565",
+    "source_archive": "https://codeload.github.com/tianon/gosu/tar.gz/29b939aa5bd4dc588af765b8248f6e39150d2565",
+    "source_archive_sha256": "2b70da8a5480fafedc16bb1fc91b572f064d03df736cbd91a616af2f1b66ab51",
+    "release_url": "https://github.com/tianon/gosu/releases/tag/1.20",
+    "builder": "docker.io/library/golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f",
+    "go_version": "1.27.5"
+  },
+  "overlays": {
+    "immich": {
+      "database": {
+        "recipe": "database-refresh",
+        "os_refresh": true,
+        "postgres_major": "14"
+      }
+    },
+    "nextcloud": {
+      "database": {
+        "recipe": "database-refresh",
+        "os_refresh": false,
+        "postgres_major": "18"
+      }
+    },
+    "paperless": {
+      "paperless": {
+        "recipe": "os-refresh"
+      },
+      "database": {
+        "recipe": "database-refresh",
+        "os_refresh": true,
+        "postgres_major": "18"
+      }
+    },
+    "affine": {
+      "affine": {
+        "recipe": "os-refresh"
+      },
+      "database": {
+        "recipe": "database-refresh",
+        "os_refresh": true,
+        "postgres_major": "16"
+      }
+    },
+    "karakeep": {
+      "app": {
+        "recipe": "os-refresh"
+      }
+    },
+    "firefly": {
+      "app": {
+        "recipe": "os-refresh"
+      },
+      "database": {
+        "recipe": "database-refresh",
+        "os_refresh": false,
+        "postgres_major": "none"
+      }
+    },
+    "vaultwarden": {}
+  }
 }

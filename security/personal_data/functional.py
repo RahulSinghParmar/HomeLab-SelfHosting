@@ -6,7 +6,7 @@ import re
 import urllib.request
 from homelab.config import need
 from homelab.privatefs import create_private_directory, read_private
-from security.personal_data.policy import digest
+from security.personal_data.policy import digest, OVERLAYS
 from tools.stateful_security_trial import handoff, static_container, compose_literal
 
 CHECKS = {'baseline-nonempty-content', 'baseline-application-and-database-versions',
@@ -29,9 +29,13 @@ def candidate_spec(name, original, published, effective):
     mapping = SERVICE_KEYS.get(name, {role:role for role in original['services']})
     need(set(mapping) == set(original['services']), 'Every application and helper service must be covered')
     result = handoff(original, {role:published[key] for role,key in mapping.items()})
-    if name == 'nextcloud':
-        need(re.fullmatch(r'sha256:[a-f0-9]{64}', effective['app']), 'Actual rebuilt Nextcloud output required')
-        for role in ('app','cron'): result['services'][role]['image'] = effective['app']
+    allowed = set(OVERLAYS[name]) | ({'app'} if name=='nextcloud' else set())
+    for role, key in mapping.items():
+        selected = effective.get(key, published[key])
+        if selected != published[key]:
+            need(key in allowed and re.fullmatch(r'sha256:[a-f0-9]{64}',selected), 'Unreviewed custom runtime output')
+            result['services'][role]['image'] = selected
+    if name == 'nextcloud': need(result['services']['app']['image'].startswith('sha256:'), 'Actual rebuilt Nextcloud output required')
     return result
 
 

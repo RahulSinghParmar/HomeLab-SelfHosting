@@ -42,6 +42,23 @@ class PersonalDataSecurityTests(unittest.TestCase):
         self.assertEqual(result['binds'],['/owned/new-index:/meili_data:rw'])
         self.assertEqual(result['other'],reference['other']);self.assertEqual(result['authority'],reference['authority'])
 
+    def test_custom_database_outputs_are_explicit_and_never_substituted_for_app_roles(self):
+        record=policy.read_policy()['profiles']['immich']
+        original={'services':{role:{'image':record['before'][key]} for role,key in functional.SERVICE_KEYS['immich'].items()}}
+        effective={**record['after'],'database':'sha256:'+'c'*64}
+        result=functional.candidate_spec('immich',original,record['after'],effective)
+        self.assertEqual(result['services']['database']['image'],effective['database'])
+        effective['server']='sha256:'+'d'*64
+        with self.assertRaises(ConfigError):functional.candidate_spec('immich',original,record['after'],effective)
+
+    def test_helper_archive_or_toolchain_publisher_drift_is_refused(self):
+        for field,value in (('source_archive','https://unreviewed.example/source.tar.gz'),
+                            ('builder','unreviewed.example/go@sha256:'+'f'*64)):
+            with tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);record=copy.deepcopy(policy.read_policy());record['gosu'][field]=value
+                (root/'policy.json').write_text(json.dumps(record),encoding='utf-8')
+                with mock.patch.object(policy,'HERE',root),self.assertRaises(ConfigError):policy.read_policy()
+
     def test_foreign_project_is_rejected_before_any_docker_command(self):
         with tempfile.TemporaryDirectory() as temporary:
             checked=object.__new__(runtime.Runtime);checked.work=Path(temporary);checked.profile='affine';checked.composes=[];checked.projects=set()

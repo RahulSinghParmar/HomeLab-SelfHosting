@@ -12,6 +12,15 @@ DIRECTORIES = {'immich': 'immich', 'nextcloud': 'nextcloud', 'paperless': 'paper
                'affine': 'affine', 'karakeep': 'karakeep', 'firefly': 'firefly-iii', 'vaultwarden': 'vaultwarden'}
 FAMILIES = {'immich': '14', 'nextcloud': '18', 'paperless': '18', 'affine': '16',
             'firefly': '10.11', 'karakeep': None, 'vaultwarden': None}
+OVERLAYS = {
+    'immich': {'database': {'recipe':'database-refresh','os_refresh':True,'postgres_major':'14'}},
+    'nextcloud': {'database': {'recipe':'database-refresh','os_refresh':False,'postgres_major':'18'}},
+    'paperless': {'paperless': {'recipe':'os-refresh'}, 'database': {'recipe':'database-refresh','os_refresh':True,'postgres_major':'18'}},
+    'affine': {'affine': {'recipe':'os-refresh'}, 'database': {'recipe':'database-refresh','os_refresh':True,'postgres_major':'16'}},
+    'karakeep': {'app': {'recipe':'os-refresh'}},
+    'firefly': {'app': {'recipe':'os-refresh'}, 'database': {'recipe':'database-refresh','os_refresh':False,'postgres_major':'none'}},
+    'vaultwarden': {},
+}
 
 
 def digest(data):
@@ -29,6 +38,12 @@ def read_policy():
     need(value['contract'] == 'personal-data-security-v1' and value['platform'] == 'linux/amd64'
          and value['production_changes_allowed'] is False and value['automatic_promotion_allowed'] is False
          and set(value['profiles']) == set(DIRECTORIES), 'Unsupported personal-data candidate scope')
+    need(value['overlays'] == OVERLAYS, 'Unreviewed runtime overlay scope')
+    gosu = value['gosu']; image_digest(gosu['builder'])
+    need(gosu['builder'].startswith('docker.io/library/golang:1.27.5-bookworm@sha256:') and gosu['go_version']=='1.27.5'
+         and re.fullmatch('[a-f0-9]{40}',gosu['source_commit'])
+         and gosu['source_archive']=='https://codeload.github.com/tianon/gosu/tar.gz/'+gosu['source_commit']
+         and re.fullmatch('[a-f0-9]{64}',gosu['source_archive_sha256']), 'Unreviewed helper source/toolchain')
     for name, row in value['profiles'].items():
         need(row['module_directory'] == DIRECTORIES[name] and row['database_family'] == FAMILIES[name]
              and row['custom_nextcloud_app'] is (name == 'nextcloud')

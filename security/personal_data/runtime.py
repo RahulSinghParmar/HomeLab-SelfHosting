@@ -10,6 +10,7 @@ import secrets
 import socket
 import sys
 import time
+import shutil
 from homelab import glance
 from homelab.config import need
 from homelab.privatefs import create_private_directory
@@ -28,30 +29,85 @@ def load_controller(name, phase, images):
 
 
 class Runtime(Build):
-    def __init__(self, name, work, controller):
+    def __init__(self, name, work, controller, *, prepare_candidates=True):
         # The shared guard refuses Windows/self-hosted/remote/nonempty engines.
         super().__init__('nextcloud', work, controller)
         self.scope = read_policy(); self.selected = self.scope['profiles'][name]; self.profile = name
         self.module = name
-        self.composes = []; self.projects = set(); self.actual = {}; self.scan_keys = []; self.image_inputs = {}
+        self.composes = []; self.projects = set(); self.actual = {}; self.scan_keys = []; self.image_inputs = {}; self.custom_builds = {}
         self.mark('pull-reviewed-immutable-images')
         for phase in ('before', 'after'):
             self.actual[phase] = dict(self.selected[phase])
+            if phase == 'after' and not prepare_candidates: continue
             for role, reference in self.selected[phase].items():
                 if phase == 'after' and name == 'nextcloud' and role == 'app': continue
-                self.text(['docker', 'pull', '--platform', 'linux/amd64', reference], timeout=900)
-        if name == 'nextcloud':
+                self.mark('pull-'+phase+'-'+role)
+                self.pull(reference)
+        if name == 'nextcloud' and prepare_candidates:
             # The exact batch-1 recipe is rebuilt; a scan of its base cannot substitute.
             self.actual['after']['app'] = self.build('after')
             self.custom_context = copy.deepcopy(self.contexts['after'])
         self.module = name
+        if prepare_candidates:
+            for role, options in self.scope['overlays'][name].items(): self.refresh(role, options)
         self.controllers = {phase: load_controller(name, phase, self.actual[phase]) for phase in ('before', 'after')}
         if hasattr(self.controllers['before'], 'browser_specification'):
             browser = self.controllers['before'].browser_specification()['image']
-            self.text(['docker', 'pull', '--platform', 'linux/amd64', browser], timeout=900)
+            self.mark('pull-public-browser-helper'); self.pull(browser)
         self.runtime = glance.local_runtime()
         need(self.runtime['context'] == 'default' and self.runtime['endpoint'] == 'unix:///var/run/docker.sock',
              'Default disposable local runtime required')
+
+    def pull(self, reference):
+        for attempt in range(3):
+            result = self.run(['docker','pull','--platform','linux/amd64',reference],timeout=900,check=False)
+            if result.returncode == 0: return
+            error = (result.stderr+result.stdout).decode(errors='replace').lower()
+            category = ('registry-access' if any(value in error for value in ('429','denied','unauthorized','too many requests')) else
+                        'insufficient-disk' if 'no space left' in error else 'platform-unavailable' if 'no matching manifest' in error else
+                        'manifest-unavailable' if 'manifest unknown' in error else 'registry-or-network-error')
+            print(json.dumps({'profile':self.profile,'stage':self.stage,'public_reference':reference,'pull_failure':category}),flush=True)
+            if category not in ('registry-access','registry-or-network-error') or attempt==2: break
+            time.sleep(3*(attempt+1))
+        raise RuntimeError('Immutable public image pull failed')
+
+    def refresh(self, role, options):
+        self.mark('build-hardened-'+role)
+        need(shutil.disk_usage(self.work).free > 8*1024**3, 'Insufficient candidate build disk space')
+        context = self.work/('after-'+role+'-context');context.mkdir()
+        root = Path(__file__).resolve().parent
+        for source, target in ((root/(options['recipe']+'.Dockerfile'),'Dockerfile'),
+                               (root/'prepare-snapshot.sh','prepare-snapshot.sh'),
+                               (root.parent/'custom_images/freeze-debian-sources.sh','freeze-debian-sources.sh')):
+            shutil.copyfile(source,context/target)
+        base = self.selected['after'][role]
+        info = json.loads(self.text(['docker','image','inspect',base]))[0]
+        user = info['Config'].get('User') or '0'
+        need(re.fullmatch(r'[A-Za-z0-9_.:-]+',user), 'Unsupported publisher runtime user')
+        args = {'BASE_IMAGE':base,'RUNTIME_USER':user,'DEBIAN_SNAPSHOT':'20261211T000000Z'}
+        if options['recipe']=='database-refresh':
+            gosu = self.scope['gosu']
+            args.update(GOSU_BUILD_IMAGE=gosu['builder'],GOSU_SOURCE_URL=gosu['source_archive'],
+                        GOSU_SOURCE_SHA256=gosu['source_archive_sha256'],GOSU_VERSION=gosu['version'],
+                        OS_REFRESH='1' if options['os_refresh'] else '0',
+                        ALLOW_PGDG_DISABLE='1' if options['os_refresh'] else '0',
+                        EXPECTED_POSTGRES_MAJOR=options['postgres_major'])
+        iid = self.work/('after-'+role+'.iid')
+        command=['docker','build','--platform','linux/amd64','--pull=false','--iidfile',iid]
+        for key,value in args.items():command+=['--build-arg',key+'='+value]
+        result=self.run(command+[context],timeout=2400,check=False)
+        (self.work/('build-'+role+'.log')).write_bytes(result.stdout+result.stderr)
+        if result.returncode:
+            diagnostics=[line.decode(errors='replace')[:300] for line in (result.stdout+result.stderr).splitlines()
+                         if any(term in line for term in (b'ERROR:',b'E: ',b'error:',b'FAILED',b'exit code'))]
+            print(json.dumps({'profile':self.profile,'stage':self.stage,'public_build_errors':diagnostics[-5:]}),flush=True)
+            raise RuntimeError('Hardened candidate build failed')
+        image=iid.read_text().strip();need(re.fullmatch(r'sha256:[a-f0-9]{64}',image),'Custom output image ID missing')
+        files={path.name:__import__('hashlib').sha256(path.read_bytes()).hexdigest() for path in sorted(context.iterdir())}
+        identity=__import__('hashlib').sha256(json.dumps({'files':files,'build_args':args},sort_keys=True).encode()).hexdigest()
+        self.actual['after'][role]=image
+        self.custom_builds[role]={'context':{'files':files,'sha256':identity},'build_args':args,
+                                  'publisher_base_image_id':info['Id'],'publisher_runtime_user':info['Config'].get('User','')}
 
     def initialize_scans(self):
         for phase in ('before', 'after'):
@@ -60,7 +116,10 @@ class Runtime(Build):
                 iid = json.loads(self.text(['docker', 'image', 'inspect', reference]))[0]['Id']
                 need(re.fullmatch(r'sha256:[a-f0-9]{64}', iid), 'Runtime image identity missing')
                 self.images[key] = iid
-                if self.profile == 'nextcloud' and phase == 'after' and role == 'app':
+                if phase == 'after' and role in self.custom_builds:
+                    context = self.custom_builds[role]['context']
+                    source = {'kind':'hardened-runtime-output','base':self.selected[phase][role],**self.custom_builds[role]}
+                elif self.profile == 'nextcloud' and phase == 'after' and role == 'app':
                     context = self.custom_context
                     source = {'kind': 'batch1-custom-output', 'base': self.selected[phase][role]}
                 else:

@@ -27,13 +27,23 @@ def safe_reason(error):
                 index = 1 if node.func.id == 'need' else 0 if node.func.id in ('RuntimeError','ConfigError') else None
                 if index is not None and len(node.args)>index and isinstance(node.args[index], ast.Constant) and isinstance(node.args[index].value,str):
                     messages.add(node.args[index].value)
-    return str(error) if str(error) in messages else 'detail-withheld'
+    if str(error) in messages: return str(error)
+    # Browser exceptions can contain URLs, typed values or page text. Retain
+    # only fixed diagnostic classes, never the raw message or page contents.
+    detail = str(error)
+    for marker in ('net::ERR_CONNECTION_REFUSED','net::ERR_CONNECTION_RESET','net::ERR_NAME_NOT_RESOLVED',
+                   'sign-in form unavailable','new-page control unavailable','AFFiNE browser sync engine is unavailable'):
+        if marker in detail: return marker
+    if 'Timeout' in detail or 'timeout' in detail: return 'browser-or-operation-timeout'
+    if "Executable doesn't exist" in detail: return 'browser-executable-unavailable'
+    return 'detail-withheld'
 
 
 def main(args):
     runtime = None
     try:
-        runtime = Runtime(args.profile, args.work_root, args.controller_sha)
+        runtime = Runtime.__new__(Runtime)
+        Runtime.__init__(runtime, args.profile, args.work_root, args.controller_sha, prepare_candidates=not args.baseline_probe)
         # Controller subprocesses also inherit only the isolated public environment.
         os.environ.clear(); os.environ.update(runtime.env)
         if args.baseline_probe:
@@ -53,7 +63,9 @@ def main(args):
             'policy_input':runtime.selected,'scan_time_utc':datetime.now(timezone.utc).isoformat(),'scanner_version':'0.77.0',
             'image_inputs':runtime.image_inputs,'effective_references':runtime.actual,'contexts':{k:runtime.contexts[k] for k in runtime.scan_keys},
             'scans':runtime.scans,'frozen_database_files_sha256':runtime.database,'checks':checks,'details':details,
-            'changed_published_roles':changed_roles(runtime.selected),'unchanged_image_revalidation':not changed_roles(runtime.selected),
+            'changed_published_roles':changed_roles(runtime.selected),
+            'changed_actual_roles':sorted(role for role in runtime.selected['before'] if runtime.images['before-'+role]!=runtime.images['after-'+role]),
+            'unchanged_image_revalidation':all(runtime.images['before-'+role]==runtime.images['after-'+role] for role in runtime.selected['before']),
             'production_services_changed':False,'production_data_used':False,'private_configuration_uploaded':False,
             'module_defaults_promoted':False,'stable_production_approval':False,'database_major_upgrade_tested':False,
             'database_migration_interruption_tested':False,'physical_storage_recovery_tested':False,
@@ -62,8 +74,9 @@ def main(args):
         print(json.dumps({'profile':args.profile,'checks_passed':len(checks),'production_services_changed':False}),flush=True)
     except Exception as error:
         failure = {'kind':'homelab-personal-data-security-failure','controller_commit':args.controller_sha,'profile':args.profile,
-            'stage':runtime.stage if runtime else 'hosted-initialization','error_class':type(error).__name__,'reason':safe_reason(error),
+            'stage':getattr(runtime,'stage','hosted-initialization'),'error_class':type(error).__name__,'reason':safe_reason(error),
             'completed':False,'production_services_changed':False,
+            'partial_scans':getattr(runtime,'scans',{}),
             'public_stack':[{'source':str(Path(frame.filename).resolve().relative_to(ROOT)),'function':frame.name,'line':frame.lineno}
                             for frame in traceback.extract_tb(error.__traceback__) if Path(frame.filename).resolve().is_relative_to(ROOT)]}
         write_private(args.output, failure); print(json.dumps(failure),file=sys.stderr)
