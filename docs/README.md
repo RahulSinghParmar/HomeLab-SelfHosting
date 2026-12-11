@@ -8,6 +8,8 @@ Use the post-RC1 [acceptance reconciliation](production-acceptance.md) and [mach
 
 The separate [Nextcloud/code-server custom-image review](validation/custom-image-security.md) records candidate build, package, upgrade and fresh-root recovery evidence. It does not change running deployments or module defaults.
 
+Use the [personal-data application/database review](validation/personal-data-security.md) and its [image/recovery experiment guide](../security/personal_data/README.md) for the seven-stack follow-up, actual output scans and retained recovery boundaries.
+
 ## Start safely
 
 Read [the security, privacy, dependency and documentation review](security-review.md) for current scanner findings and release blockers.

@@ -17,6 +17,8 @@ The post-RC1 [acceptance reconciliation and prioritized closure plan](docs/produ
 
 Follow the [Nextcloud/code-server custom-image security review](docs/validation/custom-image-security.md) for separately tested hardening candidates, actual-output findings and recovery limits.
 
+The [personal-data application/database review](docs/validation/personal-data-security.md) records the separate seven-stack security experiment, same-major database boundaries and independent recovery evidence. Candidates do not automatically change installed services or module defaults.
+
 With Python 3.12 or later, run these read-only commands from the reviewed extracted source directory:
 
 ```sh

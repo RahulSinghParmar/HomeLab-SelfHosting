@@ -60,6 +60,8 @@ Create the private policy through that guide first. The audit does not deploy. A
 
 For custom images, preserve the build context, base/platform digests, tool archive checksums and extension manifest alongside the image ID. Use the [Nextcloud/code-server custom-output procedure](validation/custom-image-security.md) to rebuild, scan and verify actual content/recovery in isolation; its candidates do not automatically replace module defaults. The developer candidate uses explicit extension updates, with both legacy `false` and canonical `"off"` recognized as disabled.
 
+For personal-data stacks, use the separate [application/database candidate procedure](validation/personal-data-security.md). Keep PostgreSQL/MariaDB families and vector extensions explicit, preserve the original consistent backup and matching toolkit, and verify original-version recovery in fresh storage before any future adoption. A signed OS/helper refresh is not a database major migration, off-host recovery proof or permission to update a live stack.
+
 ## Backup contents and restore path
 
 The [support matrix](release-support.md#application-recovery-map) links each module's procedure. A source ZIP, Compose export, Docker volume copy or successful encryption command alone does not prove application recovery.

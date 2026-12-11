@@ -2,6 +2,10 @@
 
 ## Unreleased — Security candidates and acceptance reconciliation
 
+- Add a separate seven-stack personal-data/database security policy, actual-runtime-ID scans/SBOMs, same-major database hardening and 18-check upgrade/original/candidate recovery trials per full profile.
+- Retain signed frozen OS updates, PostgreSQL/vector compatibility checks and a maintained-source Go rebuild of the required database privilege-drop helper. Keep Firefly PHP/nginx binaries and Karakeep authoritative data intact.
+- Record accepted profile provenance and unsuppressed findings independently; diagnostic probes cannot satisfy security acceptance. Keep module defaults, production services and immutable RC1 assets unchanged.
+
 - Add isolated Nextcloud SMB and code-server custom-image candidates, actual-output scans/SBOMs and upgrade/fresh-root recovery trials. Candidate results do not replace module defaults or production images.
 - Validate 16 Nextcloud and 20 code-server checks under their original producer commits; retain actual-output critical/high findings of 19/747 → 5/211 and 18/423 → 9/245 without clearing the blocking security/licensing gate.
 - Require patched Apache and checksum-pinned Node/Go/GitHub CLI, remove generated editor access configuration and the unused privileged UID helper, and keep extension updates explicit with version-aware disabled settings.

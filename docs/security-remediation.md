@@ -14,6 +14,8 @@ Final evidence must identify the exact source, immutable before/after images, CV
 
 The later [Nextcloud/code-server custom-output batch](validation/custom-image-security.md) builds the complete public custom recipes, scans the actual resulting IDs and records separate upgrade/fresh-root recovery evidence. These candidates stay outside module defaults and retain open security/licensing gates; they are not replacements for the original inventory or a scan of installed server images.
 
+The [personal-data/database batch](validation/personal-data-security.md) adds a separate seven-profile experiment with actual runtime image scans/SBOMs, signed OS refreshes, maintained-source helper builds and same-major database/content/recovery validation. Its [policy and intake guide](../security/personal_data/README.md) refuse missing roles, diagnostic substitutes, mixed producer identities and fake unchanged-image upgrades. Accepted candidates retain their original provenance and open findings; no module or production image is automatically promoted.
+
 The [complete candidate comparison](validation/security-candidates.md) records safer candidates, unchanged upstream images, worse candidates and unpromoted compatibility work. The [stateful workflow](../.github/workflows/stateful-security-upgrades.yml) runs only on disposable hosted Linux. It accepts `all`, `kuma`, `vaultwarden`, `firefly` or `paperless`, uses checksum-locked historical source, and tests synthetic content rather than household data:
 
 ```sh
