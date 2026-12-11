@@ -171,6 +171,10 @@ class Functional:
             print(json.dumps({'missing_declared_extensions': sorted(expected-set(extensions))}), flush=True)
         need(expected <= set(extensions), 'Declared extension functionality missing')
         settings = json.loads(self.exec(container, 'cat', '/home/coder/.local/share/code-server/User/settings.json'))
+        if not (settings.get('extensions.autoUpdate') is False and settings.get('extensions.autoCheckUpdates') is False):
+            observed = {key: settings.get(key) if type(settings.get(key)) in (bool, type(None)) else 'unexpected-type'
+                        for key in ('extensions.autoUpdate', 'extensions.autoCheckUpdates')}
+            print(json.dumps({'extension_update_settings': observed}), flush=True)
         need(settings.get('extensions.autoUpdate') is False and settings.get('extensions.autoCheckUpdates') is False,
              'Extension updates must remain explicit and controlled')
         if compile_name:
@@ -437,6 +441,7 @@ class Functional:
                 password = self.initialize_code(source, 'before', 'probe')
                 self.code_content(source, 'before', compile_name='baseline-artifact')
                 self.browser(source, password)
+                self.code_content(source, 'before')
             else:
                 self.mark('probe-baseline-nextcloud')
                 self.nc_before = self.nc_controller('before')

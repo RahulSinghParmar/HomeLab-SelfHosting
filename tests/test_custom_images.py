@@ -15,12 +15,10 @@ from security.custom_images import verify as evidence
 
 
 class CustomImageTests(unittest.TestCase):
-    def test_candidate_makes_extension_updates_explicit_without_changing_baseline_defaults(self):
-        baseline = json.loads((builder.ROOT/'modules/code-server/image/settings.json').read_bytes())
-        self.assertNotIn('extensions.autoUpdate', baseline)
-        recipe = (builder.HERE/'code-server.Dockerfile').read_text(encoding='utf-8')
-        self.assertIn('"extensions.autoUpdate":False', recipe)
-        self.assertIn('"extensions.autoCheckUpdates":False', recipe)
+    def test_candidate_unused_privileged_uid_helper_evidence_is_required(self):
+        proof, sboms, producer = self.complete_evidence('code-server')
+        proof['image_hygiene']['after']['unused_privileged_uid_helper_and_passwordless_sudo_configuration_absent'] = False
+        with self.assertRaises(ConfigError): evidence.verify(proof, sboms, 'code-server', producer)
 
     def test_success_report_does_not_overwrite_already_emitted_sboms(self):
         with tempfile.TemporaryDirectory() as temporary:
