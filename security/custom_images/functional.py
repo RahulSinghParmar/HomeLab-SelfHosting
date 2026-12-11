@@ -20,6 +20,11 @@ from homelab.privatefs import create_private_directory, read_private
 from tools.stateful_security_trial import static_container
 
 
+def extension_updates_disabled(settings):
+    auto = settings.get('extensions.autoUpdate')
+    return (auto is False or auto == 'off') and settings.get('extensions.autoCheckUpdates') is False
+
+
 class Functional:
     def __init__(self, build):
         self.build = build; self.work = build.work
@@ -129,7 +134,7 @@ class Functional:
         settings_seed = ''
         if phase == 'before':
             settings = json.loads((ROOT/'modules/code-server/image/settings.json').read_bytes())
-            settings.update({'extensions.autoUpdate': False, 'extensions.autoCheckUpdates': False})
+            settings.update({'extensions.autoUpdate': 'off', 'extensions.autoCheckUpdates': False})
             (seed/'settings.json').write_text(json.dumps(settings))
             settings_seed = ('mkdir -p /home/coder/.local/share/code-server/User; '
                              'cp /seed/settings.json /home/coder/.local/share/code-server/User/settings.json; ')
@@ -171,11 +176,11 @@ class Functional:
             print(json.dumps({'missing_declared_extensions': sorted(expected-set(extensions))}), flush=True)
         need(expected <= set(extensions), 'Declared extension functionality missing')
         settings = json.loads(self.exec(container, 'cat', '/home/coder/.local/share/code-server/User/settings.json'))
-        if not (settings.get('extensions.autoUpdate') is False and settings.get('extensions.autoCheckUpdates') is False):
-            observed = {key: settings.get(key) if type(settings.get(key)) in (bool, type(None)) else 'unexpected-type'
+        if not extension_updates_disabled(settings):
+            observed = {key: settings.get(key) if type(settings.get(key)) in (bool, type(None)) or settings.get(key) in ('on','off') else 'unexpected-type'
                         for key in ('extensions.autoUpdate', 'extensions.autoCheckUpdates')}
             print(json.dumps({'extension_update_settings': observed}), flush=True)
-        need(settings.get('extensions.autoUpdate') is False and settings.get('extensions.autoCheckUpdates') is False,
+        need(extension_updates_disabled(settings),
              'Extension updates must remain explicit and controlled')
         if compile_name:
             self.exec(container, 'gcc', '-O2', '/home/coder/project/main.c', '-o', '/home/coder/project/'+compile_name)

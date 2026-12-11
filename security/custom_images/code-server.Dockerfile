@@ -83,7 +83,7 @@ COPY --chmod=0755 install-extensions.sh /usr/local/bin/install-code-extensions
 COPY --chmod=0755 start-code-server.sh /usr/local/bin/homelab-code-server
 COPY extensions.txt /opt/homelab/extensions.txt
 COPY settings.json /opt/homelab/settings.json
-RUN python3 -c 'import json; p="/opt/homelab/settings.json"; v=json.load(open(p)); v.update({"extensions.autoUpdate":False,"extensions.autoCheckUpdates":False}); open(p,"w").write(json.dumps(v,indent=2)+"\n")'
+RUN python3 -c 'import json; p="/opt/homelab/settings.json"; v=json.load(open(p)); v.update({"extensions.autoUpdate":"off","extensions.autoCheckUpdates":False}); open(p,"w").write(json.dumps(v,indent=2)+"\n")'
 
 RUN mkdir -p /opt/homelab/extensions \
         /home/coder/.config /home/coder/.local /home/coder/.secure \

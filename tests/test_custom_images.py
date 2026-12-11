@@ -15,6 +15,14 @@ from security.custom_images import verify as evidence
 
 
 class CustomImageTests(unittest.TestCase):
+    def test_extension_policy_accepts_legacy_false_and_migrated_off_but_never_enabled_or_missing(self):
+        for value in (False, 'off'):
+            self.assertTrue(functional.extension_updates_disabled({'extensions.autoUpdate': value, 'extensions.autoCheckUpdates': False}))
+        for value in (True, 'on', 'onlyEnabledExtensions', None, 0, 'false'):
+            self.assertFalse(functional.extension_updates_disabled({'extensions.autoUpdate': value, 'extensions.autoCheckUpdates': False}))
+        for value in (True, None, 0, 'false'):
+            self.assertFalse(functional.extension_updates_disabled({'extensions.autoUpdate': 'off', 'extensions.autoCheckUpdates': value}))
+
     def test_candidate_unused_privileged_uid_helper_evidence_is_required(self):
         proof, sboms, producer = self.complete_evidence('code-server')
         proof['image_hygiene']['after']['unused_privileged_uid_helper_and_passwordless_sudo_configuration_absent'] = False
