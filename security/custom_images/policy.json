@@ -1,0 +1,138 @@
+{
+  "contract": "custom-image-security-v1",
+  "platform": "linux/amd64",
+  "snapshot": "20261210T000000Z",
+  "baseline_context_sha256": {
+    "Dockerfile": "6cea58744d2d82d5616a6dbfef239cbd27748d1b6534e24cb502ade4a8d97f3c",
+    "install-extensions.sh": "5b54c8ca616847487c06d2dc380152d51eb6c101135f8c3c72a8be01b80bec14",
+    "start-code-server.sh": "2e5ed366a3c4fae8d10ae6719f5cc1f8c42a35cca8aab18fa641f1d35cd012f7",
+    "extensions.txt": "d48e651fdd536d4193e07b24e40c1bdb383accfaeafef7c04e6852d94f3c0a9c",
+    "settings.json": "41e56c5592c13cbc8ca2757374784dda8003c31e8f36123f925e17c0922b6c34"
+  },
+  "code-server": {
+    "before": {
+      "base": "ghcr.io/coder/code-server:4.145.0@sha256:992796b850b8b7ec6f7393b8dd2295840a65cf5071981990ff41ef52dd566c43",
+      "version": "4.145.0",
+      "platform_digest": "sha256:b1da9efc3f8ca7ec9d772c4a81024b2dfa8a418644ea8db26924c649cc9be96c",
+      "node": {
+        "version": "24.19.0",
+        "archives": {
+          "amd64": {
+            "file": "node-v24.19.0-linux-x64.tar.xz",
+            "sha256": "14b342e71204f811bde6153be8e04b62aef63c236fef92b55f9c83154b409647"
+          },
+          "arm64": {
+            "file": "node-v24.19.0-linux-arm64.tar.xz",
+            "sha256": "01443c1e1a29e531ccad5a46fefa6df490d2189c49f7955904aecdbb0fe86fdc"
+          }
+        }
+      }
+    },
+    "after": {
+      "base": "ghcr.io/coder/code-server:4.150.0@sha256:7d9dc40e24bc3629179e3faf6902b3878b2947897e1c0ffa57e4f9b4fe201ceb",
+      "version": "4.150.0",
+      "platform_digest": "sha256:445c38bd2c00d15eaba9d75d71e017fc2ce966d163bdc04dee49a59482691098",
+      "node": {
+        "version": "24.24.0",
+        "date": "2026-12-07",
+        "lts": "Krypton",
+        "archives": {
+          "amd64": {
+            "file": "node-v24.24.0-linux-x64.tar.xz",
+            "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17"
+          },
+          "arm64": {
+            "file": "node-v24.24.0-linux-arm64.tar.xz",
+            "sha256": "1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31"
+          }
+        }
+      }
+    },
+    "extensions": [
+      {
+        "id": "dbaeumer.vscode-eslint",
+        "version": "3.0.34"
+      },
+      {
+        "id": "eamodio.gitlens",
+        "version": "19.0.1"
+      },
+      {
+        "id": "editorconfig.editorconfig",
+        "version": "0.18.2"
+      },
+      {
+        "id": "esbenp.prettier-vscode",
+        "version": "12.4.0"
+      },
+      {
+        "id": "github.vscode-github-actions",
+        "version": "0.32.3"
+      },
+      {
+        "id": "golang.go",
+        "version": "0.56.0"
+      },
+      {
+        "id": "llvm-vs-code-extensions.vscode-clangd",
+        "version": "0.6.0"
+      },
+      {
+        "id": "ms-azuretools.vscode-docker",
+        "version": "2.0.0"
+      },
+      {
+        "id": "ms-python.debugpy",
+        "version": "2026.6.0"
+      },
+      {
+        "id": "ms-python.python",
+        "version": "2026.4.0"
+      },
+      {
+        "id": "ms-vscode.makefile-tools",
+        "version": "0.12.17"
+      },
+      {
+        "id": "redhat.java",
+        "version": "1.55.0"
+      },
+      {
+        "id": "redhat.vscode-xml",
+        "version": "0.29.3"
+      },
+      {
+        "id": "redhat.vscode-yaml",
+        "version": "1.24.0"
+      },
+      {
+        "id": "rust-lang.rust-analyzer",
+        "version": "0.3.3016"
+      },
+      {
+        "id": "streetsidesoftware.code-spell-checker",
+        "version": "4.5.6"
+      },
+      {
+        "id": "tamasfe.even-better-toml",
+        "version": "0.21.2"
+      },
+      {
+        "id": "usernamehw.errorlens",
+        "version": "3.28.0"
+      }
+    ]
+  },
+  "nextcloud": {
+    "before": {
+      "base": "docker.io/library/nextcloud:34.0.5-apache@sha256:6fa4abe69092501914598949276b60ef0774c0efa5fa14672fd0993107de95dd",
+      "version": "34.0.5"
+    },
+    "after": {
+      "base": "docker.io/library/nextcloud:34.0.7-apache@sha256:ddd37367d2ffa33a9d7d832e6006081d46a5d0f52e68f72c8c43e4ef071b0ffb",
+      "version": "34.0.7"
+    }
+  },
+  "production_changes_allowed": false,
+  "automatic_promotion_allowed": false
+}

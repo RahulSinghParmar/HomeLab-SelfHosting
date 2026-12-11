@@ -2,6 +2,8 @@
 
 ## Unreleased — Acceptance reconciliation
 
+- Add isolated Nextcloud SMB and code-server custom-image candidates, actual-output scans/SBOMs and upgrade/fresh-root recovery trials. Candidate results do not replace module defaults or production images.
+
 - Reconcile eight locked public RC1 assets into a separate, reproducible acceptance report; preserve the original prerequisite assessment and all historical source identities.
 - Recognize the completed source/history/release scanner gate for RC1 only, while retaining one blocked, two partial and six unverified gates.
 - Separate all current runtime/build/helper references from historical recovery/candidate references without dropping findings, and prioritize custom outputs, personal-data applications and recovery/access work.
