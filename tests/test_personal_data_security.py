@@ -7,9 +7,50 @@ import unittest
 from unittest import mock
 from homelab.config import ConfigError
 from security.personal_data import policy, functional, runtime, trial
+from security.personal_data import verify as intake
 
 
 class PersonalDataSecurityTests(unittest.TestCase):
+    def complete_unchanged_profile(self):
+        from homelab.security_review import SEVERITIES
+        row=policy.read_policy()['profiles']['vaultwarden']; producer='a'*40
+        proof={key:False for key in intake.FALSE_FLAGS}
+        proof.update(kind='homelab-personal-data-security',contract='personal-data-security-v1',profile='vaultwarden',
+            controller_commit=producer,platform='linux/amd64',status='validated-candidate-with-open-security-gates',
+            checks=sorted(functional.CHECKS),policy_input=row,contexts={},scans={},image_inputs={},
+            effective_references={'before':row['before'],'after':row['after']},changed_published_roles=[],changed_actual_roles=[],
+            unchanged_image_revalidation=True,frozen_database_files_sha256={key:{'metadata.json':'b'*64} for key in ('db','java-db')},
+            details={'versions':row['versions'],'content_sha256':'c'*64,'original_backup_manifest_sha256':'d'*64,
+                'version_observations':[{'phase':phase,'installation':label,'application':'1.37.5','database':None}
+                    for phase,label in (('before','source'),('after','source'),('before','old-recovered'),('after','fresh-candidate'),('after','candidate-recovered'))]})
+        sboms={}
+        for phase in ('before','after'):
+            key=phase+'-app';image='sha256:'+'e'*64;reference=row[phase]['app'];context={'sha256':policy.image_digest(reference)[7:]}
+            proof['contexts'][key]=context
+            proof['image_inputs'][key]={'kind':'official-runtime-image','reference':reference,'image_id':image}
+            proof['scans'][key]={'built_image_id':image,'context_sha256':context['sha256'],'status':'scanned',
+                'vulnerability_counts':{severity:0 for severity in SEVERITIES},'vulnerabilities':[],'package_count':1,
+                'license_occurrences':{'MIT':1},'license_legal_clearance':False,'filters_or_suppressions_applied':False,
+                'canonical_report_sha256':'f'*64}
+            sboms[key]={'kind':'homelab-custom-image-sbom','controller_commit':producer,'module':'vaultwarden',
+                'variant':key,'built_image_id':image,'context_sha256':context['sha256'],'production_data_used':False,
+                'legal_clearance':False,'sbom':{'bomFormat':'CycloneDX','components':[{'name':'synthetic-package'}]}}
+        return proof,sboms,producer
+
+    def test_actual_profile_intake_refuses_missing_recovery_mixed_sources_and_fake_upgrades(self):
+        proof,sboms,producer=self.complete_unchanged_profile()
+        result=intake.verify(proof,sboms,'vaultwarden',producer)
+        self.assertTrue(result['unchanged_image_revalidation'])
+        self.assertEqual(result['checks_passed'],18)
+        for field,value in (('checks',proof['checks'][:-1]),('unchanged_image_revalidation',False),('stable_production_approval',True)):
+            altered=copy.deepcopy(proof);altered[field]=value
+            with self.subTest(field=field),self.assertRaises(ConfigError):intake.verify(altered,sboms,'vaultwarden',producer)
+        altered=copy.deepcopy(sboms);altered['after-app']['controller_commit']='f'*40
+        with self.assertRaises(ConfigError):intake.verify(proof,altered,'vaultwarden',producer)
+
+    def test_diagnostic_or_failed_profile_never_substitutes_for_security_acceptance(self):
+        for kind in ('homelab-personal-data-baseline-diagnostic','homelab-personal-data-functional-diagnostic','homelab-personal-data-security-failure'):
+            with self.assertRaises(ConfigError):intake.verify({'kind':kind},{},'vaultwarden','a'*40)
     def test_postgres_json_metadata_preserves_family_and_extension_boundaries(self):
         value={'version':'14.20 (Debian build)','extensions':{'vector':'0.8.0','vchord':'0.4.3'}}
         self.assertEqual(functional.postgres_observation(json.dumps(value),'14'),value)

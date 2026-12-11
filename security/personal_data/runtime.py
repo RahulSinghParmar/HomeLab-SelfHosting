@@ -82,6 +82,10 @@ class Runtime(Build):
             shutil.copyfile(source,context/target)
         base = self.selected['after'][role]
         info = json.loads(self.text(['docker','image','inspect',base]))[0]
+        inspect_script='. /etc/os-release; printf "%s|%s\\n" "$ID" "${VERSION_CODENAME:-none}"; if [ -f /usr/share/keyrings/debian-archive-keyring.gpg ]; then echo keyring-present; else echo keyring-absent; fi; if [ -d /etc/apt/sources.list.d ]; then find /etc/apt/sources.list.d -maxdepth 1 -type f -name "*.list" -printf "%f\\n"; find /etc/apt/sources.list.d -maxdepth 1 -type f -name "*.sources" -printf "%f\\n"; fi'
+        metadata=self.text(['docker','run','--rm','--network','none','--entrypoint','/bin/sh',base,'-ec',inspect_script]).splitlines()
+        safe=[line for line in metadata if re.fullmatch(r'[A-Za-z0-9_.|:-]{1,100}',line)]
+        print(json.dumps({'profile':self.profile,'stage':self.stage,'public_os_origin':safe}),flush=True)
         user = info['Config'].get('User') or '0'
         need(re.fullmatch(r'[A-Za-z0-9_.:-]+',user), 'Unsupported publisher runtime user')
         args = {'BASE_IMAGE':base,'RUNTIME_USER':user,'DEBIAN_SNAPSHOT':'20261211T000000Z'}

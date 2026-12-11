@@ -32,8 +32,13 @@ def safe_reason(error):
     # only fixed diagnostic classes, never the raw message or page contents.
     detail = str(error)
     for marker in ('net::ERR_CONNECTION_REFUSED','net::ERR_CONNECTION_RESET','net::ERR_NAME_NOT_RESOLVED',
-                   'sign-in form unavailable','new-page control unavailable','AFFiNE browser sync engine is unavailable'):
+                   'sign-in form unavailable','new-page control unavailable','AFFiNE browser sync engine is unavailable',
+                   'full-text search did not return the synthetic bookmark'):
         if marker in detail: return marker
+    import re
+    for path in ('/api/v1/admin/jobs/trigger/reindex','/api/v1/bookmarks/search','/api/v1/bookmarks','/api/v1/assets'):
+        match=re.search(r'(GET|POST) '+re.escape(path)+r'(?:\?[^ ]*)? failed ([1-5][0-9]{2})',detail)
+        if match:return 'synthetic-api '+match[1]+' '+path+' '+match[2]
     if 'Timeout' in detail or 'timeout' in detail: return 'browser-or-operation-timeout'
     if "Executable doesn't exist" in detail: return 'browser-executable-unavailable'
     return 'detail-withheld'
@@ -46,9 +51,10 @@ def main(args):
         Runtime.__init__(runtime, args.profile, args.work_root, args.controller_sha, prepare_candidates=not args.baseline_probe)
         # Controller subprocesses also inherit only the isolated public environment.
         os.environ.clear(); os.environ.update(runtime.env)
-        if args.baseline_probe:
-            checks, details = Functional(runtime).run(probe=True)
-            write_private(args.output, {'kind':'homelab-personal-data-baseline-diagnostic','controller_commit':args.controller_sha,
+        if args.baseline_probe or args.functional_probe:
+            need(not (args.baseline_probe and args.functional_probe),'Select only one diagnostic mode')
+            checks, details = Functional(runtime).run(probe=args.baseline_probe)
+            write_private(args.output, {'kind':'homelab-personal-data-functional-diagnostic' if args.functional_probe else 'homelab-personal-data-baseline-diagnostic','controller_commit':args.controller_sha,
                 'profile':args.profile,'status':'diagnostic-only-not-acceptance','checks':checks,'details':details,
                 'output_scans_performed':False,'upgrade_recovery_acceptance':False,'production_services_changed':False})
             return
@@ -90,4 +96,5 @@ if __name__=='__main__':
     parser.add_argument('--work-root',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--baseline-probe',action='store_true')
+    parser.add_argument('--functional-probe',action='store_true')
     main(parser.parse_args())
