@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 from unittest import mock
 
@@ -12,6 +13,17 @@ from security.custom_images import builder, functional
 
 
 class CustomImageTests(unittest.TestCase):
+    def test_valid_default_engine_byte_output_is_accepted(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            values = [b'default\n', json.dumps([{'Endpoints': {'docker': {'Host': 'unix:///var/run/docker.sock'}}}]).encode(), b'']
+            responses = [subprocess.CompletedProcess([], 0, stdout=value, stderr=b'') for value in values]
+            with mock.patch.object(builder, 'hosted_guard'), mock.patch.dict(os.environ, {'RUNNER_TEMP': str(root)}), \
+                 mock.patch.object(builder.releases, 'git', return_value=b'a'*40), \
+                 mock.patch.object(builder.Build, 'run', side_effect=responses):
+                checked = builder.Build('nextcloud', root/'new-trial', 'a'*40)
+                self.assertEqual(checked.controller, 'a'*40)
+
     def test_public_candidates_are_pinned_and_preserve_publishers(self):
         value = builder.policy()
         self.assertFalse(value['automatic_promotion_allowed'])

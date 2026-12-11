@@ -13,8 +13,9 @@ from homelab.io import write_private
 
 
 def main(args):
-    build = Build(args.module, args.work_root, args.controller_sha)
+    build = None
     try:
+        build = Build(args.module, args.work_root, args.controller_sha)
         for phase in ('before', 'after'): build.build(phase)
         build.prepare_scanner()
         for phase in ('before', 'after'): build.scan(phase)
@@ -29,7 +30,7 @@ def main(args):
                           'before': before, 'after': after, 'production_services_changed': False}))
     except Exception as error:
         failure = {'kind': 'homelab-custom-image-security-failure', 'contract': 'custom-image-security-v1',
-                   'controller_commit': args.controller_sha, 'module': args.module, 'stage': build.stage,
+                   'controller_commit': args.controller_sha, 'module': args.module, 'stage': build.stage if build else 'initialize-hosted-guard',
                    'error_class': type(error).__name__, 'completed': False, 'production_services_changed': False}
         write_private(args.output, failure)
         print(json.dumps(failure), file=sys.stderr)

@@ -66,7 +66,7 @@ class Build:
         self.env.update(HOME=str(self.work/'home'), TMPDIR=str(self.work), DOCKER_CONFIG=str(self.work/'home/.docker'),
                         GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_NOSYSTEM='1', DOCKER_BUILDKIT='1')
         self.stage = 'initialize'; self.images = {}; self.contexts = {}; self.scans = {}; self.sboms = {}
-        need(self.run(['docker', 'context', 'show']).stdout.strip() == 'default', 'Default local hosted engine required')
+        need(self.run(['docker', 'context', 'show']).stdout.decode().strip() == 'default', 'Default local hosted engine required')
         context = json.loads(self.run(['docker', 'context', 'inspect', 'default']).stdout)[0]
         need(context['Endpoints']['docker']['Host'] == 'unix:///var/run/docker.sock', 'Unexpected engine endpoint')
         need(not self.run(['docker', 'ps', '-aq']).stdout.strip(), 'Disposable engine must start without containers')
