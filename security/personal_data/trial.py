@@ -79,7 +79,7 @@ def main(args):
             'partial_scans':getattr(runtime,'scans',{}),
             'public_stack':[{'source':str(Path(frame.filename).resolve().relative_to(ROOT)),'function':frame.name,'line':frame.lineno}
                             for frame in traceback.extract_tb(error.__traceback__) if Path(frame.filename).resolve().is_relative_to(ROOT)]}
-        write_private(args.output, failure); print(json.dumps(failure),file=sys.stderr)
+        write_private(args.output, failure); print(json.dumps({key:value for key,value in failure.items() if key!='partial_scans'}),file=sys.stderr)
         raise SystemExit(2)
 
 

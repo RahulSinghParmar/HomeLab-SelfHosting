@@ -90,7 +90,7 @@ class Functional:
         if family:
             database = rows['postgres' if self.name == 'affine' else 'database']['Id']
             if self.name == 'firefly':
-                script = 'export MYSQL_PWD="$(cat "$MARIADB_ROOT_PASSWORD_FILE")"; exec mariadb -uroot -N -e "SELECT VERSION();"'
+                script = 'export MYSQL_PWD="$(cat "$MYSQL_PASSWORD_FILE")"; exec mariadb -u "$MYSQL_USER" -D "$MYSQL_DATABASE" -N -e "SELECT VERSION();"'
                 version = self.execute(database, 'sh', '-ec', script).splitlines()[0]
                 need(version.startswith(family+'.'), 'Database major/minor family changed')
                 observed = {'version': version, 'extensions': {}}
