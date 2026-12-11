@@ -23,7 +23,8 @@ BASELINE = 'c8260be3b540e925820efaf3ba56303dbdd7d722'
 ARCHIVE = 'HomeLab-SelfHosting-1.0.0-alpha.4.zip'
 ARCHIVE_HASH = '97c6e287d60b464195c67f8a7c45fa8a62f114a3bbcb8b4008529aea24fb90a4'
 PLATFORMS = {'windows-amd64', 'linux-amd64', 'linux-arm64', 'macos-amd64', 'macos-arm64'}
-RELEASE_TOOLING = {'tools/release_handoff_trial.py', 'tools/validate_repository.py',
+# Acceptance reconciliation reads published evidence; it is not application runtime.
+RELEASE_TOOLING = {'tools/release_handoff_trial.py', 'tools/production_acceptance_trial.py', 'tools/validate_repository.py',
                    *(f'tools/validate_phase{phase}.py' for phase in range(4, 11))}
 
 

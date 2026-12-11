@@ -1,0 +1,117 @@
+{
+  "contract": "production-acceptance-reconciliation-v1",
+  "assessed_release": "v1.0.0-rc.1",
+  "assessed_commit": "4285cca4aebf59fc358ecd50d8835b8835d94996",
+  "historical_application_commit": "c8260be3b540e925820efaf3ba56303dbdd7d722",
+  "assets": {
+    "HomeLab-SelfHosting-1.0.0-rc.1.zip": "5947450c18406756dd3504eea62f4432b76573bc5a50c8f1d7c902ebe7701cc7",
+    "release-evidence.json": "e03f9eab46cfaefa4a33ab12da81d2f2e0432b14c090a61858d8ff04a253cef5",
+    "security-source.json": "2d10e631ead35c51b5154d959a36d15c5d464eba09735d6fcfc73d40d685dce9",
+    "release-readiness.json": "d6913fa050bb3c04ec9361e40176c0512ff71899af7afb5d452e03cbcf81a7ed",
+    "release-handoff.json": "3d21b991840dd7d2121fcf9ce50eab35b9cfd1f01218afeb6d68203ba5f847a5",
+    "historical-alpha4-evidence.zip": "67fd4392b96ef8a4a7ce2da07bbc2ce8f1dd08f4fcef6e9dc2c21ade7a97e917",
+    "dependency-inventory.json": "6ce0f012466742b2cd34e042bcb6c4b17d0e62dd7f7bbd3a0cfdb800d5ca1c3c",
+    "release-first-run-summary.json": "44590cd1452606f8c6abc29b2e42d6a6576dc5db543f2a31c3207a2d3733c89a"
+  },
+  "stable_publication_allowed": false,
+  "phase10_complete": false,
+  "live_service_operations_allowed": false,
+  "gate_rules": [
+    {
+      "id": "fresh-windows-desktop-content-restore-and-reboot",
+      "priority": "P1",
+      "status": "unverified",
+      "required_evidence": "Clean Windows installation with nonempty application restore, sign-in/content checks and reboot startup evidence.",
+      "boundary": "Requires a separate Windows test installation; do not reboot or reinstall the running server."
+    },
+    {
+      "id": "macos-docker-application-recovery",
+      "priority": "P2",
+      "status": "unverified",
+      "required_evidence": "Actual selected Docker application installation, encrypted content restore and restart on the claimed macOS targets.",
+      "boundary": "Requires suitable macOS Docker hardware; CLI-only evidence is insufficient."
+    },
+    {
+      "id": "linux-arm64-application-recovery",
+      "priority": "P2",
+      "status": "unverified",
+      "required_evidence": "Actual ARM64 images, application content, encrypted restore and restart on an ARM64 host.",
+      "boundary": "Requires ARM64 application execution; amd64 emulation and native CLI tests are insufficient."
+    },
+    {
+      "id": "interrupted-database-upgrade-and-rollback",
+      "priority": "P1",
+      "status": "unverified",
+      "required_evidence": "Interrupt a real disposable schema migration and recover the original version from its consistent backup in fresh storage.",
+      "boundary": "Only disposable databases; a controlled container stop is not a migration interruption."
+    },
+    {
+      "id": "physical-power-loss-and-replaced-drive-identity",
+      "priority": "P1",
+      "status": "unverified",
+      "required_evidence": "Owner-approved spare-hardware power-loss and replacement-storage rehearsal with verified identity, original content and independent key.",
+      "boundary": "No power, drive or service operations on the running server; hardware availability is required."
+    },
+    {
+      "id": "phase8-external-access-policy-and-client-acceptance",
+      "priority": "P0",
+      "status": "partial",
+      "required_evidence": "Resolve and document whether hosted-source 403 responses match the intended access policy, then obtain policy-consistent external transport/client evidence.",
+      "boundary": "Preserve owner mobile successes; do not relax or bypass Cloudflare protections to force a passing probe."
+    },
+    {
+      "id": "maintained-secret-scanner-and-full-history-review",
+      "priority": "done",
+      "status": "passed-for-assessed-release",
+      "required_evidence": "The locked RC1 source/history/release scanner proof is complete, with zero unreviewed findings.",
+      "boundary": "Applies only to the assessed RC1 commit; changed source needs its own scan."
+    },
+    {
+      "id": "current-image-dependency-and-license-review",
+      "priority": "P0",
+      "status": "blocked",
+      "required_evidence": "Triage package findings, scan actual custom outputs and non-amd64 targets, review licenses and test compatible pinned replacements with recovery.",
+      "boundary": "Dated source-reference findings are not a live-server inventory; package fixes do not imply a fixed publisher image."
+    },
+    {
+      "id": "annotated-synthetic-application-screenshots",
+      "priority": "P2",
+      "status": "partial",
+      "required_evidence": "Complete the selected-scope annotated synthetic application evidence bundle with byte/source identities.",
+      "boundary": "The published Glance screenshot guide is limited historical evidence; this review does not revalidate image bytes."
+    },
+    {
+      "id": "independent-new-user-full-installation-and-operations",
+      "priority": "P1",
+      "status": "unverified",
+      "required_evidence": "An independent person installs selected services, uses actual content, operates backups and restores from the guide without author assistance.",
+      "boundary": "Automated source-ZIP first-run and existing-host reference tests do not satisfy the human requirement."
+    }
+  ],
+  "security_work_order": [
+    {
+      "id": "S1",
+      "scope": "Nextcloud and code-server custom image outputs",
+      "action": "Build only on isolated disposable infrastructure, record output digests/SBOMs and scan the installed toolchain/package set before selecting changes.",
+      "acceptance": "Actual output scan and compatible content/backup/recovery tests; scanning only a base image cannot close this work."
+    },
+    {
+      "id": "S2",
+      "scope": "Personal-data applications and databases",
+      "action": "Review Immich database/server, Paperless, AFFiNE/pgvector, Karakeep, Nextcloud and Firefly package findings; prioritize compatible same-major fixes.",
+      "acceptance": "Original content, application-consistent pre-upgrade backup, candidate restart and fresh-root original-version recovery; protect originals and identity keys."
+    },
+    {
+      "id": "S3",
+      "scope": "Monitoring, public utilities, chat and control components",
+      "action": "Review Kuma, Stirling-PDF, Matrix, Portainer and Beszel references and their actual declared features.",
+      "acceptance": "Selected feature tests, authenticated boundaries, source/version identity and bounded recovery; host-engine control remains opt-in."
+    },
+    {
+      "id": "S4",
+      "scope": "Optional media integrations and validation/build helpers",
+      "action": "Review FlareSolverr and other optional media references separately from build stages, browser test images and the nested test engine.",
+      "acceptance": "Publisher fix availability and required features must be verified; do not silently substitute forks, suppress findings or disable existing services."
+    }
+  ]
+}

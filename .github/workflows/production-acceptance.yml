@@ -1,0 +1,48 @@
+name: Reconcile published production acceptance
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/production_acceptance_trial.py'
+      - 'tests/test_production_acceptance.py'
+      - 'docs/acceptance-policy.json'
+      - 'docs/validation/production-acceptance.json'
+      - '.github/workflows/production-acceptance.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Validate immutable intake and refusal tests
+        run: |
+          python -I -B tools/production_acceptance_trial.py validate
+          python -B -m unittest discover -s tests -p test_production_acceptance.py -v
+      - name: Download only reviewed public RC1 assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -c "import json; print('\n'.join(json.load(open('docs/acceptance-policy.json'))['assets']))" | while IFS= read -r asset; do
+            gh release download v1.0.0-rc.1 --repo RahulSinghParmar/HomeLab-SelfHosting --pattern "$asset" --dir "${{ runner.temp }}/acceptance-evidence"
+          done
+      - name: Reconcile original scopes and require the committed snapshot
+        run: >-
+          python -I -B tools/production_acceptance_trial.py review
+          --evidence-dir "${{ runner.temp }}/acceptance-evidence" --controller-sha "${{ github.sha }}"
+          --check-snapshot --output "${{ runner.temp }}/production-acceptance.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: production-acceptance
+          path: ${{ runner.temp }}/production-acceptance.json
+          if-no-files-found: error
+          retention-days: 30

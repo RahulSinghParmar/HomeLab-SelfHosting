@@ -1,0 +1,714 @@
+{
+  "assessed_release": "v1.0.0-rc.1",
+  "assessed_release_commit": "4285cca4aebf59fc358ecd50d8835b8835d94996",
+  "base_gate_count": 10,
+  "base_report_preserved": true,
+  "contract": "production-acceptance-reconciliation-v1",
+  "current_workspace_security_assessed": false,
+  "evidence_assets_sha256": {
+    "HomeLab-SelfHosting-1.0.0-rc.1.zip": "5947450c18406756dd3504eea62f4432b76573bc5a50c8f1d7c902ebe7701cc7",
+    "dependency-inventory.json": "6ce0f012466742b2cd34e042bcb6c4b17d0e62dd7f7bbd3a0cfdb800d5ca1c3c",
+    "historical-alpha4-evidence.zip": "67fd4392b96ef8a4a7ce2da07bbc2ce8f1dd08f4fcef6e9dc2c21ade7a97e917",
+    "release-evidence.json": "e03f9eab46cfaefa4a33ab12da81d2f2e0432b14c090a61858d8ff04a253cef5",
+    "release-first-run-summary.json": "44590cd1452606f8c6abc29b2e42d6a6576dc5db543f2a31c3207a2d3733c89a",
+    "release-handoff.json": "3d21b991840dd7d2121fcf9ce50eab35b9cfd1f01218afeb6d68203ba5f847a5",
+    "release-readiness.json": "d6913fa050bb3c04ec9361e40176c0512ff71899af7afb5d452e03cbcf81a7ed",
+    "security-source.json": "2d10e631ead35c51b5154d959a36d15c5d464eba09735d6fcfc73d40d685dce9"
+  },
+  "gate_counts": {
+    "blocked": 1,
+    "partial": 2,
+    "passed-for-assessed-release": 1,
+    "unverified": 6
+  },
+  "gates": [
+    {
+      "base_status": "unverified",
+      "boundary": "Requires a separate Windows test installation; do not reboot or reinstall the running server.",
+      "evidence_scope": "see scoped evidence and required acceptance",
+      "id": "fresh-windows-desktop-content-restore-and-reboot",
+      "priority": "P1",
+      "required_evidence": "Clean Windows installation with nonempty application restore, sign-in/content checks and reboot startup evidence.",
+      "status": "unverified"
+    },
+    {
+      "base_status": "unverified",
+      "boundary": "Requires suitable macOS Docker hardware; CLI-only evidence is insufficient.",
+      "evidence_scope": "see scoped evidence and required acceptance",
+      "id": "macos-docker-application-recovery",
+      "priority": "P2",
+      "required_evidence": "Actual selected Docker application installation, encrypted content restore and restart on the claimed macOS targets.",
+      "status": "unverified"
+    },
+    {
+      "base_status": "unverified",
+      "boundary": "Requires ARM64 application execution; amd64 emulation and native CLI tests are insufficient.",
+      "evidence_scope": "see scoped evidence and required acceptance",
+      "id": "linux-arm64-application-recovery",
+      "priority": "P2",
+      "required_evidence": "Actual ARM64 images, application content, encrypted restore and restart on an ARM64 host.",
+      "status": "unverified"
+    },
+    {
+      "base_status": "unverified",
+      "boundary": "Only disposable databases; a controlled container stop is not a migration interruption.",
+      "evidence_scope": "see scoped evidence and required acceptance",
+      "id": "interrupted-database-upgrade-and-rollback",
+      "priority": "P1",
+      "required_evidence": "Interrupt a real disposable schema migration and recover the original version from its consistent backup in fresh storage.",
+      "status": "unverified"
+    },
+    {
+      "base_status": "unverified",
+      "boundary": "No power, drive or service operations on the running server; hardware availability is required.",
+      "evidence_scope": "see scoped evidence and required acceptance",
+      "id": "physical-power-loss-and-replaced-drive-identity",
+      "priority": "P1",
+      "required_evidence": "Owner-approved spare-hardware power-loss and replacement-storage rehearsal with verified identity, original content and independent key.",
+      "status": "unverified"
+    },
+    {
+      "base_status": "unverified",
+      "boundary": "Preserve owner mobile successes; do not relax or bypass Cloudflare protections to force a passing probe.",
+      "evidence_scope": "see scoped evidence and required acceptance",
+      "id": "phase8-external-access-policy-and-client-acceptance",
+      "priority": "P0",
+      "required_evidence": "Resolve and document whether hosted-source 403 responses match the intended access policy, then obtain policy-consistent external transport/client evidence.",
+      "status": "partial"
+    },
+    {
+      "base_status": "unverified",
+      "boundary": "Applies only to the assessed RC1 commit; changed source needs its own scan.",
+      "evidence_scope": "4285cca4aebf59fc358ecd50d8835b8835d94996",
+      "id": "maintained-secret-scanner-and-full-history-review",
+      "priority": "done",
+      "required_evidence": "The locked RC1 source/history/release scanner proof is complete, with zero unreviewed findings.",
+      "status": "passed-for-assessed-release"
+    },
+    {
+      "base_status": "unverified",
+      "boundary": "Dated source-reference findings are not a live-server inventory; package fixes do not imply a fixed publisher image.",
+      "evidence_scope": "see scoped evidence and required acceptance",
+      "id": "current-image-dependency-and-license-review",
+      "priority": "P0",
+      "required_evidence": "Triage package findings, scan actual custom outputs and non-amd64 targets, review licenses and test compatible pinned replacements with recovery.",
+      "status": "blocked"
+    },
+    {
+      "base_status": "unverified",
+      "boundary": "The published Glance screenshot guide is limited historical evidence; this review does not revalidate image bytes.",
+      "evidence_scope": "see scoped evidence and required acceptance",
+      "id": "annotated-synthetic-application-screenshots",
+      "priority": "P2",
+      "required_evidence": "Complete the selected-scope annotated synthetic application evidence bundle with byte/source identities.",
+      "status": "partial"
+    },
+    {
+      "base_status": "unverified",
+      "boundary": "Automated source-ZIP first-run and existing-host reference tests do not satisfy the human requirement.",
+      "evidence_scope": "see scoped evidence and required acceptance",
+      "id": "independent-new-user-full-installation-and-operations",
+      "priority": "P1",
+      "required_evidence": "An independent person installs selected services, uses actual content, operates backups and restores from the guide without author assistance.",
+      "status": "unverified"
+    }
+  ],
+  "image_security": {
+    "controller_commit": "c8260be3b540e925820efaf3ba56303dbdd7d722",
+    "count_scope": "package/advisory occurrences in source-referenced images; not live exploitability or confirmed installed containers",
+    "counts_by_reference_usage": {
+      "module-or-build": {
+        "image_references": 45,
+        "operational_scan_errors": 0,
+        "vulnerability_counts": {
+          "CRITICAL": 272,
+          "HIGH": 9232,
+          "LOW": 8605,
+          "MEDIUM": 16495,
+          "UNKNOWN": 1796
+        }
+      },
+      "recovery-or-candidate-only": {
+        "image_references": 9,
+        "operational_scan_errors": 0,
+        "vulnerability_counts": {
+          "CRITICAL": 355,
+          "HIGH": 6378,
+          "LOW": 4944,
+          "MEDIUM": 11572,
+          "UNKNOWN": 1373
+        }
+      }
+    },
+    "custom_outputs_scanned": false,
+    "licenses_cleared": false,
+    "live_inventory_checked": false,
+    "module_build_roles": {
+      "application-or-supporting-runtime": {
+        "critical": 245,
+        "high": 8090,
+        "references": 39
+      },
+      "browser-validation": {
+        "critical": 0,
+        "high": 42,
+        "references": 1
+      },
+      "build-stage": {
+        "critical": 3,
+        "high": 112,
+        "references": 2
+      },
+      "custom-build-base": {
+        "critical": 20,
+        "high": 928,
+        "references": 2
+      },
+      "nested-validation-engine": {
+        "critical": 4,
+        "high": 60,
+        "references": 1
+      }
+    },
+    "module_build_triage": [
+      {
+        "critical": 43,
+        "critical_package_fixes_reported": 39,
+        "high": 3303,
+        "reference": "ghcr.io/flaresolverr/flaresolverr@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/media-management/images.json"
+        ]
+      },
+      {
+        "critical": 23,
+        "critical_package_fixes_reported": 5,
+        "high": 729,
+        "reference": "ghcr.io/karakeep-app/karakeep@sha256:69ae5315c618b7c14c1af3e34c6e211acdb231793af424ecd1cab0b70691d987",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/karakeep/images.json"
+        ]
+      },
+      {
+        "critical": 23,
+        "critical_package_fixes_reported": 20,
+        "high": 222,
+        "reference": "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/immich/images.json"
+        ]
+      },
+      {
+        "critical": 16,
+        "critical_package_fixes_reported": 14,
+        "high": 702,
+        "reference": "docker.io/library/nextcloud:34.0.5-apache@sha256:6fa4abe69092501914598949276b60ef0774c0efa5fa14672fd0993107de95dd",
+        "role": "custom-build-base",
+        "sources": [
+          "modules/nextcloud/images.json"
+        ]
+      },
+      {
+        "critical": 16,
+        "critical_package_fixes_reported": 13,
+        "high": 503,
+        "reference": "ghcr.io/paperless-ngx/paperless-ngx@sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/paperless-ngx/images.json",
+          "modules/releases/security-upgrades.json"
+        ]
+      },
+      {
+        "critical": 16,
+        "critical_package_fixes_reported": 16,
+        "high": 271,
+        "reference": "lscr.io/linuxserver/lidarr@sha256:9fddcf5c613361edfce390d4e6b7c364282e71e90a40ce7793077fed788f6e63",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/media-management/images.json"
+        ]
+      },
+      {
+        "critical": 16,
+        "critical_package_fixes_reported": 13,
+        "high": 148,
+        "reference": "pgvector/pgvector:pg16@sha256:ccc6e83d6e35e931dc7c5def2022729d5a6c370318d099181995567ff1fb4d6b",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/affine/images.json"
+        ]
+      },
+      {
+        "critical": 14,
+        "critical_package_fixes_reported": 9,
+        "high": 247,
+        "reference": "louislam/uptime-kuma@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/releases/security-upgrades.json",
+          "modules/uptime-kuma/image.json"
+        ]
+      },
+      {
+        "critical": 14,
+        "critical_package_fixes_reported": 14,
+        "high": 206,
+        "reference": "ghcr.io/seerr-team/seerr@sha256:d8fab675b55ad293ded98fd71efcfd46054cbad9746534ae1cc4794a88c0b3be",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/media-management/images.json"
+        ]
+      },
+      {
+        "critical": 10,
+        "critical_package_fixes_reported": 10,
+        "high": 203,
+        "reference": "lscr.io/linuxserver/radarr@sha256:084b3b2ab1d0ef930660727259546a241f2bdf67c9ed085d54bf1486a6887c9b",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/media-management/images.json"
+        ]
+      },
+      {
+        "critical": 10,
+        "critical_package_fixes_reported": 10,
+        "high": 184,
+        "reference": "lscr.io/linuxserver/prowlarr@sha256:04be30163fbaf48d6aeee7b5893c9f6614ffbad6d853971df0d6dcdf01c7f104",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/media-management/images.json"
+        ]
+      },
+      {
+        "critical": 10,
+        "critical_package_fixes_reported": 10,
+        "high": 110,
+        "reference": "stirlingtools/stirling-pdf@sha256:7ed4d9681d18e4fbc3aa6a63647c4b5c2bcc4b75841df7c05d7e3d2320f5c9a1",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/stirling-pdf/image.json"
+        ]
+      },
+      {
+        "critical": 9,
+        "critical_package_fixes_reported": 8,
+        "high": 272,
+        "reference": "ghcr.io/immich-app/immich-server:v3.3.5@sha256:485d546a2e31d6a8b4db8423fcba5c109de8c218d93410af115fd1ccfc4352a6",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/immich/images.json"
+        ]
+      },
+      {
+        "critical": 9,
+        "critical_package_fixes_reported": 8,
+        "high": 113,
+        "reference": "ghcr.io/toeverything/affine@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/affine/images.json"
+        ]
+      },
+      {
+        "critical": 7,
+        "critical_package_fixes_reported": 7,
+        "high": 97,
+        "reference": "ghcr.io/immich-app/immich-machine-learning:v3.3.5@sha256:5b28c9352c8374b8a1ed96fbdd8d6755fea6e43510ec43fdf6538aa02ea40f56",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/immich/images.json"
+        ]
+      },
+      {
+        "critical": 4,
+        "critical_package_fixes_reported": 3,
+        "high": 226,
+        "reference": "ghcr.io/coder/code-server:4.145.0@sha256:992796b850b8b7ec6f7393b8dd2295840a65cf5071981990ff41ef52dd566c43",
+        "role": "custom-build-base",
+        "sources": [
+          "modules/code-server/build.json",
+          "modules/code-server/image/Dockerfile"
+        ]
+      },
+      {
+        "critical": 4,
+        "critical_package_fixes_reported": 4,
+        "high": 60,
+        "reference": "docker@sha256:0b6d18a4a222e71c88be6034926b4f6cde2fc33c2218643d03ccfddc65995470",
+        "role": "nested-validation-engine",
+        "sources": [
+          "modules/portainer/images.json"
+        ]
+      },
+      {
+        "critical": 4,
+        "critical_package_fixes_reported": 4,
+        "high": 51,
+        "reference": "lscr.io/linuxserver/bazarr@sha256:9a625883f054e722795affe5e3ca71057e6ed817ecdf99f4a99624346fcc509c",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/media-management/images.json"
+        ]
+      },
+      {
+        "critical": 3,
+        "critical_package_fixes_reported": 1,
+        "high": 376,
+        "reference": "fireflyiii/core@sha256:f394519b738e72e55ad4f99916f30d04c2668709501a7f4267b50288ffe8db37",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/firefly-iii/images.json",
+          "modules/releases/security-upgrades.json"
+        ]
+      },
+      {
+        "critical": 3,
+        "critical_package_fixes_reported": 2,
+        "high": 202,
+        "reference": "ghcr.io/element-hq/synapse:v1.164.2@sha256:f0df87cff259872637b4b5e5174b9977e5e3046dd421505407803b5e45c5f842",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/matrix/images.json"
+        ]
+      },
+      {
+        "critical": 3,
+        "critical_package_fixes_reported": 3,
+        "high": 92,
+        "reference": "mcr.microsoft.com/dotnet/sdk:8.0-alpine@sha256:3111b113abec80b4a8a3d4b5cebebf61a4cdab019b7e56ca3e6389e6ac4e1c8d",
+        "role": "build-stage",
+        "sources": [
+          "modules/beszel-windows-host/Dockerfile.agent-windows"
+        ]
+      },
+      {
+        "critical": 3,
+        "critical_package_fixes_reported": 3,
+        "high": 69,
+        "reference": "docker.io/valkey/valkey:9@sha256:c123e3715db63d06d4ad6964884037aa0d5d4d703939b9929954112889708e1d",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/immich/images.json"
+        ]
+      },
+      {
+        "critical": 2,
+        "critical_package_fixes_reported": 1,
+        "high": 153,
+        "reference": "ghcr.io/karakeep-app/karakeep-chrome@sha256:4ad61127638dd27bfe685222787c5780dd1d083d23a7658c39af657775814c44",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/karakeep/images.json"
+        ]
+      },
+      {
+        "critical": 2,
+        "critical_package_fixes_reported": 1,
+        "high": 102,
+        "reference": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/paperless-ngx/images.json",
+          "modules/releases/security-upgrades.json"
+        ]
+      },
+      {
+        "critical": 2,
+        "critical_package_fixes_reported": 2,
+        "high": 62,
+        "reference": "docker.io/library/postgres:18-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/nextcloud/images.json"
+        ]
+      },
+      {
+        "critical": 2,
+        "critical_package_fixes_reported": 2,
+        "high": 37,
+        "reference": "getmeili/meilisearch@sha256:860fa4baed04ae1c235de870edab0c8006227546dea1bbb6411fbfc5e27cf1db",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/karakeep/images.json"
+        ]
+      },
+      {
+        "critical": 1,
+        "critical_package_fixes_reported": 0,
+        "high": 138,
+        "reference": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/jellyfin/image.json"
+        ]
+      },
+      {
+        "critical": 1,
+        "critical_package_fixes_reported": 1,
+        "high": 58,
+        "reference": "postgres:15.19-alpine@sha256:eab009ce9447a891d9482702d370bbf132c18563bb87cfdcc2b815c6d3b0372f",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/matrix/images.json"
+        ]
+      },
+      {
+        "critical": 1,
+        "critical_package_fixes_reported": 1,
+        "high": 27,
+        "reference": "mariadb@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/firefly-iii/images.json",
+          "modules/releases/security-upgrades.json"
+        ]
+      },
+      {
+        "critical": 1,
+        "critical_package_fixes_reported": 1,
+        "high": 27,
+        "reference": "python@sha256:540c7d91f98ff6880174c40e99067bf5941eb54d818a7a5e094d188b196a934d",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/glance/collector/image.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 75,
+        "reference": "lscr.io/linuxserver/sonarr@sha256:386c962ee6e260e3a5656b25df2ed056bcc9b6410e197d075f9547fd14c23bca",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/media-management/images.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 42,
+        "reference": "mcr.microsoft.com/playwright@sha256:06a9939e57531807f8d5fd76ce44b53165ffb7d7501d87ab10e285c20b1e971f",
+        "role": "browser-validation",
+        "sources": [
+          "modules/affine/browser.json",
+          "modules/affine/browser/Dockerfile",
+          "modules/karakeep/browser.json",
+          "modules/karakeep/browser/Dockerfile",
+          "modules/vaultwarden/browser.json",
+          "modules/vaultwarden/browser/Dockerfile"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 20,
+        "reference": "golang:1.26-alpine@sha256:c95332c2af86b6d89b91bd0500f4b9529ccbd090a0d1855c6d1ceaa142ae8615",
+        "role": "build-stage",
+        "sources": [
+          "modules/beszel-windows-host/Dockerfile.agent-windows"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 20,
+        "reference": "lscr.io/linuxserver/qbittorrent@sha256:75ecbb1c89ab7b0a21c4bde40b4820e4f1649d2d56d83b91913422155e8d2a5f",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/media-management/images.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 16,
+        "reference": "portainer/portainer-ce@sha256:da7f74b74c7f37c50d2ebd3db4c6bcfdbf2fe9ca1e8b4c6c0203e39fde1fd249",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/portainer/images.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 10,
+        "reference": "docker.io/library/redis:8.2-alpine@sha256:b51665e66f00759be7c3152ad5ac3c66fb2f619c13ef62dea7cc1f9914524635",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/nextcloud/images.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 10,
+        "reference": "ghcr.io/element-hq/element-web:v1.12.35@sha256:406b48b80153818284a235fa3600b2a5b5b6b0aa0e4ef4896b36d8d3461352f3",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/matrix/images.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 10,
+        "reference": "redis:8-alpine@sha256:3811787313eba226a2ef38658c6ccb91cd5e110edc89c37767de373120a0e5a0",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/affine/images.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 9,
+        "reference": "vaultwarden/server@sha256:bbe684a02d6b0db54256ff88eac9754f4519284a7b26314afc241fd7d0918191",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/releases/security-upgrades.json",
+          "modules/vaultwarden/images.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 7,
+        "reference": "alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/firefly-iii/images.json",
+          "modules/releases/security-upgrades.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 7,
+        "reference": "glanceapp/glance@sha256:4d7445bc7971836858ffddee5d7501f1efbabb6e694a45b1dde1a789bb1943bb",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/glance/image.json",
+          "modules/releases/walkthrough.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 6,
+        "reference": "henrygd/beszel-agent@sha256:31cc28b1278691747a18483ab510695b3db8e8ce9aab361e7a8c47ac58f55333",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/beszel/image.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 6,
+        "reference": "henrygd/beszel@sha256:7b3ee8cd890263b2c1b2f332b139b91a22f6d770bbfb0eced5737b3be9add65b",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/beszel/image.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 4,
+        "reference": "cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/cloudflare-tunnel/image-lock.json"
+        ]
+      },
+      {
+        "critical": 0,
+        "critical_package_fixes_reported": 0,
+        "high": 0,
+        "reference": "valkey/valkey@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a",
+        "role": "application-or-supporting-runtime",
+        "sources": [
+          "modules/paperless-ngx/images.json",
+          "modules/releases/security-upgrades.json"
+        ]
+      }
+    ],
+    "new_scan_performed": false,
+    "non_amd64_images_scanned": false,
+    "observation_time_utc": "2026-12-10T20:49:30.844280+00:00",
+    "package_fix_is_publisher_image_fix": false
+  },
+  "kind": "homelab-production-acceptance-reconciliation",
+  "open_gate_count": 9,
+  "phase10_complete": false,
+  "policy_sha256": "82a7f916f8f1d402352ce8774b108cc6e4f9209d579d6dd15dbc2433f785233e",
+  "production_services_changed": false,
+  "scope": "locked published RC1 evidence; no current server or new source security certification",
+  "scoped_validation": {
+    "application_tests_reexecuted": false,
+    "external_runtime_retested": false,
+    "historical_application_checks": 52,
+    "historical_application_controller": "c8260be3b540e925820efaf3ba56303dbdd7d722",
+    "independent_human_installation_proven": false,
+    "screenshots_reverified": false,
+    "source_first_run_checks_per_target": 11,
+    "source_first_run_targets": [
+      "linux",
+      "macos",
+      "windows"
+    ]
+  },
+  "security_work_order": [
+    {
+      "acceptance": "Actual output scan and compatible content/backup/recovery tests; scanning only a base image cannot close this work.",
+      "action": "Build only on isolated disposable infrastructure, record output digests/SBOMs and scan the installed toolchain/package set before selecting changes.",
+      "id": "S1",
+      "scope": "Nextcloud and code-server custom image outputs"
+    },
+    {
+      "acceptance": "Original content, application-consistent pre-upgrade backup, candidate restart and fresh-root original-version recovery; protect originals and identity keys.",
+      "action": "Review Immich database/server, Paperless, AFFiNE/pgvector, Karakeep, Nextcloud and Firefly package findings; prioritize compatible same-major fixes.",
+      "id": "S2",
+      "scope": "Personal-data applications and databases"
+    },
+    {
+      "acceptance": "Selected feature tests, authenticated boundaries, source/version identity and bounded recovery; host-engine control remains opt-in.",
+      "action": "Review Kuma, Stirling-PDF, Matrix, Portainer and Beszel references and their actual declared features.",
+      "id": "S3",
+      "scope": "Monitoring, public utilities, chat and control components"
+    },
+    {
+      "acceptance": "Publisher fix availability and required features must be verified; do not silently substitute forks, suppress findings or disable existing services.",
+      "action": "Review FlareSolverr and other optional media references separately from build stages, browser test images and the nested test engine.",
+      "id": "S4",
+      "scope": "Optional media integrations and validation/build helpers"
+    }
+  ],
+  "source_scanner": {
+    "assessed_commit": "4285cca4aebf59fc358ecd50d8835b8835d94996",
+    "history_commits": 115,
+    "lockfiles": [
+      "modules/affine/browser/package-lock.json",
+      "modules/vaultwarden/browser/package-lock.json"
+    ],
+    "observation_time_utc": "2026-12-11T05:43:43.509839+00:00",
+    "rerun_by_this_review": false,
+    "reviewed_observations": 17,
+    "scope": "locked published source, history and release kit only",
+    "source_dependency_counts": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "LOW": 0,
+      "MEDIUM": 0,
+      "UNKNOWN": 0
+    },
+    "unreviewed_secret_findings": 0
+  },
+  "stable_publication_allowed": false,
+  "status": "blocked",
+  "verifier_source_sha256": "14e03b3d8366c14e643d239b50097dea96f053b73f1f6bb6f05a736402bd626a"
+}

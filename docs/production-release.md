@@ -1,5 +1,7 @@
 # Phase 10 production release preparation
 
+The post-RC1 [acceptance reconciliation](production-acceptance.md) consumes locked published evidence and distinguishes one passed-for-RC1 scanner gate from nine open gates. The frozen prerequisite report below remains intact; its ten `unverified` labels are not a consolidated current decision. The reconciliation grants no stable approval and performs no service operations.
+
 The **1.0.0-rc.1 handoff** provides the [maintenance guide](maintenance-guide.md), [complete module/platform matrix](release-support.md) and [historical-evidence custody checks](validation/release-handoff.md). It is a prerelease, not stable production approval. Current source/package checks are separate from the unchanged alpha.4 application results and dated image findings. `phase10_complete` remains false.
 
 `1.0.0-alpha.1` starts production-release preparation. It supplies newcomer/operations guides, tracked-source packaging, a dependency-reference inventory and first-run command rehearsals. Stable `1.0.0` and full production recovery remain blocked. The [roadmap](roadmap.md) still requires actual recovery, security, licensing, screenshots and independent user evidence.

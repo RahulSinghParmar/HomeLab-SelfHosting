@@ -178,6 +178,7 @@
   "runtime_reuse_scope": "unchanged application implementation, pinned images and trial inputs; historical proof identities preserved; no application tests reexecuted",
   "excluded_release_tooling": [
     "tools/release_handoff_trial.py",
+    "tools/production_acceptance_trial.py",
     "tools/validate_repository.py",
     "tools/validate_phase4.py",
     "tools/validate_phase5.py",

@@ -6,11 +6,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from homelab import __version__, releases, security_review, operator_walkthrough
 from tools.release_handoff_trial import support
+from tools.production_acceptance_trial import policy as acceptance_policy
 
 
 def validate_phase10(root=ROOT):
     if __version__ != '1.0.0-rc.1': raise ValueError('Phase 10 version drift')
     support(root)
+    acceptance_policy(root)
+    for relative in ('docs/production-acceptance.md','docs/validation/production-acceptance.json',
+                     'tests/test_production_acceptance.py','.github/workflows/production-acceptance.yml'):
+        if not (root/relative).is_file(): raise ValueError('Missing acceptance reconciliation artifact')
     for relative in ('docs/maintenance-guide.md','docs/release-support.md','docs/release-support.json',
                      'docs/validation/release-handoff.md','docs/releases/v1.0.0-rc.1.md',
                      '.github/workflows/release-handoff.yml','tests/test_release_handoff.py'):

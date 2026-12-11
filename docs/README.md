@@ -4,6 +4,8 @@ Use this page as the entry point for the HomeLab-SelfHosting blueprint. Start wi
 
 **1.0.0-rc.1 handoff:** [Maintenance and recovery](maintenance-guide.md) · [All 21 modules, platforms and known limitations](release-support.md) · [Release notes](releases/v1.0.0-rc.1.md) · [Evidence custody](validation/release-handoff.md). Stable production acceptance remains blocked; application adapters retain their bounded experimental profiles.
 
+Use the post-RC1 [acceptance reconciliation](production-acceptance.md) and [machine-readable report](validation/production-acceptance.json) for completed scoped checks, nine remaining gates and the security/recovery work order.
+
 ## Start safely
 
 Read [the security, privacy, dependency and documentation review](security-review.md) for current scanner findings and release blockers.

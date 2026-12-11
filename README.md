@@ -13,6 +13,8 @@ Build a local-first homelab with understandable service selection, private confi
 
 For ongoing operation, use the [maintenance and recovery guide](docs/maintenance-guide.md). [Release notes](docs/releases/v1.0.0-rc.1.md) distinguish new package checks from historical application evidence; no running deployment is updated by publishing this kit.
 
+The post-RC1 [acceptance reconciliation and prioritized closure plan](docs/production-acceptance.md) recognizes the completed RC1 source-scanner gate and preserves nine open gates. It does not modify the published release, waive requirements or operate live services.
+
 With Python 3.12 or later, run these read-only commands from the reviewed extracted source directory:
 
 ```sh
