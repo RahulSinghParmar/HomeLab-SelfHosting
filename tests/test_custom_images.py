@@ -10,9 +10,68 @@ from unittest import mock
 
 from homelab.config import ConfigError
 from security.custom_images import builder, functional
+from security.custom_images import verify as evidence
 
 
 class CustomImageTests(unittest.TestCase):
+    def complete_evidence(self, module):
+        producer = 'a'*40; record = builder.policy()
+        proof = {key: False for key in evidence.FALSE_FLAGS}
+        proof.update(kind='homelab-custom-image-security', contract='custom-image-security-v1',
+                     controller_commit=producer, module=module, status='passed-with-remaining-findings',
+                     actual_output_scanned=True, platform='linux/amd64', checks=sorted(evidence.CHECKS[module]),
+                     base_inputs=record[module], images={}, contexts={}, scans={},
+                     details={'observed_versions': {}},
+                     frozen_database_files_sha256={key: {'metadata.json': 'b'*64} for key in ('db', 'java-db')},
+                     image_hygiene={'after': {'baked_access_configuration_present': False}})
+        sboms = {}
+        for phase, digit in (('before', 'c'), ('after', 'd')):
+            image = 'sha256:'+digit*64; context = evidence.expected_context(module, phase)
+            proof['images'][phase] = image; proof['contexts'][phase] = context
+            proof['scans'][phase] = {'built_image_id': image, 'context_sha256': context['sha256'],
+                'status': 'scanned', 'vulnerability_counts': {name: 0 for name in builder.security_review.SEVERITIES},
+                'vulnerabilities': [], 'package_count': 1, 'license_occurrences': {'MIT': 1},
+                'license_legal_clearance': False, 'filters_or_suppressions_applied': False,
+                'canonical_report_sha256': 'e'*64}
+            proof['details']['observed_versions'][phase] = record[module][phase]['version'] if module == 'nextcloud' else {
+                'code_server': record[module][phase]['version'], 'node': 'v'+record[module][phase]['node']['version']}
+            sboms[phase] = {'kind': 'homelab-custom-image-sbom', 'controller_commit': producer, 'module': module,
+                'variant': phase, 'built_image_id': image, 'context_sha256': context['sha256'],
+                'production_data_used': False, 'legal_clearance': False,
+                'sbom': {'bomFormat': 'CycloneDX', 'components': [{'name': 'synthetic-package'}]}}
+        return proof, sboms, producer
+
+    def test_complete_proof_binding_accepts_both_profiles_and_refuses_tampering(self):
+        for module in evidence.CHECKS:
+            proof, sboms, producer = self.complete_evidence(module)
+            result = evidence.verify(proof, sboms, module, producer)
+            self.assertEqual(result['checks_passed'], len(evidence.CHECKS[module]))
+            for section, field, value in (('contexts', 'after', {'sha256': 'f'*64}),
+                                           ('images', 'after', proof['images']['before'])):
+                altered = copy.deepcopy(proof); altered[section][field] = value
+                with self.subTest(module=module, field=section), self.assertRaises(ConfigError):
+                    evidence.verify(altered, sboms, module, producer)
+            altered = copy.deepcopy(sboms); altered['after']['controller_commit'] = 'f'*40
+            with self.assertRaises(ConfigError): evidence.verify(proof, altered, module, producer)
+
+    def test_candidate_baked_access_configuration_is_refused(self):
+        proof, sboms, producer = self.complete_evidence('code-server')
+        proof['image_hygiene']['after']['baked_access_configuration_present'] = True
+        with self.assertRaises(ConfigError): evidence.verify(proof, sboms, 'code-server', producer)
+
+    def test_baseline_diagnostic_never_substitutes_for_full_evidence(self):
+        with self.assertRaises(ConfigError): evidence.verify({'kind': 'homelab-custom-image-baseline-diagnostic'}, {}, 'nextcloud', 'a'*40)
+
+    def test_recovery_check_cannot_be_missing_duplicated_or_replaced(self):
+        for module, expected in evidence.CHECKS.items():
+            complete = sorted(expected); evidence.require_checks(module, complete)
+            for altered in (complete[:-1], complete+[complete[0]], complete[:-1]+['unrelated-shallow-test']):
+                with self.subTest(module=module), self.assertRaises(ConfigError): evidence.require_checks(module, altered)
+
+    def test_base_scan_cannot_masquerade_as_custom_output_scan(self):
+        context = {'sha256': 'b'*64}
+        with self.assertRaises(ConfigError): evidence.scan_binding({'built_image_id': 'sha256:'+'a'*64, 'context_sha256': 'b'*64}, 'sha256:'+'c'*64, context)
+
     def test_diagnostic_only_repeats_exact_public_literal_messages(self):
         self.assertEqual(builder.safe_reason(ConfigError('Image drift')), 'Image drift')
         self.assertEqual(builder.safe_reason(KeyError('after')), 'missing-public-field:after')

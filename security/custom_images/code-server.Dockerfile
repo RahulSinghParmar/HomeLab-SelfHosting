@@ -60,7 +60,8 @@ RUN mkdir -p /opt/homelab/extensions \
     && chmod 0700 /home/coder/.secure
 
 USER coder
-RUN install-code-extensions /opt/homelab/extensions.txt /opt/homelab/extensions
+RUN install-code-extensions /opt/homelab/extensions.txt /opt/homelab/extensions \
+    && rm -f /home/coder/.config/code-server/config.yaml
 
 WORKDIR /home/coder/project
 LABEL org.homelab.code-server.version="${CODE_SERVER_VERSION}" \

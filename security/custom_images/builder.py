@@ -147,6 +147,14 @@ class Build:
         image = (self.work/(phase+'.iid')).read_text().strip()
         need(re.fullmatch(r'sha256:[a-f0-9]{64}', image), 'Built image identity missing')
         self.images[phase] = image
+        if self.module == 'code-server':
+            present = self.run(['docker', 'run', '--rm', '--network', 'none', '--cap-drop', 'ALL',
+                                '--entrypoint', '/bin/sh', image, '-ec',
+                                'test -e /home/coder/.config/code-server/config.yaml'], check=False)
+            need(present.returncode in (0, 1), 'Image access-configuration check failed')
+            if not hasattr(self, 'image_hygiene'): self.image_hygiene = {}
+            self.image_hygiene[phase] = {'baked_access_configuration_present': present.returncode == 0}
+            if phase == 'after': need(present.returncode == 1, 'Candidate must not bake an access configuration into the image')
         return image
 
     def prepare_scanner(self):
@@ -203,6 +211,7 @@ class Build:
                 'base_inputs': self.policy[self.module], 'images': self.images, 'scans': self.scans,
                 'scanner_version': '0.77.0', 'frozen_database_files_sha256': self.database,
                 'checks': checks, 'details': details, 'status': 'passed-with-remaining-findings',
+                'image_hygiene': getattr(self, 'image_hygiene', {}),
                 'actual_output_scanned': True, 'production_services_changed': False, 'production_data_used': False,
                 'deployed_image_exported': False, 'private_configuration_uploaded': False,
                 'application_defaults_promoted': False, 'stable_production_approval': False,

@@ -200,6 +200,9 @@ class Functional:
         return compose
 
     def code(self):
+        need(self.build.image_hygiene['after']['baked_access_configuration_present'] is False,
+             'Candidate access configuration was baked into the image')
+        self.passed('candidate-access-configuration-not-baked')
         self.mark('baseline-actual-editor-and-content')
         original = self.code_spec('before'); source = self.save_compose('source', original)
         password = self.initialize_code(source, 'before', 'source')
