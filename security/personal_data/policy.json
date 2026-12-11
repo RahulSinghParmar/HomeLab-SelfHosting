@@ -1,0 +1,187 @@
+{
+  "contract": "personal-data-security-v1",
+  "platform": "linux/amd64",
+  "baseline_source_commit": "44725bd2841cc78190df1d140b1a55219a047a52",
+  "production_changes_allowed": false,
+  "automatic_promotion_allowed": false,
+  "profiles": {
+    "immich": {
+      "module_directory": "immich",
+      "before": {
+        "server": "ghcr.io/immich-app/immich-server:v3.3.5@sha256:485d546a2e31d6a8b4db8423fcba5c109de8c218d93410af115fd1ccfc4352a6",
+        "machine_learning": "ghcr.io/immich-app/immich-machine-learning:v3.3.5@sha256:5b28c9352c8374b8a1ed96fbdd8d6755fea6e43510ec43fdf6538aa02ea40f56",
+        "cache": "docker.io/valkey/valkey:9@sha256:c123e3715db63d06d4ad6964884037aa0d5d4d703939b9929954112889708e1d",
+        "database": "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23"
+      },
+      "after": {
+        "server": "ghcr.io/immich-app/immich-server:v3.4.2@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd",
+        "machine_learning": "ghcr.io/immich-app/immich-machine-learning:v3.4.2@sha256:739405742a79bd7447227c553bb62ed5491aa36acf00bc667af7f9c93b6fae91",
+        "database": "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+        "cache": "docker.io/valkey/valkey:9@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
+      },
+      "versions": {
+        "before": "3.3.5",
+        "after": "3.4.2"
+      },
+      "baseline_manifest_sha256": "f69c22a8067a8930ac8d7528de2960db69859e71bd472f91a30502657589a155",
+      "database_family": "14",
+      "custom_nextcloud_app": false,
+      "rebuild_derived_search": false
+    },
+    "nextcloud": {
+      "module_directory": "nextcloud",
+      "before": {
+        "app": "docker.io/library/nextcloud:34.0.5-apache@sha256:6fa4abe69092501914598949276b60ef0774c0efa5fa14672fd0993107de95dd",
+        "database": "docker.io/library/postgres:18-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873",
+        "cache": "docker.io/library/redis:8.2-alpine@sha256:b51665e66f00759be7c3152ad5ac3c66fb2f619c13ef62dea7cc1f9914524635"
+      },
+      "after": {
+        "app": "docker.io/library/nextcloud:34.0.7-apache@sha256:ddd37367d2ffa33a9d7d832e6006081d46a5d0f52e68f72c8c43e4ef071b0ffb",
+        "database": "docker.io/library/postgres:18-alpine@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58",
+        "cache": "docker.io/library/redis:8.2-alpine@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3"
+      },
+      "versions": {
+        "before": "34.0.5",
+        "after": "34.0.7"
+      },
+      "baseline_manifest_sha256": "728b6a51ba492b18e686db8bae02abbb14f3de17a71a10bf3fc40b39317e8021",
+      "database_family": "18",
+      "custom_nextcloud_app": true,
+      "rebuild_derived_search": false
+    },
+    "paperless": {
+      "module_directory": "paperless-ngx",
+      "before": {
+        "paperless": "ghcr.io/paperless-ngx/paperless-ngx@sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9",
+        "database": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+        "broker": "valkey/valkey@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a"
+      },
+      "after": {
+        "paperless": "ghcr.io/paperless-ngx/paperless-ngx:3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0",
+        "database": "docker.io/library/postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+        "broker": "docker.io/valkey/valkey:9-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a"
+      },
+      "versions": {
+        "before": "3.5.1",
+        "after": "3.6.0"
+      },
+      "baseline_manifest_sha256": "ed408fb1075dbadad029943cbfe64fca793e5f7884b82fbdb1c595015fce245c",
+      "database_family": "18",
+      "custom_nextcloud_app": false,
+      "rebuild_derived_search": false
+    },
+    "affine": {
+      "module_directory": "affine",
+      "before": {
+        "affine": "ghcr.io/toeverything/affine@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099",
+        "database": "pgvector/pgvector:pg16@sha256:ccc6e83d6e35e931dc7c5def2022729d5a6c370318d099181995567ff1fb4d6b",
+        "cache": "redis:8-alpine@sha256:3811787313eba226a2ef38658c6ccb91cd5e110edc89c37767de373120a0e5a0"
+      },
+      "after": {
+        "affine": "ghcr.io/toeverything/affine:0.27.4@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099",
+        "database": "docker.io/pgvector/pgvector:pg16@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30",
+        "cache": "docker.io/library/redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2"
+      },
+      "versions": {
+        "before": "0.27.4",
+        "after": "0.27.4"
+      },
+      "baseline_manifest_sha256": "66e49122f80ed6fb25433e7ca910c76c8ad93d1edc66c4b96557ebdf4a91a546",
+      "database_family": "16",
+      "custom_nextcloud_app": false,
+      "rebuild_derived_search": false
+    },
+    "karakeep": {
+      "module_directory": "karakeep",
+      "before": {
+        "app": "ghcr.io/karakeep-app/karakeep@sha256:69ae5315c618b7c14c1af3e34c6e211acdb231793af424ecd1cab0b70691d987",
+        "chrome": "ghcr.io/karakeep-app/karakeep-chrome@sha256:4ad61127638dd27bfe685222787c5780dd1d083d23a7658c39af657775814c44",
+        "search": "getmeili/meilisearch@sha256:860fa4baed04ae1c235de870edab0c8006227546dea1bbb6411fbfc5e27cf1db"
+      },
+      "after": {
+        "app": "ghcr.io/karakeep-app/karakeep:0.36.0@sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2",
+        "chrome": "ghcr.io/karakeep-app/karakeep-chrome:latest@sha256:c3c6c4c0ec25cc0a843bbf3bc92f51f6c4ba0bbf2bbcbef97854fc83cf88196d",
+        "search": "docker.io/getmeili/meilisearch:v1.60.1@sha256:886ac790377daf1aa13a837c59591bd763c3d4917c22e098fa86d684dfdba9e3"
+      },
+      "versions": {
+        "before": "0.34.1",
+        "after": "0.36.0"
+      },
+      "baseline_manifest_sha256": "c34e6b20be2178dcc43e25fe931b2f5179607a48791f33c7581b5c48a2d80462",
+      "database_family": null,
+      "custom_nextcloud_app": false,
+      "rebuild_derived_search": true
+    },
+    "firefly": {
+      "module_directory": "firefly-iii",
+      "before": {
+        "app": "fireflyiii/core@sha256:f394519b738e72e55ad4f99916f30d04c2668709501a7f4267b50288ffe8db37",
+        "database": "mariadb@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738",
+        "cron": "alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f"
+      },
+      "after": {
+        "app": "docker.io/fireflyiii/core:version-6.7.17@sha256:a779d12146e5fdbaa86e6a29aa1cec07b441252fc957c2dd18bb7be3c4b4e75d",
+        "database": "docker.io/library/mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738",
+        "cron": "docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f"
+      },
+      "versions": {
+        "before": "6.7.15",
+        "after": "6.7.17"
+      },
+      "baseline_manifest_sha256": "0d30e883a08e99b620e42c11d765bd2d2b01f0d70cabf2066463e249f3cf041f",
+      "database_family": "10.11",
+      "custom_nextcloud_app": false,
+      "rebuild_derived_search": false
+    },
+    "vaultwarden": {
+      "module_directory": "vaultwarden",
+      "before": {
+        "app": "vaultwarden/server@sha256:bbe684a02d6b0db54256ff88eac9754f4519284a7b26314afc241fd7d0918191"
+      },
+      "after": {
+        "app": "docker.io/vaultwarden/server:1.37.5-alpine@sha256:bbe684a02d6b0db54256ff88eac9754f4519284a7b26314afc241fd7d0918191"
+      },
+      "versions": {
+        "before": "1.37.5",
+        "after": "1.37.5"
+      },
+      "baseline_manifest_sha256": "2e5f817254a53284852d903588c390a1c06638907209d448fc8e343944f59d0a",
+      "database_family": null,
+      "custom_nextcloud_app": false,
+      "rebuild_derived_search": false
+    }
+  },
+  "release_provenance": {
+    "immich": {
+      "tag": "v3.4.2",
+      "url": "https://github.com/immich-app/immich/releases/tag/v3.4.2",
+      "published_at": "2026-11-18T20:14:51Z"
+    },
+    "affine": {
+      "tag": "v0.27.4",
+      "url": "https://github.com/toeverything/AFFiNE/releases/tag/v0.27.4",
+      "published_at": "2026-08-18T16:51:39Z"
+    },
+    "karakeep": {
+      "tag": "v0.36.0",
+      "url": "https://github.com/karakeep-app/karakeep/releases/tag/v0.36.0",
+      "published_at": "2026-12-06T03:06:52Z"
+    },
+    "paperless": {
+      "tag": "v3.6.0",
+      "url": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.0",
+      "published_at": "2026-12-11T02:26:09Z"
+    },
+    "firefly": {
+      "tag": "v6.7.17",
+      "url": "https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.17",
+      "published_at": "2026-12-11T08:49:25Z"
+    },
+    "vaultwarden": {
+      "tag": "1.37.5",
+      "url": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.5",
+      "published_at": "2026-11-01T22:16:50Z"
+    }
+  },
+  "immich_upstream_compose_sha256": "1455e3f474687cb96ecb2eab23a0a7268ac5515b094022c66f3902ceb7f0a564"
+}

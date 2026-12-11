@@ -1,0 +1,80 @@
+"""Hosted-only personal-data scans, candidate compatibility and original/candidate recovery."""
+import argparse
+import ast
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import sys
+import traceback
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from homelab.io import write_private
+from homelab.config import need
+from security.personal_data.policy import DIRECTORIES, changed_roles, digest
+from security.personal_data.runtime import Runtime
+from security.personal_data.functional import Functional, CHECKS
+
+
+def safe_reason(error):
+    messages = set()
+    paths = list((ROOT/'security/personal_data').glob('*.py'))+[ROOT/'homelab'/(name+'.py') for name in DIRECTORIES]
+    paths += [ROOT/'homelab/privatefs.py', ROOT/'security/custom_images/builder.py']
+    for path in paths:
+        for node in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+                index = 1 if node.func.id == 'need' else 0 if node.func.id in ('RuntimeError','ConfigError') else None
+                if index is not None and len(node.args)>index and isinstance(node.args[index], ast.Constant) and isinstance(node.args[index].value,str):
+                    messages.add(node.args[index].value)
+    return str(error) if str(error) in messages else 'detail-withheld'
+
+
+def main(args):
+    runtime = None
+    try:
+        runtime = Runtime(args.profile, args.work_root, args.controller_sha)
+        # Controller subprocesses also inherit only the isolated public environment.
+        os.environ.clear(); os.environ.update(runtime.env)
+        if args.baseline_probe:
+            checks, details = Functional(runtime).run(probe=True)
+            write_private(args.output, {'kind':'homelab-personal-data-baseline-diagnostic','controller_commit':args.controller_sha,
+                'profile':args.profile,'status':'diagnostic-only-not-acceptance','checks':checks,'details':details,
+                'output_scans_performed':False,'upgrade_recovery_acceptance':False,'production_services_changed':False})
+            return
+        runtime.initialize_scans(); runtime.prepare_scanner()
+        for key in runtime.scan_keys:
+            runtime.scan(key)
+            write_private(args.output.with_name('personal-'+args.profile+'-'+key+'-sbom.json'), runtime.sboms[key])
+        checks, details = Functional(runtime).run()
+        need(len(checks)==len(CHECKS) and set(checks)==CHECKS, 'Complete application/database and recovery evidence required')
+        record = {'kind':'homelab-personal-data-security','contract':'personal-data-security-v1','profile':args.profile,
+            'controller_commit':args.controller_sha,'platform':'linux/amd64','status':'validated-candidate-with-open-security-gates',
+            'policy_input':runtime.selected,'scan_time_utc':datetime.now(timezone.utc).isoformat(),'scanner_version':'0.77.0',
+            'image_inputs':runtime.image_inputs,'effective_references':runtime.actual,'contexts':{k:runtime.contexts[k] for k in runtime.scan_keys},
+            'scans':runtime.scans,'frozen_database_files_sha256':runtime.database,'checks':checks,'details':details,
+            'changed_published_roles':changed_roles(runtime.selected),'unchanged_image_revalidation':not changed_roles(runtime.selected),
+            'production_services_changed':False,'production_data_used':False,'private_configuration_uploaded':False,
+            'module_defaults_promoted':False,'stable_production_approval':False,'database_major_upgrade_tested':False,
+            'database_migration_interruption_tested':False,'physical_storage_recovery_tested':False,
+            'non_amd64_runtime_tested':False,'encrypted_off_host_recovery_tested':False,'licenses_legally_cleared':False}
+        write_private(args.output, record)
+        print(json.dumps({'profile':args.profile,'checks_passed':len(checks),'production_services_changed':False}),flush=True)
+    except Exception as error:
+        failure = {'kind':'homelab-personal-data-security-failure','controller_commit':args.controller_sha,'profile':args.profile,
+            'stage':runtime.stage if runtime else 'hosted-initialization','error_class':type(error).__name__,'reason':safe_reason(error),
+            'completed':False,'production_services_changed':False,
+            'public_stack':[{'source':str(Path(frame.filename).resolve().relative_to(ROOT)),'function':frame.name,'line':frame.lineno}
+                            for frame in traceback.extract_tb(error.__traceback__) if Path(frame.filename).resolve().is_relative_to(ROOT)]}
+        write_private(args.output, failure); print(json.dumps(failure),file=sys.stderr)
+        raise SystemExit(2)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--profile',choices=tuple(DIRECTORIES),required=True)
+    parser.add_argument('--controller-sha',required=True)
+    parser.add_argument('--work-root',type=Path,required=True)
+    parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--baseline-probe',action='store_true')
+    main(parser.parse_args())
