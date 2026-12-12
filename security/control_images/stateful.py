@@ -239,7 +239,8 @@ def exercise(runtime):
             marker.chmod(0o644)
             runtime.text(['docker', 'cp', marker, rows['stirling']['Id'] + ':/customFiles/blueprint-marker.txt'])
         eventually(lambda: stirling_probe(module, plan, api_key), 180)
-        observed = runtime.run(['docker', 'exec', rows['stirling']['Id'], 'cat', '/customFiles/blueprint-marker.txt']).stdout
+        observed = runtime.run(['docker', 'exec', '--user', '1001:1001', rows['stirling']['Id'],
+                                'cat', '/customFiles/blueprint-marker.txt']).stdout
         need(observed == PDF_MARKER, 'Stored PDF utility configuration marker was lost')
         return {'rotation': 90, 'stored_marker_sha256': hashlib.sha256(observed).hexdigest()}
 
