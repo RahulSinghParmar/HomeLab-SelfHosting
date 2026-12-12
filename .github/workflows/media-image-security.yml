@@ -1,0 +1,45 @@
+name: Optional media and helper image security
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Select isolated media lifecycle profiles
+        type: choice
+        options: [all, media-video, media-index, media-request, media-client]
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  trial:
+    name: Batch 4 ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        profile: ${{ fromJSON(inputs.profile == 'all' && '["media-video","media-index","media-request","media-client"]' || format('["{0}"]', inputs.profile)) }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Scan actual images and verify synthetic recovery
+        env:
+          MEDIA_PROFILE: ${{ matrix.profile }}
+        run: |
+          python -I -B security/media_images/trial.py --profile "$MEDIA_PROFILE" \
+            --controller-sha "$GITHUB_SHA" --work-root "$RUNNER_TEMP/$MEDIA_PROFILE" \
+            --output "$RUNNER_TEMP/$MEDIA_PROFILE-proof.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: batch4-${{ matrix.profile }}
+          path: ${{ runner.temp }}/${{ matrix.profile }}-*.json
+          if-no-files-found: error
+          retention-days: 30

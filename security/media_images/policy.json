@@ -1,0 +1,212 @@
+{
+  "components": {
+    "bazarr": {
+      "after": {
+        "image": "lscr.io/linuxserver/bazarr:v1.6.2-ls376@sha256:0cefde35456b7091f6431186d125f70b979584f1761b88e06656384a8e53fada",
+        "image_id": "sha256:ef9b36e0b885db6dcd52e5f65fcd6e9bdb257e3bbb409479f7d937814ee4ae63",
+        "platform_digest": "sha256:355c460add0e1689cbfafea6bd7d09ef83daab7b85a4139c537245dff9bc8b6b",
+        "public_build_version": "Linuxserver.io version:- v1.6.2-ls376 Build-date:- 2026-12-09T05:40:11+00:00",
+        "version": "1.6.2"
+      },
+      "before": {
+        "image": "lscr.io/linuxserver/bazarr@sha256:9a625883f054e722795affe5e3ca71057e6ed817ecdf99f4a99624346fcc509c",
+        "version": "1.6.2"
+      },
+      "release": {
+        "published_at": "2026-12-09T05:57:13Z",
+        "tag": "v1.6.2-ls376",
+        "url": "https://github.com/linuxserver/docker-bazarr/releases/tag/v1.6.2-ls376"
+      }
+    },
+    "flaresolverr": {
+      "after": {
+        "image": "ghcr.io/flaresolverr/flaresolverr:v3.5.2@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767",
+        "image_id": "sha256:cd2872fa4a3e0bb10acee4063771adeba71feb8bf75311dd481a7a1ce3c32d36",
+        "platform_digest": "sha256:4ad0ed7de64622f9823594bf7bc237149158fca881f875aafbdd8456f6467134",
+        "public_build_version": "v3.5.2",
+        "version": "3.5.2"
+      },
+      "before": {
+        "image": "ghcr.io/flaresolverr/flaresolverr@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767",
+        "version": "3.5.2"
+      },
+      "release": {
+        "published_at": "2026-09-12T01:23:38Z",
+        "tag": "v3.5.2",
+        "url": "https://github.com/FlareSolverr/FlareSolverr/releases/tag/v3.5.2"
+      }
+    },
+    "lidarr": {
+      "after": {
+        "image": "lscr.io/linuxserver/lidarr:3.1.6.5079-ls52@sha256:d5d36bde027db0f0a220998405133b91f2e0bb72126a581677457c05a251d6e4",
+        "image_id": "sha256:4ceb44c23d2bc795d1704eaff1db042dd6f9837f6c7b591b7ead96073d606475",
+        "platform_digest": "sha256:4bf29d573ad9090b1ca27aef7072213d9c2a9284d3e8b459909e40d0fe05cb77",
+        "public_build_version": "Linuxserver.io version:- 3.1.6.5079-ls52 Build-date:- 2026-12-09T12:47:14+00:00",
+        "version": "3.1.6.5079"
+      },
+      "before": {
+        "image": "lscr.io/linuxserver/lidarr@sha256:9fddcf5c613361edfce390d4e6b7c364282e71e90a40ce7793077fed788f6e63",
+        "version": "3.1.6.5079"
+      },
+      "release": {
+        "published_at": "2026-12-09T13:02:50Z",
+        "tag": "3.1.6.5079-ls52",
+        "url": "https://github.com/linuxserver/docker-lidarr/releases/tag/3.1.6.5079-ls52"
+      }
+    },
+    "prowlarr": {
+      "after": {
+        "image": "lscr.io/linuxserver/prowlarr:3.1.0.5799-ls172@sha256:425932f2e287921add8ce5378730de5120e4375f697006d948f1cd6abc209f67",
+        "image_id": "sha256:7335e506d7d0b39421a801a61f0392e03c0b14891e5f6a92888af52b6b77d81b",
+        "platform_digest": "sha256:dd1955e22e17c7a82d6b4c5768dd5d825134f2881f3fcca86d6cead79e27921f",
+        "public_build_version": "Linuxserver.io version:- 3.1.0.5799-ls172 Build-date:- 2026-12-09T17:20:07+00:00",
+        "version": "3.1.0.5799"
+      },
+      "before": {
+        "image": "lscr.io/linuxserver/prowlarr@sha256:04be30163fbaf48d6aeee7b5893c9f6614ffbad6d853971df0d6dcdf01c7f104",
+        "version": "2.7.0.5723"
+      },
+      "release": {
+        "published_at": "2026-12-09T17:35:58Z",
+        "tag": "3.1.0.5799-ls172",
+        "url": "https://github.com/linuxserver/docker-prowlarr/releases/tag/3.1.0.5799-ls172"
+      }
+    },
+    "qbittorrent": {
+      "after": {
+        "image": "lscr.io/linuxserver/qbittorrent:5.3.1_v2.1.3-ls493@sha256:f9ce3b344bcbb2b5921392879a2a8347fe03b52ee4c66fbe35ef5bc526545a5c",
+        "image_id": "sha256:3e47b23a889a42842f21ab60209ff4e7db7e83e341b68f71b9866d2a35bc83d2",
+        "platform_digest": "sha256:a2e361e9c9ffab0b08913ec9ece04e7a8259bf5c82b4396097e6043033dcdc54",
+        "public_build_version": "Linuxserver.io version:- 5.3.1_v2.1.3-ls493 Build-date:- 2026-12-12T18:41:03+00:00",
+        "version": "5.3.1"
+      },
+      "before": {
+        "image": "lscr.io/linuxserver/qbittorrent@sha256:75ecbb1c89ab7b0a21c4bde40b4820e4f1649d2d56d83b91913422155e8d2a5f",
+        "version": "5.3.0"
+      },
+      "release": {
+        "published_at": "2026-12-12T18:50:57Z",
+        "tag": "5.3.1_v2.1.3-ls493",
+        "url": "https://github.com/linuxserver/docker-qbittorrent/releases/tag/5.3.1_v2.1.3-ls493"
+      }
+    },
+    "radarr": {
+      "after": {
+        "image": "lscr.io/linuxserver/radarr:7.0.3.10918-ls330@sha256:aadd795db4c32fd8a94afce373491d37e8030a1c876b845b5eb37f18e79b9bda",
+        "image_id": "sha256:04654d23dd48fa590acdd04d42437bfa495a8cb6e0a0b9910cab346e91c70215",
+        "platform_digest": "sha256:751d7e70b06fc824806d70b652f08d7ff347cf06725b14460fb36cea03bafd78",
+        "public_build_version": "Linuxserver.io version:- 7.0.3.10918-ls330 Build-date:- 2026-12-06T23:03:03+00:00",
+        "version": "7.0.3.10918"
+      },
+      "before": {
+        "image": "lscr.io/linuxserver/radarr@sha256:084b3b2ab1d0ef930660727259546a241f2bdf67c9ed085d54bf1486a6887c9b",
+        "version": "6.4.4.10685"
+      },
+      "release": {
+        "published_at": "2026-12-06T23:17:46Z",
+        "tag": "7.0.3.10918-ls330",
+        "url": "https://github.com/linuxserver/docker-radarr/releases/tag/7.0.3.10918-ls330"
+      }
+    },
+    "seerr": {
+      "after": {
+        "image": "ghcr.io/seerr-team/seerr:v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2",
+        "image_id": "sha256:7d1119e0cbe4ac2ccfedc22318c1b06eb43596a83bdd54bf6e2dbd5506b67629",
+        "platform_digest": "sha256:ccddd8e5c5b026790b447f4c97937751083227584c793864db218b460def7959",
+        "public_build_version": "v3.5.2",
+        "version": "3.5.2"
+      },
+      "before": {
+        "image": "ghcr.io/seerr-team/seerr@sha256:d8fab675b55ad293ded98fd71efcfd46054cbad9746534ae1cc4794a88c0b3be",
+        "version": "3.5.1"
+      },
+      "release": {
+        "published_at": "2026-11-12T11:03:01Z",
+        "tag": "v3.5.2",
+        "url": "https://github.com/seerr-team/seerr/releases/tag/v3.5.2"
+      }
+    },
+    "sonarr": {
+      "after": {
+        "image": "lscr.io/linuxserver/sonarr:4.0.20.3014-ls9@sha256:b1741c12b620ed9345bafd5b0266c28ac8c44b46a3ee8548ab0f15c501d54156",
+        "image_id": "sha256:91bda42a65f846f31bce9b12b8502df454d49df7b430d4d240a866be7089d77e",
+        "platform_digest": "sha256:495a861651536eb710e9f7214bf0d3b2fe7829747071bbac49eb8d48537039e3",
+        "public_build_version": "Linuxserver.io version:- 4.0.20.3014-ls9 Build-date:- 2026-12-12T12:25:14+00:00",
+        "version": "4.0.20.3014"
+      },
+      "before": {
+        "image": "lscr.io/linuxserver/sonarr@sha256:386c962ee6e260e3a5656b25df2ed056bcc9b6410e197d075f9547fd14c23bca",
+        "version": "4.0.20.3014"
+      },
+      "release": {
+        "published_at": "2026-12-12T12:34:13Z",
+        "tag": "4.0.20.3014-ls9",
+        "url": "https://github.com/linuxserver/docker-sonarr/releases/tag/4.0.20.3014-ls9"
+      }
+    }
+  },
+  "contract": "media-image-security-v1",
+  "helpers": {
+    "builder": {
+      "after": {
+        "image": "golang:1.26-alpine@sha256:d8fb4fff81351d1107e8cf6e1e542e556dcb78bb55e70631c65813e4a4e685dd",
+        "image_id": "sha256:e36448f76caf035eda75d9f5c00cbc9773205bf6c055c71011a6ef39d6759760",
+        "platform_digest": "sha256:a413fa9a8bae6e26af1a4dd481cb0bad8ed842fc9570aeaf0fc92db5b760b68d",
+        "public_build_version": null
+      },
+      "before": "golang:1.26-alpine@sha256:c95332c2af86b6d89b91bd0500f4b9529ccbd090a0d1855c6d1ceaa142ae8615"
+    },
+    "jellyfin": {
+      "after": {
+        "image": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+        "image_id": "sha256:995797bf87597b4247190e0034827f7887b34e75a4f603374591eab4f44172cb",
+        "platform_digest": "sha256:7da5184caa38c553f219f6772476540081f392a68049e2b68c923f6daf877f8e",
+        "public_build_version": "12.4"
+      },
+      "before": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+      "release": {
+        "published_at": "2026-10-26T21:30:17Z",
+        "tag": "v12.4",
+        "url": "https://github.com/jellyfin/jellyfin/releases/tag/v12.4"
+      }
+    },
+    "lhm-builder": {
+      "after": {
+        "image": "mcr.microsoft.com/dotnet/sdk:8.0-alpine@sha256:4f4992f8f302150e4adb5e78c324731e968493a30c0638985ba29cb42a858cd6",
+        "image_id": "sha256:5e56dd94b4c204b3200bed961df592f0e4643ded54f021814d9eb6ab8c264e73",
+        "platform_digest": "sha256:65748e343ac590ef76aea06bca8b1f0b504ea0f7f1f218c8891e0fc77e100176",
+        "public_build_version": null
+      },
+      "before": "mcr.microsoft.com/dotnet/sdk:8.0-alpine@sha256:3111b113abec80b4a8a3d4b5cebebf61a4cdab019b7e56ca3e6389e6ac4e1c8d"
+    },
+    "nested-engine": {
+      "after": {
+        "image": "docker:29-dind@sha256:4dda1d83098d4c558ba4699e172b396c85b8c1f93e2f7bd8ad58ab266d902b34",
+        "image_id": "sha256:08876b63e69fd9e51d597cd0ad55f76aa4ad49460bee4e70935553734c9378d4",
+        "platform_digest": "sha256:726af61591f25803f346bf425b929b3bba2a8210f5956bfa78a53e658762902f",
+        "public_build_version": null
+      },
+      "before": "docker@sha256:0b6d18a4a222e71c88be6034926b4f6cde2fc33c2218643d03ccfddc65995470"
+    },
+    "playwright": {
+      "after": {
+        "image": "mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe",
+        "image_id": "sha256:4a2f204daed3246485dcb89b1acf670414e59dbd51aa4e8a49471e9eebcf15bd",
+        "platform_digest": "sha256:53d5d5e3cd8179ce4918b00797931f5bc2c4ea4963349bef423e6d43628308e9",
+        "public_build_version": "1.66.0"
+      },
+      "before": "mcr.microsoft.com/playwright@sha256:06a9939e57531807f8d5fd76ce44b53165ffb7d7501d87ab10e285c20b1e971f",
+      "release": {
+        "published_at": "2026-12-10T20:33:27Z",
+        "tag": "v1.66.0",
+        "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0"
+      }
+    }
+  },
+  "source_inputs_sha256": {
+    "modules/beszel-windows-host/Dockerfile.agent-windows": "af09c321af6817a87860c3d68c9a65fe856a65077140d0cae16fe68c40bd3417",
+    "modules/jellyfin/image.json": "3c5104aee7a3385b7f4d5be20c7b868786372965c0cddb2b2eb0b11b794fa0ac",
+    "modules/media-management/images.json": "e87f347a2d3c789440de42dbd4a4cdda56104a470effc0c1b2baecfdd4ff3370",
+    "modules/vaultwarden/browser.json": "f212b0b4d43504d94e361a5859cda79a36d57ad2c449e9e3481cbfbe70cb6242"
+  }
+}
