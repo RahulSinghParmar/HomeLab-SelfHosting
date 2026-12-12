@@ -98,7 +98,8 @@ def qbittorrent_probe(runtime, row, port, version, key, seed):
     def signin(candidate):
         result, header = call(port, '/api/v2/auth/login', method='POST',
                               form={'username':'admin', 'password':candidate}, expected=(200,204))
-        need(result in (b'Ok.', b'') and header and header.startswith('SID='), 'qBittorrent login failed')
+        need(result in (b'Ok.', b'') and header
+             and re.match(r'^(?:SID|QBT_SID_[0-9]{1,5})=[^;\s]+', header), 'qBittorrent login failed')
         return header.split(';', 1)[0]
 
     cookie = signin(password)

@@ -35,25 +35,33 @@ const server = createServer(async (request, response) => {
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const url = `http://127.0.0.1:${server.address().port}`;
 let browser;
+let stage = 'launch';
 try {
   assert.notEqual(process.getuid(), 0);
   browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ acceptDownloads: true });
   const page = await context.newPage();
+  stage = 'anonymous';
   assert.equal((await context.request.get(url + '/artifact')).status(), 401);
+  stage = 'signin';
   await page.goto(url);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.getByRole('heading', { name: marker }).waitFor();
+  stage = 'download';
   const [download] = await Promise.all([
     page.waitForEvent('download'), page.getByRole('link', { name: 'Download fixture' }).click(),
   ]);
   const digest = createHash('sha256');
   for await (const part of await download.createReadStream()) digest.update(part);
   assert.equal(digest.digest('hex'), createHash('sha256').update(fixture).digest('hex'));
+  stage = 'separate';
   const separate = await browser.newContext();
   assert.equal((await separate.request.get(url + '/artifact')).status(), 401);
   console.log(JSON.stringify({ chromium: browser.version(), authenticated_download_exact: true, separate_session_denied: true }));
+} catch (error) {
+  console.error(`fixture-failure:${stage}:${error.name}`);
+  process.exitCode = 1;
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

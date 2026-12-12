@@ -108,6 +108,26 @@ def verify_shared(plan, evidence):
          and previous.sha256(library) == evidence['sha256'], 'Recovered shared bytes or hardlink differ')
 
 
+def remove_seerr_log_aliases(config):
+    logs = config/'seerr/logs'
+    need(not (config/'seerr').is_symlink() and not logs.is_symlink(),
+         'Seerr fixture log directory must stay inside the snapshot')
+    aliases = {'seerr.log': r'seerr-\d{4}-\d{2}-\d{2}\.log(?:\.\d+)?',
+               '.machinelogs.json': r'\.machinelogs-\d{4}-\d{2}-\d{2}\.json(?:\.\d+)?'}
+    removed = []
+    for name, pattern in aliases.items():
+        link = logs/name
+        if not link.is_symlink():
+            continue
+        target = Path(os.readlink(link))
+        sibling = logs/target.name
+        need(str(target.parent) in ('.', '/app/config/logs') and re.fullmatch(pattern, target.name)
+             and sibling.is_file() and not sibling.is_symlink(), 'Unexpected Seerr log symlink target')
+        link.unlink()
+        removed.append(name)
+    return sorted(removed)
+
+
 class MediaLifecycle:
     def __init__(self, runtime, data):
         self.runtime = runtime
@@ -197,7 +217,9 @@ class MediaLifecycle:
         self.runtime.mark('quiesced-backup-'+label)
         self.runtime.compose(pair, 'stop', '--timeout', '60', timeout=180)
         need(not any(row['State']['Running'] for row in self.runtime.rows(pair).values()), 'Backup source must be stopped')
-        integrity = previous.sqlite_quick_check(Path(plan['roots']['config']))
+        config = Path(plan['roots']['config'])
+        disposable_aliases = remove_seerr_log_aliases(config) if 'seerr' in self.roles else []
+        integrity = previous.sqlite_quick_check(config)
         if set(self.roles) != {'qbittorrent'}:
             need(integrity > 0, 'Expected actual application databases in stopped backup')
         snapshot = self.runtime.work/label
@@ -208,7 +230,8 @@ class MediaLifecycle:
             need(previous.tree_manifest(snapshot/area) == tree, 'Backup bytes drifted during copy')
         document = self.snapshot_manifest(snapshot)
         identity = hashlib.sha256(json.dumps(document, sort_keys=True).encode()).hexdigest()
-        self.details['snapshots'][label] = {'sha256': identity, 'sqlite_checked': integrity}
+        self.details['snapshots'][label] = {'sha256': identity, 'sqlite_checked': integrity,
+                                            'disposable_log_aliases_removed': disposable_aliases}
         return snapshot, document
 
     @staticmethod

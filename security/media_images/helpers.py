@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
 import secrets
 import shutil
 import zipfile
@@ -50,9 +51,16 @@ def browser(runtime, data):
         runtime.text(['docker','build','--platform','linux/amd64','--pull=false','--build-arg','BASE_IMAGE='+base,
                       '--iidfile',iid,context],timeout=900)
         image = iid.read_text().strip()
-        result = runtime.text(['docker','run','--rm','--network','none','--memory','768m','--pids-limit','256',
-                               '--cap-drop','ALL','--security-opt','no-new-privileges:true',image],timeout=150)
-        value = json.loads(result)
+        run = runtime.run(['docker','run','--rm','--network','none','--memory','768m','--shm-size','192m',
+                           '--pids-limit','256','--cap-drop','ALL','--security-opt','no-new-privileges:true',
+                           image],check=False,timeout=150)
+        if run.returncode:
+            diagnosis = re.search(rb'fixture-failure:(launch|anonymous|signin|download|separate):(TimeoutError|AssertionError|Error)',
+                                  run.stderr)
+            if diagnosis:
+                print(json.dumps({'synthetic_browser_failure':diagnosis[0].decode()}), flush=True)
+        need(run.returncode==0,'Synthetic browser compatibility failed')
+        value = json.loads(run.stdout)
         need(value['authenticated_download_exact'] is True and value['separate_session_denied'] is True,
              'Browser authentication or attachment bytes changed')
         observed = runtime.text(['docker','run','--rm','--network','none','--entrypoint','node',image,
@@ -126,7 +134,10 @@ def jellyfin_recovery(runtime, data):
         runtime.bind_images(pair)
         def ready():
             info = jf.request(base,'GET','/System/Info/Public',timeout=8)
-            need(info['Version']=='12.4','Unexpected Jellyfin runtime version')
+            observed = info['Version']
+            if isinstance(observed,str) and re.fullmatch(r'[0-9.]{2,30}',observed):
+                print(json.dumps({'jellyfin_observed_version':observed}), flush=True)
+            need(re.fullmatch(r'12\.4(?:\.0){0,2}',observed),'Unexpected Jellyfin runtime version')
             return info
         return eventually(ready,150)
 
