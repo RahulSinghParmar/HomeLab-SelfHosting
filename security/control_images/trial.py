@@ -1,6 +1,7 @@
 """Scan and rehearse isolated control, monitoring, chat and utility upgrades."""
 import argparse
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,7 @@ import re
 import shutil
 import socket
 import sys
+import tarfile
 import time
 import traceback
 from urllib.error import HTTPError, URLError
@@ -184,7 +186,17 @@ class ControlRuntime(Runtime):
             'database-locked': b'database may be already in use',
             'application-started': b'started stirlingpdfapplication',
             'java-out-of-memory': b'outofmemoryerror',
+            'sqlite-cannot-open': b'unable to open database',
+            'sqlite-readonly': b'readonly database',
+            'sqlite-lock': b'database is locked',
+            'sqlite-io': b'disk i/o error',
+            'sqlite-missing-table': b'no such table',
+            'migration-error': b'migration',
+            'startup-panic': b'panic:',
+            'missing-file': b'no such file or directory',
         }
+        restore_files = {'hub': ('/beszel_data/data.db', '/beszel_data/id_ed25519'),
+                         'stirling': ('/configs/settings.yml', '/customFiles/blueprint-marker.txt')}
         for pair in reversed(self.composes):
             if not pair[0].exists():
                 continue
@@ -200,6 +212,18 @@ class ControlRuntime(Runtime):
                                   'exit': status['ExitCode'], 'oom': status['OOMKilled'],
                                   'observed': [name for name, pattern in classes.items() if pattern in data]}),
                       flush=True)
+                for index, filename in enumerate(restore_files.get(role, ())):
+                    archive = self.run(['docker', 'cp', row['Id'] + ':' + filename, '-'],
+                                       check=False, timeout=12)
+                    if archive.returncode == 0 and len(archive.stdout) < 8_000_000:
+                        with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as opened:
+                            member = opened.next()
+                            print(json.dumps({'owned_service': role, 'synthetic_file_index': index,
+                                              'present': member is not None, 'uid': member.uid,
+                                              'gid': member.gid, 'mode': oct(member.mode)}), flush=True)
+                    else:
+                        print(json.dumps({'owned_service': role, 'synthetic_file_index': index,
+                                          'present': False}), flush=True)
             break
 
 

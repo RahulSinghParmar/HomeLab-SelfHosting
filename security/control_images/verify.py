@@ -36,6 +36,24 @@ def verify(profile, producer, proof, sboms):
          'Application and independent recovery checks are incomplete')
     need(re.fullmatch(r'[a-f0-9]{64}', proof['details']['original_backup_manifest_sha256']),
          'Original backup verification missing')
+    details = proof['details']
+    if profile == 'portainer':
+        versions = details['observed_upgrade_versions']
+        need(versions['portainer_version'] == selected['candidate_version']
+             and versions['engine_version'].startswith('29.'), 'Observed Portainer or nested-engine version differs')
+    if profile == 'matrix':
+        observations = details['version_observations']
+        expected_copies = {('source', 'before'), ('source', 'after'), ('old-recovered', 'before'),
+                           ('fresh', 'after'), ('candidate-recovered', 'after')}
+        need(expected_copies <= {(row['copy'], row['phase']) for row in observations}
+             and details['signing_identity_preserved'] is True
+             and details['authenticated_media_and_room'] is True, 'Matrix identity or independent recovery missing')
+        for row in observations:
+            need(re.match(r'^15\.\d+(?:\s|$)', row['postgres']) and (
+                row['phase'] == 'before' or (
+                    row['synapse'] == selected['matrix_images']['synapse']['version']
+                    and row['element'] == selected['matrix_images']['element']['version'])),
+                'Observed Matrix component version differs')
     databases = proof['frozen_databases']
     need(set(databases) == {'db', 'java-db'} and all(
         values and all(re.fullmatch(r'[a-f0-9]{64}', sha) for sha in values.values())
