@@ -1,5 +1,6 @@
 """Hosted-only scans and recovery trials for optional media and build helpers."""
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -18,6 +19,7 @@ from homelab.io import write_private
 from security.control_images.trial import ControlRuntime
 from security.personal_data.policy import image_digest
 from security.media_images import fixtures
+from security.media_images.http_probe import probe, probe_image
 from tools import media_management_trial as previous
 from tools.stateful_security_trial import static_container
 
@@ -68,6 +70,17 @@ def selected_images(name, data):
         return {'before': {role: refs['before']}, 'after': {role: refs['after']['image']}}
     return {phase: {role: normalized(data['components'][role][phase]['image']) for role in GROUPS[name]}
             for phase in ('before', 'after')}
+
+
+class MediaRuntime(ControlRuntime):
+    def initialize_scans(self):
+        if self.profile != 'browser':
+            return super().initialize_scans()
+        for key, source in self.browser_outputs.items():
+            self.scan_keys.append(key)
+            self.images[key] = source['image_id']
+            self.contexts[key] = source['context']
+            self.image_inputs[key] = {name:value for name,value in source.items() if name != 'context'}
 
 
 def copy_tree(source, destination):
@@ -159,6 +172,9 @@ class MediaLifecycle:
 
     def content(self, plan, pair, cred, phase, label, shared, *, seed=False):
         rows = self.runtime.bind_images(pair)
+        targets = {plan['ports'][role]: (row['Id'],media.PUBLISHED[role]) for role,row in rows.items()}
+        fixtures.transport = lambda port,route,method,headers,data: probe(
+            self.runtime,*targets[port],route,method,headers,data)
         versions = {role:self.data['components'][role][phase]['version'] for role in self.roles}
         result = fixtures.probe(self.runtime, plan, rows, cred, versions, seed=seed)
         if shared:
@@ -166,6 +182,16 @@ class MediaLifecycle:
         self.details['versions'][label] = versions
         self.details['content'][label] = result
         return result
+
+    def seed_seerr(self, plan, pair):
+        if 'seerr' not in self.roles:
+            return
+        self.runtime.compose(pair,'stop','--timeout','60',timeout=150)
+        path = Path(plan['roots']['config'])/'seerr/settings.json'
+        settings = json.loads(path.read_bytes())
+        settings['main']['applicationTitle'] = fixtures.TITLE
+        previous.write_json(path,settings)
+        self.start(pair)
 
     def snapshot(self, plan, pair, label):
         self.runtime.mark('quiesced-backup-'+label)
@@ -205,6 +231,7 @@ class MediaLifecycle:
         fixtures.prepare(original, credential)
         shared = previous.shared_storage_exercise(Path(original['roots']['data'])) if original['shared_data'] else None
         self.start(source)
+        self.seed_seerr(original, source)
         expected = self.content(original, source, credential, 'before', 'original', shared, seed=True)
         saved = self.snapshot(original, source, 'original-backup')
         self.checks.extend(('baseline-application-state','stopped-pre-upgrade-backup'))
@@ -232,6 +259,7 @@ class MediaLifecycle:
         fixtures.prepare(fresh, candidate_cred)
         new_shared = previous.shared_storage_exercise(Path(fresh['roots']['data'])) if fresh['shared_data'] else None
         self.start(new_pair)
+        self.seed_seerr(fresh, new_pair)
         fresh_content = self.content(fresh, new_pair, candidate_cred, 'after', 'candidate-fresh', new_shared, seed=True)
         new_saved = self.snapshot(fresh, new_pair, 'candidate-backup')
         self.runtime.down(new_pair)
@@ -251,11 +279,14 @@ def main():
     parser.add_argument('--work-root', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    runtime = ControlRuntime.__new__(ControlRuntime)
+    runtime = MediaRuntime.__new__(MediaRuntime)
     try:
         data = policy()
         selected = selected_images(args.profile, data)
-        ControlRuntime.__init__(runtime, args, selected)
+        MediaRuntime.__init__(runtime, args, selected)
+        if args.profile != 'browser':
+            runtime.probe_image = probe_image(ROOT)
+            runtime.pull(runtime.probe_image)
         try:
             if args.profile in SPECIAL:
                 from security.media_images.helpers import exercise
@@ -285,7 +316,12 @@ def main():
         print(json.dumps({'profile':args.profile, 'checks':checks}), flush=True)
     except Exception as error:
         positions = traceback.extract_tb(error.__traceback__)
-        allowed = re.fullmatch(r'[a-zA-Z0-9 -]{5,150}',str(error))
+        static = {node.args[1].value for path in HERE.glob('*.py')
+                  for node in ast.walk(ast.parse(path.read_text(encoding='utf-8')))
+                  if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id=='need'
+                  and len(node.args)>1 and isinstance(node.args[1],ast.Constant)
+                  and isinstance(node.args[1].value,str)}
+        allowed = str(error) in static or re.fullmatch(r'Unexpected local API status [1-5][0-9][0-9]',str(error))
         proof = {'kind':'homelab-media-image-failure','controller_commit':args.controller_sha,'profile':args.profile,
                  'stage':getattr(runtime,'stage','initialize'),'error':type(error).__name__,
                  'safe_reason':str(error) if allowed else None,

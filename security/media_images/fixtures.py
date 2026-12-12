@@ -4,9 +4,7 @@ import json
 from pathlib import Path
 import re
 import secrets
-from urllib.error import HTTPError
 from urllib.parse import urlencode
-from urllib.request import Request, ProxyHandler, HTTPRedirectHandler, build_opener
 from xml.etree import ElementTree as ET
 
 from homelab.config import need
@@ -14,16 +12,11 @@ from security.control_images.trial import eventually
 
 TITLE = 'HomeLab isolated recovery'
 ARR = {'lidarr': 'v1', 'prowlarr': 'v1', 'radarr': 'v3', 'sonarr': 'v3'}
-
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):
-        return None
+transport = None
 
 
 def call(port, route, *, method='GET', body=None, form=None, key=None, cookie=None, expected=(200,)):
-    base = f'http://127.0.0.1:{port}'
-    headers = {'Origin': base, 'Referer': base+'/'}
+    headers = {}
     data = None
     if body is not None:
         data = json.dumps(body).encode()
@@ -35,16 +28,9 @@ def call(port, route, *, method='GET', body=None, form=None, key=None, cookie=No
         headers['X-Api-Key'] = key
     if cookie:
         headers['Cookie'] = cookie
-    opener = build_opener(ProxyHandler({}), NoRedirect())
-    try:
-        response = opener.open(Request(base+route, data=data, headers=headers, method=method), timeout=20)
-    except HTTPError as error:
-        response = error
-    with response:
-        need(response.code in expected, f'Unexpected local API status {response.code}')
-        data = response.read(1_000_001)
-        need(len(data) <= 1_000_000, 'Local synthetic API response too large')
-        return data, response.headers.get('Set-Cookie')
+    response = transport(port,route,method,headers,data)
+    need(response['status'] in expected, f"Unexpected local API status {response['status']}")
+    return response['data'], response['cookie']
 
 
 def value(*args, **kwargs):
@@ -63,8 +49,6 @@ def prepare(plan, credentials):
                                   'UpdateAutomatically': 'False'}.items():
                 ET.SubElement(xml, name).text = setting
             ET.ElementTree(xml).write(folder/'config.xml', encoding='utf-8')
-        elif role == 'seerr':
-            (folder/'settings.json').write_text(json.dumps({'main': {'applicationTitle': TITLE}}), encoding='utf-8')
         elif role == 'bazarr':
             (folder/'config').mkdir()
             (folder/'config/config.yaml').write_text(

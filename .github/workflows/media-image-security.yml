@@ -6,7 +6,7 @@ on:
       profile:
         description: Select isolated media lifecycle profiles
         type: choice
-        options: [all, media-video, media-index, media-request, media-client]
+        options: [all, media-video, media-index, media-request, media-client, jellyfin, browser]
         default: all
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        profile: ${{ fromJSON(inputs.profile == 'all' && '["media-video","media-index","media-request","media-client"]' || format('["{0}"]', inputs.profile)) }}
+        profile: ${{ fromJSON(inputs.profile == 'all' && '["media-video","media-index","media-request","media-client","jellyfin","browser"]' || format('["{0}"]', inputs.profile)) }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
