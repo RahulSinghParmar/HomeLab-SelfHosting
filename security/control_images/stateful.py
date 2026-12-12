@@ -25,7 +25,7 @@ def refused(call, statuses):
         if error.code in statuses:
             return
         raise
-    except ConfigError as error:
+    except ValueError as error:
         if isinstance(error.__cause__, HTTPError) and error.__cause__.code in statuses:
             return
         raise

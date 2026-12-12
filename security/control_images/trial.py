@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import socket
 import sys
 import time
@@ -66,7 +67,7 @@ def eventually(check, seconds=160):
     while True:
         try:
             return check()
-        except (ConfigError, OSError, HTTPError) as error:
+        except (ValueError, OSError) as error:
             if time.monotonic() >= deadline:
                 raise ConfigError('Isolated application evidence deadline') from error
             time.sleep(2)
@@ -87,13 +88,40 @@ class ControlRuntime(Runtime):
             self.mark('pull-reviewed-publisher-image')
             self.pull(reference)
         if self.profile == 'kuma':
-            self.refresh('kuma', {'recipe': 'os-refresh'})
+            self.build_kuma()
         os.environ.clear()
         os.environ.update(self.env)
         os.umask(0o077)
         self.runtime = glance.local_runtime()
         need(self.runtime['context'] == 'default' and self.runtime['endpoint'] == 'unix:///var/run/docker.sock',
              'Unexpected local trial runtime')
+
+    def build_kuma(self):
+        self.mark('build-kuma-signed-os-refresh')
+        base = self.selected['after']['kuma']
+        info = json.loads(self.text(['docker', 'image', 'inspect', base]))[0]
+        user = info['Config']['User'] or '0'
+        need(re.fullmatch(r'[A-Za-z0-9_.:-]+', user) is not None, 'Unsupported publisher runtime user')
+        directory = self.work / 'kuma-context'
+        directory.mkdir()
+        files, arguments, identity = kuma_context(base, user)
+        shutil.copyfile(HERE / 'kuma-os.Dockerfile', directory / 'Dockerfile')
+        shutil.copyfile(HERE.parent / 'custom_images/freeze-debian-sources.sh', directory / 'freeze-debian-sources.sh')
+        destination = self.work / 'kuma.iid'
+        command = ['docker', 'build', '--platform', 'linux/amd64', '--pull=false', '--iidfile', destination]
+        for key, value in arguments.items():
+            command.extend(('--build-arg', key + '=' + value))
+        output = self.run(command + [directory], timeout=1800, check=False)
+        if output.returncode:
+            snippets = [line[:260] for line in output.stderr.decode(errors='replace').splitlines()
+                        if line.startswith(('ERROR:', 'E: '))]
+            print(json.dumps({'stage': self.stage, 'public_build_errors': snippets[-3:]}), flush=True)
+            raise ConfigError('Signed Kuma OS build failed')
+        image = destination.read_text().strip()
+        need(re.fullmatch(r'sha256:[a-f0-9]{64}', image), 'Kuma build has no actual image ID')
+        self.actual['after']['kuma'] = image
+        self.custom_builds['kuma'] = {'context': {'files': files, 'sha256': identity}, 'build_args': arguments,
+                                     'publisher_base_image_id': info['Id'], 'publisher_runtime_user': info['Config']['User']}
 
     def controller_for(self, phase):
         name = self.profile
@@ -177,6 +205,16 @@ def run(args, runtime):
     }
     write_private(args.output, proof)
     print(json.dumps({'profile': args.profile, 'checks': proof['checks']}), flush=True)
+
+
+def kuma_context(base, user):
+    sources = {'Dockerfile': HERE / 'kuma-os.Dockerfile',
+               'freeze-debian-sources.sh': HERE.parent / 'custom_images/freeze-debian-sources.sh'}
+    files = {name: hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+             for name, path in sources.items()}
+    arguments = {'BASE_IMAGE': base, 'RUNTIME_USER': user, 'DEBIAN_SNAPSHOT': '20261211T000000Z'}
+    identity = hashlib.sha256(json.dumps({'files': files, 'build_args': arguments}, sort_keys=True).encode()).hexdigest()
+    return files, arguments, identity
 
 
 def main():

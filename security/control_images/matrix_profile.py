@@ -4,7 +4,6 @@ import json
 import os
 from pathlib import Path
 import re
-from urllib.parse import quote
 import uuid
 
 from homelab import matrix
@@ -25,10 +24,17 @@ def exercise(runtime):
     browser = f'http://127.0.0.1:{element_port}'
     uid_env = {'UID': str(os.getuid()), 'GID': str(os.getgid())}
     compose_for = matrix.compose
+    load_images = matrix.load_images
     old_run = matrix_trial.run
 
     def compose(plan):
-        spec = compose_for(plan)
+        is_candidate = plan['images']['synapse']['image'] == runtime.selected['after']['synapse']
+        if is_candidate:
+            matrix.load_images = lambda: runtime.selected['matrix_images']
+        try:
+            spec = compose_for(plan)
+        finally:
+            matrix.load_images = load_images
         spec['services']['synapse']['environment'].update(uid_env)
         return spec
 
