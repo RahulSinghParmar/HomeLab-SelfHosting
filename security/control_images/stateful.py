@@ -176,6 +176,12 @@ def exercise(runtime):
                     'SECURITY_ENABLELOGIN': 'true', 'SECURITY_CUSTOMGLOBALAPIKEY': api_key,
                     'SECURITY_INITIALLOGIN_USERNAME': 'trial-admin',
                     'SECURITY_INITIALLOGIN_PASSWORD': password,
+                    # The 2.14.2 launcher reads these as root after assigning
+                    # configs to the app user. Supply the same publisher values
+                    # explicitly so startup does not need to read private YAML.
+                    'PROCESS_EXECUTOR_AUTO_UNO_SERVER': 'true',
+                    'PROCESS_EXECUTOR_SESSION_LIMIT_LIBRE_OFFICE_SESSION_LIMIT': '1',
+                    'PROCESS_EXECUTOR_TIMEOUT_MINUTES_LIBRE_OFFICETIMEOUT_MINUTES': '30',
                 })
                 return spec
             module.compose = compose
@@ -232,7 +238,7 @@ def exercise(runtime):
             marker.write_bytes(PDF_MARKER)
             marker.chmod(0o644)
             runtime.text(['docker', 'cp', marker, rows['stirling']['Id'] + ':/customFiles/blueprint-marker.txt'])
-        eventually(lambda: stirling_probe(module, plan, api_key), 300)
+        eventually(lambda: stirling_probe(module, plan, api_key), 180)
         observed = runtime.run(['docker', 'exec', rows['stirling']['Id'], 'cat', '/customFiles/blueprint-marker.txt']).stdout
         need(observed == PDF_MARKER, 'Stored PDF utility configuration marker was lost')
         return {'rotation': 90, 'stored_marker_sha256': hashlib.sha256(observed).hexdigest()}

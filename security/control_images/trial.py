@@ -194,6 +194,7 @@ class ControlRuntime(Runtime):
             'migration-error': b'migration',
             'startup-panic': b'panic:',
             'missing-file': b'no such file or directory',
+            'launcher-settings-read-denied': b'cannot open /configs/settings.yml',
         }
         restore_files = {'hub': ('/beszel_data/data.db', '/beszel_data/id_ed25519'),
                          'stirling': ('/configs/settings.yml', '/customFiles/blueprint-marker.txt')}
