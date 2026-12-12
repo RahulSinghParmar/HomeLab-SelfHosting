@@ -175,6 +175,33 @@ class ControlRuntime(Runtime):
         self.register(target, pair[1])
         return target, pair[1]
 
+    def failure_diagnostics(self):
+        classes = {
+            'permission-denied': b'permission denied',
+            'read-only-file-system': b'read-only file system',
+            'address-in-use': b'address already in use',
+            'database-error': b'jdbc',
+            'database-locked': b'database may be already in use',
+            'application-started': b'started stirlingpdfapplication',
+            'java-out-of-memory': b'outofmemoryerror',
+        }
+        for pair in reversed(self.composes):
+            if not pair[0].exists():
+                continue
+            rows = self.rows(pair)
+            if not rows:
+                continue
+            for role, row in rows.items():
+                result = self.run(['docker', 'logs', '--tail', '120', row['Id']], check=False, timeout=12)
+                data = (result.stdout + result.stderr).lower()
+                status = row['State']
+                print(json.dumps({'owned_service': role, 'status': status['Status'],
+                                  'health': status.get('Health', {}).get('Status'),
+                                  'exit': status['ExitCode'], 'oom': status['OOMKilled'],
+                                  'observed': [name for name, pattern in classes.items() if pattern in data]}),
+                      flush=True)
+            break
+
 
 def run(args, runtime):
     if args.profile == 'matrix':
@@ -183,6 +210,12 @@ def run(args, runtime):
         from security.control_images.stateful import exercise
     try:
         checks, details = exercise(runtime)
+    except Exception:
+        try:
+            runtime.failure_diagnostics()
+        except Exception:
+            print(json.dumps({'owned_service_diagnostics_available': False}), flush=True)
+        raise
     finally:
         runtime.cleanup()
         need(not runtime.text(['docker', 'ps', '-aq']), 'Disposable engine still contains containers')
@@ -236,6 +269,8 @@ def main():
             item = {'class': type(error).__name__}
             if isinstance(error, HTTPError):
                 item['http_status'] = error.code
+            elif isinstance(error, URLError):
+                item['transport_error'] = type(error.reason).__name__
             static = str(error)
             if re.fullmatch(r'[A-Z][A-Za-z0-9 -]{10,130}', static) and not isinstance(error, (OSError, URLError)):
                 if any(static in path.read_text(encoding='utf-8') for path in HERE.glob('*.py')):

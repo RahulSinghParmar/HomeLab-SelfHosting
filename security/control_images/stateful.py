@@ -8,6 +8,7 @@ import secrets
 import ssl
 import tarfile
 from urllib.error import HTTPError
+from urllib.parse import urlencode
 from urllib.request import ProxyHandler, Request, build_opener
 
 from homelab.config import ConfigError, need
@@ -160,7 +161,12 @@ def exercise(runtime):
                 need(value['history_count'] > 0 and value['metric_fields'], 'Paired agent metric history unavailable')
                 system = module.systems(plan, token, user)[0]['id']
                 record = expected['record'] if expected else value['latest_record_id']
-                old = module.api(plan, '/api/collections/system_stats/records/' + record, token=token)
+                need(re.fullmatch(r'[a-z0-9]{15}', record), 'Unexpected metric record identity')
+                query = urlencode({'perPage': '1', 'filter': f'id = "{record}"'})
+                matched = module.api(plan, '/api/collections/system_stats/records?' + query, token=token)
+                need(len(matched['items']) == 1 and matched['items'][0]['id'] == record,
+                     'Recorded metric no longer appears in the authorized history')
+                old = matched['items'][0]
                 need(old.get('system') == system and old.get('stats'), 'Recorded metric was lost')
                 return {'system': system, 'record': record, 'metric_sha256': module.digest(old['stats'])}
             result = eventually(read_metrics, 225)
