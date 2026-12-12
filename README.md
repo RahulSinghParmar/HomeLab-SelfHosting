@@ -19,6 +19,8 @@ Follow the [Nextcloud/code-server custom-image security review](docs/validation/
 
 The [personal-data application/database review](docs/validation/personal-data-security.md) records the separate seven-stack security experiment, same-major database boundaries and independent recovery evidence. Candidates do not automatically change installed services or module defaults.
 
+The control, monitoring, chat and utility profiles cover the pinned image candidates, authentication checks and isolated restore procedures. [Security batch 3 results](docs/validation/control-image-security.md)
+
 With Python 3.12 or later, run these read-only commands from the reviewed extracted source directory:
 
 ```sh

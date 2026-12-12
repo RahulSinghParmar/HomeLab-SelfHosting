@@ -10,6 +10,8 @@ The separate [Nextcloud/code-server custom-image review](validation/custom-image
 
 Use the [personal-data application/database review](validation/personal-data-security.md) and its [image/recovery experiment guide](../security/personal_data/README.md) for the seven-stack follow-up, actual output scans and retained recovery boundaries.
 
+Batch 3 follows Portainer, Kuma, Beszel, Matrix and Stirling-PDF through image, authentication and restore checks. [Control and utility security review](validation/control-image-security.md)
+
 ## Start safely
 
 Read [the security, privacy, dependency and documentation review](security-review.md) for current scanner findings and release blockers.

@@ -43,6 +43,8 @@ Actual custom outputs were **unscanned in that original snapshot**, not zero. Th
 
 The separate [personal-data/database batch](validation/personal-data-security.md) now accepts seven Linux amd64 candidate profiles with **126 checks**, actual runtime scans/SBOMs and fresh-root original/candidate recovery. It retains original producer identities, same-major database boundaries, unresolved application/distribution findings and unchanged module/live defaults. These are new bounded results, not a revision of the original 54-reference totals or closure of the nine broad gates. Available application-dependency fixes and license review remain P0 work alongside the next coverage batch.
 
+Batch 3 accepts five Linux amd64 profiles with **45 authentication, upgrade and recovery checks** for Portainer, Kuma, Beszel, Matrix and Stirling-PDF. Outstanding findings, trial-only restore adjustments and separate native-client and platform boundaries remain in the evidence. The nine broad gates continue to apply. [Control and utility image review](validation/control-image-security.md)
+
 Proceed in these batches, on disposable infrastructure:
 
 1. **S1 — Custom outputs:** build the pinned Nextcloud and code-server definitions away from production; record output digests, installed-package/SBOM evidence and license inventory; scan those actual outputs. Select compatible changes from that evidence. Acceptance requires actual content, backup and recovery behavior, not a base-image scan alone.
@@ -76,5 +78,5 @@ When new evidence becomes available, review its original source, bytes, platform
 Recommended next command:
 
 ```text
-Continue Phase 10 — Security batch 3: scan and harden control, monitoring, chat and utility images, validate authentication, upgrades and recovery in isolation, and keep running services unchanged.
+Continue Phase 10 — Security batch 4: review optional media and helper images, validate compatible replacements and recovery in isolation, and keep running services unchanged.
 ```

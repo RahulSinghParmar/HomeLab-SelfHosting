@@ -2,6 +2,9 @@
 
 ## Unreleased — Security candidates and acceptance reconciliation
 
+- Validate five isolated security profiles for Portainer, Uptime Kuma, Beszel, Matrix and Stirling-PDF with 45 checks and actual-image scans/SBOMs. Preserve pinned HTTPS control, local authentication and original/candidate recovery, with unresolved findings retained.
+- Use a signed OS refresh for Kuma and verified private restore streams for the Beszel and Stirling trials. Keep the existing module defaults and live container lifecycle records unchanged.
+
 - Add a separate seven-stack personal-data/database security policy, actual-runtime-ID scans/SBOMs, same-major database hardening and 18-check upgrade/original/candidate recovery trials per full profile.
 - Retain signed frozen OS updates, PostgreSQL/vector compatibility checks and a maintained-source Go rebuild of the required database privilege-drop helper. Keep Firefly PHP/nginx binaries and Karakeep authoritative data intact.
 - Record accepted profile provenance and unsuppressed findings independently; diagnostic probes cannot satisfy security acceptance. Keep module defaults, production services and immutable RC1 assets unchanged.

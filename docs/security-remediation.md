@@ -16,6 +16,8 @@ The later [Nextcloud/code-server custom-output batch](validation/custom-image-se
 
 The [personal-data/database batch](validation/personal-data-security.md) adds a separate seven-profile experiment with actual runtime image scans/SBOMs, signed OS refreshes, maintained-source helper builds and same-major database/content/recovery validation. Its [policy and intake guide](../security/personal_data/README.md) refuse missing roles, diagnostic substitutes, mixed producer identities and fake unchanged-image upgrades. Accepted candidates retain their original provenance and open findings; no module or production image is automatically promoted.
 
+The control and utility batch records separately scanned application and supporting images, authenticated synthetic use and independent restores. The results preserve remaining package and license observations with the exact workflow source. [Security batch 3 evidence and reproduction steps](validation/control-image-security.md)
+
 The [complete candidate comparison](validation/security-candidates.md) records safer candidates, unchanged upstream images, worse candidates and unpromoted compatibility work. The [stateful workflow](../.github/workflows/stateful-security-upgrades.yml) runs only on disposable hosted Linux. It accepts `all`, `kuma`, `vaultwarden`, `firefly` or `paperless`, uses checksum-locked historical source, and tests synthetic content rather than household data:
 
 ```sh
