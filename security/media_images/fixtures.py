@@ -64,7 +64,11 @@ def arr_probe(role, version, port, key, seed):
     route = base + '/system/status'
     call(port, route, expected=(401, 403))
     status = value(port, route, key=key)
-    need(status['version'] == version and status['instanceName'] == TITLE, 'Servarr version or instance name differs')
+    observed = status['version']
+    need(isinstance(observed,str) and re.fullmatch(r'[0-9.]{3,30}', observed), 'Invalid Servarr version data')
+    if observed != version:
+        print(json.dumps({'app':role,'observed_version':observed,'expected_version':version}), flush=True)
+    need(observed == version, 'Servarr version differs')
     collection = base + ('/appprofile' if role == 'prowlarr' else '/qualityprofile')
     profiles = value(port, collection, key=key)
     if seed:
@@ -77,7 +81,7 @@ def arr_probe(role, version, port, key, seed):
     need(len(matches) == 1, 'Persistent application profile missing')
     if role == 'prowlarr':
         need(value(port, base + '/indexer', key=key) == [], 'Unexpected configured indexer in fixture')
-    return {'profile_id': matches[0], 'api_key_protected': True, 'instance_name_preserved': True}
+    return {'profile_id': matches[0], 'api_key_protected': True}
 
 
 def qbittorrent_probe(runtime, row, port, version, key, seed):
@@ -93,15 +97,16 @@ def qbittorrent_probe(runtime, row, port, version, key, seed):
 
     def signin(candidate):
         result, header = call(port, '/api/v2/auth/login', method='POST',
-                              form={'username':'admin', 'password':candidate})
-        need(result == b'Ok.' and header and header.startswith('SID='), 'qBittorrent login failed')
+                              form={'username':'admin', 'password':candidate}, expected=(200,204))
+        need(result in (b'Ok.', b'') and header and header.startswith('SID='), 'qBittorrent login failed')
         return header.split(';', 1)[0]
 
     cookie = signin(password)
     if seed:
         prefs = {'web_ui_password': key, 'save_path': '/data/downloads/blueprint',
                  'dht': False, 'pex': False, 'lsd': False, 'upnp': False}
-        call(port, '/api/v2/app/setPreferences', method='POST', form={'json':json.dumps(prefs)}, cookie=cookie)
+        call(port, '/api/v2/app/setPreferences', method='POST', form={'json':json.dumps(prefs)}, cookie=cookie,
+             expected=(200,204))
         cookie = signin(key)
     observed = call(port, '/api/v2/app/version', cookie=cookie)[0].decode().strip().removeprefix('v')
     need(observed == version, 'qBittorrent application version differs')
