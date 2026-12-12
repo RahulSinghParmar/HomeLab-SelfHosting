@@ -7,16 +7,60 @@ import re
 import secrets
 import ssl
 import tarfile
+import tempfile
+import subprocess
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import ProxyHandler, Request, build_opener
 
 from homelab.config import ConfigError, need
+from homelab.kuma import recovery_archive
 from homelab.privatefs import read_private
 from security.control_images.trial import eventually, free_port
 from tools.stateful_security_trial import static_container
 
 PDF_MARKER = b'HomeLab synthetic utility recovery marker\n'
+
+
+def start_with_private_restore(runtime, module, plan, pair):
+    """Restore root-owned container data while keeping the host backup private."""
+    if not plan['recovery'] or runtime.profile not in ('beszel', 'stirling'):
+        runtime.start(module, plan)
+        return
+    original_docker = module.docker
+    backup = Path(plan['recovery']['path'])
+    targets = module.TARGETS if runtime.profile == 'beszel' else module.AREAS
+    manifest = module.verify_backup(backup)
+    need(module.digest(manifest) == plan['recovery']['manifest_id'], 'Restore backup identity changed')
+
+    def docker(arguments, **options):
+        if len(arguments) != 3 or arguments[0] != 'cp':
+            return original_docker(arguments, **options)
+        source, destination = arguments[1:]
+        roles = [role for role in targets if source == str(backup / role) + '/.']
+        need(len(roles) == 1, 'Unexpected owned restore source')
+        role = roles[0]
+        container, path = destination.split(':', 1)
+        rows = runtime.bind_images(pair)
+        service = role if runtime.profile == 'beszel' else 'stirling'
+        row = rows[service]
+        need(row['Id'] == container and row['State']['Status'] == 'created' and path == targets[role] + '/'
+             and options.get('context') == plan['runtime']['context'], 'Restore requires an exact never-started container')
+        with tempfile.TemporaryFile() as stream:
+            recovery_archive(backup / role, stream)
+            stream.seek(0)
+            result = subprocess.run(['docker', '--context', options['context'], 'cp', '-a', '-', destination],
+                                    stdin=stream, env=runtime.env, capture_output=True, timeout=180)
+            need(result.returncode == 0, 'Root-owned private recovery stream failed')
+        return ''
+
+    module.docker = docker
+    try:
+        runtime.start(module, plan)
+    finally:
+        module.docker = original_docker
+    need(module.digest(module.verify_backup(backup)) == plan['recovery']['manifest_id'],
+         'Restore changed private backup content')
 
 
 def refused(call, statuses):
@@ -144,7 +188,7 @@ def exercise(runtime):
         plan = module.make_plan(path, free_port(), runtime.runtime, *extra, backup=backup)
         pair = runtime.pair(module, plan)
         runtime.register(*pair)
-        runtime.start(module, plan)
+        start_with_private_restore(runtime, module, plan, pair)
         return plan, pair
 
     def inspect(module, plan, pair, *, seed=False, expected=None):
