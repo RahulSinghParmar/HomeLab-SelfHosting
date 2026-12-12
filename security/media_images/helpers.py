@@ -47,18 +47,25 @@ def browser(runtime, data):
         context.mkdir()
         for filename, source in browser_sources(phase).items():
             shutil.copyfile(source, context/filename)
-        iid = runtime.work/(phase+'.iid')
+        tag = 'homelab-batch4-browser:'+phase
         runtime.text(['docker','build','--platform','linux/amd64','--pull=false','--build-arg','BASE_IMAGE='+base,
-                      '--iidfile',iid,context],timeout=900)
-        image = iid.read_text().strip()
+                      '--tag',tag,context],timeout=900)
+        image = runtime.text(['docker','image','inspect','--format','{{.Id}}',tag])
+        need(re.fullmatch(r'sha256:[a-f0-9]{64}',image),'Browser image ID missing')
         run = runtime.run(['docker','run','--rm','--network','none','--memory','768m','--shm-size','192m',
                            '--pids-limit','256','--cap-drop','ALL','--security-opt','no-new-privileges:true',
                            image],check=False,timeout=150)
         if run.returncode:
             diagnosis = re.search(rb'fixture-failure:(launch|anonymous|signin|download|separate):(TimeoutError|AssertionError|Error)',
                                   run.stderr)
-            if diagnosis:
-                print(json.dumps({'synthetic_browser_failure':diagnosis[0].decode()}), flush=True)
+            other = {b'EACCES':'permission',b'EPERM':'permission',b'ERR_MODULE_NOT_FOUND':'module',
+                     b'Cannot find module':'module',b'cannot find user':'user',b'OCI runtime':'oci',
+                     b'failed to start':'start',b'executable file not found':'executable',
+                     b'Unable to find image':'image',b'no matching manifest':'manifest',
+                     b'Unknown system error':'system',b'SyntaxError':'syntax'}
+            print(json.dumps({'synthetic_browser_failure':diagnosis[0].decode() if diagnosis else None,
+                              'exit_code':run.returncode,
+                              'diagnostics':sorted({label for pattern,label in other.items() if pattern in run.stderr})}), flush=True)
         need(run.returncode==0,'Synthetic browser compatibility failed')
         value = json.loads(run.stdout)
         need(value['authenticated_download_exact'] is True and value['separate_session_denied'] is True,
@@ -77,12 +84,29 @@ def browser(runtime, data):
     return checks, details
 
 
+def jellyfin_response(data):
+    # Container and native releases have used different serializer naming policies.
+    fields = ('Version','StartupWizardCompleted','AccessToken','User','Id','State','Name',
+              'Items','Path','MediaSources','ServerVersion')
+    canonical = {key.casefold():key for key in fields}
+
+    def walk(value):
+        if isinstance(value, dict):
+            return {canonical.get(key.casefold(),key):walk(item) for key,item in value.items()}
+        if isinstance(value, list):
+            return [walk(item) for item in value]
+        return value
+
+    return walk(json.loads(data))
+
+
 def jellyfin_recovery(runtime, data):
     reference = runtime.actual['before']['jellyfin']
     need(reference == runtime.actual['after']['jellyfin'], 'Jellyfin recovery requires the same approved image')
     media = runtime.work/'media'
     media.mkdir()
     fixture = media/jf.FIXTURE_NAME
+    fixture.with_suffix('.nfo').write_text(f'<movie><title>{fixture.stem}</title></movie>',encoding='utf-8')
     owner = f'{os.getuid()}:{os.getgid()}'
     runtime.text(['docker','run','--rm','--network','none','--user',owner,'--cap-drop','ALL',
                   '--mount',f'type=bind,src={media},dst=/out','--entrypoint','/usr/lib/jellyfin-ffmpeg/ffmpeg',reference,
@@ -107,7 +131,7 @@ def jellyfin_recovery(runtime, data):
             raise HTTPError(base+route,result['status'],'Synthetic HTTP failure',None,None)
         if binary:
             return result['status'], result['content_type'], result['data']
-        return json.loads(result['data']) if result['data'] else None
+        return jellyfin_response(result['data']) if result['data'] else None
     jf.request = api
 
     def prepare(label):
@@ -134,10 +158,9 @@ def jellyfin_recovery(runtime, data):
         runtime.bind_images(pair)
         def ready():
             info = jf.request(base,'GET','/System/Info/Public',timeout=8)
-            observed = info['Version']
-            if isinstance(observed,str) and re.fullmatch(r'[0-9.]{2,30}',observed):
-                print(json.dumps({'jellyfin_observed_version':observed}), flush=True)
-            need(re.fullmatch(r'12\.4(?:\.0){0,2}',observed),'Unexpected Jellyfin runtime version')
+            observed = info.get('Version') if isinstance(info,dict) else None
+            need(isinstance(observed,str) and re.fullmatch(r'12\.4(?:\.0){0,2}',observed),
+                 'Unexpected Jellyfin runtime version')
             return info
         return eventually(ready,150)
 

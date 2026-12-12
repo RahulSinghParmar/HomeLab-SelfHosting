@@ -13,6 +13,7 @@ from homelab.io import write_private
 from homelab.releases import json_bytes
 from security.custom_images.verify import scan_binding
 from security.media_images.helpers import browser_context
+from security.media_images.fixtures import ARR
 from security.media_images.trial import GROUPS, SPECIAL, policy, selected_images
 from security.personal_data.policy import image_digest
 
@@ -47,8 +48,26 @@ def verify(profile, producer, proof, sboms):
         need(set(details['versions'])==set(details['content'])==set(labels), 'Missing separate media installations')
         for label, phase in labels.items():
             versions = {role:data['components'][role][phase]['version'] for role in GROUPS[profile]}
-            need(details['versions'][label]==versions and set(details['content'][label])==set(versions),
+            content = details['content'][label]
+            need(details['versions'][label]==versions and set(content)==set(versions),
                  'Media profile contents or versions differ')
+            for role, row in content.items():
+                if role in ARR:
+                    need(type(row.get('profile_id')) is int and row['profile_id'] > 0
+                         and row.get('api_key_protected') is True, 'Persisted authenticated Servarr profile required')
+                elif role == 'bazarr':
+                    need(row == {'settings_persisted': True, 'authenticated_status': True},
+                         'Persisted authenticated Bazarr settings required')
+                elif role == 'qbittorrent':
+                    need(row == {'authenticated_preferences': True, 'peer_discovery_disabled': True,
+                                 'empty_task_list': True}, 'Persisted private qBittorrent settings required')
+                elif role == 'seerr':
+                    need(row == {'settings_persisted': True, 'external_account_integration_tested': False},
+                         'Persisted Seerr settings required')
+        for source, restarts in {'original':('upgraded','upgraded-restart','recovered-old'),
+                                 'candidate-fresh':('recovered-candidate','recovered-restart')}.items():
+            need(all(details['content'][label] == details['content'][source] for label in restarts),
+                 'Application content changed after upgrade, restart or independent recovery')
         need(set(details['snapshots'])=={'original-backup','candidate-backup'} and all(
             re.fullmatch(r'[a-f0-9]{64}',snapshot['sha256']) and snapshot['sqlite_checked'] >= (0 if profile=='media-client' else 1)
             for snapshot in details['snapshots'].values()), 'Incomplete stopped database/backup evidence')
