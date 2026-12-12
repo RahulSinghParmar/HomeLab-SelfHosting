@@ -37,7 +37,7 @@ def probe(runtime, container, port, route, method, headers, data):
          'Invalid local application route')
     payload = {'route':route,'port':port,'method':method,'headers':headers,
                'data':base64.b64encode(data).decode() if data is not None else None}
-    args = ['docker','run','--rm','--network','container:'+container,
+    args = ['docker','run','--rm','-i','--network','container:'+container,
             '--cap-drop','ALL','--security-opt','no-new-privileges:true','--read-only',
             '--memory','64m','--pids-limit','24','--user','65534:65534',runtime.probe_image,
             'python','-I','-B','-c',PROBE]
