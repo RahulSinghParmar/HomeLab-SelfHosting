@@ -1,0 +1,52 @@
+name: Control, monitoring, chat and utility image security
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Select one disposable application profile or all five
+        type: choice
+        options: [all, portainer, kuma, beszel, matrix, stirling]
+        default: all
+      functional_only:
+        description: Diagnose lifecycle behavior without image scans or acceptance
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  trial:
+    name: Batch 3 ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        profile: ${{ fromJSON(inputs.profile == 'all' && '["portainer","kuma","beszel","matrix","stirling"]' || format('["{0}"]', inputs.profile)) }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Validate exact images, authentication, upgrades and fresh-root restores
+        env:
+          SELECTED_PROFILE: ${{ matrix.profile }}
+          SELECTED_MODE: ${{ inputs.functional_only && '--functional-only' || '' }}
+        run: |
+          python -I -B security/control_images/trial.py --profile "$SELECTED_PROFILE" \
+            --controller-sha "$GITHUB_SHA" --work-root "$RUNNER_TEMP/control-$SELECTED_PROFILE" \
+            --output "$RUNNER_TEMP/$SELECTED_PROFILE-proof.json" ${SELECTED_MODE:+"$SELECTED_MODE"}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: control-image-${{ matrix.profile }}
+          path: |
+            ${{ runner.temp }}/${{ matrix.profile }}-proof.json
+            ${{ runner.temp }}/${{ matrix.profile }}-*-sbom.json
+          if-no-files-found: error
+          retention-days: 30

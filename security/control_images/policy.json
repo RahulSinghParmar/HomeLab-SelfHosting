@@ -1,0 +1,95 @@
+{
+  "profiles": {
+    "kuma": {
+      "manifest": "uptime-kuma/image.json",
+      "manifest_sha256": "463173aabb6cd609c6b729bd8e9859908026ba63d7eb31e4cb078582cff37a28",
+      "before": {
+        "kuma": "louislam/uptime-kuma@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa"
+      },
+      "after": {
+        "kuma": "louislam/uptime-kuma:2.5.13-slim@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa"
+      },
+      "candidate_version": "2.5.13"
+    },
+    "beszel": {
+      "manifest": "beszel/image.json",
+      "manifest_sha256": "40f6701f3fec80b1abc432760453fe525928f45aaf60ec4c43fae97e1e113475",
+      "before": {
+        "hub": "henrygd/beszel@sha256:7b3ee8cd890263b2c1b2f332b139b91a22f6d770bbfb0eced5737b3be9add65b",
+        "agent": "henrygd/beszel-agent@sha256:31cc28b1278691747a18483ab510695b3db8e8ce9aab361e7a8c47ac58f55333"
+      },
+      "after": {
+        "hub": "henrygd/beszel:0.21.2@sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2",
+        "agent": "henrygd/beszel-agent:0.21.2@sha256:343254226ae57a5cc6f8c23c755b1464730aba2abc7043116a2e222711ec6e1a"
+      },
+      "candidate_version": "0.21.2"
+    },
+    "stirling": {
+      "manifest": "stirling-pdf/image.json",
+      "manifest_sha256": "ee97094c4f8fd7263f560a1f678c942b7e6ef0155823dd6b958dbf2361ad9e62",
+      "before": {
+        "stirling": "stirlingtools/stirling-pdf@sha256:7ed4d9681d18e4fbc3aa6a63647c4b5c2bcc4b75841df7c05d7e3d2320f5c9a1"
+      },
+      "after": {
+        "stirling": "stirlingtools/stirling-pdf:3.5.0@sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a"
+      },
+      "candidate_version": "3.5.0"
+    },
+    "portainer": {
+      "manifest": "portainer/images.json",
+      "manifest_sha256": "cbe494fa5c30cc9f61096f27c7a6b8ceafcc7ed8a14d309c952e7c8bc6b12579",
+      "before": {
+        "portainer": "portainer/portainer-ce@sha256:da7f74b74c7f37c50d2ebd3db4c6bcfdbf2fe9ca1e8b4c6c0203e39fde1fd249",
+        "engine": "docker@sha256:0b6d18a4a222e71c88be6034926b4f6cde2fc33c2218643d03ccfddc65995470"
+      },
+      "after": {
+        "portainer": "portainer/portainer-ce:2.45.5@sha256:5511b5ce4f5d40edc4cacb639e1e901cb13483caebbe921fd8b2818bfe556d6a",
+        "engine": "docker:29-dind@sha256:4dda1d83098d4c558ba4699e172b396c85b8c1f93e2f7bd8ad58ab266d902b34"
+      },
+      "candidate_version": "2.45.5"
+    },
+    "matrix": {
+      "manifest": "matrix/images.json",
+      "manifest_sha256": "b8e7de70c11a7facf308fba4d3fcaaff4b4f4a8af53833d9259baf85ee05360a",
+      "before": {
+        "synapse": "ghcr.io/element-hq/synapse:v1.164.2@sha256:f0df87cff259872637b4b5e5174b9977e5e3046dd421505407803b5e45c5f842",
+        "element": "ghcr.io/element-hq/element-web:v1.12.35@sha256:406b48b80153818284a235fa3600b2a5b5b6b0aa0e4ef4896b36d8d3461352f3",
+        "database": "postgres:15.19-alpine@sha256:eab009ce9447a891d9482702d370bbf132c18563bb87cfdcc2b815c6d3b0372f"
+      },
+      "after": {
+        "synapse": "ghcr.io/element-hq/synapse:v1.167.0@sha256:f71842bcef5d2b5e233944500f60ac1e11220425dccb125f8e1212ec25e3138a",
+        "element": "ghcr.io/element-hq/element-web:v1.12.36@sha256:8812792403c7b9f94c0cd433bd2eb8dd9f1eb8a7908261aece71c1d5e2540561",
+        "database": "postgres:15-alpine@sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d"
+      },
+      "candidate_version": "1.167.0",
+      "matrix_images": {
+        "kind": "homelab-matrix-images",
+        "contract": "phase7-matrix-v1",
+        "synapse": {
+          "version": "1.167.0",
+          "image": "ghcr.io/element-hq/synapse:v1.167.0@sha256:f71842bcef5d2b5e233944500f60ac1e11220425dccb125f8e1212ec25e3138a",
+          "platform_digests": {
+            "amd64": "sha256:d332c62eb7f2f10f6d3e895cb4e51773acd6fec26ce1bca226cc17babde62523",
+            "arm64": "sha256:43a90172749637a984076e3c5e83f33adfc1196dbb07b6db67c4b3bfd572391e"
+          }
+        },
+        "database": {
+          "version": "15.20.0",
+          "image": "postgres:15-alpine@sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d",
+          "platform_digests": {
+            "amd64": "sha256:53c9f090e67ff0cc15d36b251e5f5c902a45cde964d03a2117134f056eee60f2",
+            "arm64": "sha256:056a71a87b4fee87595b9bfa5e848108db5042c18ba25b1c1a9f77b6f327bf90"
+          }
+        },
+        "element": {
+          "version": "1.12.36",
+          "image": "ghcr.io/element-hq/element-web:v1.12.36@sha256:8812792403c7b9f94c0cd433bd2eb8dd9f1eb8a7908261aece71c1d5e2540561",
+          "platform_digests": {
+            "amd64": "sha256:7973415f60498159b0d8ff5cd6ee6d5cf758b18d97eb6562d410f5eb6aab8ba2",
+            "arm64": "sha256:d146ee7d85923bfc002d862b51f07a26097b66e0dbcf664518c9511550b3656a"
+          }
+        }
+      }
+    }
+  }
+}
