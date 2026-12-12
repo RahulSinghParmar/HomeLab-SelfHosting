@@ -3,7 +3,8 @@ FROM ${BASE_IMAGE}
 ENV NODE_ENV=production PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 WORKDIR /validation
 COPY package.json package-lock.json ./
-RUN npm ci --ignore-scripts --omit=dev --fund=false --audit=false && npm cache clean --force
-COPY browser-smoke.mjs ./
+RUN npm ci --ignore-scripts --omit=dev --fund=false --audit=false && npm cache clean --force \
+    && chmod a+rx /validation
+COPY --chown=pwuser:pwuser browser-smoke.mjs ./
 USER pwuser
-ENTRYPOINT ["node", "/validation/browser-smoke.mjs"]
+ENTRYPOINT ["/bin/sh", "-ec", "exec node /validation/browser-smoke.mjs"]

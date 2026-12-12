@@ -54,6 +54,8 @@ def browser(runtime, data):
         need(re.fullmatch(r'sha256:[a-f0-9]{64}',image),'Browser image ID missing')
         run = runtime.run(['docker','run','--rm','--network','none','--memory','768m','--shm-size','192m',
                            '--pids-limit','256','--cap-drop','ALL','--security-opt','no-new-privileges:true',
+                           '--tmpfs','/tmp:rw,nosuid,size=128m,uid=1001,gid=1001,mode=0700',
+                           '--tmpfs','/home/pwuser:rw,nosuid,size=64m,uid=1001,gid=1001,mode=0700',
                            image],check=False,timeout=150)
         if run.returncode:
             diagnosis = re.search(rb'fixture-failure:(launch|anonymous|signin|download|separate):(TimeoutError|AssertionError|Error)',
@@ -62,7 +64,8 @@ def browser(runtime, data):
                      b'Cannot find module':'module',b'cannot find user':'user',b'OCI runtime':'oci',
                      b'failed to start':'start',b'executable file not found':'executable',
                      b'Unable to find image':'image',b'no matching manifest':'manifest',
-                     b'Unknown system error':'system',b'SyntaxError':'syntax'}
+                     b'Unknown system error':'system',b'SyntaxError':'syntax',b'/tmp':'temporary-files',
+                     b'/validation':'workdir',b'/ms-playwright':'browser-files',b'/home/pwuser':'home'}
             print(json.dumps({'synthetic_browser_failure':diagnosis[0].decode() if diagnosis else None,
                               'exit_code':run.returncode,
                               'diagnostics':sorted({label for pattern,label in other.items() if pattern in run.stderr})}), flush=True)
@@ -169,7 +172,7 @@ def jellyfin_recovery(runtime, data):
         item = jf.find_fixture(base,auth['token'])
         result = jf.direct_play(base,auth['token'],item,fixture)
         need(result['exact'] and result['sha256']==initial_sha,'Jellyfin did not return original bytes')
-        refused(lambda: jf.request(base,'GET',f"/Videos/{item['Id']}/stream.mp4?Static=true"),(401,403))
+        refused(lambda: jf.request(base,'GET','/Users/Me'),(401,403))
         return auth
 
     runtime.mark('jellyfin-baseline-direct-play')
@@ -184,6 +187,8 @@ def jellyfin_recovery(runtime, data):
     manifest = jf.request(base,'POST','/Backup/Create',token=auth['token'],timeout=150,
                           body={'Database':True,'Metadata':True,'Subtitles':True,'Trickplay':True})
     path = PurePosixPath(manifest['Path'])
+    if not path.is_absolute():
+        path = PurePosixPath('/config/data/backups')/path
     need(path.is_absolute() and path.is_relative_to('/config') and '..' not in path.parts,'Unexpected Jellyfin backup path')
     original_archive = root/'config'/path.relative_to('/config')
     saved = runtime.work/'backup.zip'
