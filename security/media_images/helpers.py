@@ -69,6 +69,15 @@ def browser(runtime, data):
             print(json.dumps({'synthetic_browser_failure':diagnosis[0].decode() if diagnosis else None,
                               'exit_code':run.returncode,
                               'diagnostics':sorted({label for pattern,label in other.items() if pattern in run.stderr})}), flush=True)
+            # Browser exceptions inside the fixture already emit only a stage and type.
+            # A startup/loader exception can occur before the fixture creates any values.
+            if not diagnosis:
+                message = run.stderr.decode(errors='replace')
+                for line in message.splitlines():
+                    if re.match(r'^[A-Za-z]*(?:Error|Exception)(?: \[ERR_[A-Z_]+\])?:',line):
+                        print(json.dumps({'synthetic_browser_startup':
+                                          re.sub(r'[A-Za-z0-9_-]{24,}','[redacted]',line[:300])}), flush=True)
+                        break
         need(run.returncode==0,'Synthetic browser compatibility failed')
         value = json.loads(run.stdout)
         need(value['authenticated_download_exact'] is True and value['separate_session_denied'] is True,
@@ -131,6 +140,8 @@ def jellyfin_recovery(runtime, data):
         result = probe(runtime, container, 8096, route, method, headers,
                        None if body is None else json.dumps(body).encode())
         if result['status'] >= 400:
+            if result['status'] not in (401,403):
+                print(json.dumps({'jellyfin_local_http_status':result['status'],'method':method}), flush=True)
             raise HTTPError(base+route,result['status'],'Synthetic HTTP failure',None,None)
         if binary:
             return result['status'], result['content_type'], result['data']
@@ -160,6 +171,8 @@ def jellyfin_recovery(runtime, data):
         runtime.compose(pair,'up','-d','--pull','never','--no-build',timeout=240)
         runtime.bind_images(pair)
         def ready():
+            row = runtime.rows(pair)['jellyfin']
+            need(row['State'].get('Health',{}).get('Status')=='healthy','Jellyfin health is starting')
             info = jf.request(base,'GET','/System/Info/Public',timeout=8)
             observed = info.get('Version') if isinstance(info,dict) else None
             need(isinstance(observed,str) and re.fullmatch(r'12\.4(?:\.0){0,2}',observed),
