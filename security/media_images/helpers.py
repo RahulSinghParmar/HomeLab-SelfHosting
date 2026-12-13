@@ -20,12 +20,12 @@ from tools.media_management_trial import write_json
 
 
 def browser_sources(phase):
-    original = HERE.parents[1]/'modules/vaultwarden/browser'
+    packages = HERE.parents[1]/'modules/vaultwarden/browser' if phase == 'before' else HERE/'browser'
     return {
         'Dockerfile': HERE/'browser.Dockerfile',
         'browser-smoke.mjs': HERE/'browser-smoke.mjs',
-        'package.json': original/'package.json' if phase == 'before' else HERE/'browser-package.json',
-        'package-lock.json': original/'package-lock.json' if phase == 'before' else HERE/'browser-package-lock.json',
+        'package.json': packages/'package.json',
+        'package-lock.json': packages/'package-lock.json',
     }
 
 
