@@ -194,7 +194,7 @@ def jellyfin_recovery(runtime, data):
     auth = jf.setup(base,password)
     jf.add_library(base,auth['token'],Path('/media/fixture'))
     jf.wait_library_idle(base,auth['token'])
-    playback()
+    auth = playback()
     checks.append('same-image-authenticated-direct-play')
     runtime.mark('jellyfin-built-in-backup')
     manifest = jf.request(base,'POST','/Backup/Create',token=auth['token'],timeout=150,
