@@ -18,6 +18,8 @@ The [personal-data/database batch](validation/personal-data-security.md) adds a 
 
 The control and utility batch records separately scanned application and supporting images, authenticated synthetic use and independent restores. The results preserve remaining package and license observations with the exact workflow source. [Security batch 3 evidence and reproduction steps](validation/control-image-security.md)
 
+The optional media batch records pinned upgrade candidates, stopped-state backup and recovery evidence, and separately scoped helper-image comparisons. FlareSolverr remains an open upstream image finding. [Security batch 4 evidence and reproduction steps](validation/media-image-security.md)
+
 The [complete candidate comparison](validation/security-candidates.md) records safer candidates, unchanged upstream images, worse candidates and unpromoted compatibility work. The [stateful workflow](../.github/workflows/stateful-security-upgrades.yml) runs only on disposable hosted Linux. It accepts `all`, `kuma`, `vaultwarden`, `firefly` or `paperless`, uses checksum-locked historical source, and tests synthetic content rather than household data:
 
 ```sh

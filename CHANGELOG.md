@@ -2,6 +2,8 @@
 
 ## Unreleased — Security candidates and acceptance reconciliation
 
+- Compare 13 optional media and helper image pairs and validate seven media upgrades with stopped consistent backups, actual-image scans, independent restores and restarts. Record the remaining FlareSolverr, helper and platform boundaries.
+
 - Validate five isolated security profiles for Portainer, Uptime Kuma, Beszel, Matrix and Stirling-PDF with 45 checks and actual-image scans/SBOMs. Preserve pinned HTTPS control, local authentication and original/candidate recovery, with unresolved findings retained.
 - Use a signed OS refresh for Kuma and verified private restore streams for the Beszel and Stirling trials. Keep the existing module defaults and live container lifecycle records unchanged.
 

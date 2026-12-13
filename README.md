@@ -21,6 +21,8 @@ The [personal-data application/database review](docs/validation/personal-data-se
 
 The control, monitoring, chat and utility profiles cover the pinned image candidates, authentication checks and isolated restore procedures. [Security batch 3 results](docs/validation/control-image-security.md)
 
+The optional media review covers seven tested image upgrades, independent restores and the separate treatment of browser and build helpers. [Security batch 4 results](docs/validation/media-image-security.md)
+
 With Python 3.12 or later, run these read-only commands from the reviewed extracted source directory:
 
 ```sh

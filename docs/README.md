@@ -12,6 +12,8 @@ Use the [personal-data application/database review](validation/personal-data-sec
 
 Batch 3 follows Portainer, Kuma, Beszel, Matrix and Stirling-PDF through image, authentication and restore checks. [Control and utility security review](validation/control-image-security.md)
 
+Batch 4 covers optional media application upgrades, original-version recovery and the remaining browser and build-image findings. [Media and helper security review](validation/media-image-security.md)
+
 ## Start safely
 
 Read [the security, privacy, dependency and documentation review](security-review.md) for current scanner findings and release blockers.
