@@ -20,6 +20,8 @@ The control and utility batch records separately scanned application and support
 
 The optional media batch records pinned upgrade candidates, stopped-state backup and recovery evidence, and separately scoped helper-image comparisons. FlareSolverr remains an open upstream image finding. [Security batch 4 evidence and reproduction steps](validation/media-image-security.md)
 
+The cross-batch triage tracks all 93 critical scanner occurrences on the 40 validated candidate image records. It records package-specific applicability, same-suite fixes, publisher dependencies and release license decisions. [Critical findings and license triage](validation/candidate-security-license-triage.md)
+
 The [complete candidate comparison](validation/security-candidates.md) records safer candidates, unchanged upstream images, worse candidates and unpromoted compatibility work. The [stateful workflow](../.github/workflows/stateful-security-upgrades.yml) runs only on disposable hosted Linux. It accepts `all`, `kuma`, `vaultwarden`, `firefly` or `paperless`, uses checksum-locked historical source, and tests synthetic content rather than household data:
 
 ```sh

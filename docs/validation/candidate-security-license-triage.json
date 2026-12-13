@@ -1,0 +1,3161 @@
+{
+  "advisory_snapshots": {
+    "cisa_kev": {
+      "entry_count": 1826,
+      "published_at": "2026-12-11T20:18:40.5654Z",
+      "sha256": "efe803f6ad8c0da7e5989c87c658b3ebc656f59d9b9bbc47e84506ddfc232c22",
+      "url": "https://github.com/cisagov/kev-data",
+      "version": "2026.12.11"
+    },
+    "debian": {
+      "sha256": "533923d92a16c165c3639fa3dd6e6f7aeb9419827bf01127162cdc1fb67fe14a",
+      "url": "https://security-tracker.debian.org/tracker/data/json"
+    }
+  },
+  "candidate_images_rebuilt": false,
+  "contract": "homelab-candidate-security-license-triage-v1",
+  "legal_clearance": false,
+  "license_reviews": [
+    {
+      "decision": "Hold redistributed image and broad production claims until the publisher confirms CE composition for the exact digest or applicable EE rights are documented.",
+      "evidence": [
+        "https://github.com/toeverything/AFFiNE/blob/v0.27.4/LICENSE",
+        "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/backend/server/LICENSE",
+        "https://github.com/toeverything/AFFiNE/blob/v0.27.4/.github/deployment/node/Dockerfile"
+      ],
+      "scope": "AFFiNE backend and native code"
+    },
+    {
+      "decision": "Hold redistribution and validate the licensed scope of embedded proprietary modules and engine components for the exact image. The source recipe defaults to the proprietary flavor and its root license carves out multiple modules.",
+      "evidence": [
+        "https://github.com/Stirling-Tools/Stirling-PDF/blob/v3.5.0/LICENSE",
+        "https://github.com/Stirling-Tools/Stirling-PDF/blob/v3.5.0/engine/LICENSE",
+        "https://github.com/Stirling-Tools/Stirling-PDF/blob/v3.5.0/docker/embedded/Dockerfile"
+      ],
+      "scope": "Stirling-PDF full image"
+    },
+    {
+      "decision": "Reconcile every included VSIX or bundled extension with origin, exact version and packaged license text before redistributing. Keep Open VSX, tagged source, publisher-distributed artifacts and Marketplace terms distinct.",
+      "evidence": [
+        "https://github.com/coder/code-server/blob/v4.150.0/LICENSE",
+        "https://coder.com/docs/code-server/FAQ/",
+        "https://code.visualstudio.com/docs/supporting/faq",
+        "https://open-vsx.org/extension/ms-vscode/makefile-tools/changes",
+        "https://marketplace.visualstudio.com/items/ms-vscode.makefile-tools/license",
+        "https://github.com/microsoft/vscode-copilot-chat/blob/main/LICENSE.txt"
+      ],
+      "scope": "code-server editor extensions"
+    },
+    {
+      "decision": "Track corresponding source, local modifications and notices by exact artifact and license option. Review applicable redistribution and AGPL remote-use obligations before shipping modified binaries.",
+      "evidence": [
+        "https://github.com/nextcloud/server/blob/v34.0.7/COPYING",
+        "https://github.com/immich-app/immich/blob/v3.4.2/LICENSE",
+        "https://github.com/karakeep-app/karakeep/blob/v0.36.0/LICENSE",
+        "https://github.com/element-hq/synapse/blob/v1.167.0/LICENSE-AGPL-3.0",
+        "https://github.com/jellyfin/jellyfin/blob/v12.4/LICENSE",
+        "https://spdx.org/licenses/AGPL-3.0-or-later.html"
+      ],
+      "scope": "Nextcloud, Immich, Karakeep, Synapse and Jellyfin"
+    },
+    {
+      "decision": "Record the chosen Redis 8 license option and linked notices. Verify Meilisearch Community or Enterprise content and bundled OpenLDAP terms for the exact image before redistribution.",
+      "evidence": [
+        "https://redis.io/legal/licenses/",
+        "https://github.com/meilisearch/meilisearch/blob/v1.60.1/LICENSE",
+        "https://github.com/meilisearch/meilisearch/blob/v1.60.1/LICENSE-OPENLDAP",
+        "https://www.meilisearch.com/open-source"
+      ],
+      "scope": "Redis and Meilisearch"
+    },
+    {
+      "decision": "Record the publisher BSD declarations as evidence against the generic scanner labels. Retain the raw labels and check notices in the exact image before clearing distribution.",
+      "evidence": [
+        "https://github.com/lincolnloop/python-qrcode/blob/v8.2/LICENSE",
+        "https://pypi.org/project/ga4mp/"
+      ],
+      "scope": "Paperless qrcode 8.2 and Bazarr ga4mp 2.0.4"
+    },
+    {
+      "decision": "Complete exact packaged notices and component sources. Include compiled Go and Rust content, browser third-party notices, codecs and model terms only where the applicable image includes them.",
+      "evidence": [
+        "https://github.com/portainer/portainer/blob/2.45.5/LICENSE",
+        "https://docs.docker.com/build/metadata/attestations/sbom/",
+        "https://ffmpeg.org/legal.html",
+        "https://trivy.dev/docs/latest/guide/scanner/license/"
+      ],
+      "scope": "Portainer CE, nested engine, scanners, build and media helpers"
+    }
+  ],
+  "live_lifecycle": {
+    "containers_after": 59,
+    "containers_before": 59,
+    "records_identical": true
+  },
+  "open_optional_registry_only": {
+    "flaresolverr": {
+      "CRITICAL": 43,
+      "HIGH": 3473,
+      "LOW": 1040,
+      "MEDIUM": 1775,
+      "UNKNOWN": 375
+    }
+  },
+  "platform": "linux/amd64",
+  "prior_evidence": {
+    "control-image-security.json": "fda4e96806e1ace5515b172d37b0b75a58cd7903e163e270f906ba148039e063",
+    "custom-image-security.json": "b0c846fe00993229b9e283504c340f8edf931efcd8942d9d606f84241ab21a52",
+    "media-image-security.json": "205e12cb4302417b1bd1eb97b7afeb936a95273e32099b35762a2f60955a14ee",
+    "personal-data-security.json": "18df8834fbebaa8e89adcf952de46a7a0b63fafb9fd56c4d3b3100de0aeef737"
+  },
+  "production_data_used": false,
+  "publisher_manifest_refreshes": [
+    {
+      "image": "lscr.io/linuxserver/lidarr:3.1.6.5079-ls52@sha256:d5d36bde027db0f0a220998405133b91f2e0bb72126a581677457c05a251d6e4",
+      "image_id": "sha256:4ceb44c23d2bc795d1704eaff1db042dd6f9837f6c7b591b7ead96073d606475",
+      "manifest_matches_reviewed_publisher_reference": true,
+      "platform_digest": "sha256:4bf29d573ad9090b1ca27aef7072213d9c2a9284d3e8b459909e40d0fe05cb77",
+      "profile": "media-index",
+      "public_build_version": "Linuxserver.io version:- 3.1.6.5079-ls52 Build-date:- 2026-12-09T12:47:14+00:00",
+      "release": {
+        "published_at": "2026-12-09T13:02:50Z",
+        "tag": "3.1.6.5079-ls52",
+        "url": "https://github.com/linuxserver/docker-lidarr/releases/tag/3.1.6.5079-ls52"
+      },
+      "reviewed_publisher_reference": "lscr.io/linuxserver/lidarr@sha256:d5d36bde027db0f0a220998405133b91f2e0bb72126a581677457c05a251d6e4",
+      "variant": "after-lidarr"
+    },
+    {
+      "image": "ghcr.io/toeverything/affine:0.27.4@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099",
+      "image_id": "sha256:eb827ec8445a81e638cb803079069bfd0206efbc4d81cd82089eb208611ff8da",
+      "manifest_matches_reviewed_publisher_reference": true,
+      "platform_digest": "sha256:c312116a134184947d98749c8a8e29f4e3bc97f4f2a51c9a3497f9baea2eec2b",
+      "profile": "affine",
+      "public_build_version": null,
+      "release": {
+        "published_at": "2026-08-18T16:51:39Z",
+        "tag": "v0.27.4",
+        "url": "https://github.com/toeverything/AFFiNE/releases/tag/v0.27.4"
+      },
+      "reviewed_publisher_reference": "ghcr.io/toeverything/affine:0.27.4@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099",
+      "variant": "after-affine"
+    },
+    {
+      "image": "louislam/uptime-kuma:2.5.13-slim@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa",
+      "image_id": "sha256:75c7166a0d32c7438d6e4f5cc199fe3366be501418f18c4ea3729596846dc8ec",
+      "manifest_matches_reviewed_publisher_reference": true,
+      "platform_digest": "sha256:2ac79c1501d5c083fb173101dddc78786f4e8eb5b4e326fef94ff35d5431774b",
+      "profile": "kuma",
+      "public_build_version": null,
+      "release": {
+        "published_at": "2026-12-01T06:39:09Z",
+        "tag": "2.5.13",
+        "url": "https://github.com/louislam/uptime-kuma/releases/tag/2.5.13"
+      },
+      "reviewed_publisher_reference": "louislam/uptime-kuma:2.5.13-slim@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa",
+      "variant": "after-kuma"
+    },
+    {
+      "image": "ghcr.io/seerr-team/seerr:v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2",
+      "image_id": "sha256:7d1119e0cbe4ac2ccfedc22318c1b06eb43596a83bdd54bf6e2dbd5506b67629",
+      "manifest_matches_reviewed_publisher_reference": true,
+      "platform_digest": "sha256:ccddd8e5c5b026790b447f4c97937751083227584c793864db218b460def7959",
+      "profile": "media-request",
+      "public_build_version": "v3.5.2",
+      "release": {
+        "published_at": "2026-11-12T11:03:01Z",
+        "tag": "v3.5.2",
+        "url": "https://github.com/seerr-team/seerr/releases/tag/v3.5.2"
+      },
+      "reviewed_publisher_reference": "ghcr.io/seerr-team/seerr@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2",
+      "variant": "after-seerr"
+    },
+    {
+      "image": "ghcr.io/immich-app/immich-server:v3.4.2@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd",
+      "image_id": "sha256:a309b68d1581da4799e2bbf6ebb89988acda37f5f8cd3b84bd0cd321922536d7",
+      "manifest_matches_reviewed_publisher_reference": true,
+      "platform_digest": "sha256:17eee2e51be12fe7c2d0bc0b5a851c5ffbdf62fca97b975373df7c5d62a13b4b",
+      "profile": "immich",
+      "public_build_version": "v3.4.2",
+      "release": {
+        "published_at": "2026-11-18T20:14:51Z",
+        "tag": "v3.4.2",
+        "url": "https://github.com/immich-app/immich/releases/tag/v3.4.2"
+      },
+      "reviewed_publisher_reference": "ghcr.io/immich-app/immich-server:v3.4.2@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd",
+      "variant": "after-server"
+    },
+    {
+      "image": "ghcr.io/immich-app/immich-machine-learning:v3.4.2@sha256:739405742a79bd7447227c553bb62ed5491aa36acf00bc667af7f9c93b6fae91",
+      "image_id": "sha256:e1abc3a59f856602b8e3dbe55158d66a5977646c67b721ae36d196e9f751506d",
+      "manifest_matches_reviewed_publisher_reference": true,
+      "platform_digest": "sha256:72db2089878746176c1a5083272cd2d73e4270f839596b42bdf6b12887bbbb89",
+      "profile": "immich",
+      "public_build_version": "v3.4.2",
+      "release": {
+        "published_at": "2026-11-18T20:14:51Z",
+        "tag": "v3.4.2",
+        "url": "https://github.com/immich-app/immich/releases/tag/v3.4.2"
+      },
+      "reviewed_publisher_reference": "ghcr.io/immich-app/immich-machine-learning:v3.4.2@sha256:739405742a79bd7447227c553bb62ed5491aa36acf00bc667af7f9c93b6fae91",
+      "variant": "after-machine_learning"
+    },
+    {
+      "image": "ghcr.io/karakeep-app/karakeep:0.36.0@sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2",
+      "image_id": "sha256:04cd962e152d55f6025956b412de0ae8cef7aacfb6118f00cfa0a358a8179df5",
+      "manifest_matches_reviewed_publisher_reference": true,
+      "platform_digest": "sha256:a3f1385e1daab45a2d2c1b63a5d8bd0ed5764e3d6ecfb59b8ac0b5b4845a4ca5",
+      "profile": "karakeep",
+      "public_build_version": null,
+      "release": {
+        "published_at": "2026-12-06T03:06:52Z",
+        "tag": "v0.36.0",
+        "url": "https://github.com/karakeep-app/karakeep/releases/tag/v0.36.0"
+      },
+      "reviewed_publisher_reference": "ghcr.io/karakeep-app/karakeep:0.36.0@sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2",
+      "variant": "after-app"
+    },
+    {
+      "image": "ghcr.io/paperless-ngx/paperless-ngx:3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0",
+      "image_id": "sha256:23236f0983b8ffc6e6074844c6a4ac30e957f01f59d87998d20edd585dc52909",
+      "manifest_matches_reviewed_publisher_reference": true,
+      "platform_digest": "sha256:a83fac5ba504bcb8500279acc8de635fbc18cdbad9b8401084abb7cfe55bfacf",
+      "profile": "paperless",
+      "public_build_version": "3.6.0",
+      "release": {
+        "published_at": "2026-12-11T02:26:09Z",
+        "tag": "v3.6.0",
+        "url": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.0"
+      },
+      "reviewed_publisher_reference": "ghcr.io/paperless-ngx/paperless-ngx:3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0",
+      "variant": "after-paperless"
+    },
+    {
+      "image": "ghcr.io/element-hq/synapse:v1.167.0@sha256:f71842bcef5d2b5e233944500f60ac1e11220425dccb125f8e1212ec25e3138a",
+      "image_id": "sha256:57e57fa22e7c36558e5819d203ff6cf1a2f3dcf149dfe067dfa5f24002a18f2b",
+      "manifest_matches_reviewed_publisher_reference": true,
+      "platform_digest": "sha256:d332c62eb7f2f10f6d3e895cb4e51773acd6fec26ce1bca226cc17babde62523",
+      "profile": "matrix",
+      "public_build_version": "1.167.0",
+      "release": {
+        "published_at": "2026-12-08T18:04:08Z",
+        "tag": "v1.167.0",
+        "url": "https://github.com/element-hq/synapse/releases/tag/v1.167.0"
+      },
+      "reviewed_publisher_reference": "ghcr.io/element-hq/synapse:v1.167.0@sha256:f71842bcef5d2b5e233944500f60ac1e11220425dccb125f8e1212ec25e3138a",
+      "variant": "after-synapse"
+    },
+    {
+      "image": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+      "image_id": "sha256:995797bf87597b4247190e0034827f7887b34e75a4f603374591eab4f44172cb",
+      "manifest_matches_reviewed_publisher_reference": true,
+      "platform_digest": "sha256:7da5184caa38c553f219f6772476540081f392a68049e2b68c923f6daf877f8e",
+      "profile": "jellyfin",
+      "public_build_version": "12.4",
+      "release": {
+        "published_at": "2026-10-26T21:30:17Z",
+        "tag": "v12.4",
+        "url": "https://github.com/jellyfin/jellyfin/releases/tag/v12.4"
+      },
+      "reviewed_publisher_reference": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+      "variant": "after-jellyfin"
+    },
+    {
+      "image": "ghcr.io/flaresolverr/flaresolverr:v3.5.2@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767",
+      "image_id": "sha256:cd2872fa4a3e0bb10acee4063771adeba71feb8bf75311dd481a7a1ce3c32d36",
+      "manifest_matches_reviewed_publisher_reference": true,
+      "platform_digest": "sha256:4ad0ed7de64622f9823594bf7bc237149158fca881f875aafbdd8456f6467134",
+      "profile": "optional",
+      "public_build_version": "v3.5.2",
+      "release": {
+        "published_at": "2026-09-12T01:23:38Z",
+        "tag": "v3.5.2",
+        "url": "https://github.com/FlareSolverr/FlareSolverr/releases/tag/v3.5.2"
+      },
+      "reviewed_publisher_reference": "ghcr.io/flaresolverr/flaresolverr:v3.5.2@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767",
+      "variant": "flaresolverr"
+    }
+  ],
+  "review_date_ist": "2026-12-13",
+  "roles": [
+    {
+      "batch": 1,
+      "context_sha256": "e6f53131e3f203dcecabb46a1ce6c0919d4f36421f66d82096bdfb9f49e4859e",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-115490",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedcrypto16",
+          "purls": [
+            "pkg:deb/debian/libmbedcrypto16@3.6.6-0.1~deb13u1?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-116375",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedcrypto16",
+          "purls": [
+            "pkg:deb/debian/libmbedcrypto16@3.6.6-0.1~deb13u1?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-115490",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedtls21",
+          "purls": [
+            "pkg:deb/debian/libmbedtls21@3.6.6-0.1~deb13u1?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-116375",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedtls21",
+          "purls": [
+            "pkg:deb/debian/libmbedtls21@3.6.6-0.1~deb13u1?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-115490",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedx509-7",
+          "purls": [
+            "pkg:deb/debian/libmbedx509-7@3.6.6-0.1~deb13u1?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-116375",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedx509-7",
+          "purls": [
+            "pkg:deb/debian/libmbedx509-7@3.6.6-0.1~deb13u1?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u1",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-143060",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "6.12.121-1",
+            "source_package": "linux",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "userspace_headers_host_kernel_review_separate",
+          "fixed": "",
+          "id": "CVE-2026-143060",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "purls": [
+            "pkg:deb/debian/linux-libc-dev@6.12.121-1?arch=all&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-60002",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "1:10.0p1-7+deb13u2",
+            "source_package": "openssh",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-60002",
+          "installed": "1:10.0p1-7+deb13u4",
+          "package": "openssh-client",
+          "purls": [
+            "pkg:deb/debian/openssh-client@10.0p1-7%2Bdeb13u4?arch=amd64&distro=debian-13.8&epoch=1"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:5150ec357e1e62ea52f5bce0262e1d744b5a114f9f3715a10206bff3adecf4e6",
+      "license_inventory": {
+        "entries_with_license_field": 1071,
+        "entries_without_license_field": 309,
+        "package_url_entries": 1380,
+        "redistribution_clearance": false,
+        "sbom_component_count": 1394,
+        "scanner_license_label_kinds": 305
+      },
+      "producer": "694b83f184c4d45f3d9e10e7872502fc09a27c41",
+      "profile": "code-server",
+      "reference": "ghcr.io/coder/code-server:4.150.0@sha256:7d9dc40e24bc3629179e3faf6902b3878b2947897e1c0ffa57e4f9b4fe201ceb",
+      "sbom_artifact_member": "custom-code-server-after-sbom.json",
+      "sbom_canonical_sha256": "713f9f515f6783879916acf286007f285a9b98d5ea24f6183bc50a00d2adeb89",
+      "sbom_member_sha256": "bd0a3b38b770e5e71d33867004195801d70fbf6dd682505a37975b4035812e71",
+      "severity_counts": {
+        "CRITICAL": 9,
+        "HIGH": 245,
+        "LOW": 1105,
+        "MEDIUM": 854,
+        "UNKNOWN": 130
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48793591686/job/150012781096",
+      "variant": "after"
+    },
+    {
+      "batch": 1,
+      "context_sha256": "0e71123060dd96b603d1b30a6e1df88a0bb8d0a57132c30dfdf6eb1d7faf71cd",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2019-16224",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "lmdb",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2019-16224",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "purls": [
+            "pkg:deb/debian/liblmdb0@0.9.31-1%2Bb2?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2019-16225",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "lmdb",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2019-16225",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "purls": [
+            "pkg:deb/debian/liblmdb0@0.9.31-1%2Bb2?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2019-16227",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "lmdb",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2019-16227",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "purls": [
+            "pkg:deb/debian/liblmdb0@0.9.31-1%2Bb2?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u1",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-143060",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "6.12.121-1",
+            "source_package": "linux",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "userspace_headers_host_kernel_review_separate",
+          "fixed": "",
+          "id": "CVE-2026-143060",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "purls": [
+            "pkg:deb/debian/linux-libc-dev@6.12.121-1?arch=all&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:240f98fd7f2396bb70e33270a86efbdc32b62ce941c9b44ae3b60d99ed0a8a05",
+      "license_inventory": {
+        "entries_with_license_field": 403,
+        "entries_without_license_field": 50,
+        "package_url_entries": 453,
+        "redistribution_clearance": false,
+        "sbom_component_count": 459,
+        "scanner_license_label_kinds": 291
+      },
+      "producer": "87eccd5d764d5ee3de547a3a81a936d25f55c0a2",
+      "profile": "nextcloud",
+      "reference": "docker.io/library/nextcloud:34.0.7-apache@sha256:ddd37367d2ffa33a9d7d832e6006081d46a5d0f52e68f72c8c43e4ef071b0ffb",
+      "sbom_artifact_member": "custom-nextcloud-after-sbom.json",
+      "sbom_canonical_sha256": "65eb1688cebe3420813722360ce87adae3303fa3233e33bb2f57c6575739ce97",
+      "sbom_member_sha256": "9feefafed9d3c5654a9d682606cd1fc86b85076c1ad401ebc0ad1f4a85039e9a",
+      "severity_counts": {
+        "CRITICAL": 5,
+        "HIGH": 211,
+        "LOW": 1064,
+        "MEDIUM": 831,
+        "UNKNOWN": 157
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48786909064/job/149989535210",
+      "variant": "after"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "704baf578b3717153f5fee594c45aa99f1d3793b079968ce3ca02236d61369ef",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-13221",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": "5.36.0-7+deb12u4",
+            "security_archive_version": "5.36.0-7+deb12u4",
+            "source_package": "perl",
+            "status": "resolved",
+            "suite": "bookworm"
+          },
+          "disposition": "same_debian_suite_fix_available",
+          "fixed": "5.36.0-7+deb12u4",
+          "id": "CVE-2026-13221",
+          "installed": "5.36.0-7+deb12u3",
+          "minimum_candidate_version": "5.36.0-7+deb12u4",
+          "package": "perl-base",
+          "purls": [
+            "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u3?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-42496",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": "5.36.0-7+deb12u4",
+            "security_archive_version": "5.36.0-7+deb12u4",
+            "source_package": "perl",
+            "status": "resolved",
+            "suite": "bookworm"
+          },
+          "disposition": "same_debian_suite_fix_available",
+          "fixed": "5.36.0-7+deb12u4",
+          "id": "CVE-2026-42496",
+          "installed": "5.36.0-7+deb12u3",
+          "minimum_candidate_version": "5.36.0-7+deb12u4",
+          "package": "perl-base",
+          "purls": [
+            "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u3?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-8376",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": "5.36.0-7+deb12u4",
+            "security_archive_version": "5.36.0-7+deb12u4",
+            "source_package": "perl",
+            "status": "resolved",
+            "suite": "bookworm"
+          },
+          "disposition": "32_bit_perl_advisory_on_amd64_package",
+          "fixed": "5.36.0-7+deb12u4",
+          "id": "CVE-2026-8376",
+          "installed": "5.36.0-7+deb12u3",
+          "minimum_candidate_version": "5.36.0-7+deb12u4",
+          "package": "perl-base",
+          "purls": [
+            "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u3?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "1:1.2.13.dfsg-1+deb12u1",
+            "source_package": "zlib",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "debian_bookworm_minizip_build_exclusion",
+          "fixed": "",
+          "id": "CVE-2023-45853",
+          "installed": "1:1.2.13.dfsg-1",
+          "package": "zlib1g",
+          "purls": [
+            "pkg:deb/debian/zlib1g@1.2.13.dfsg-1?arch=amd64&distro=debian-12.15&epoch=1"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "cisa_kev_match": false,
+          "disposition": "windows_specific_advisory_on_linux",
+          "fixed": "7.1.0, 6.0.7",
+          "id": "CVE-2026-137199",
+          "installed": "7.0.6",
+          "minimum_candidate_version": "7.1.0",
+          "package": "cross-spawn",
+          "purls": [
+            "pkg:npm/cross-spawn@7.0.6"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "cisa_kev_match": false,
+          "disposition": "windows_specific_advisory_on_linux",
+          "fixed": "7.1.0, 6.0.7",
+          "id": "CVE-2026-137199",
+          "installed": "7.0.6",
+          "minimum_candidate_version": "7.1.0",
+          "package": "cross-spawn",
+          "purls": [
+            "pkg:npm/cross-spawn@7.0.6"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-67c8-pqhq-4rmx",
+          "cisa_kev_match": false,
+          "disposition": "same_dependency_major",
+          "fixed": "5.3.2, 4.9.4, 6.0.0-rc.5",
+          "id": "CVE-2026-102992",
+          "installed": "5.2.0",
+          "minimum_candidate_version": "5.3.2",
+          "package": "piscina",
+          "purls": [
+            "pkg:npm/piscina@5.2.0"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h",
+          "cisa_kev_match": false,
+          "disposition": "same_dependency_major",
+          "fixed": "2.0.8",
+          "id": "CVE-2026-90711",
+          "installed": "2.0.7",
+          "minimum_candidate_version": "2.0.8",
+          "package": "proxy-addr",
+          "purls": [
+            "pkg:npm/proxy-addr@2.0.7"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-23hp-3jrh-7fpw",
+          "cisa_kev_match": false,
+          "disposition": "same_dependency_major",
+          "fixed": "7.5.19",
+          "id": "CVE-2026-59873",
+          "installed": "7.5.11",
+          "minimum_candidate_version": "7.5.19",
+          "package": "tar",
+          "purls": [
+            "pkg:npm/tar@7.5.11"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:b4f1466677f4a3ec21919576a07d823bb2f2b69882add5547b89e51c9d86cdf1",
+      "license_inventory": {
+        "entries_with_license_field": 812,
+        "entries_without_license_field": 8,
+        "package_url_entries": 820,
+        "redistribution_clearance": false,
+        "sbom_component_count": 821,
+        "scanner_license_label_kinds": 110
+      },
+      "producer": "af632eaf8b1b2eb591ba879d810799a87035de49",
+      "profile": "affine",
+      "reference": "ghcr.io/toeverything/affine:0.27.4@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099",
+      "sbom_artifact_member": "personal-affine-after-affine-sbom.json",
+      "sbom_canonical_sha256": "d313752f1f26e1a46681bf5d2ee3b8bcdbba954911f8b137021dce015b45a7c4",
+      "sbom_member_sha256": "48855e831288b166f397b581ab2cc81aeecf50da8298a2c1607e60a52d161e0e",
+      "severity_counts": {
+        "CRITICAL": 9,
+        "HIGH": 113,
+        "LOW": 123,
+        "MEDIUM": 192,
+        "UNKNOWN": 22
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48847439989/job/150203604091",
+      "variant": "after-affine"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
+      "critical_occurrences": [],
+      "image_id": "sha256:0b68d5fc1c2e9a1dcea0d03f96ee079e5fc6ba1fe3b4e10cd3b8ce52e044d629",
+      "license_inventory": {
+        "entries_with_license_field": 22,
+        "entries_without_license_field": 1,
+        "package_url_entries": 23,
+        "redistribution_clearance": false,
+        "sbom_component_count": 24,
+        "scanner_license_label_kinds": 10
+      },
+      "producer": "af632eaf8b1b2eb591ba879d810799a87035de49",
+      "profile": "affine",
+      "reference": "docker.io/library/redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
+      "sbom_artifact_member": "personal-affine-after-cache-sbom.json",
+      "sbom_canonical_sha256": "879220e59472bc4ac5489c29f59b7a96756a2dc812fd563265ba9f22c5a3bfed",
+      "sbom_member_sha256": "ee23f39fd2dcd231ff1f2786d11e60245e63d24529da652b2c6185bee7f25bd0",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 3,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48847439989/job/150203604091",
+      "variant": "after-cache"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "1c2e606f14fddd7f8585f606040fc742a341cf5a9b6a094c5a6f88839b3251a2",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u1",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:0a0360ee75aad03c620ce25713057611078de0d45664d17df7794eed1dd79d6d",
+      "license_inventory": {
+        "entries_with_license_field": 140,
+        "entries_without_license_field": 9,
+        "package_url_entries": 149,
+        "redistribution_clearance": false,
+        "sbom_component_count": 151,
+        "scanner_license_label_kinds": 174
+      },
+      "producer": "af632eaf8b1b2eb591ba879d810799a87035de49",
+      "profile": "affine",
+      "reference": "docker.io/pgvector/pgvector:pg16@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30",
+      "sbom_artifact_member": "personal-affine-after-database-sbom.json",
+      "sbom_canonical_sha256": "2abfd683e879b2cfdc7fe1006733c6c1ba35b210ac99775c13dd092056140098",
+      "sbom_member_sha256": "45fd1fe9ce7930965cc3c4992643ab5eedc716a06bc9a9966a687dab760190eb",
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 71,
+        "LOW": 158,
+        "MEDIUM": 119,
+        "UNKNOWN": 30
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48847439989/job/150203604091",
+      "variant": "after-database"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "8b50e0f199f140fd81248b748c419bd6ace3e030712abad6c25d93c49d323a20",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u1",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-143060",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "6.12.121-1",
+            "source_package": "linux",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "userspace_headers_host_kernel_review_separate",
+          "fixed": "",
+          "id": "CVE-2026-143060",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "purls": [
+            "pkg:deb/debian/linux-libc-dev@6.12.121-1?arch=all&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:36a1201a98d1d9b2c70e0d1758e7c45610425082705a53b576017bf0941d1fbb",
+      "license_inventory": {
+        "entries_with_license_field": 323,
+        "entries_without_license_field": 35,
+        "package_url_entries": 358,
+        "redistribution_clearance": false,
+        "sbom_component_count": 360,
+        "scanner_license_label_kinds": 221
+      },
+      "producer": "6e3a3769cf820fafc8a2f78a00f808efe964913c",
+      "profile": "firefly",
+      "reference": "docker.io/fireflyiii/core:version-6.7.17@sha256:a779d12146e5fdbaa86e6a29aa1cec07b441252fc957c2dd18bb7be3c4b4e75d",
+      "sbom_artifact_member": "personal-firefly-after-app-sbom.json",
+      "sbom_canonical_sha256": "13489c08bd2b0c96de00f9b22e5b8cf15b647255b0d09069e2cbe503617c84b6",
+      "sbom_member_sha256": "e38f3aa5e7df716d0d676245b171d32698e7f76b613fd113788623cb2b4e6d24",
+      "severity_counts": {
+        "CRITICAL": 2,
+        "HIGH": 108,
+        "LOW": 920,
+        "MEDIUM": 567,
+        "UNKNOWN": 69
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48840628931/job/150179321577",
+      "variant": "after-app"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f",
+      "critical_occurrences": [],
+      "image_id": "sha256:812e99317af7009fea987b5ad913e63f8494c2d6e596b59b6ac8b8f91f7766e8",
+      "license_inventory": {
+        "entries_with_license_field": 16,
+        "entries_without_license_field": 0,
+        "package_url_entries": 16,
+        "redistribution_clearance": false,
+        "sbom_component_count": 17,
+        "scanner_license_label_kinds": 7
+      },
+      "producer": "6e3a3769cf820fafc8a2f78a00f808efe964913c",
+      "profile": "firefly",
+      "reference": "docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f",
+      "sbom_artifact_member": "personal-firefly-after-cron-sbom.json",
+      "sbom_canonical_sha256": "968fa446b0dadb3f75488ba99d817fed7ced72e4f643774f7a1fa765871437b9",
+      "sbom_member_sha256": "6298702780cc852787c8586801a2b79264293d983f986fc2a3ef227e8666be3a",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 7,
+        "LOW": 10,
+        "MEDIUM": 11,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48840628931/job/150179321577",
+      "variant": "after-cron"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "6a28b49575296c1687a530b0d9bdd87cb18fbe3243adb7b9bb238557bbe2ded4",
+      "critical_occurrences": [],
+      "image_id": "sha256:925213c014b3e027ba5d3b06a91448131d068f7490826e9ce09df9de5e77c23f",
+      "license_inventory": {
+        "entries_with_license_field": 130,
+        "entries_without_license_field": 25,
+        "package_url_entries": 155,
+        "redistribution_clearance": false,
+        "sbom_component_count": 157,
+        "scanner_license_label_kinds": 114
+      },
+      "producer": "6e3a3769cf820fafc8a2f78a00f808efe964913c",
+      "profile": "firefly",
+      "reference": "docker.io/library/mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738",
+      "sbom_artifact_member": "personal-firefly-after-database-sbom.json",
+      "sbom_canonical_sha256": "88bf9ff651dea63cd7cc698aa93950baba02847942bc339d56b9f9f53c35092d",
+      "sbom_member_sha256": "b4c88658d21d76968ed65eb578e18b447d67cd37bdb5cc349b06ce630ca43f45",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 2,
+        "LOW": 21,
+        "MEDIUM": 192,
+        "UNKNOWN": 1
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48840628931/job/150179321577",
+      "variant": "after-database"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91",
+      "critical_occurrences": [],
+      "image_id": "sha256:80a99d0da7e6849533d851751302285eac5204ba06c24db3a3763e01eb4336aa",
+      "license_inventory": {
+        "entries_with_license_field": 76,
+        "entries_without_license_field": 3,
+        "package_url_entries": 79,
+        "redistribution_clearance": false,
+        "sbom_component_count": 80,
+        "scanner_license_label_kinds": 111
+      },
+      "producer": "c0189bc464329751450f6a87d80521ec2f518e34",
+      "profile": "immich",
+      "reference": "docker.io/valkey/valkey:9@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91",
+      "sbom_artifact_member": "personal-immich-after-cache-sbom.json",
+      "sbom_canonical_sha256": "0227d31b3c503b92887834edad476b9d4e612efb9b8ea2414255c4c44ac384e1",
+      "sbom_member_sha256": "60155157060b63d7c07b053bccd1df329d42e44e7f9840fb51bd09f249febaae",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 49,
+        "LOW": 72,
+        "MEDIUM": 65,
+        "UNKNOWN": 17
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48836785027/job/150165614823",
+      "variant": "after-cache"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "4851299ecbfa30521a5a6eabe13cd2419fa80cbf8d933495cfae4c517425bab9",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2025-7458",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "sqlite3",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2025-7458",
+          "installed": "3.40.1-2+deb12u2",
+          "package": "libsqlite3-0",
+          "purls": [
+            "pkg:deb/debian/libsqlite3-0@3.40.1-2%2Bdeb12u2?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.9.14+dfsg-1.3~deb12u4",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.9.14+dfsg-1.3~deb12u6",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3~deb12u6?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "1:1.2.13.dfsg-1+deb12u1",
+            "source_package": "zlib",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "debian_bookworm_minizip_build_exclusion",
+          "fixed": "",
+          "id": "CVE-2023-45853",
+          "installed": "1:1.2.13.dfsg-1+deb12u1",
+          "package": "zlib1g",
+          "purls": [
+            "pkg:deb/debian/zlib1g@1.2.13.dfsg-1%2Bdeb12u1?arch=amd64&distro=debian-12.15&epoch=1"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:94ee292a57206fb765b533b66c43e5294ccbf845d295896caeb61342ecc1e843",
+      "license_inventory": {
+        "entries_with_license_field": 143,
+        "entries_without_license_field": 11,
+        "package_url_entries": 154,
+        "redistribution_clearance": false,
+        "sbom_component_count": 156,
+        "scanner_license_label_kinds": 165
+      },
+      "producer": "c0189bc464329751450f6a87d80521ec2f518e34",
+      "profile": "immich",
+      "reference": "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+      "sbom_artifact_member": "personal-immich-after-database-sbom.json",
+      "sbom_canonical_sha256": "88e2b5ebf9f7d94aa2a683aa4379dd46774907c9f6a1c49e08d4dc4564372619",
+      "sbom_member_sha256": "b3c489010f84dbc298b16c0f351da7f373a479b76efcee843db883573f8b7604",
+      "severity_counts": {
+        "CRITICAL": 3,
+        "HIGH": 79,
+        "LOW": 185,
+        "MEDIUM": 202,
+        "UNKNOWN": 30
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48836785027/job/150165614823",
+      "variant": "after-database"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "739405742a79bd7447227c553bb62ed5491aa36acf00bc667af7f9c93b6fae91",
+      "critical_occurrences": [
+        {
+          "advisory": "https://github.com/advisories/GHSA-82r6-8w77-94w6",
+          "cisa_kev_match": false,
+          "disposition": "python_lock_rebuild",
+          "fixed": "4.14.2",
+          "id": "CVE-2026-63374",
+          "installed": "4.2.0",
+          "minimum_candidate_version": "4.14.2",
+          "package": "anyio",
+          "purls": [
+            "pkg:pypi/anyio@4.2.0"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
+          "cisa_kev_match": false,
+          "disposition": "python_lock_rebuild",
+          "fixed": "2026.10.18",
+          "id": "CVE-2026-144304",
+          "installed": "2026.6.17",
+          "minimum_candidate_version": "2026.10.18",
+          "package": "certifi",
+          "purls": [
+            "pkg:pypi/certifi@2026.6.17"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:e1abc3a59f856602b8e3dbe55158d66a5977646c67b721ae36d196e9f751506d",
+      "license_inventory": {
+        "entries_with_license_field": 151,
+        "entries_without_license_field": 24,
+        "package_url_entries": 175,
+        "redistribution_clearance": false,
+        "sbom_component_count": 176,
+        "scanner_license_label_kinds": 122
+      },
+      "producer": "c0189bc464329751450f6a87d80521ec2f518e34",
+      "profile": "immich",
+      "reference": "ghcr.io/immich-app/immich-machine-learning:v3.4.2@sha256:739405742a79bd7447227c553bb62ed5491aa36acf00bc667af7f9c93b6fae91",
+      "sbom_artifact_member": "personal-immich-after-machine_learning-sbom.json",
+      "sbom_canonical_sha256": "a5d1f812192933aff9128c9bfee1f2df5aec4c780bbf2ba94e2c5113013b5c27",
+      "sbom_member_sha256": "52a9135497d20cd0d804fd2862ef5f7bbf4beca3caa83b5986cae964aa15f2eb",
+      "severity_counts": {
+        "CRITICAL": 2,
+        "HIGH": 73,
+        "LOW": 118,
+        "MEDIUM": 133,
+        "UNKNOWN": 17
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48836785027/job/150165614823",
+      "variant": "after-machine_learning"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-42216",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": "3.2.12-1~deb13u1",
+            "security_archive_version": "3.2.12-1~deb13u2",
+            "source_package": "openexr",
+            "status": "resolved",
+            "suite": "trixie"
+          },
+          "disposition": "same_debian_suite_fix_available",
+          "fixed": "3.2.12-1~deb13u1",
+          "id": "CVE-2026-42216",
+          "installed": "3.1.13-2",
+          "minimum_candidate_version": "3.2.12-1~deb13u1",
+          "package": "libopenexr-3-1-30",
+          "purls": [
+            "pkg:deb/debian/libopenexr-3-1-30@3.1.13-2?arch=amd64&distro=debian-13.7"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-42217",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": "3.2.12-1~deb13u1",
+            "security_archive_version": "3.2.12-1~deb13u2",
+            "source_package": "openexr",
+            "status": "resolved",
+            "suite": "trixie"
+          },
+          "disposition": "same_debian_suite_fix_available",
+          "fixed": "3.2.12-1~deb13u1",
+          "id": "CVE-2026-42217",
+          "installed": "3.1.13-2",
+          "minimum_candidate_version": "3.2.12-1~deb13u1",
+          "package": "libopenexr-3-1-30",
+          "purls": [
+            "pkg:deb/debian/libopenexr-3-1-30@3.1.13-2?arch=amd64&distro=debian-13.7"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u1",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3?arch=amd64&distro=debian-13.7"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:a309b68d1581da4799e2bbf6ebb89988acda37f5f8cd3b84bd0cd321922536d7",
+      "license_inventory": {
+        "entries_with_license_field": 1007,
+        "entries_without_license_field": 130,
+        "package_url_entries": 1137,
+        "redistribution_clearance": false,
+        "sbom_component_count": 1140,
+        "scanner_license_label_kinds": 248
+      },
+      "producer": "c0189bc464329751450f6a87d80521ec2f518e34",
+      "profile": "immich",
+      "reference": "ghcr.io/immich-app/immich-server:v3.4.2@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd",
+      "sbom_artifact_member": "personal-immich-after-server-sbom.json",
+      "sbom_canonical_sha256": "ffc37541577cd1c14402a419911cf3241349e47fdec7bd85b8f9902b2cd9790f",
+      "sbom_member_sha256": "fb505b6929f882f187500c2cb91a3451cd9d96e4895748e023bcc12b38d1ae06",
+      "severity_counts": {
+        "CRITICAL": 3,
+        "HIGH": 266,
+        "LOW": 232,
+        "MEDIUM": 290,
+        "UNKNOWN": 64
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48836785027/job/150165614823",
+      "variant": "after-server"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "96472e6942dbed6c72a1255924384f44709d31b9f7ca7ebbc4ac887755a66a74",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-135736",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "7:5.1.9-0+deb12u1",
+            "source_package": "ffmpeg",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "ffmpeg",
+          "purls": [
+            "pkg:deb/debian/ffmpeg@5.1.9-0%2Bdeb12u1?arch=amd64&distro=debian-12.15&epoch=7"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2023-6879",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "3.6.0-1+deb12u3",
+            "source_package": "aom",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2023-6879",
+          "installed": "3.6.0-1+deb12u3",
+          "package": "libaom3",
+          "purls": [
+            "pkg:deb/debian/libaom3@3.6.0-1%2Bdeb12u3?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-135736",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "7:5.1.9-0+deb12u1",
+            "source_package": "ffmpeg",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libavcodec59",
+          "purls": [
+            "pkg:deb/debian/libavcodec59@5.1.9-0%2Bdeb12u1?arch=amd64&distro=debian-12.15&epoch=7"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-135736",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "7:5.1.9-0+deb12u1",
+            "source_package": "ffmpeg",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libavdevice59",
+          "purls": [
+            "pkg:deb/debian/libavdevice59@5.1.9-0%2Bdeb12u1?arch=amd64&distro=debian-12.15&epoch=7"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-135736",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "7:5.1.9-0+deb12u1",
+            "source_package": "ffmpeg",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libavfilter8",
+          "purls": [
+            "pkg:deb/debian/libavfilter8@5.1.9-0%2Bdeb12u1?arch=amd64&distro=debian-12.15&epoch=7"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-135736",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "7:5.1.9-0+deb12u1",
+            "source_package": "ffmpeg",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libavformat59",
+          "purls": [
+            "pkg:deb/debian/libavformat59@5.1.9-0%2Bdeb12u1?arch=amd64&distro=debian-12.15&epoch=7"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-135736",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "7:5.1.9-0+deb12u1",
+            "source_package": "ffmpeg",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libavutil57",
+          "purls": [
+            "pkg:deb/debian/libavutil57@5.1.9-0%2Bdeb12u1?arch=amd64&distro=debian-12.15&epoch=7"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-58016",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.74.6-2+deb12u2",
+            "source_package": "glib2.0",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-58016",
+          "installed": "2.74.6-2+deb12u9",
+          "package": "libglib2.0-0",
+          "purls": [
+            "pkg:deb/debian/libglib2.0-0@2.74.6-2%2Bdeb12u9?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2025-47917",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2025-47917",
+          "installed": "2.28.3-1",
+          "package": "libmbedcrypto7",
+          "purls": [
+            "pkg:deb/debian/libmbedcrypto7@2.28.3-1?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-115490",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "2.28.3-1",
+          "package": "libmbedcrypto7",
+          "purls": [
+            "pkg:deb/debian/libmbedcrypto7@2.28.3-1?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-116375",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "2.28.3-1",
+          "package": "libmbedcrypto7",
+          "purls": [
+            "pkg:deb/debian/libmbedcrypto7@2.28.3-1?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-34873",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-34873",
+          "installed": "2.28.3-1",
+          "package": "libmbedcrypto7",
+          "purls": [
+            "pkg:deb/debian/libmbedcrypto7@2.28.3-1?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-34875",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-34875",
+          "installed": "2.28.3-1",
+          "package": "libmbedcrypto7",
+          "purls": [
+            "pkg:deb/debian/libmbedcrypto7@2.28.3-1?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-135736",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "7:5.1.9-0+deb12u1",
+            "source_package": "ffmpeg",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libpostproc56",
+          "purls": [
+            "pkg:deb/debian/libpostproc56@5.1.9-0%2Bdeb12u1?arch=amd64&distro=debian-12.15&epoch=7"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-135736",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "7:5.1.9-0+deb12u1",
+            "source_package": "ffmpeg",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libswresample4",
+          "purls": [
+            "pkg:deb/debian/libswresample4@5.1.9-0%2Bdeb12u1?arch=amd64&distro=debian-12.15&epoch=7"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-135736",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "7:5.1.9-0+deb12u1",
+            "source_package": "ffmpeg",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libswscale6",
+          "purls": [
+            "pkg:deb/debian/libswscale6@5.1.9-0%2Bdeb12u1?arch=amd64&distro=debian-12.15&epoch=7"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.9.14+dfsg-1.3~deb12u4",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.9.14+dfsg-1.3~deb12u6",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3~deb12u6?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "1:1.2.13.dfsg-1+deb12u1",
+            "source_package": "zlib",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "debian_bookworm_minizip_build_exclusion",
+          "fixed": "",
+          "id": "CVE-2023-45853",
+          "installed": "1:1.2.13.dfsg-1+deb12u1",
+          "package": "zlib1g",
+          "purls": [
+            "pkg:deb/debian/zlib1g@1.2.13.dfsg-1%2Bdeb12u1?arch=amd64&distro=debian-12.15&epoch=1"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:4ff9ba5895f7a414054ff3a82f98e0f8c419b99e36698ceb0b3a2bf12212cb9c",
+      "license_inventory": {
+        "entries_with_license_field": 833,
+        "entries_without_license_field": 62,
+        "package_url_entries": 895,
+        "redistribution_clearance": false,
+        "sbom_component_count": 896,
+        "scanner_license_label_kinds": 293
+      },
+      "producer": "410dfa8db23b4eba384abb6d9253a5e719e1ab1c",
+      "profile": "karakeep",
+      "reference": "ghcr.io/karakeep-app/karakeep:0.36.0@sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2",
+      "sbom_artifact_member": "personal-karakeep-after-app-sbom.json",
+      "sbom_canonical_sha256": "ee18d5ef0d38f8faf1517531325accfde356600dde9725112ec8a68beb19610b",
+      "sbom_member_sha256": "a56ef676efde29c71158200d5e9bd2a158aeeaea339a2aa09ca0db7e287bc517",
+      "severity_counts": {
+        "CRITICAL": 18,
+        "HIGH": 571,
+        "LOW": 706,
+        "MEDIUM": 1506,
+        "UNKNOWN": 73
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48845990592/job/150198410700",
+      "variant": "after-app"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "c3c6c4c0ec25cc0a843bbf3bc92f51f6c4ba0bbf2bbcbef97854fc83cf88196d",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u1",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3?arch=amd64&distro=debian-13.7"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:880464d00061e1ba050d7dd7ede21c724bb6dd4cab3a20627a32cafd826453eb",
+      "license_inventory": {
+        "entries_with_license_field": 186,
+        "entries_without_license_field": 39,
+        "package_url_entries": 225,
+        "redistribution_clearance": false,
+        "sbom_component_count": 226,
+        "scanner_license_label_kinds": 227
+      },
+      "producer": "410dfa8db23b4eba384abb6d9253a5e719e1ab1c",
+      "profile": "karakeep",
+      "reference": "ghcr.io/karakeep-app/karakeep-chrome:latest@sha256:c3c6c4c0ec25cc0a843bbf3bc92f51f6c4ba0bbf2bbcbef97854fc83cf88196d",
+      "sbom_artifact_member": "personal-karakeep-after-chrome-sbom.json",
+      "sbom_canonical_sha256": "7a8754d52d699ee5856af97efea633b90fa4cb3a25ae3f12cf4003838dc8f902",
+      "sbom_member_sha256": "a353983f3a523b56b77dc57de6c1a6a89abd18d58ccb859c236ae76a2919d0d8",
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 97,
+        "LOW": 226,
+        "MEDIUM": 282,
+        "UNKNOWN": 43
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48845990592/job/150198410700",
+      "variant": "after-chrome"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "886ac790377daf1aa13a837c59591bd763c3d4917c22e098fa86d684dfdba9e3",
+      "critical_occurrences": [],
+      "image_id": "sha256:6cc17a56c00c6d2c4542ce9e259316d38318f3790bcc4cd5b5b10e78d8ca6ac4",
+      "license_inventory": {
+        "entries_with_license_field": 27,
+        "entries_without_license_field": 0,
+        "package_url_entries": 27,
+        "redistribution_clearance": false,
+        "sbom_component_count": 28,
+        "scanner_license_label_kinds": 11
+      },
+      "producer": "410dfa8db23b4eba384abb6d9253a5e719e1ab1c",
+      "profile": "karakeep",
+      "reference": "docker.io/getmeili/meilisearch:v1.60.1@sha256:886ac790377daf1aa13a837c59591bd763c3d4917c22e098fa86d684dfdba9e3",
+      "sbom_artifact_member": "personal-karakeep-after-search-sbom.json",
+      "sbom_canonical_sha256": "7bd6cc1a89f293f5eab4864f7a480c7ed352832dc692f23a4d942c4b0ca67ba4",
+      "sbom_member_sha256": "0314389c4be8df1a230fbe22131af8b126b492d3f39419ef2dd3f3176b608b7e",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 3,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48845990592/job/150198410700",
+      "variant": "after-search"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "0e71123060dd96b603d1b30a6e1df88a0bb8d0a57132c30dfdf6eb1d7faf71cd",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2019-16224",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "lmdb",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2019-16224",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "purls": [
+            "pkg:deb/debian/liblmdb0@0.9.31-1%2Bb2?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2019-16225",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "lmdb",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2019-16225",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "purls": [
+            "pkg:deb/debian/liblmdb0@0.9.31-1%2Bb2?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2019-16227",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "lmdb",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2019-16227",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "purls": [
+            "pkg:deb/debian/liblmdb0@0.9.31-1%2Bb2?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u1",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-143060",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "6.12.121-1",
+            "source_package": "linux",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "userspace_headers_host_kernel_review_separate",
+          "fixed": "",
+          "id": "CVE-2026-143060",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "purls": [
+            "pkg:deb/debian/linux-libc-dev@6.12.121-1?arch=all&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:82b103584f283d730d1d5b743409d9a4592d35b3ad107dcba1a27065287ec3ee",
+      "license_inventory": {
+        "entries_with_license_field": 403,
+        "entries_without_license_field": 50,
+        "package_url_entries": 453,
+        "redistribution_clearance": false,
+        "sbom_component_count": 459,
+        "scanner_license_label_kinds": 291
+      },
+      "producer": "e9ade3adf1d5a75506e8d83f0d9a68083a394af5",
+      "profile": "nextcloud",
+      "reference": "docker.io/library/nextcloud:34.0.7-apache@sha256:ddd37367d2ffa33a9d7d832e6006081d46a5d0f52e68f72c8c43e4ef071b0ffb",
+      "sbom_artifact_member": "personal-nextcloud-after-app-sbom.json",
+      "sbom_canonical_sha256": "607064d5e2376bd24115ff34186f228f02372303b3fd54357d1f7065d4f1dedb",
+      "sbom_member_sha256": "7ca4d33f3131b270d9ada1cb371d56743849abc643335dc89499f58ef964c114",
+      "severity_counts": {
+        "CRITICAL": 5,
+        "HIGH": 211,
+        "LOW": 1064,
+        "MEDIUM": 832,
+        "UNKNOWN": 164
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835134570/job/150159739019",
+      "variant": "after-app"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3",
+      "critical_occurrences": [],
+      "image_id": "sha256:28577c9d9ad0e0b00eec8968eab3bdb7db6560042cb0cf759f3aade98d95d96c",
+      "license_inventory": {
+        "entries_with_license_field": 21,
+        "entries_without_license_field": 1,
+        "package_url_entries": 22,
+        "redistribution_clearance": false,
+        "sbom_component_count": 23,
+        "scanner_license_label_kinds": 9
+      },
+      "producer": "e9ade3adf1d5a75506e8d83f0d9a68083a394af5",
+      "profile": "nextcloud",
+      "reference": "docker.io/library/redis:8.2-alpine@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3",
+      "sbom_artifact_member": "personal-nextcloud-after-cache-sbom.json",
+      "sbom_canonical_sha256": "51dbf6cf69285c3fa377f8ec72b7ed60b979c0d47c252e198281c417626ba0bb",
+      "sbom_member_sha256": "c0636375f91b99a61451d31bfb6ddf4fa9bad858dee95dea43e852b3c39d0942",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 3,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835134570/job/150159739019",
+      "variant": "after-cache"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "a2b3df36cdcdf155d9162e45515e4e52783288c7ea4913d01ce35ec9fba2e3b8",
+      "critical_occurrences": [],
+      "image_id": "sha256:1364d26e12c5b8892e9e6baa92d38f0b817065bbba4e82b59f82a285fcc7a6f5",
+      "license_inventory": {
+        "entries_with_license_field": 52,
+        "entries_without_license_field": 5,
+        "package_url_entries": 57,
+        "redistribution_clearance": false,
+        "sbom_component_count": 59,
+        "scanner_license_label_kinds": 20
+      },
+      "producer": "e9ade3adf1d5a75506e8d83f0d9a68083a394af5",
+      "profile": "nextcloud",
+      "reference": "docker.io/library/postgres:18-alpine@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58",
+      "sbom_artifact_member": "personal-nextcloud-after-database-sbom.json",
+      "sbom_canonical_sha256": "86975336209a0b017d40f575e72c8b450ef46b5ad22581c25578b31aa7c8a595",
+      "sbom_member_sha256": "0c95021d9668acf8d615fd384f2c49134dd1bfe14a62347fafbbcfc1213827d7",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 1
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835134570/job/150159739019",
+      "variant": "after-database"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a",
+      "critical_occurrences": [],
+      "image_id": "sha256:49f05e9f9c266a353089ba55ebf9c199d7eebfbb80f0d2926f70ed59763ed4e3",
+      "license_inventory": {
+        "entries_with_license_field": 23,
+        "entries_without_license_field": 0,
+        "package_url_entries": 23,
+        "redistribution_clearance": false,
+        "sbom_component_count": 24,
+        "scanner_license_label_kinds": 9
+      },
+      "producer": "e9ade3adf1d5a75506e8d83f0d9a68083a394af5",
+      "profile": "paperless",
+      "reference": "docker.io/valkey/valkey:9-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a",
+      "sbom_artifact_member": "personal-paperless-after-broker-sbom.json",
+      "sbom_canonical_sha256": "83197b41d0f91a06f8b47e3b9bc6af1ce42e0eea07d518247d54334a35b21e7e",
+      "sbom_member_sha256": "eee77eec0ad10096cb0924a758eb725aee5f7f885063f15aca65c9056edaf61f",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835140285/job/150159757042",
+      "variant": "after-broker"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "c9ac0bd0adbb317397eea9e74a75a55b20890045669ecd0c4a82dac21eeab994",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u1",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:7fc8cb4634adf4b033e743183394b2b68eb72e4f8ff47ef5e846ea987ea3cdc9",
+      "license_inventory": {
+        "entries_with_license_field": 143,
+        "entries_without_license_field": 9,
+        "package_url_entries": 152,
+        "redistribution_clearance": false,
+        "sbom_component_count": 154,
+        "scanner_license_label_kinds": 174
+      },
+      "producer": "e9ade3adf1d5a75506e8d83f0d9a68083a394af5",
+      "profile": "paperless",
+      "reference": "docker.io/library/postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+      "sbom_artifact_member": "personal-paperless-after-database-sbom.json",
+      "sbom_canonical_sha256": "3b5f71cb6058f1a9b152c72f2439ca173be540953b1a465452bb4b268c4eb7fd",
+      "sbom_member_sha256": "59e2f6b09783701589fbdf9adc34fc56995ed9575c6e1f9fb7a76d5baa8cc189",
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 77,
+        "LOW": 173,
+        "MEDIUM": 137,
+        "UNKNOWN": 30
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835140285/job/150159757042",
+      "variant": "after-database"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "441aa05e56bd052c55d53728188b89a86c3df484721677d70b97829acaff3fce",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-115490",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedcrypto16",
+          "purls": [
+            "pkg:deb/debian/libmbedcrypto16@3.6.6-0.1~deb13u1?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-116375",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "mbedtls",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedcrypto16",
+          "purls": [
+            "pkg:deb/debian/libmbedcrypto16@3.6.6-0.1~deb13u1?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u1",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:b730ade5c86f48dfb9e4a784a9fd7256e69c63f9dae4dffdd519de1904de20e1",
+      "license_inventory": {
+        "entries_with_license_field": 485,
+        "entries_without_license_field": 1077,
+        "package_url_entries": 1562,
+        "redistribution_clearance": false,
+        "sbom_component_count": 1565,
+        "scanner_license_label_kinds": 301
+      },
+      "producer": "e9ade3adf1d5a75506e8d83f0d9a68083a394af5",
+      "profile": "paperless",
+      "reference": "ghcr.io/paperless-ngx/paperless-ngx:3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0",
+      "sbom_artifact_member": "personal-paperless-after-paperless-sbom.json",
+      "sbom_canonical_sha256": "a5b355f4b8cab75237bbdb4c652c8004dbcd84c5cdcc942d6c3377ae587908da",
+      "sbom_member_sha256": "b1139fed4197b1cd71600988096f8811ae79efddddba04078e85514fdda7f0c2",
+      "severity_counts": {
+        "CRITICAL": 3,
+        "HIGH": 118,
+        "LOW": 358,
+        "MEDIUM": 400,
+        "UNKNOWN": 77
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835140285/job/150159757042",
+      "variant": "after-paperless"
+    },
+    {
+      "batch": 2,
+      "context_sha256": "bbe684a02d6b0db54256ff88eac9754f4519284a7b26314afc241fd7d0918191",
+      "critical_occurrences": [],
+      "image_id": "sha256:2d333f3b54f3fc591c428f2d427071249f807ee9932f3f46d9f60aef2919886f",
+      "license_inventory": {
+        "entries_with_license_field": 28,
+        "entries_without_license_field": 0,
+        "package_url_entries": 28,
+        "redistribution_clearance": false,
+        "sbom_component_count": 29,
+        "scanner_license_label_kinds": 11
+      },
+      "producer": "e9ade3adf1d5a75506e8d83f0d9a68083a394af5",
+      "profile": "vaultwarden",
+      "reference": "docker.io/vaultwarden/server:1.37.5-alpine@sha256:bbe684a02d6b0db54256ff88eac9754f4519284a7b26314afc241fd7d0918191",
+      "sbom_artifact_member": "personal-vaultwarden-after-app-sbom.json",
+      "sbom_canonical_sha256": "669a13fb41846aa3b202cc1cca21c9c2d70048cd6d47592c22ef82b5ec04521e",
+      "sbom_member_sha256": "cdc8a920056339acee776d809a91c8efc8bd8aa75376a54545e688d6fe281334",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 9,
+        "LOW": 15,
+        "MEDIUM": 16,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835452292/job/150160858913",
+      "variant": "after-app"
+    },
+    {
+      "batch": 3,
+      "context_sha256": "343254226ae57a5cc6f8c23c755b1464730aba2abc7043116a2e222711ec6e1a",
+      "critical_occurrences": [],
+      "image_id": "sha256:ab4594d605486555c84a136682c97da504ee2ad7d545f63591d3bb732da841ac",
+      "license_inventory": {
+        "entries_with_license_field": 0,
+        "entries_without_license_field": 28,
+        "package_url_entries": 28,
+        "redistribution_clearance": false,
+        "sbom_component_count": 29,
+        "scanner_license_label_kinds": 0
+      },
+      "producer": "0a5a675e2242d63ea7f5a877e764cc05e76fd6cc",
+      "profile": "beszel",
+      "reference": "henrygd/beszel-agent:0.21.2@sha256:343254226ae57a5cc6f8c23c755b1464730aba2abc7043116a2e222711ec6e1a",
+      "sbom_artifact_member": "beszel-after-agent-sbom.json",
+      "sbom_canonical_sha256": "eac263c537bf34055f6810d8e75459e6db28a771cf36c8f7c9388b34c5d64d99",
+      "sbom_member_sha256": "4afa517f570f8b1e35a92524e341a4f2a1227c1aed1b54ca496db75562e5f9b7",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 8
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48908207961/job/150416525796",
+      "variant": "after-agent"
+    },
+    {
+      "batch": 3,
+      "context_sha256": "b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2",
+      "critical_occurrences": [],
+      "image_id": "sha256:b830508e746f0db17975ad3515b7419c04c75dc047841198773184d4c400ce3f",
+      "license_inventory": {
+        "entries_with_license_field": 0,
+        "entries_without_license_field": 46,
+        "package_url_entries": 46,
+        "redistribution_clearance": false,
+        "sbom_component_count": 47,
+        "scanner_license_label_kinds": 0
+      },
+      "producer": "0a5a675e2242d63ea7f5a877e764cc05e76fd6cc",
+      "profile": "beszel",
+      "reference": "henrygd/beszel:0.21.2@sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2",
+      "sbom_artifact_member": "beszel-after-hub-sbom.json",
+      "sbom_canonical_sha256": "921541f071560075438e5aa4286e061dad50dbb2e73db2a4ca21425f558e4095",
+      "sbom_member_sha256": "abe67ca915fc6e36bed722f356707ffb01025c8505ce5d67699b2336f8b45f20",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 1,
+        "MEDIUM": 0,
+        "UNKNOWN": 8
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48908207961/job/150416525796",
+      "variant": "after-hub"
+    },
+    {
+      "batch": 3,
+      "context_sha256": "8f11cacdf24d38114f44350fddf406cd6125ea4fe24f87e7b2679abe79918dbf",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2025-7458",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "sqlite3",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2025-7458",
+          "installed": "3.40.1-2+deb12u2",
+          "package": "libsqlite3-0",
+          "purls": [
+            "pkg:deb/debian/libsqlite3-0@3.40.1-2%2Bdeb12u2?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-102267",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.6.0-1+deb12u1",
+            "source_package": "pyjwt",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-102267",
+          "installed": "2.6.0-1+deb12u1",
+          "package": "python3-jwt",
+          "purls": [
+            "pkg:deb/debian/python3-jwt@2.6.0-1%2Bdeb12u1?arch=all&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-102268",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.6.0-1+deb12u1",
+            "source_package": "pyjwt",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-102268",
+          "installed": "2.6.0-1+deb12u1",
+          "package": "python3-jwt",
+          "purls": [
+            "pkg:deb/debian/python3-jwt@2.6.0-1%2Bdeb12u1?arch=all&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2025-7458",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": null,
+            "source_package": "sqlite3",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2025-7458",
+          "installed": "3.40.1-2+deb12u2",
+          "package": "sqlite3",
+          "purls": [
+            "pkg:deb/debian/sqlite3@3.40.1-2%2Bdeb12u2?arch=amd64&distro=debian-12.15"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "1:1.2.13.dfsg-1+deb12u1",
+            "source_package": "zlib",
+            "status": "open",
+            "suite": "bookworm"
+          },
+          "disposition": "debian_bookworm_minizip_build_exclusion",
+          "fixed": "",
+          "id": "CVE-2023-45853",
+          "installed": "1:1.2.13.dfsg-1+deb12u1",
+          "package": "zlib1g",
+          "purls": [
+            "pkg:deb/debian/zlib1g@1.2.13.dfsg-1%2Bdeb12u1?arch=amd64&distro=debian-12.15&epoch=1"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "cisa_kev_match": false,
+          "disposition": "windows_specific_advisory_on_linux",
+          "fixed": "7.1.0, 6.0.7",
+          "id": "CVE-2026-137199",
+          "installed": "7.0.6",
+          "minimum_candidate_version": "7.1.0",
+          "package": "cross-spawn",
+          "purls": [
+            "pkg:npm/cross-spawn@7.0.6"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "cisa_kev_match": false,
+          "disposition": "windows_specific_advisory_on_linux",
+          "fixed": "7.1.0, 6.0.7",
+          "id": "CVE-2026-137199",
+          "installed": "7.0.6",
+          "minimum_candidate_version": "7.1.0",
+          "package": "cross-spawn",
+          "purls": [
+            "pkg:npm/cross-spawn@7.0.6"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-2943-5xfg-gq5f",
+          "cisa_kev_match": false,
+          "disposition": "same_dependency_major",
+          "fixed": "2.2.1, 1.8.8",
+          "id": "CVE-2026-77414",
+          "installed": "2.2.0",
+          "minimum_candidate_version": "2.2.1",
+          "package": "jsonata",
+          "purls": [
+            "pkg:npm/jsonata@2.2.0"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-66mm-25pp-rfff",
+          "cisa_kev_match": false,
+          "disposition": "same_dependency_major",
+          "fixed": "2.2.1, 1.8.8",
+          "id": "CVE-2026-77415",
+          "installed": "2.2.0",
+          "minimum_candidate_version": "2.2.1",
+          "package": "jsonata",
+          "purls": [
+            "pkg:npm/jsonata@2.2.0"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-qmhq-mh7j-xr7c",
+          "cisa_kev_match": false,
+          "disposition": "dependency_major_migration",
+          "fixed": "7.8.0",
+          "id": "CVE-2026-126837",
+          "installed": "4.17.2",
+          "minimum_candidate_version": "7.8.0",
+          "package": "mongodb",
+          "purls": [
+            "pkg:npm/mongodb@4.17.2"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-xq3m-2v4x-88gg",
+          "cisa_kev_match": false,
+          "disposition": "same_dependency_major",
+          "fixed": "8.0.1, 7.5.5, 6.11.6",
+          "id": "CVE-2026-41242",
+          "installed": "7.2.6",
+          "minimum_candidate_version": "7.5.5",
+          "package": "protobufjs",
+          "purls": [
+            "pkg:npm/protobufjs@7.2.6"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-23hp-3jrh-7fpw",
+          "cisa_kev_match": false,
+          "disposition": "dependency_major_migration",
+          "fixed": "7.5.19",
+          "id": "CVE-2026-59873",
+          "installed": "6.2.1",
+          "minimum_candidate_version": "7.5.19",
+          "package": "tar",
+          "purls": [
+            "pkg:npm/tar@6.2.1"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://pkg.go.dev/vuln/GO-2024-2887",
+          "cisa_kev_match": false,
+          "disposition": "identify_and_rebuild_bundled_go_binary",
+          "fixed": "1.21.11, 1.22.4",
+          "id": "CVE-2024-24790",
+          "installed": "v1.20.5",
+          "package": "stdlib",
+          "purls": [
+            "pkg:golang/stdlib@v1.20.5"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://pkg.go.dev/vuln/GO-2026-4337",
+          "cisa_kev_match": false,
+          "disposition": "identify_and_rebuild_bundled_go_binary",
+          "fixed": "1.24.13, 1.25.7, 1.26.0-rc.3",
+          "id": "CVE-2025-68121",
+          "installed": "v1.20.5",
+          "package": "stdlib",
+          "purls": [
+            "pkg:golang/stdlib@v1.20.5"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:380aa793cf432479da09353372e868239d40b27f8e2da434918eb5f7f07c7e44",
+      "license_inventory": {
+        "entries_with_license_field": 982,
+        "entries_without_license_field": 98,
+        "package_url_entries": 1080,
+        "redistribution_clearance": false,
+        "sbom_component_count": 1083,
+        "scanner_license_label_kinds": 169
+      },
+      "producer": "7b8345f9650477f2f241edf32d10cdd64ed41a78",
+      "profile": "kuma",
+      "reference": "louislam/uptime-kuma:2.5.13-slim@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa",
+      "sbom_artifact_member": "kuma-after-kuma-sbom.json",
+      "sbom_canonical_sha256": "fa0d710fac437d0a7ac37bbe3b580e3117981675c1437d040ebb6c8d4171acc8",
+      "sbom_member_sha256": "000cc7e641a6e90f7b125cfae0c4458130fc6bc3c168e337a7c9965e38afd45b",
+      "severity_counts": {
+        "CRITICAL": 14,
+        "HIGH": 228,
+        "LOW": 226,
+        "MEDIUM": 377,
+        "UNKNOWN": 43
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48906632964/job/150411126989",
+      "variant": "after-kuma"
+    },
+    {
+      "batch": 3,
+      "context_sha256": "d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d",
+      "critical_occurrences": [
+        {
+          "advisory": "https://pkg.go.dev/vuln/GO-2026-4337",
+          "cisa_kev_match": false,
+          "disposition": "identify_and_rebuild_bundled_go_binary",
+          "fixed": "1.24.13, 1.25.7, 1.26.0-rc.3",
+          "id": "CVE-2025-68121",
+          "installed": "v1.24.6",
+          "package": "stdlib",
+          "purls": [
+            "pkg:golang/stdlib@v1.24.6"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:30eb8979c222d04f20fb56289b99a85fa4faad7926709b160434e223cb3075ac",
+      "license_inventory": {
+        "entries_with_license_field": 44,
+        "entries_without_license_field": 5,
+        "package_url_entries": 49,
+        "redistribution_clearance": false,
+        "sbom_component_count": 51,
+        "scanner_license_label_kinds": 18
+      },
+      "producer": "7b8345f9650477f2f241edf32d10cdd64ed41a78",
+      "profile": "matrix",
+      "reference": "postgres:15-alpine@sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d",
+      "sbom_artifact_member": "matrix-after-database-sbom.json",
+      "sbom_canonical_sha256": "d3372977febabf1115d3b8039ca34e55b375b8f8a604bc23452196cdff8aca39",
+      "sbom_member_sha256": "9a4fb519417cc9d871ba1fdafc4b9506b95aa547e16063d267b34a32581e55dc",
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 25,
+        "LOW": 3,
+        "MEDIUM": 31,
+        "UNKNOWN": 6
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48906629749/job/150411115966",
+      "variant": "after-database"
+    },
+    {
+      "batch": 3,
+      "context_sha256": "8812792403c7b9f94c0cd433bd2eb8dd9f1eb8a7908261aece71c1d5e2540561",
+      "critical_occurrences": [],
+      "image_id": "sha256:db2bc5911addcb8a23575e7f6a4556423abde1aaec347346a952185a4d5edd3a",
+      "license_inventory": {
+        "entries_with_license_field": 29,
+        "entries_without_license_field": 0,
+        "package_url_entries": 29,
+        "redistribution_clearance": false,
+        "sbom_component_count": 30,
+        "scanner_license_label_kinds": 16
+      },
+      "producer": "7b8345f9650477f2f241edf32d10cdd64ed41a78",
+      "profile": "matrix",
+      "reference": "ghcr.io/element-hq/element-web:v1.12.36@sha256:8812792403c7b9f94c0cd433bd2eb8dd9f1eb8a7908261aece71c1d5e2540561",
+      "sbom_artifact_member": "matrix-after-element-sbom.json",
+      "sbom_canonical_sha256": "4259985927a272e4d91cfe831acddf71c4ce9dafc02202ee5e115d03c5041400",
+      "sbom_member_sha256": "431a152b91b613afa2bdb96a4d1a5ed8980a74b099cad55dd2293464769c6f17",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 7,
+        "LOW": 10,
+        "MEDIUM": 11,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48906629749/job/150411115966",
+      "variant": "after-element"
+    },
+    {
+      "batch": 3,
+      "context_sha256": "f71842bcef5d2b5e233944500f60ac1e11220425dccb125f8e1212ec25e3138a",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u1",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3?arch=amd64&distro=debian-13.8"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://pkg.go.dev/vuln/GO-2026-4337",
+          "cisa_kev_match": false,
+          "disposition": "identify_and_rebuild_bundled_go_binary",
+          "fixed": "1.24.13, 1.25.7, 1.26.0-rc.3",
+          "id": "CVE-2025-68121",
+          "installed": "v1.24.4",
+          "package": "stdlib",
+          "purls": [
+            "pkg:golang/stdlib@v1.24.4"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:57e57fa22e7c36558e5819d203ff6cf1a2f3dcf149dfe067dfa5f24002a18f2b",
+      "license_inventory": {
+        "entries_with_license_field": 213,
+        "entries_without_license_field": 27,
+        "package_url_entries": 240,
+        "redistribution_clearance": false,
+        "sbom_component_count": 242,
+        "scanner_license_label_kinds": 181
+      },
+      "producer": "7b8345f9650477f2f241edf32d10cdd64ed41a78",
+      "profile": "matrix",
+      "reference": "ghcr.io/element-hq/synapse:v1.167.0@sha256:f71842bcef5d2b5e233944500f60ac1e11220425dccb125f8e1212ec25e3138a",
+      "sbom_artifact_member": "matrix-after-synapse-sbom.json",
+      "sbom_canonical_sha256": "0dfb75d7d3c53eae3c220dd7834b2580ef1e3325d6d50773010d0c84c0ce8d77",
+      "sbom_member_sha256": "eb8ea7f363cfc78e9994ebb39f383786b6235cf5944746096389abb5eb38c8c4",
+      "severity_counts": {
+        "CRITICAL": 2,
+        "HIGH": 98,
+        "LOW": 192,
+        "MEDIUM": 165,
+        "UNKNOWN": 49
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48906629749/job/150411115966",
+      "variant": "after-synapse"
+    },
+    {
+      "batch": 3,
+      "context_sha256": "4dda1d83098d4c558ba4699e172b396c85b8c1f93e2f7bd8ad58ab266d902b34",
+      "critical_occurrences": [],
+      "image_id": "sha256:08876b63e69fd9e51d597cd0ad55f76aa4ad49460bee4e70935553734c9378d4",
+      "license_inventory": {
+        "entries_with_license_field": 53,
+        "entries_without_license_field": 737,
+        "package_url_entries": 790,
+        "redistribution_clearance": false,
+        "sbom_component_count": 799,
+        "scanner_license_label_kinds": 19
+      },
+      "producer": "fcede1877f2a33327423f69867257018b7768df9",
+      "profile": "portainer",
+      "reference": "docker:29-dind@sha256:4dda1d83098d4c558ba4699e172b396c85b8c1f93e2f7bd8ad58ab266d902b34",
+      "sbom_artifact_member": "portainer-after-engine-sbom.json",
+      "sbom_canonical_sha256": "b67a4efbcbe81763a1a3dd3d7d74b3381c4e9463952ebc78165979d2d6c6059f",
+      "sbom_member_sha256": "1560dbb2d2019d550a9ca9f696c31d2df484ae6ec65b22ab51620170376dbe42",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 10,
+        "LOW": 3,
+        "MEDIUM": 15,
+        "UNKNOWN": 24
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48906247254/job/150409805089",
+      "variant": "after-engine"
+    },
+    {
+      "batch": 3,
+      "context_sha256": "5511b5ce4f5d40edc4cacb639e1e901cb13483caebbe921fd8b2818bfe556d6a",
+      "critical_occurrences": [],
+      "image_id": "sha256:73ebb62335255127ffa90911680e4ba2156e6dd006b80037949ce13b63e17caf",
+      "license_inventory": {
+        "entries_with_license_field": 0,
+        "entries_without_license_field": 313,
+        "package_url_entries": 313,
+        "redistribution_clearance": false,
+        "sbom_component_count": 314,
+        "scanner_license_label_kinds": 0
+      },
+      "producer": "fcede1877f2a33327423f69867257018b7768df9",
+      "profile": "portainer",
+      "reference": "portainer/portainer-ce:2.45.5@sha256:5511b5ce4f5d40edc4cacb639e1e901cb13483caebbe921fd8b2818bfe556d6a",
+      "sbom_artifact_member": "portainer-after-portainer-sbom.json",
+      "sbom_canonical_sha256": "611546d1ef8f096507d4c8b124eee3fe42e81ec3839ce489c5ded8b307ca2f9e",
+      "sbom_member_sha256": "df7bd73237324571c91c239380748df1d2e5fe1dce5d7ebacd326d0f6a970131",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 6,
+        "LOW": 1,
+        "MEDIUM": 5,
+        "UNKNOWN": 9
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48906247254/job/150409805089",
+      "variant": "after-portainer"
+    },
+    {
+      "batch": 3,
+      "context_sha256": "f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a",
+      "critical_occurrences": [],
+      "image_id": "sha256:d3930c78fd7b85665932cc0718cf93c64c8d3e78d49d818c846e102fb98d327c",
+      "license_inventory": {
+        "entries_with_license_field": 378,
+        "entries_without_license_field": 554,
+        "package_url_entries": 932,
+        "redistribution_clearance": false,
+        "sbom_component_count": 933,
+        "scanner_license_label_kinds": 28
+      },
+      "producer": "d3f71bfee689ceca8c951056e04f54861800174b",
+      "profile": "stirling",
+      "reference": "stirlingtools/stirling-pdf:3.5.0@sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a",
+      "sbom_artifact_member": "stirling-after-stirling-sbom.json",
+      "sbom_canonical_sha256": "4308e0d8a9628ca462f5a7e5fbf0b115b407d033523a34a1972a5a280478ccc5",
+      "sbom_member_sha256": "2b84cb2e1cf9b4d8c4b4c85c986977ab1bb3a5859017b3b652e937633f1bcc0f",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 12,
+        "LOW": 58,
+        "MEDIUM": 833,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48909636567/job/150421433714",
+      "variant": "after-stirling"
+    },
+    {
+      "batch": 4,
+      "context_sha256": "53978902818906bedb237d3234aafd6763569e1ec5d3ef137de9d2b6f7ff2e4c",
+      "critical_occurrences": [],
+      "image_id": "sha256:6c21e4e7189d745ef6af58510dfdfa69aeec423cd0ac44c5b595c1b2cda34ca1",
+      "license_inventory": {
+        "entries_with_license_field": 581,
+        "entries_without_license_field": 71,
+        "package_url_entries": 652,
+        "redistribution_clearance": false,
+        "sbom_component_count": 653,
+        "scanner_license_label_kinds": 336
+      },
+      "producer": "dbf3eff4a77a622151d9a578868d597074294721",
+      "profile": "browser",
+      "reference": "mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe",
+      "sbom_artifact_member": "browser-after-playwright-sbom.json",
+      "sbom_canonical_sha256": "fe0a2b283fdc84db9fa76daa586c17aa33e797f42ee8dad7a6fec188c39685b7",
+      "sbom_member_sha256": "c6ccf596024c3cafb5fa5483a11868ba1ae598f8af408b6a02dd5c04a1439239",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 24,
+        "LOW": 51,
+        "MEDIUM": 826,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49043284110/job/150854526405",
+      "variant": "after-playwright"
+    },
+    {
+      "batch": 4,
+      "context_sha256": "fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+      "critical_occurrences": [
+        {
+          "advisory": "https://security-tracker.debian.org/tracker/CVE-2026-6653",
+          "cisa_kev_match": false,
+          "debian": {
+            "fixed_version": null,
+            "security_archive_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u1",
+            "source_package": "libxml2",
+            "status": "open",
+            "suite": "trixie"
+          },
+          "disposition": "await_distribution_or_publisher_fix",
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "purls": [
+            "pkg:deb/debian/libxml2@2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3?arch=amd64&distro=debian-13.7"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:995797bf87597b4247190e0034827f7887b34e75a4f603374591eab4f44172cb",
+      "license_inventory": {
+        "entries_with_license_field": 145,
+        "entries_without_license_field": 118,
+        "package_url_entries": 263,
+        "redistribution_clearance": false,
+        "sbom_component_count": 265,
+        "scanner_license_label_kinds": 194
+      },
+      "producer": "dbf3eff4a77a622151d9a578868d597074294721",
+      "profile": "jellyfin",
+      "reference": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+      "sbom_artifact_member": "jellyfin-after-jellyfin-sbom.json",
+      "sbom_canonical_sha256": "096222f80928c047a24beeae56cb2ee43335dbda7f41c1fe60f4087ae3ed1a6a",
+      "sbom_member_sha256": "58d6e0a4b14cbe7f52dbf18d242414c19080e1cf54705637df00b82051d4d9eb",
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 142,
+        "LOW": 208,
+        "MEDIUM": 254,
+        "UNKNOWN": 25
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49043289699/job/150854542921",
+      "variant": "after-jellyfin"
+    },
+    {
+      "batch": 4,
+      "context_sha256": "f9ce3b344bcbb2b5921392879a2a8347fe03b52ee4c66fbe35ef5bc526545a5c",
+      "critical_occurrences": [],
+      "image_id": "sha256:3e47b23a889a42842f21ab60209ff4e7db7e83e341b68f71b9866d2a35bc83d2",
+      "license_inventory": {
+        "entries_with_license_field": 71,
+        "entries_without_license_field": 14,
+        "package_url_entries": 85,
+        "redistribution_clearance": false,
+        "sbom_component_count": 87,
+        "scanner_license_label_kinds": 24
+      },
+      "producer": "c18a9ebf1857a8889db3ac7e2935404661b49586",
+      "profile": "media-client",
+      "reference": "lscr.io/linuxserver/qbittorrent@sha256:f9ce3b344bcbb2b5921392879a2a8347fe03b52ee4c66fbe35ef5bc526545a5c",
+      "sbom_artifact_member": "media-client-after-qbittorrent-sbom.json",
+      "sbom_canonical_sha256": "7a5a8111799ddbcf81a1a2080063759881ff78da8f77be246466c6e5b9f49b86",
+      "sbom_member_sha256": "9dad7435cb4b7c5c53696a025bc105d582ba8566960fbc240da0dc66b3a680d0",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042540508/job/150852126299",
+      "variant": "after-qbittorrent"
+    },
+    {
+      "batch": 4,
+      "context_sha256": "d5d36bde027db0f0a220998405133b91f2e0bb72126a581677457c05a251d6e4",
+      "critical_occurrences": [
+        {
+          "advisory": "https://github.com/advisories/GHSA-fpq8-4vhr-rcxx",
+          "cisa_kev_match": false,
+          "disposition": "republish_same_runtime_family",
+          "fixed": "11.0.0-rc.2, 8.0.32, 10.0.13, 9.0.21",
+          "id": "CVE-2026-70188",
+          "installed": "8.0.27",
+          "minimum_candidate_version": "8.0.32",
+          "package": "Microsoft.AspNetCore.App.Runtime.linux-musl-x64",
+          "purls": [
+            "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-musl-x64@8.0.27"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-rv87-ccxw-8ggf",
+          "cisa_kev_match": false,
+          "disposition": "republish_same_runtime_family",
+          "fixed": "8.0.32, 10.0.13, 11.0.0-rc.2, 9.0.21",
+          "id": "CVE-2026-88092",
+          "installed": "8.0.27",
+          "minimum_candidate_version": "8.0.32",
+          "package": "Microsoft.AspNetCore.App.Runtime.linux-musl-x64",
+          "purls": [
+            "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-musl-x64@8.0.27"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-fpq8-4vhr-rcxx",
+          "cisa_kev_match": false,
+          "disposition": "republish_same_runtime_family",
+          "fixed": "11.0.0-rc.2, 8.0.32, 10.0.13, 9.0.21",
+          "id": "CVE-2026-70188",
+          "installed": "8.0.27",
+          "minimum_candidate_version": "8.0.32",
+          "package": "Microsoft.AspNetCore.App.Runtime.linux-musl-x64",
+          "purls": [
+            "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-musl-x64@8.0.27"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-rv87-ccxw-8ggf",
+          "cisa_kev_match": false,
+          "disposition": "republish_same_runtime_family",
+          "fixed": "8.0.32, 10.0.13, 11.0.0-rc.2, 9.0.21",
+          "id": "CVE-2026-88092",
+          "installed": "8.0.27",
+          "minimum_candidate_version": "8.0.32",
+          "package": "Microsoft.AspNetCore.App.Runtime.linux-musl-x64",
+          "purls": [
+            "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-musl-x64@8.0.27"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-fpq8-4vhr-rcxx",
+          "cisa_kev_match": false,
+          "disposition": "republish_same_runtime_family",
+          "fixed": "11.0.0-rc.2, 8.0.32, 10.0.13, 9.0.21",
+          "id": "CVE-2026-70188",
+          "installed": "8.0.27",
+          "minimum_candidate_version": "8.0.32",
+          "package": "Microsoft.AspNetCore.App.Runtime.linux-musl-x64",
+          "purls": [
+            "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-musl-x64@8.0.27"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-rv87-ccxw-8ggf",
+          "cisa_kev_match": false,
+          "disposition": "republish_same_runtime_family",
+          "fixed": "8.0.32, 10.0.13, 11.0.0-rc.2, 9.0.21",
+          "id": "CVE-2026-88092",
+          "installed": "8.0.27",
+          "minimum_candidate_version": "8.0.32",
+          "package": "Microsoft.AspNetCore.App.Runtime.linux-musl-x64",
+          "purls": [
+            "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-musl-x64@8.0.27"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-fpq8-4vhr-rcxx",
+          "cisa_kev_match": false,
+          "disposition": "republish_same_runtime_family",
+          "fixed": "11.0.0-rc.2, 8.0.32, 10.0.13, 9.0.21",
+          "id": "CVE-2026-70188",
+          "installed": "8.0.27",
+          "minimum_candidate_version": "8.0.32",
+          "package": "Microsoft.AspNetCore.App.Runtime.linux-musl-x64",
+          "purls": [
+            "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-musl-x64@8.0.27"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-rv87-ccxw-8ggf",
+          "cisa_kev_match": false,
+          "disposition": "republish_same_runtime_family",
+          "fixed": "8.0.32, 10.0.13, 11.0.0-rc.2, 9.0.21",
+          "id": "CVE-2026-88092",
+          "installed": "8.0.27",
+          "minimum_candidate_version": "8.0.32",
+          "package": "Microsoft.AspNetCore.App.Runtime.linux-musl-x64",
+          "purls": [
+            "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-musl-x64@8.0.27"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-fpq8-4vhr-rcxx",
+          "cisa_kev_match": false,
+          "disposition": "republish_same_runtime_family",
+          "fixed": "11.0.0-rc.2, 8.0.32, 10.0.13, 9.0.21",
+          "id": "CVE-2026-70188",
+          "installed": "8.0.27",
+          "minimum_candidate_version": "8.0.32",
+          "package": "Microsoft.AspNetCore.App.Runtime.linux-musl-x64",
+          "purls": [
+            "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-musl-x64@8.0.27"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-rv87-ccxw-8ggf",
+          "cisa_kev_match": false,
+          "disposition": "republish_same_runtime_family",
+          "fixed": "8.0.32, 10.0.13, 11.0.0-rc.2, 9.0.21",
+          "id": "CVE-2026-88092",
+          "installed": "8.0.27",
+          "minimum_candidate_version": "8.0.32",
+          "package": "Microsoft.AspNetCore.App.Runtime.linux-musl-x64",
+          "purls": [
+            "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-musl-x64@8.0.27"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:4ceb44c23d2bc795d1704eaff1db042dd6f9837f6c7b591b7ead96073d606475",
+      "license_inventory": {
+        "entries_with_license_field": 123,
+        "entries_without_license_field": 511,
+        "package_url_entries": 634,
+        "redistribution_clearance": false,
+        "sbom_component_count": 643,
+        "scanner_license_label_kinds": 27
+      },
+      "producer": "15043bbba25619347f8fe7a511d5e7e0f02e390e",
+      "profile": "media-index",
+      "reference": "lscr.io/linuxserver/lidarr@sha256:d5d36bde027db0f0a220998405133b91f2e0bb72126a581677457c05a251d6e4",
+      "sbom_artifact_member": "media-index-after-lidarr-sbom.json",
+      "sbom_canonical_sha256": "dc303d10809764874d622d001d58641a400a4fb525a8cbfa7de1836de3b86f1c",
+      "sbom_member_sha256": "e5d126899a91d0241f0f4b81a6f670c7accef9928e2a87c7add43a5e33045c4f",
+      "severity_counts": {
+        "CRITICAL": 10,
+        "HIGH": 165,
+        "LOW": 0,
+        "MEDIUM": 72,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042110291/job/150850743892",
+      "variant": "after-lidarr"
+    },
+    {
+      "batch": 4,
+      "context_sha256": "425932f2e287921add8ce5378730de5120e4375f697006d948f1cd6abc209f67",
+      "critical_occurrences": [],
+      "image_id": "sha256:7335e506d7d0b39421a801a61f0392e03c0b14891e5f6a92888af52b6b77d81b",
+      "license_inventory": {
+        "entries_with_license_field": 65,
+        "entries_without_license_field": 471,
+        "package_url_entries": 536,
+        "redistribution_clearance": false,
+        "sbom_component_count": 545,
+        "scanner_license_label_kinds": 22
+      },
+      "producer": "15043bbba25619347f8fe7a511d5e7e0f02e390e",
+      "profile": "media-index",
+      "reference": "lscr.io/linuxserver/prowlarr@sha256:425932f2e287921add8ce5378730de5120e4375f697006d948f1cd6abc209f67",
+      "sbom_artifact_member": "media-index-after-prowlarr-sbom.json",
+      "sbom_canonical_sha256": "792f9faff7f205a78391b57b9fb6661a85b40fbf03d1c367cd5bd260287e4284",
+      "sbom_member_sha256": "ca1751d62593e54835d9d83e1c13ab752a2a0f2a5f60f449198c271c2cb44fa9",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 55,
+        "LOW": 5,
+        "MEDIUM": 28,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042110291/job/150850743892",
+      "variant": "after-prowlarr"
+    },
+    {
+      "batch": 4,
+      "context_sha256": "aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2",
+      "critical_occurrences": [
+        {
+          "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "cisa_kev_match": false,
+          "disposition": "windows_specific_advisory_on_linux",
+          "fixed": "7.1.0, 6.0.7",
+          "id": "CVE-2026-137199",
+          "installed": "7.0.6",
+          "minimum_candidate_version": "7.1.0",
+          "package": "cross-spawn",
+          "purls": [
+            "pkg:npm/cross-spawn@7.0.6"
+          ],
+          "severity": "CRITICAL"
+        },
+        {
+          "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "cisa_kev_match": false,
+          "disposition": "windows_specific_advisory_on_linux",
+          "fixed": "7.1.0, 6.0.7",
+          "id": "CVE-2026-137199",
+          "installed": "7.0.6",
+          "minimum_candidate_version": "7.1.0",
+          "package": "cross-spawn",
+          "purls": [
+            "pkg:npm/cross-spawn@7.0.6"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:7d1119e0cbe4ac2ccfedc22318c1b06eb43596a83bdd54bf6e2dbd5506b67629",
+      "license_inventory": {
+        "entries_with_license_field": 1086,
+        "entries_without_license_field": 6,
+        "package_url_entries": 1092,
+        "redistribution_clearance": false,
+        "sbom_component_count": 1093,
+        "scanner_license_label_kinds": 29
+      },
+      "producer": "c18a9ebf1857a8889db3ac7e2935404661b49586",
+      "profile": "media-request",
+      "reference": "ghcr.io/seerr-team/seerr@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2",
+      "sbom_artifact_member": "media-request-after-seerr-sbom.json",
+      "sbom_canonical_sha256": "507febe5b3acee533bb0f01400d61dc364a78a94791a44d45ab38ec9041e4120",
+      "sbom_member_sha256": "60b27b460eb1268b86e8da2b0dad2dbb0430b468d86deda27e7b3098878547aa",
+      "severity_counts": {
+        "CRITICAL": 2,
+        "HIGH": 71,
+        "LOW": 12,
+        "MEDIUM": 71,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042542939/job/150852134186",
+      "variant": "after-seerr"
+    },
+    {
+      "batch": 4,
+      "context_sha256": "0cefde35456b7091f6431186d125f70b979584f1761b88e06656384a8e53fada",
+      "critical_occurrences": [
+        {
+          "advisory": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
+          "cisa_kev_match": false,
+          "disposition": "python_lock_rebuild",
+          "fixed": "2026.10.18",
+          "id": "CVE-2026-144304",
+          "installed": "2026.6.17",
+          "minimum_candidate_version": "2026.10.18",
+          "package": "certifi",
+          "purls": [
+            "pkg:pypi/certifi@2026.6.17"
+          ],
+          "severity": "CRITICAL"
+        }
+      ],
+      "image_id": "sha256:ef9b36e0b885db6dcd52e5f65fcd6e9bdb257e3bbb409479f7d937814ee4ae63",
+      "license_inventory": {
+        "entries_with_license_field": 294,
+        "entries_without_license_field": 19,
+        "package_url_entries": 313,
+        "redistribution_clearance": false,
+        "sbom_component_count": 314,
+        "scanner_license_label_kinds": 41
+      },
+      "producer": "15043bbba25619347f8fe7a511d5e7e0f02e390e",
+      "profile": "media-video",
+      "reference": "lscr.io/linuxserver/bazarr@sha256:0cefde35456b7091f6431186d125f70b979584f1761b88e06656384a8e53fada",
+      "sbom_artifact_member": "media-video-after-bazarr-sbom.json",
+      "sbom_canonical_sha256": "d668f3299ede2eef34d7cb859df77953e4fce397ff494196e7f1fc92a9834097",
+      "sbom_member_sha256": "481ac1f857a22e4d6eebe7a3899f930804b3f55891171242a3f09df8dcf70422",
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 13,
+        "LOW": 1,
+        "MEDIUM": 15,
+        "UNKNOWN": 1
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042112646/job/150850751541",
+      "variant": "after-bazarr"
+    },
+    {
+      "batch": 4,
+      "context_sha256": "aadd795db4c32fd8a94afce373491d37e8030a1c876b845b5eb37f18e79b9bda",
+      "critical_occurrences": [],
+      "image_id": "sha256:04654d23dd48fa590acdd04d42437bfa495a8cb6e0a0b9910cab346e91c70215",
+      "license_inventory": {
+        "entries_with_license_field": 65,
+        "entries_without_license_field": 522,
+        "package_url_entries": 587,
+        "redistribution_clearance": false,
+        "sbom_component_count": 596,
+        "scanner_license_label_kinds": 22
+      },
+      "producer": "15043bbba25619347f8fe7a511d5e7e0f02e390e",
+      "profile": "media-video",
+      "reference": "lscr.io/linuxserver/radarr@sha256:aadd795db4c32fd8a94afce373491d37e8030a1c876b845b5eb37f18e79b9bda",
+      "sbom_artifact_member": "media-video-after-radarr-sbom.json",
+      "sbom_canonical_sha256": "103595fe9d833290d369773ff5c983748eb3bd2d0414b2a64f67d304a71ea5e5",
+      "sbom_member_sha256": "26d21c1fe81796abd859e99b1a3f872bb9008f25d6bb9486803b2c7a742b2ec2",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 86,
+        "LOW": 6,
+        "MEDIUM": 46,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042112646/job/150850751541",
+      "variant": "after-radarr"
+    },
+    {
+      "batch": 4,
+      "context_sha256": "b1741c12b620ed9345bafd5b0266c28ac8c44b46a3ee8548ab0f15c501d54156",
+      "critical_occurrences": [],
+      "image_id": "sha256:91bda42a65f846f31bce9b12b8502df454d49df7b430d4d240a866be7089d77e",
+      "license_inventory": {
+        "entries_with_license_field": 65,
+        "entries_without_license_field": 640,
+        "package_url_entries": 705,
+        "redistribution_clearance": false,
+        "sbom_component_count": 715,
+        "scanner_license_label_kinds": 22
+      },
+      "producer": "15043bbba25619347f8fe7a511d5e7e0f02e390e",
+      "profile": "media-video",
+      "reference": "lscr.io/linuxserver/sonarr@sha256:b1741c12b620ed9345bafd5b0266c28ac8c44b46a3ee8548ab0f15c501d54156",
+      "sbom_artifact_member": "media-video-after-sonarr-sbom.json",
+      "sbom_canonical_sha256": "78788f8c35374bd9a2858810bb79d0a55452989f6808a6c74dd695ed392b0175",
+      "sbom_member_sha256": "c6132c1a3ba54064e51cc7d4c852806e0823ca6923afedb72071f277523b620c",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 37,
+        "LOW": 0,
+        "MEDIUM": 31,
+        "UNKNOWN": 0
+      },
+      "source_job_url": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042112646/job/150850751541",
+      "variant": "after-sonarr"
+    }
+  ],
+  "stable_production_approval": false,
+  "summary": {
+    "critical_dispositions": {
+      "32_bit_perl_advisory_on_amd64_package": 1,
+      "await_distribution_or_publisher_fix": 49,
+      "debian_bookworm_minizip_build_exclusion": 4,
+      "dependency_major_migration": 2,
+      "identify_and_rebuild_bundled_go_binary": 4,
+      "python_lock_rebuild": 3,
+      "republish_same_runtime_family": 10,
+      "same_debian_suite_fix_available": 4,
+      "same_dependency_major": 6,
+      "userspace_headers_host_kernel_review_separate": 4,
+      "windows_specific_advisory_on_linux": 6
+    },
+    "critical_occurrences": 93,
+    "critical_occurrences_with_kev_match": 0,
+    "critical_occurrences_with_scanner_fixed_version": 36,
+    "distinct_critical_cve_ids": 37,
+    "high_occurrences": 3295,
+    "image_roles": 40,
+    "package_url_entries": 16717,
+    "package_url_entries_without_license_field": 6028
+  }
+}

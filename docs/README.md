@@ -14,6 +14,8 @@ Batch 3 follows Portainer, Kuma, Beszel, Matrix and Stirling-PDF through image, 
 
 Batch 4 covers optional media application upgrades, original-version recovery and the remaining browser and build-image findings. [Media and helper security review](validation/media-image-security.md)
 
+Review the outstanding candidate security findings, patch order and image licensing decisions before planning adoption. [Critical findings and license triage](validation/candidate-security-license-triage.md)
+
 ## Start safely
 
 Read [the security, privacy, dependency and documentation review](security-review.md) for current scanner findings and release blockers.

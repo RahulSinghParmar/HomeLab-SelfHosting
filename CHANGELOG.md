@@ -2,6 +2,8 @@
 
 ## Unreleased — Security candidates and acceptance reconciliation
 
+- Triage 93 critical observations across 40 candidate image records using their exact SBOMs, current publisher and distribution advisories, and tagged license terms. Record package fixes, platform applicability and unresolved redistribution decisions.
+
 - Compare 13 optional media and helper image pairs and validate seven media upgrades with stopped consistent backups, actual-image scans, independent restores and restarts. Record the remaining FlareSolverr, helper and platform boundaries.
 
 - Validate five isolated security profiles for Portainer, Uptime Kuma, Beszel, Matrix and Stirling-PDF with 45 checks and actual-image scans/SBOMs. Preserve pinned HTTPS control, local authentication and original/candidate recovery, with unresolved findings retained.
