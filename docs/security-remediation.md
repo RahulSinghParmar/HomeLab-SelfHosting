@@ -22,6 +22,8 @@ The optional media batch records pinned upgrade candidates, stopped-state backup
 
 The cross-batch triage tracks all 93 critical scanner occurrences on the 40 validated candidate image records. It records package-specific applicability, same-suite fixes, publisher dependencies and release license decisions. [Critical findings and license triage](validation/candidate-security-license-triage.md)
 
+The Immich OpenEXR and AFFiNE Perl follow-up validates the two same-suite updates with signed package inputs, fresh scans and 36 upgrade and recovery checks. [OpenEXR and Perl validation](validation/openexr-perl-security.md)
+
 The [complete candidate comparison](validation/security-candidates.md) records safer candidates, unchanged upstream images, worse candidates and unpromoted compatibility work. The [stateful workflow](../.github/workflows/stateful-security-upgrades.yml) runs only on disposable hosted Linux. It accepts `all`, `kuma`, `vaultwarden`, `firefly` or `paperless`, uses checksum-locked historical source, and tests synthetic content rather than household data:
 
 ```sh

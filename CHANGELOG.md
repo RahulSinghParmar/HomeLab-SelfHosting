@@ -2,6 +2,8 @@
 
 ## Unreleased — Security candidates and acceptance reconciliation
 
+- Validate the Immich OpenEXR and AFFiNE Perl updates using pinned Debian archive inputs, fresh app image scans and 36 isolated upgrade and restore checks. Record remaining findings and matching live lifecycle snapshots.
+
 - Triage 93 critical observations across 40 candidate image records using their exact SBOMs, current publisher and distribution advisories, and tagged license terms. Record package fixes, platform applicability and unresolved redistribution decisions.
 
 - Compare 13 optional media and helper image pairs and validate seven media upgrades with stopped consistent backups, actual-image scans, independent restores and restarts. Record the remaining FlareSolverr, helper and platform boundaries.

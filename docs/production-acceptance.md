@@ -47,7 +47,7 @@ Batch 3 accepts five Linux amd64 profiles with **45 authentication, upgrade and 
 
 Batch 4 verifies seven optional media candidates across four Linux amd64 upgrade and restore cohorts. It records the separate status of Jellyfin, the browser helper, the nested validation engine and the Beszel Windows build stages. FlareSolverr remains unresolved and the broader acceptance gates still apply. [Media and helper image review](validation/media-image-security.md)
 
-The cross-batch review reconciles 93 critical scanner occurrences and the SBOM license metadata for 40 candidate image records. Start with the confirmed same-suite security packages for Immich OpenEXR and AFFiNE Perl. Exact image licenses, access and recovery gates remain open. [Critical findings and license triage](validation/candidate-security-license-triage.md)
+The cross-batch review reconciles 93 critical scanner occurrences and the SBOM license metadata for 40 candidate image records. The follow-up for Immich OpenEXR and AFFiNE Perl passed 36 isolated upgrade and restore checks. Fresh scans confirmed that the targeted package findings cleared. Exact image licenses and the broader security, access and recovery gates remain open. [Critical findings and license triage](validation/candidate-security-license-triage.md) · [Package update validation](validation/openexr-perl-security.md)
 
 Proceed in these batches, on disposable infrastructure:
 
@@ -82,5 +82,5 @@ When new evidence becomes available, review its original source, bytes, platform
 Recommended next command:
 
 ```text
-Continue Phase 10 — Validate the Immich OpenEXR and AFFiNE Perl security updates in isolated builds and restores, keeping running services unchanged.
+Continue Phase 10 — Validate the same-major AFFiNE and Uptime Kuma application dependency fixes in isolation, keeping running services unchanged.
 ```
