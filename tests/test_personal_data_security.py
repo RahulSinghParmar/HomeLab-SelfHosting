@@ -122,6 +122,24 @@ class PersonalDataSecurityTests(unittest.TestCase):
         effective['server']='sha256:'+'d'*64
         with self.assertRaises(ConfigError):functional.candidate_spec('immich',original,record['after'],effective)
 
+    def test_package_handoff_only_changes_the_selected_application_image(self):
+        for name in ('immich', 'affine'):
+            with self.subTest(profile=name):
+                reviewed = policy.read_policy()['profiles'][name]
+                selected = policy.package_profile(name, reviewed)
+                self.assertEqual(selected['before'], selected['after'])
+                patched_role = policy.TARGET_PATCHES[name]['role']
+                services = functional.SERVICE_KEYS[name]
+                original = {'services': {service: {'image': selected['before'][role]}
+                                         for service, role in services.items()}}
+                effective = {**selected['after'], patched_role: 'sha256:'+'c'*64}
+                updated = functional.candidate_spec(name, original, selected['after'], effective, package_only=True)
+                self.assertEqual({service: spec['image'] for service, spec in updated['services'].items()},
+                                 {service: effective[role] for service, role in services.items()})
+                effective['database'] = 'sha256:'+'d'*64
+                with self.assertRaises(ConfigError):
+                    functional.candidate_spec(name, original, selected['after'], effective, package_only=True)
+
     def test_helper_archive_or_toolchain_publisher_drift_is_refused(self):
         for field,value in (('source_archive','https://unreviewed.example/source.tar.gz'),
                             ('builder','unreviewed.example/go@sha256:'+'f'*64)):

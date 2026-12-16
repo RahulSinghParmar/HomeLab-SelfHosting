@@ -5,8 +5,7 @@ ARG RUNTIME_USER
 ARG DEBIAN_SUITE
 ARG PATCH_PACKAGE
 ARG PATCH_VERSION
-ARG SECURITY_SNAPSHOT
-RUN set -eu; \
+RUN --mount=type=bind,source=archive,target=/debian-security set -eu; \
     . /etc/os-release; \
     test "$ID" = debian; \
     test "$VERSION_CODENAME" = "$DEBIAN_SUITE"; \
@@ -15,14 +14,15 @@ RUN set -eu; \
     chmod 0755 "$temp"; \
     mkdir "$temp/lists"; \
     printf '%s\n' 'Types: deb' \
-        "URIs: https://snapshot.debian.org/archive/debian-security/$SECURITY_SNAPSHOT/" \
+        'URIs: file:/debian-security' \
         "Suites: $DEBIAN_SUITE-security" 'Components: main' \
+        'Architectures: amd64' 'By-Hash: no' \
         'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
         'Check-Valid-Until: no' > "$temp/security.sources"; \
     apt_security() { \
         apt-get -o Dir::Etc::sourcelist="$temp/security.sources" \
                 -o Dir::Etc::sourceparts=- -o Dir::State::Lists="$temp/lists" \
-                -o Acquire::Retries=3 "$@"; \
+                -o Acquire::Languages=none -o APT::Update::Error-Mode=any "$@"; \
     }; \
     installed="$(dpkg-query -W -f='${Version}' "$PATCH_PACKAGE")"; \
     dpkg --compare-versions "$installed" lt "$PATCH_VERSION"; \
