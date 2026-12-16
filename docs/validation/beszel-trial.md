@@ -2,6 +2,10 @@
 
 Candidate bounded Phase 4 milestone; **not yet released or declared complete**. Evidence collected 2026-10-04 and 2026-10-05 on Windows Docker Desktop with a local Linux amd64 engine. All identities and data below belong to an isolated trial, not an existing homelab hub.
 
+## Trial retired on 2026-12-16
+
+The restored hub and agent were stopped and removed through the saved ownership plan. The adapter confirmed the dedicated network was removed and both data volumes were retained. Both trial images were removed from the local cache. The production hub passed its health check and the native Windows agent was running. Authenticated chart inspection remains unverified. A future rehearsal can use the preserved snapshot and a fresh recovery plan.
+
 ## Completed evidence
 
 - Upstream hub and agent 0.21.0 pinned by per-platform manifest digest in `modules/beszel/image.json`.
