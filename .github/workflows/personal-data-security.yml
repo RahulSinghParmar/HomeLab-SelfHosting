@@ -16,6 +16,10 @@ on:
         description: Full lifecycle diagnostic without scans; never security acceptance
         type: boolean
         default: false
+      package_only:
+        description: Validate the Immich OpenEXR and AFFiNE Perl package updates
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,7 +33,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        profile: ${{ fromJSON(inputs.profile == 'all' && '["immich","nextcloud","paperless","affine","karakeep","firefly","vaultwarden"]' || format('["{0}"]', inputs.profile)) }}
+        profile: ${{ fromJSON(inputs.profile == 'all' && (inputs.package_only && '["immich","affine"]' || '["immich","nextcloud","paperless","affine","karakeep","firefly","vaultwarden"]') || format('["{0}"]', inputs.profile)) }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -50,6 +54,7 @@ jobs:
           --output "${{ runner.temp }}/personal-${{ matrix.profile }}.json"
           ${{ inputs.baseline_probe && '--baseline-probe' || '' }}
           ${{ inputs.functional_probe && '--functional-probe' || '' }}
+          ${{ inputs.package_only && '--package-only' || '' }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:

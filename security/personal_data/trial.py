@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from homelab.io import write_private
 from homelab.config import need
-from security.personal_data.policy import DIRECTORIES, changed_roles, digest
+from security.personal_data.policy import DIRECTORIES, TARGET_PATCHES, changed_roles, digest
 from security.personal_data.runtime import Runtime
 from security.personal_data.functional import Functional, CHECKS
 
@@ -48,8 +48,12 @@ def safe_reason(error):
 def main(args):
     runtime = None
     try:
+        if args.package_only:
+            need(args.profile in TARGET_PATCHES and not (args.baseline_probe or args.functional_probe),
+                 'Package-only evidence requires the full Immich or AFFiNE profile')
         runtime = Runtime.__new__(Runtime)
-        Runtime.__init__(runtime, args.profile, args.work_root, args.controller_sha, prepare_candidates=not args.baseline_probe)
+        Runtime.__init__(runtime, args.profile, args.work_root, args.controller_sha,
+                         prepare_candidates=not args.baseline_probe, package_only=args.package_only)
         # Controller subprocesses also inherit only the isolated public environment.
         os.environ.clear(); os.environ.update(runtime.env)
         if args.baseline_probe or args.functional_probe:
@@ -65,18 +69,24 @@ def main(args):
             write_private(args.output.with_name('personal-'+args.profile+'-'+key+'-sbom.json'), runtime.sboms[key])
         checks, details = Functional(runtime).run()
         need(len(checks)==len(CHECKS) and set(checks)==CHECKS, 'Complete application/database and recovery evidence required')
+        changed = ([TARGET_PATCHES[args.profile]['role']] if args.package_only else
+                   sorted(role for role in runtime.selected['before']
+                          if runtime.images['before-'+role] != runtime.images['after-'+role]))
         record = {'kind':'homelab-personal-data-security','contract':'personal-data-security-v1','profile':args.profile,
             'controller_commit':args.controller_sha,'platform':'linux/amd64','status':'validated-candidate-with-open-security-gates',
             'policy_input':runtime.selected,'scan_time_utc':datetime.now(timezone.utc).isoformat(),'scanner_version':'0.77.0',
             'image_inputs':runtime.image_inputs,'effective_references':runtime.actual,'contexts':{k:runtime.contexts[k] for k in runtime.scan_keys},
             'scans':runtime.scans,'frozen_database_files_sha256':runtime.database,'checks':checks,'details':details,
             'changed_published_roles':changed_roles(runtime.selected),
-            'changed_actual_roles':sorted(role for role in runtime.selected['before'] if runtime.images['before-'+role]!=runtime.images['after-'+role]),
-            'unchanged_image_revalidation':all(runtime.images['before-'+role]==runtime.images['after-'+role] for role in runtime.selected['before']),
+            'changed_actual_roles':changed,'unchanged_image_revalidation':not changed,
             'production_services_changed':False,'production_data_used':False,'private_configuration_uploaded':False,
             'module_defaults_promoted':False,'stable_production_approval':False,'database_major_upgrade_tested':False,
             'database_migration_interruption_tested':False,'physical_storage_recovery_tested':False,
             'non_amd64_runtime_tested':False,'encrypted_off_host_recovery_tested':False,'licenses_legally_cleared':False}
+        if args.package_only:
+            record.update(kind='homelab-personal-data-package-security', contract='personal-data-package-security-v1')
+            from security.personal_data.verify import verify
+            verify(record, runtime.sboms, args.profile, args.controller_sha)
         write_private(args.output, record)
         print(json.dumps({'profile':args.profile,'checks_passed':len(checks),'production_services_changed':False}),flush=True)
     except Exception as error:
@@ -104,4 +114,5 @@ if __name__=='__main__':
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--baseline-probe',action='store_true')
     parser.add_argument('--functional-probe',action='store_true')
+    parser.add_argument('--package-only',action='store_true')
     main(parser.parse_args())

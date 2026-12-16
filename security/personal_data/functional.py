@@ -6,7 +6,7 @@ import re
 import urllib.request
 from homelab.config import need
 from homelab.privatefs import create_private_directory, read_private
-from security.personal_data.policy import digest, OVERLAYS
+from security.personal_data.policy import digest, OVERLAYS, SERVICE_KEYS, TARGET_PATCHES
 from tools.stateful_security_trial import handoff, static_container, compose_literal
 
 CHECKS = {'baseline-nonempty-content', 'baseline-application-and-database-versions',
@@ -18,16 +18,21 @@ CHECKS = {'baseline-nonempty-content', 'baseline-application-and-database-versio
           'candidate-independent-content-recovery', 'candidate-recovery-restart-persistence',
           'unrelated-reference-unchanged', 'owned-containers-volumes-networks-cleaned'}
 
-SERVICE_KEYS = {
-    'immich': {'immich-server':'server','immich-machine-learning':'machine_learning','database':'database','redis':'cache'},
-    'affine': {'affine':'affine','migration':'affine','postgres':'database','redis':'cache'},
-    'nextcloud': {'app':'app','cron':'app','database':'database','cache':'cache'},
-}
-
-
-def candidate_spec(name, original, published, effective):
+def candidate_spec(name, original, published, effective, *, package_only=False):
     mapping = SERVICE_KEYS.get(name, {role:role for role in original['services']})
     need(set(mapping) == set(original['services']), 'Every application and helper service must be covered')
+    if package_only:
+        need(name in TARGET_PATCHES, 'Unknown package patch profile')
+        patched = TARGET_PATCHES[name]['role']
+        result = copy.deepcopy(original)
+        for service, role in mapping.items():
+            candidate = effective[role]
+            if role == patched:
+                need(re.fullmatch(r'sha256:[a-f0-9]{64}', candidate), 'Patched application image ID missing')
+                result['services'][service]['image'] = candidate
+            else:
+                need(candidate == original['services'][service]['image'], 'Package trial changed a supporting service')
+        return result
     result = handoff(original, {role:published[key] for role,key in mapping.items()})
     allowed = set(OVERLAYS[name]) | ({'app'} if name=='nextcloud' else set())
     for role, key in mapping.items():
@@ -112,8 +117,12 @@ class Functional:
                 if self.name == 'affine': need('vector' in observed['extensions'], 'Required pgvector extension missing')
                 if self.name == 'immich': need('vector' in observed['extensions'] and 'vchord' in observed['extensions'], 'Immich vector extensions missing')
             self.details['databases'][phase] = observed
-        self.details.setdefault('version_observations', []).append({'phase': phase, 'installation': Path(plan['root']).parent.name,
-                        'application': self.details['versions'][phase], 'database': self.details['databases'].get(phase)})
+        observation = {'phase': phase, 'installation': Path(plan['root']).parent.name,
+                       'application': self.details['versions'][phase], 'database': self.details['databases'].get(phase)}
+        if self.r.package_only:
+            from security.personal_data.package_patch import observe
+            observation.update(observe(self, rows, phase))
+        self.details.setdefault('version_observations', []).append(observation)
         return version
 
     def evidence(self, module, plan, label, *, rebuild=False):
@@ -173,7 +182,8 @@ class Functional:
             self.passed('application-consistent-pre-upgrade-backup'); self.r.stop(before, source)
             original = json.loads(pair[0].read_bytes())
             references = {role: static_container(row) for role,row in self.r.rows(pair).items()}
-            candidate = candidate_spec(self.name, original, self.selected['after'], self.r.actual['after'])
+            candidate = candidate_spec(self.name, original, self.selected['after'], self.r.actual['after'],
+                                       package_only=self.r.package_only)
             if self.name == 'karakeep':
                 self.old_search = str(Path(source['root'])/'search'); target = self.r.work/'candidate-derived-search'
                 create_private_directory(target); self.new_search = str(target)

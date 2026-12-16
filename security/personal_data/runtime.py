@@ -15,7 +15,7 @@ from homelab import glance
 from homelab.config import need
 from homelab.privatefs import create_private_directory
 from security.custom_images.builder import Build
-from security.personal_data.policy import read_policy, image_digest
+from security.personal_data.policy import read_policy, image_digest, package_profile, TARGET_PATCHES
 
 
 def load_controller(name, phase, images):
@@ -29,16 +29,19 @@ def load_controller(name, phase, images):
 
 
 class Runtime(Build):
-    def __init__(self, name, work, controller, *, prepare_candidates=True):
+    def __init__(self, name, work, controller, *, prepare_candidates=True, package_only=False):
         # The shared guard refuses Windows/self-hosted/remote/nonempty engines.
         super().__init__('nextcloud', work, controller)
         self.scope = read_policy(); self.selected = self.scope['profiles'][name]; self.profile = name
+        self.package_only = package_only
+        if package_only:
+            self.selected = package_profile(name, self.selected)
         self.module = name
         self.composes = []; self.projects = set(); self.actual = {}; self.scan_keys = []; self.image_inputs = {}; self.custom_builds = {}
         self.mark('pull-reviewed-immutable-images')
         for phase in ('before', 'after'):
             self.actual[phase] = dict(self.selected[phase])
-            if phase == 'after' and not prepare_candidates: continue
+            if phase == 'after' and (not prepare_candidates or package_only): continue
             for role, reference in self.selected[phase].items():
                 if phase == 'after' and name == 'nextcloud' and role == 'app': continue
                 self.mark('pull-'+phase+'-'+role)
@@ -50,6 +53,12 @@ class Runtime(Build):
         self.module = name
         if prepare_candidates:
             for role, options in self.scope['overlays'][name].items(): self.refresh(role, options)
+        if package_only:
+            from security.personal_data.package_patch import build
+            # Both test projects use the prior candidate's database and helper
+            # images. The new package transaction is the only image difference.
+            self.actual['before'] = dict(self.actual['after'])
+            build(self)
         self.controllers = {phase: load_controller(name, phase, self.actual[phase]) for phase in ('before', 'after')}
         if hasattr(self.controllers['before'], 'browser_specification'):
             browser = self.controllers['before'].browser_specification()['image']
@@ -119,11 +128,17 @@ class Runtime(Build):
     def initialize_scans(self):
         for phase in ('before', 'after'):
             for role, reference in self.actual[phase].items():
+                if self.package_only and role != TARGET_PATCHES[self.profile]['role']:
+                    continue
                 key = phase+'-'+role
                 iid = json.loads(self.text(['docker', 'image', 'inspect', reference]))[0]['Id']
                 need(re.fullmatch(r'sha256:[a-f0-9]{64}', iid), 'Runtime image identity missing')
                 self.images[key] = iid
-                if phase == 'after' and role in self.custom_builds:
+                if self.package_only and phase == 'after':
+                    context = self.package_build['context']
+                    source = {'kind':'package-only-output', 'base':self.selected[phase][role],
+                              **self.package_build}
+                elif (phase == 'after' or self.package_only) and role in self.custom_builds:
                     context = self.custom_builds[role]['context']
                     source = {'kind':'hardened-runtime-output','base':self.selected[phase][role],**self.custom_builds[role]}
                 elif self.profile == 'nextcloud' and phase == 'after' and role == 'app':
