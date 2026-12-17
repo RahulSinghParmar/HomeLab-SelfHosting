@@ -14,7 +14,7 @@ import urllib.request
 from homelab.config import need
 
 HERE = Path(__file__).resolve().parent
-LOCK_SHA256 = '513b0b1189cac3b75a17511371117e544ede52180e7077da2a9653feb00a4612'
+LOCK_SHA256 = '35b69a6d2ad7e5361dee8df5da08a6ad6f1ca972ee6607df2c0e3f9197facbac'
 LIMIT = 16 * 1024**2
 VERIFY = """
 const crypto = require('node:crypto');
@@ -112,7 +112,7 @@ def context(profile, parent, packages):
 
 def expected(profile):
     raw = source('package-files.json')
-    need(digest(raw) == '0886d52bc198de2a4b3d642933529ddd3a35956b2536053a721d3b67dac83f16',
+    need(digest(raw) == 'e63b5d5e020fc358596dff7e72bec970d30db42746473fd11fd7ee56bf436aba',
          'Reviewed archive contents changed')
     records = json.loads(raw)
     return {x['name']: records[x['name']] for x in policy()['profiles'][profile]}

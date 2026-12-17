@@ -14,7 +14,8 @@ class NodeUpdates(unittest.TestCase):
     def test_lock_and_licenses(self):
         lock = packages.policy()
         self.assertEqual(set(lock['profiles']), set(verify.TARGETS))
-        self.assertEqual(sum(map(len,lock['profiles'].values())), 5)
+        self.assertEqual(sum(map(len,lock['profiles'].values())), 4)
+        self.assertEqual({r['name'] for r in lock['profiles']['affine']}, {'piscina', 'proxy-addr'})
         for profile,rows in lock['profiles'].items():
             for row in rows:
                 self.assertEqual(row['before'].split('.')[0],row['version'].split('.')[0])
@@ -42,13 +43,14 @@ class NodeUpdates(unittest.TestCase):
 
     def test_wrong_tar_copy_or_stale_version_does_not_pass(self):
         rows=packages.policy()['profiles']['affine']
+        rows.append(dict(name='tar',path='/app/node_modules/tar',version='7.5.22'))
         components=[{'name':r['name'],'version':r['version'],'purl':f"pkg:npm/{r['name']}@{r['version']}",
                      'properties':[{'name':'aquasecurity:trivy:FilePath','value':r['path'][1:]+'/package.json'}]}
                     for r in rows]
         verify.verify_packages('affine','candidate',{'components':components})
         with self.assertRaises(ConfigError):
             verify.verify_packages('affine','parent',{'components':components})
-        components[-1]['properties'][0]['value']='app/node_modules/tar/package.json'
+        components[-1]['properties'][0]['value']='usr/local/lib/node_modules/npm/node_modules/tar/package.json'
         with self.assertRaises(ConfigError):
             verify.verify_packages('affine','candidate',{'components':components})
 

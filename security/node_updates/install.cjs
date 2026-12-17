@@ -12,7 +12,6 @@ const targets = {
     affine: {
         piscina: [app, '5.2.0', '5.4.0'],
         'proxy-addr': [app, '2.0.7', '2.0.8'],
-        tar: [npm, '7.5.11', '7.5.24'],
     },
     kuma: {
         jsonata: [app, '2.2.0', '2.3.3'],
@@ -101,16 +100,30 @@ function kumaMetadata(rows, install) {
     }
 }
 
+function runtimeOnly(install) {
+    // The pinned server and migration commands use node directly. Remove only
+    // the standalone package manager, after verifying both bin links and paths.
+    const tools = ['npm', 'npx'].map(name => '/usr/local/bin/' + name);
+    if (install) {
+        assert.equal(readJSON(checked(npm, true) + '/package.json').version, '10.9.8');
+        assert.equal(readJSON(npm + '/node_modules/tar/package.json').version, '7.5.11');
+        for (const bin of tools) {
+            assert(fs.lstatSync(bin).isSymbolicLink());
+            assert.equal(fs.realpathSync(bin), npm + '/bin/' + path.basename(bin) + '-cli.js');
+        }
+        for (const bin of tools) fs.unlinkSync(bin);
+        fs.rmSync(npm, {recursive: true});
+    }
+    for (const file of [...tools, npm]) assert.equal(fs.lstatSync(file, {throwIfNoEntry: false}), undefined);
+    checked(app + '/dist/main.js');
+    checked(app + '/scripts/self-host-predeploy.js');
+}
+
 function affineMetadata(rows, install, semver) {
     // The published app ships Yarn's installed state, without the monorepo lock.
     const state = app + '/node_modules/.yarn-state.yml';
     let text = fs.readFileSync(checked(state), 'utf8');
     for (const row of rows) {
-        if (row.name === 'tar') {
-            const owner = readJSON(npm + '/package.json');
-            assert(semver.satisfies(row.version, owner.dependencies.tar));
-            continue;
-        }
         const locator = version => '"' + row.name + '@npm:' + version +
             '":\n  locations:\n    - "node_modules/' + row.name + '"\n';
         const old = locator(row.before);
@@ -164,9 +177,9 @@ async function smoke(profile) {
         } finally {
             await pool.destroy();
         }
-        const tar = createRequire(npm + '/package.json')('tar');
+        const tar = fromApp('tar');
         const entries = [];
-        const archive = tar.create({cwd: npm, portable: true}, ['package.json']);
+        const archive = tar.create({cwd: app, portable: true}, ['package.json']);
         const list = tar.list({onentry: entry => entries.push(entry.path)});
         for await (const chunk of archive) list.write(chunk);
         list.end();
@@ -185,7 +198,7 @@ async function main() {
     const rows = readJSON(__dirname + '/lock.json').profiles[profile];
     const allowed = targets[profile];
     assert.deepEqual(rows.map(row => row.name).sort(), Object.keys(allowed).sort());
-    const semver = require(npm + '/node_modules/semver');
+    const semver = require((profile === 'affine' ? app : npm) + '/node_modules/semver');
     for (const row of rows) {
         const [owner, before, version] = allowed[row.name];
         assert.equal(row.path, owner + '/node_modules/' + row.name);
@@ -201,6 +214,7 @@ async function main() {
     if (install) metadata(rows, true, semver);
     metadata(rows, false, semver);
     for (const row of rows) verifyDependencies(row, allowed[row.name][0], semver);
+    if (profile === 'affine') runtimeOnly(install);
     if (!install) {
         await smoke(profile);
         console.log('verified-' + profile);

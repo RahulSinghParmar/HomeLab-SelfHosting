@@ -28,16 +28,6 @@
         "integrity": "sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==",
         "url": "https://registry.npmjs.org/proxy-addr/-/proxy-addr-2.0.8.tgz",
         "signature": "MEQCIHfDElOGXemn8m2D5JLKDtJLbmq875S2kM8l+XiiUm/KAiA+TbRsKHlW54iyWr1/je6gfrgDU2EkUEhlW8gt22De4g=="
-      },
-      {
-        "name": "tar",
-        "path": "/usr/local/lib/node_modules/npm/node_modules/tar",
-        "before": "7.5.11",
-        "version": "7.5.24",
-        "license": "BlueOak-1.0.0",
-        "integrity": "sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==",
-        "url": "https://registry.npmjs.org/tar/-/tar-7.5.24.tgz",
-        "signature": "MEYCIQCci6xclhdQQRG90nwNGcs/e7X7A9CxUxwG1ndmGY8GQAIhAKu4PzbdozWhYaNgyKhH+DKFD7BHp08iRbLlk8DFil9B"
       }
     ],
     "kuma": [

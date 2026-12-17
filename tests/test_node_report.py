@@ -44,7 +44,13 @@ def fixture(folder, name, producer):
     scans = {}
     for phase, identity in images.items():
         components = []
-        for row in packages.policy()['profiles'][name]:
+        rows = packages.policy()['profiles'][name]
+        if name == 'affine':
+            rows.append(dict(name='tar', path='/app/node_modules/tar', before='7.5.22', version='7.5.22'))
+            if phase != 'candidate':
+                rows += [dict(name='tar', path='/usr/local/lib/node_modules/npm/node_modules/tar', before='7.5.11'),
+                         dict(name='npm', path='/usr/local/lib/node_modules/npm', before='10.9.8')]
+        for row in rows:
             version = row['version'] if phase == 'candidate' else row['before']
             components.append({'name': row['name'], 'version': version,
                                'purl': f"pkg:npm/{row['name']}@{version}",
@@ -55,7 +61,7 @@ def fixture(folder, name, producer):
                                'controller_commit': producer, 'module': name, 'legal_clearance': False,
                                'production_data_used': False, 'sbom': {'bomFormat': 'CycloneDX',
                                                                         'components': components}})
-        versions = {r['name']: r['before'] for r in packages.policy()['profiles'][name]}
+        versions = {r['name']: r['before'] for r in rows}
         findings = [{'id': cve, 'severity': 'CRITICAL', 'package': report.EXPECTED_PACKAGES[cve],
                      'installed': versions[report.EXPECTED_PACKAGES[cve]], 'fixed': ''}
                     for cve in sorted(verify.TARGETS[name]) if phase != 'candidate']

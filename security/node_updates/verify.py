@@ -27,7 +27,19 @@ PHASES = {'original','parent','candidate'}
 
 
 def verify_packages(name, phase, sbom):
-    for row in packages.policy()['profiles'][name]:
+    rows = packages.policy()['profiles'][name]
+    if name == 'affine':
+        rows.append(dict(name='tar', path='/app/node_modules/tar', before='7.5.22', version='7.5.22'))
+        root = 'usr/local/lib/node_modules/npm'
+        if phase == 'candidate':
+            need(not any(p.get('name') == 'aquasecurity:trivy:FilePath' and
+                         p.get('value', '').lstrip('/').startswith(root + '/')
+                         for c in sbom['components'] for p in c.get('properties', [])),
+                 'Unexpected standalone npm package tree in runtime image')
+        else:
+            rows.extend([dict(name='tar', path='/'+root+'/node_modules/tar', before='7.5.11'),
+                         dict(name='npm', path='/'+root, before='10.9.8')])
+    for row in rows:
         path = row['path'].lstrip('/') + '/package.json'
         match = [item for item in sbom['components'] if item.get('name') == row['name'] and
                  {'name':'aquasecurity:trivy:FilePath','value':path} in item.get('properties',[])]
