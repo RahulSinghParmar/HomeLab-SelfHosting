@@ -1,0 +1,33 @@
+name: ARM64 publisher image inventory
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    name: Read-only AFFiNE and Kuma ARM64 image scans
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Check inventory constraints
+        run: python -B -m unittest discover -s tests -p 'test_arm_inventory.py'
+      - name: Resolve and scan publisher digests without running their images
+        run: |
+          python -I -B security/node_updates/arm_inventory.py \
+            --controller-sha "$GITHUB_SHA" --work-root "$RUNNER_TEMP/arm-inventory" \
+            --output "$RUNNER_TEMP/arm-publisher.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: arm-publisher-security
+          path: ${{ runner.temp }}/arm-publisher.json
+          if-no-files-found: error
+          retention-days: 30

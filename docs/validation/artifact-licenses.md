@@ -43,4 +43,6 @@ This repeats the publication checks, rejects common packaged artifact types and 
 
 ## Still open
 
+The [Redis and Meilisearch review](companion-notices.md) adds digest checks for the cache and search images, including the Meilisearch build statement. The [application dependency trial guide](../../security/node_updates/README.md) covers separate npm package changes and notice hashes.
+
 Review the final rebuilt images and all their dependency notices, including Redis license selection, Meilisearch edition and OpenLDAP notices, applicable copyleft source obligations, Chromium dependencies, codecs and models. Repeat the checks for other supported architectures and any changed digest. Treat the local deployment and any operator-specific rights as a separate assessment. No service migration or publisher entitlement check was performed.

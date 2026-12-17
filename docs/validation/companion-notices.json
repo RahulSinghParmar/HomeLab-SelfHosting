@@ -1,0 +1,180 @@
+{
+  "default_features": [
+    "meilisearch-types/all-tokenizations",
+    "mini-dashboard"
+  ],
+  "images": {
+    "affine": {
+      "image": "docker.io/library/redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
+      "image_id": "sha256:0b68d5fc1c2e9a1dcea0d03f96ee079e5fc6ba1fe3b4e10cd3b8ce52e044d629",
+      "layers": [
+        {
+          "digest": "sha256:74c614fb2c68574f50c582dcc9c18c46618bd6ff2019768190aacfb861ce51d2",
+          "selected_files": {},
+          "size": 3852589
+        },
+        {
+          "digest": "sha256:541e7115be5c2694238a7dc39c287a630fff37471817cbefa005a02a29429461",
+          "selected_files": {},
+          "size": 949
+        },
+        {
+          "digest": "sha256:be6911281b5840decf257ce0b56e60cd2de2cde2723b196918f41653fcbcd186",
+          "selected_files": {},
+          "size": 201046
+        },
+        {
+          "digest": "sha256:fab26aba83d987a58b47d9980f2ceb18ccbd74a605d520d315b5583fdf914a01",
+          "selected_files": {
+            "usr/local/bin/redis-benchmark": "1c3a6aea7c1faf3bfd72e509278d801daa24d3754d1dac418901e9f930ba2b70",
+            "usr/local/bin/redis-cli": "eedd6df9d792d80d7d3c6f3e7db8700899fcf2c440a9c4841890ae9e65b02188",
+            "usr/local/bin/redis-server": "ccdb6ef3a2732ef5608d4c5abed9000f5cef6cad30de9faa7edac0d881990230",
+            "usr/local/lib/redis/modules/redisbloom.so": "2c2f923b285fa05189890c7e7d406e4fe5aee5e6cbf98a48455a5881c61ab730",
+            "usr/local/lib/redis/modules/redisearch.so": "bf4b1c31197a9d56272b4608e1f7485e6111bd4e538a6dee04f7cf06976127f2",
+            "usr/local/lib/redis/modules/redistimeseries.so": "5956de5d8f6ab119881e5e9bf7f07500521486637afa0b8bca7b09df3b54fd05",
+            "usr/local/lib/redis/modules/rejson.so": "7863e04dba06ecceb1b06efc1df1db2634c199dcf1bcd6dd1006893c7dc2ddeb"
+          },
+          "size": 41361104
+        },
+        {
+          "digest": "sha256:f576f7c3a9cf04994ee6420464417bf3a08ec6cfa754ec27f93d3d5ee87b51f2",
+          "selected_files": {},
+          "size": 99
+        },
+        {
+          "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+          "selected_files": {},
+          "size": 32
+        },
+        {
+          "digest": "sha256:ca5e9f77f69e208f7f023a7f6072fbc6d938ca3ec42a21d33a17cc594282ecdc",
+          "selected_files": {},
+          "size": 2183
+        }
+      ],
+      "platform_manifest": "sha256:784c64a831a6005c2f37c2a3442beb9713360aa91f4c8c89e85af2a0e8428c1d",
+      "version": "8.12.2"
+    },
+    "karakeep": {
+      "build": {
+        "attestation_manifest": "sha256:1ff187a567fed9efb1aba6004a6795abded5c70569d6497dd869baebcd36c3cd",
+        "extra_args": "",
+        "revision": "0f6d9a31754406c36b9414e56edaa3fb189d0d0c",
+        "statement_digest": "sha256:b8db89a9e6dac96976b877935b97df1b94271ca9fe68e187487882e58f068e3a",
+        "tag": "v1.60.1"
+      },
+      "image": "docker.io/getmeili/meilisearch:v1.60.1@sha256:886ac790377daf1aa13a837c59591bd763c3d4917c22e098fa86d684dfdba9e3",
+      "image_id": "sha256:6cc17a56c00c6d2c4542ce9e259316d38318f3790bcc4cd5b5b10e78d8ca6ac4",
+      "layers": [
+        {
+          "digest": "sha256:710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72",
+          "selected_files": {},
+          "size": 3794375
+        },
+        {
+          "digest": "sha256:845d77ada88f64fd25b462a1a51e888f71bf43e3082e130af3aa68b829f9a9ee",
+          "selected_files": {},
+          "size": 5028388
+        },
+        {
+          "digest": "sha256:b969bdcfa211825d5ebc3358d7e395ba71dc7903ab157048563c50c7197c4130",
+          "selected_files": {
+            "bin/meilisearch": "9baf323b11bc7c04c83b6915fa0e0686d24899641eb4d621a3ac9ad70fdda346"
+          },
+          "size": 97395504
+        },
+        {
+          "digest": "sha256:d2fa7cf7a8e70e924f11a6a563ef918a5af03e06bde70752fbe3894fb611a34e",
+          "selected_files": {
+            "bin/meilitool": "b11841b7fbb34b1bd0d05767c870c0349c2fc1c0b34726ea40c1ccc664c9f023"
+          },
+          "size": 2028524
+        },
+        {
+          "digest": "sha256:7282754880b11cc364906484cf6d1c7b38c966e669d2d9360421d6f88c3c7520",
+          "selected_files": {},
+          "size": 104
+        },
+        {
+          "digest": "sha256:2b04e37baa7b92f0922aa1946bec099d5d17c31244d8cdb9f5fc9cbdc70cae34",
+          "selected_files": {},
+          "size": 100
+        }
+      ],
+      "platform_manifest": "sha256:4135420862863e41bc48fe908ae3b894bc5a20e9b5bb9be2e9f59bc2194531fa"
+    },
+    "nextcloud": {
+      "image": "docker.io/library/redis:8.2-alpine@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3",
+      "image_id": "sha256:28577c9d9ad0e0b00eec8968eab3bdb7db6560042cb0cf759f3aade98d95d96c",
+      "layers": [
+        {
+          "digest": "sha256:710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72",
+          "selected_files": {},
+          "size": 3794375
+        },
+        {
+          "digest": "sha256:6e85a6169e8ec7828bc14efb5c3a3c555b254c76c10825166db242fe98e56d36",
+          "selected_files": {},
+          "size": 948
+        },
+        {
+          "digest": "sha256:788347937d8acf5bce61ba005135a2baa27a6623c6909a553d9a38cb0a602569",
+          "selected_files": {},
+          "size": 200313
+        },
+        {
+          "digest": "sha256:f40ba31b5923ac15f83f2300ead58427493bfaaba6c04968e4c24fcc96ce5ad1",
+          "selected_files": {
+            "usr/local/bin/redis-benchmark": "833f3f3bdadb633948b198e85dfc72a2a9ed92d006378f49af01b96ee294ed49",
+            "usr/local/bin/redis-cli": "73fb470af9460c27f93aaa30af29e0c551784cddb874845f78b5e1e15d2bbc98",
+            "usr/local/bin/redis-server": "8d6b32445c08f0fe0a4afcb2ee475021f6355717cb4be1df56eff1178bac9883",
+            "usr/local/lib/redis/modules/redisbloom.so": "be20164940380476976574cc7dd536cb32ad339385ca0fc81956c28a20e61a23",
+            "usr/local/lib/redis/modules/redisearch.so": "a834dfb6f92f12a22326269873d1a450ce552b746a7586fad97a791ee476859d",
+            "usr/local/lib/redis/modules/redistimeseries.so": "f4d1112ea26aab381e711b44e4629c4284e5234153a7d468fa08b3160f9e579b",
+            "usr/local/lib/redis/modules/rejson.so": "368e1cd790102cd268be53b5a046a5f6cafe86f15095bf033d922ad2b367e6c4"
+          },
+          "size": 26404058
+        },
+        {
+          "digest": "sha256:fcc72ade2f90e7fe3195a5cb19cbbf4b5d9eb445d8896558d0325660e8801f55",
+          "selected_files": {},
+          "size": 99
+        },
+        {
+          "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+          "selected_files": {},
+          "size": 32
+        },
+        {
+          "digest": "sha256:67d72df67c4e429d8ffd9ed45a5300f170fe654e459e2320b8c7840249913c52",
+          "selected_files": {},
+          "size": 2181
+        }
+      ],
+      "platform_manifest": "sha256:4bb14c07ce857ce857405c3403df345b53639b25473bb57fc909d396f10eebb9",
+      "version": "8.2.13"
+    }
+  },
+  "observed": "2026-12-18",
+  "platform": "linux/amd64",
+  "production_approved": false,
+  "publisher_files": {
+    "https://raw.githubusercontent.com/meilisearch/meilisearch/0f6d9a31754406c36b9414e56edaa3fb189d0d0c/Dockerfile": "90e246e20b222d14c04428a92a1502cbd6a0b899b6dd699dc797bde5afade235",
+    "https://raw.githubusercontent.com/meilisearch/meilisearch/0f6d9a31754406c36b9414e56edaa3fb189d0d0c/LICENSE": "67e4aa592cb51c4ef6fe172c6a6e849bd739a4a518ef5598c86ca1158f4d8e45",
+    "https://raw.githubusercontent.com/meilisearch/meilisearch/0f6d9a31754406c36b9414e56edaa3fb189d0d0c/LICENSE-EE": "941a2a776ed309d8ab8ef8c52cea052e9771394326bde8a4dfe8cfe61b63cfbb",
+    "https://raw.githubusercontent.com/meilisearch/meilisearch/0f6d9a31754406c36b9414e56edaa3fb189d0d0c/LICENSE-MIT": "121168e4b0db909bf16badd9d1c51ad9aa356241487bf02ef69f8d1ef9e4be6f",
+    "https://raw.githubusercontent.com/meilisearch/meilisearch/0f6d9a31754406c36b9414e56edaa3fb189d0d0c/LICENSE-OPENLDAP": "310fe25c858a9515fc8c8d7d1f24a67c9496f84a91e0a0e41ea9975b1371e569",
+    "https://raw.githubusercontent.com/meilisearch/meilisearch/0f6d9a31754406c36b9414e56edaa3fb189d0d0c/crates/meilisearch/Cargo.toml": "564cef7b082e40f2d7bedb7312e2152eaa11e516c1225465e591f54cf9078c68",
+    "https://raw.githubusercontent.com/meilisearch/meilisearch/0f6d9a31754406c36b9414e56edaa3fb189d0d0c/crates/meilitool/Cargo.toml": "b345d88cbe629a358188090204bb84d9ffd668bdb57e6264616717c629fcbc73",
+    "https://raw.githubusercontent.com/meilisearch/meilisearch/v1.60.1/Dockerfile": "90e246e20b222d14c04428a92a1502cbd6a0b899b6dd699dc797bde5afade235",
+    "https://raw.githubusercontent.com/meilisearch/meilisearch/v1.60.1/LICENSE": "67e4aa592cb51c4ef6fe172c6a6e849bd739a4a518ef5598c86ca1158f4d8e45",
+    "https://raw.githubusercontent.com/meilisearch/meilisearch/v1.60.1/LICENSE-EE": "941a2a776ed309d8ab8ef8c52cea052e9771394326bde8a4dfe8cfe61b63cfbb",
+    "https://raw.githubusercontent.com/meilisearch/meilisearch/v1.60.1/LICENSE-MIT": "121168e4b0db909bf16badd9d1c51ad9aa356241487bf02ef69f8d1ef9e4be6f",
+    "https://raw.githubusercontent.com/meilisearch/meilisearch/v1.60.1/LICENSE-OPENLDAP": "310fe25c858a9515fc8c8d7d1f24a67c9496f84a91e0a0e41ea9975b1371e569",
+    "https://raw.githubusercontent.com/redis/redis/8.12.2/LICENSE.txt": "4a0e416b9537688f30dfe69ddaceb2ca64d96b7df02a0a6760d376890ddc4e40",
+    "https://raw.githubusercontent.com/redis/redis/8.2.13/LICENSE.txt": "4a0e416b9537688f30dfe69ddaceb2ca64d96b7df02a0a6760d376890ddc4e40"
+  },
+  "redis_license_selected": null,
+  "redistribution_cleared": false,
+  "schema_version": 1
+}
