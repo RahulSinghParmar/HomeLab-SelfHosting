@@ -57,13 +57,24 @@ def candidate(runtime, parent):
          'Application layer changed installed OS packages')
     smoke = runtime.work/'smoke'
     smoke.mkdir()
+    # Only these committed inputs are shared with the capability-free container.
+    # Keep the restrictive umask on the rest of the trial, including recovery data.
+    smoke.chmod(0o755)
     for name in ('install.cjs','lock.json'):
         shutil.copyfile(ctx/name, smoke/name)
+        (smoke/name).chmod(0o644)
     runtime.mark('runtime-user-imports-and-behavior')
-    output = runtime.text(['docker','run','--rm','--network','none','--cap-drop','ALL',
+    result = runtime.run(['docker','run','--rm','--network','none','--cap-drop','ALL',
                            '--security-opt','no-new-privileges','--pids-limit','128','--memory','768m',
                            '--mount','type=bind,src='+str(smoke)+',dst=/patch,readonly',
-                           '--entrypoint','node',iid,'/patch/install.cjs','smoke',profile], timeout=100)
+                           '--entrypoint','node',iid,'/patch/install.cjs','smoke',profile], timeout=100, check=False)
+    if result.returncode:
+        # This offline process runs before any account, service or recovery key exists.
+        lines = result.stderr.decode(errors='replace').splitlines()
+        print(json.dumps({'smoke_diagnostics':[s[:200] for s in lines if 'Error' in s or
+                                               'install.cjs:' in s or 'docker:' in s][:8]}), flush=True)
+        raise RuntimeError('Isolated runtime smoke failed')
+    output = result.stdout.decode()
     need(output.strip().endswith('verified-'+profile), 'Application dependency smoke did not pass')
     return iid, packages.context(profile, parent, inputs)
 
