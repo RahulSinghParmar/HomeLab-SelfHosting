@@ -7,6 +7,48 @@ from homelab.config import need
 from homelab.privatefs import create_private_directory
 
 
+def affine_editor(program):
+    # A visible editor can still belong to the page that was open before the click.
+    start = '      await newPage.click();'
+    end = "      const parts = new URL(page.url()).pathname.split('/').filter(Boolean);"
+    need(program.count(start) == program.count(end) == 1, 'AFFiNE editor helper contract changed')
+    replacement = """      const previous = new URL(page.url()).pathname;
+      await newPage.click();
+      await page.waitForURL(url => url.pathname !== previous && url.pathname.startsWith('/workspace/'),
+                            { timeout: 60_000 });
+      const title = page.locator('doc-title .inline-editor:visible').first();
+      await title.waitFor({ state: 'visible', timeout: 60_000 });
+      await title.fill(TITLE);
+      await title.filter({hasText: TITLE}).waitFor({state: 'visible', timeout: 30_000});
+      await title.press('Enter');
+      await page.waitForFunction(() => document.activeElement?.closest('affine-paragraph') ||
+        window.getSelection()?.anchorNode?.parentElement?.closest('affine-paragraph'),
+        undefined, { timeout: 30_000 });
+      await page.keyboard.type(BODY, { delay: 20 });
+      await page.locator('affine-note affine-paragraph').filter({hasText: BODY}).waitFor({
+        state: 'visible', timeout: 30_000,
+      });
+"""
+    program = program[:program.index(start)] + replacement + program[program.index(end):]
+    # Only fixed stage labels are exported, never editor contents or error messages.
+    for label, instruction in (
+        ('new-page', 'await newPage.click();'), ('write-title','await title.fill(TITLE);'),
+        ('focus-body', "await title.press('Enter');"), ('write-body', 'await page.keyboard.type(BODY,'),
+        ('cloud', 'if (!createdSyncedWorkspace) await enableCloudWorkspace(page);'),
+        ('sync', 'await workspace.engine.doc.waitForSynced('),
+        ('read-title', "await page.locator('doc-title .inline-editor').first().filter("),
+        ('read-body', "await page.locator('affine-note affine-paragraph').filter({ hasText: BODY })"),
+        ('independent', 'await verifyIndependentSession(browser, workspaceId, docId);'),
+    ):
+        need(program.count(instruction) == 1, 'AFFiNE browser stage changed')
+        # page.evaluate runs inside Chromium, so emit sync stage in the caller.
+        if label == 'sync':
+            instruction = 'await page.evaluate(async id => {'
+            need(program.count(instruction) == 1, 'AFFiNE sync helper changed')
+        program = program.replace(instruction, "console.log('affine-check-" + label + "'); " + instruction)
+    return program
+
+
 def compatible_program(name,program):
     if name=='affine':
         # Playwright isVisible() ignores its timeout argument. The original
@@ -19,6 +61,7 @@ def compatible_program(name,program):
         replacement='''  const email = page.locator('input[placeholder="Enter your email address"], form input[name="username"][type="email"]').first();
   await email.waitFor({ state: 'visible', timeout: 60_000 });'''
         program=program[:begin]+replacement+program[finish:]
+        program=affine_editor(program)
     if name=='karakeep':
         # 0.36 adds an accessible password-visibility control. A partial
         # label matches both controls; keep real password login with an exact
@@ -89,6 +132,9 @@ def install(runtime,module,name):
             if arguments and arguments[0]=='wait':failed=result.strip()!='0'
             if arguments and arguments[0]=='logs':
                 for line in result.splitlines():
+                    if failed and name == 'affine' and re.fullmatch(
+                            r'affine-check-(new-page|write-title|focus-body|write-body|cloud|sync|read-title|read-body|independent)', line):
+                        print(json.dumps({'failed_browser_trace':line}),flush=True)
                     try:value=json.loads(line)
                     except ValueError:continue
                     if isinstance(value,dict) and value.get('kind')=='personal-safe-browser-state':

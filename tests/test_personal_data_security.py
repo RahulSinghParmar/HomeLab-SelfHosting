@@ -20,6 +20,12 @@ class PersonalDataSecurityTests(unittest.TestCase):
         self.assertIn("await email.fill(EMAIL)",updated)
         self.assertIn("getByTestId('sign-in-button').click()",updated)
         self.assertIn('verifyIndependentSession(browser, workspaceId, docId)',updated)
+        self.assertLess(updated.index('await page.waitForURL('), updated.index('await title.fill(TITLE)'))
+        self.assertLess(updated.index('await page.keyboard.type(BODY,'), updated.index('if (!createdSyncedWorkspace)'))
+        self.assertIn('await workspace.engine.doc.waitForSynced(', updated)
+        self.assertIn('await page.reload(', updated)
+        with self.assertRaises(ConfigError):
+            compatible_program('affine', original.replace('await newPage.click();', ''))
         with self.assertRaises(ConfigError):compatible_program('affine','unreviewed helper')
 
     def test_browser_compatibility_keeps_password_login_and_exact_controls(self):
