@@ -49,6 +49,8 @@ Batch 4 verifies seven optional media candidates across four Linux amd64 upgrade
 
 The cross-batch review reconciles 93 critical scanner occurrences and the SBOM license metadata for 40 candidate image records. The follow-up for Immich OpenEXR and AFFiNE Perl passed 36 isolated upgrade and restore checks. Fresh scans confirmed that the targeted package findings cleared. Exact image licenses and the broader security, access and recovery gates remain open. [Critical findings and license triage](validation/candidate-security-license-triage.md) · [Package update validation](validation/openexr-perl-security.md)
 
+The [packaged license review](validation/artifact-licenses.md) traces five publisher layers and an extension archive to their original bytes. It identifies a proprietary Stirling-PDF component and an unresolved AFFiNE edition. The [offline comparison](../security/reconcile/README.md) accounts for the two December 16 application replacements across the existing 40 image roles. The original release inventory and the candidate comparison have different scopes.
+
 Proceed in these batches, on disposable infrastructure:
 
 1. **S1 — Custom outputs:** build the pinned Nextcloud and code-server definitions away from production; record output digests, installed-package/SBOM evidence and license inventory; scan those actual outputs. Select compatible changes from that evidence. Acceptance requires actual content, backup and recovery behavior, not a base-image scan alone.

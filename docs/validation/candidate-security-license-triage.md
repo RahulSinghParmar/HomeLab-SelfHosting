@@ -1,5 +1,7 @@
 # Candidate security and license triage
 
+**18 December follow-up.** See [packaged license evidence](artifact-licenses.md) for the verified files and unresolved rights, and [reproduce the updated counts](../../security/reconcile/README.md) for the December 16 OpenEXR and Perl patches. The tables below preserve the December 13 baseline.
+
 On 13 December 2026, the review matched **40 Linux amd64 candidate image records** to their original CycloneDX SBOMs, producer commits and verified artifact members. The retained scans report **93 critical package occurrences across 37 CVE IDs**, alongside 3,295 high occurrences. Thirty-six critical occurrences carry a scanner-reported package fix. The same CVE can appear in several packages or images. Read-only Docker snapshots matched all 59 live container lifecycle records. [Finding and license ledger](candidate-security-license-triage.json)
 
 | Validation batch | Candidate image records | Critical | High | Critical with scanner-reported fix |

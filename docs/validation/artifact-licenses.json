@@ -1,0 +1,94 @@
+{
+  "extension": {
+    "checksum_url": "https://open-vsx.org/api/ms-vscode/makefile-tools/0.12.17/file/ms-vscode.makefile-tools-0.12.17.sha256",
+    "download_url": "https://open-vsx.org/api/ms-vscode/makefile-tools/0.12.17/file/ms-vscode.makefile-tools-0.12.17.vsix",
+    "license_sha256": "aa66ac97357ea0c9389dd2b53eb42968d8cfc0bfddb7d4e2d6d4bd99ad2672a4",
+    "license_url": "https://open-vsx.org/api/ms-vscode/makefile-tools/0.12.17/file/LICENSE.txt",
+    "observation": "MIT notice in the public VSIX matches the registry notice. Matching the historical installed VSIX bytes remains open.",
+    "pin": {
+      "id": "ms-vscode.makefile-tools",
+      "version": "0.12.17"
+    },
+    "vsix_sha256": "7211f263328d129c983105f5e296d0fddf56282fb5416b66f2229ee8cf195962"
+  },
+  "images": {
+    "affine": {
+      "compressed_size": 144836387,
+      "files": {
+        "app/LICENSE": "5a644f9defc017ffd484413598d1edf65bc78718e4011ac33a0e1fcae629e25d",
+        "app/package.json": "b8e330168176664db9e4b5f14976b0f2dec97773a77ee52afdfcf4027af64737"
+      },
+      "image": "ghcr.io/toeverything/affine:0.27.4@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099",
+      "image_id": "sha256:eb827ec8445a81e638cb803079069bfd0206efbc4d81cd82089eb208611ff8da",
+      "layer_digest": "sha256:c942366fd78536c81047ad5e4e5add4c7680f051e0089861e2fd86a4203141c1",
+      "layer_index": 6,
+      "observation": "Backend license text matches the tagged CE and EE terms. Edition scope remains unresolved.",
+      "platform_manifest": "sha256:c312116a134184947d98749c8a8e29f4e3bc97f4f2a51c9a3497f9baea2eec2b"
+    },
+    "bazarr": {
+      "compressed_size": 143816896,
+      "files": {
+        "app/bazarr/bin/libs/ga4mp-2.0.4.dist-info/METADATA": "b5f7d62553b7dea104c59498152b6b29ebf9db0e67cd4492e8677051bec12ef8",
+        "app/bazarr/bin/libs/ga4mp-2.0.4.dist-info/licenses/LICENSE": "0ccd3a2576edb9a557bee8d5f65cff01abd6776f5dee10101c6caa2b3b6df385"
+      },
+      "image": "lscr.io/linuxserver/bazarr:v1.6.2-ls376@sha256:0cefde35456b7091f6431186d125f70b979584f1761b88e06656384a8e53fada",
+      "image_id": "sha256:ef9b36e0b885db6dcd52e5f65fcd6e9bdb257e3bbb409479f7d937814ee4ae63",
+      "layer_digest": "sha256:2fa7c7d614439c0921dd4b56cc0a5e1bb17b2f96f7c24da08752abf1c92db51a",
+      "layer_index": 7,
+      "observation": "ga4mp 2.0.4 metadata declares BSD and the packaged text identifies BSD 3-Clause.",
+      "platform_manifest": "sha256:355c460add0e1689cbfafea6bd7d09ef83daab7b85a4139c537245dff9bc8b6b"
+    },
+    "code": {
+      "compressed_size": 225635281,
+      "files": {
+        "usr/lib/code-server/LICENSE": "872184c17fe5a3379da02acd21949ea2fcf4793bd4a3b920a96ba8b147741745",
+        "usr/lib/code-server/lib/vscode/extensions/copilot/LICENSE.txt": "8f3b85643422256a936daede0159c60fe5d140ace61a4fbb7de8b912e1274260",
+        "usr/lib/code-server/lib/vscode/extensions/copilot/package.json": "77525108947c3471018e3d7ccabb7441d8bcf41d5c2fccc9356802852c4488e8"
+      },
+      "image": "ghcr.io/coder/code-server:4.150.0@sha256:7d9dc40e24bc3629179e3faf6902b3878b2947897e1c0ffa57e4f9b4fe201ceb",
+      "image_id": "sha256:eb1dc124ddd1ed2894b23fc94910bd459d0b2edde073cce6b1f480414e336bf4",
+      "layer_digest": "sha256:7e8cb15c5724f345b8aee5d2d14161bc980b346219f8a0999beb038bedcadb51",
+      "layer_index": 6,
+      "observation": "The base image contains the code-server MIT notice and the GitHub Copilot Chat 0.78.0 MIT notice.",
+      "platform_manifest": "sha256:445c38bd2c00d15eaba9d75d71e017fc2ce966d163bdc04dee49a59482691098"
+    },
+    "paperless": {
+      "compressed_size": 440133835,
+      "files": {
+        "usr/local/lib/python3.14/site-packages/qrcode-8.2.dist-info/LICENSE": "40dfb903c94ee3f789500131311186548ecba5cefd3557623d7700e2522ab994",
+        "usr/local/lib/python3.14/site-packages/qrcode-8.2.dist-info/METADATA": "3a8f1be6da9428b97806292d05e3148264b9053c22e79894918b670e930afc36"
+      },
+      "image": "ghcr.io/paperless-ngx/paperless-ngx:3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0",
+      "image_id": "sha256:23236f0983b8ffc6e6074844c6a4ac30e957f01f59d87998d20edd585dc52909",
+      "layer_digest": "sha256:22c514fc6b5da601144beb0f30f6cf248c26715c8abcdd31e1ed4be6962f46fc",
+      "layer_index": 11,
+      "observation": "qrcode 8.2 metadata declares BSD. Its notice matches the tagged text including inherited terms.",
+      "platform_manifest": "sha256:a83fac5ba504bcb8500279acc8de635fbc18cdbad9b8401084abb7cfe55bfacf"
+    },
+    "stirling": {
+      "compressed_size": 124125994,
+      "files": {
+        "app/lib/proprietary-3.5.0-plain.jar": "38e5fec48d05d46f06450ea7a0f755aca6aeacd168a2e2e2f3605cb0c13edf0b"
+      },
+      "image": "stirlingtools/stirling-pdf:3.5.0@sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a",
+      "image_id": "sha256:d3930c78fd7b85665932cc0718cf93c64c8d3e78d49d818c846e102fb98d327c",
+      "layer_digest": "sha256:5e683eb3cab4b06bfe60916e5fd338a77ff6471f910b94c78492f42508ae14f8",
+      "layer_index": 25,
+      "observation": "This image layer contains the proprietary module. Separate rights review required.",
+      "platform_manifest": "sha256:d7ff3898302c226e2ff98668681c8dd158ecd248f35f2e36327bbeb772146f8a"
+    }
+  },
+  "observed": "2026-12-18",
+  "platform": "linux/amd64",
+  "production_approved": false,
+  "redistribution_cleared": false,
+  "review_scope": "Selected publisher layer files and one public VSIX. Custom overlay outputs, all dependency terms and redistribution rights require separate review.",
+  "schema_version": 1,
+  "upstream_texts": {
+    "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/v3.5.0/LICENSE": "e37c7ec776906aebe25e48288da4305afd45dee92f0231ddec68af59cbd7736b",
+    "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/v3.5.0/app/proprietary/LICENSE": "cae67180caf49f4d2b463124496cb20cd9b38ed1fb2a845d17d0a07026471474",
+    "https://raw.githubusercontent.com/lincolnloop/python-qrcode/v8.2/LICENSE": "40dfb903c94ee3f789500131311186548ecba5cefd3557623d7700e2522ab994",
+    "https://raw.githubusercontent.com/toeverything/AFFiNE/v0.27.4/LICENSE": "c107c8088fe42bce6def95d313cfe7b5984d3bb2c1608b67f855327da45f497b",
+    "https://raw.githubusercontent.com/toeverything/AFFiNE/v0.27.4/packages/backend/server/LICENSE": "5a644f9defc017ffd484413598d1edf65bc78718e4011ac33a0e1fcae629e25d"
+  }
+}

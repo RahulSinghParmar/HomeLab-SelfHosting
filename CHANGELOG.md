@@ -2,6 +2,8 @@
 
 ## Unreleased — Security candidates and acceptance reconciliation
 
+- Verify packaged notices and component identities in five pinned image layers and one extension archive. Check source-only kit contents and reproduce the 40-role image comparison without running a container.
+
 - Validate the Immich OpenEXR and AFFiNE Perl updates using pinned Debian archive inputs, fresh app image scans and 36 isolated upgrade and restore checks. Record remaining findings and matching live lifecycle snapshots.
 
 - Triage 93 critical observations across 40 candidate image records using their exact SBOMs, current publisher and distribution advisories, and tagged license terms. Record package fixes, platform applicability and unresolved redistribution decisions.
