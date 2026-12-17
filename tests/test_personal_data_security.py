@@ -21,7 +21,9 @@ class PersonalDataSecurityTests(unittest.TestCase):
         self.assertIn("getByTestId('sign-in-button').click()",updated)
         self.assertIn('verifyIndependentSession(browser, workspaceId, docId)',updated)
         self.assertLess(updated.index('await page.waitForURL('), updated.index('await title.fill(TITLE)'))
-        self.assertLess(updated.index('await page.keyboard.type(BODY,'), updated.index('if (!createdSyncedWorkspace)'))
+        self.assertLess(updated.index('await enableCloudWorkspace(page);'), updated.index('await newPage.click();'))
+        self.assertIn('workspaceId !== active', updated)
+        self.assertIn('query getWorkspaces { workspaces { id } }', updated)
         self.assertIn('await workspace.engine.doc.waitForSynced(', updated)
         self.assertIn('await page.reload(', updated)
         with self.assertRaises(ConfigError):

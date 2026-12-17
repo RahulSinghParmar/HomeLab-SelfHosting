@@ -30,11 +30,47 @@ def affine_editor(program):
       });
 """
     program = program[:program.index(start)] + replacement + program[program.index(end):]
+    # Local-to-cloud conversion can navigate to a new workspace ID. Establish
+    # the server workspace first, before capturing a document ID or writing.
+    before = '      const createdSyncedWorkspace = await createInitialSyncedWorkspace(page);'
+    after = '      if (!createdSyncedWorkspace) await enableCloudWorkspace(page);'
+    need(program.count(before) == program.count(after) == 1, 'Workspace bootstrap changed')
+    program = program.replace(before, """      await createInitialSyncedWorkspace(page);
+      const remoteIds = async () => {
+        const reply = await page.request.post(BASE + '/graphql', {
+          data: {query: 'query getWorkspaces { workspaces { id } }'},
+          headers: {origin: BASE, referer: BASE + '/'},
+          timeout: 15_000,
+        });
+        const body = await reply.json();
+        if (!reply.ok() || body.errors || !Array.isArray(body.data?.workspaces)) {
+          throw new Error('Workspace lookup failed');
+        }
+        return body.data.workspaces.map(row => row.id);
+      };
+      let ids = await remoteIds();
+      if (!ids.length) {
+        await enableCloudWorkspace(page);
+        for (let i = 0; i < 30 && !ids.length; ++i) {
+          await page.waitForTimeout(1000);
+          ids = await remoteIds();
+        }
+      }
+      if (ids.length !== 1 || !/^[a-zA-Z0-9_-]+$/.test(ids[0])) throw new Error('Expected one server workspace');
+      const active = ids[0];
+      await page.goto(BASE + '/workspace/' + active + '/all', {waitUntil:'domcontentloaded'});
+      await dismissOpenInApp(page);
+      await page.locator('[data-testid="sidebar-new-page-button"]:visible, [data-testid="new-page-button-trigger"]:visible')
+        .first().waitFor({state:'visible', timeout:60_000});""")
+    program = program.replace(after, """      if (workspaceId !== active || docId === 'all')
+        throw new Error('Editor is outside the server workspace');""")
     # Only fixed stage labels are exported, never editor contents or error messages.
     for label, instruction in (
         ('new-page', 'await newPage.click();'), ('write-title','await title.fill(TITLE);'),
         ('focus-body', "await title.press('Enter');"), ('write-body', 'await page.keyboard.type(BODY,'),
-        ('cloud', 'if (!createdSyncedWorkspace) await enableCloudWorkspace(page);'),
+        ('workspace', 'let ids = await remoteIds();'),
+        ('cloud', 'await enableCloudWorkspace(page);'),
+        ('open-cloud', "await page.goto(BASE + '/workspace/' + active"),
         ('sync', 'await workspace.engine.doc.waitForSynced('),
         ('read-title', "await page.locator('doc-title .inline-editor').first().filter("),
         ('read-body', "await page.locator('affine-note affine-paragraph').filter({ hasText: BODY })"),
@@ -133,7 +169,7 @@ def install(runtime,module,name):
             if arguments and arguments[0]=='logs':
                 for line in result.splitlines():
                     if failed and name == 'affine' and re.fullmatch(
-                            r'affine-check-(new-page|write-title|focus-body|write-body|cloud|sync|read-title|read-body|independent)', line):
+                            r'affine-check-(new-page|write-title|focus-body|write-body|workspace|cloud|open-cloud|sync|read-title|read-body|independent)', line):
                         print(json.dumps({'failed_browser_trace':line}),flush=True)
                     try:value=json.loads(line)
                     except ValueError:continue
