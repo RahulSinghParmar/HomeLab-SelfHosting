@@ -1,0 +1,66 @@
+{
+  "contract": "application-dependencies-v1",
+  "key": {
+    "expires": null,
+    "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+    "keytype": "ecdsa-sha2-nistp256",
+    "scheme": "ecdsa-sha2-nistp256",
+    "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEY6Ya7W++7aUPzvMTrezH6Ycx3c+HOKYCcNGybJZSCJq/fd7Qa8uuAKtdIkUQtQiEKERhAmE5lMMJhP8OkDOa2g=="
+  },
+  "profiles": {
+    "affine": [
+      {
+        "name": "piscina",
+        "path": "/app/node_modules/piscina",
+        "before": "5.2.0",
+        "version": "5.4.0",
+        "license": "MIT",
+        "integrity": "sha512-1CVhhataj2SN7dZ+PNzZg1ywuv+Rg36OIBdoXj3egXOaV88w761lP5XCJkRhGkSoSRh4CMajYNqPIVyOcPFDhA==",
+        "url": "https://registry.npmjs.org/piscina/-/piscina-5.4.0.tgz",
+        "signature": "MEQCIA49rAzGw2K2e+nSxW2RmuT3bR47egyFoTPOzHwfVX0rAiBJNkR5kM3ABywIV3aIGYLsmVCbQXl/POpqV2bdafEq2A=="
+      },
+      {
+        "name": "proxy-addr",
+        "path": "/app/node_modules/proxy-addr",
+        "before": "2.0.7",
+        "version": "2.0.8",
+        "license": "MIT",
+        "integrity": "sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==",
+        "url": "https://registry.npmjs.org/proxy-addr/-/proxy-addr-2.0.8.tgz",
+        "signature": "MEQCIHfDElOGXemn8m2D5JLKDtJLbmq875S2kM8l+XiiUm/KAiA+TbRsKHlW54iyWr1/je6gfrgDU2EkUEhlW8gt22De4g=="
+      },
+      {
+        "name": "tar",
+        "path": "/usr/local/lib/node_modules/npm/node_modules/tar",
+        "before": "7.5.11",
+        "version": "7.5.24",
+        "license": "BlueOak-1.0.0",
+        "integrity": "sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==",
+        "url": "https://registry.npmjs.org/tar/-/tar-7.5.24.tgz",
+        "signature": "MEYCIQCci6xclhdQQRG90nwNGcs/e7X7A9CxUxwG1ndmGY8GQAIhAKu4PzbdozWhYaNgyKhH+DKFD7BHp08iRbLlk8DFil9B"
+      }
+    ],
+    "kuma": [
+      {
+        "name": "jsonata",
+        "path": "/app/node_modules/jsonata",
+        "before": "2.2.0",
+        "version": "2.3.3",
+        "license": "MIT",
+        "integrity": "sha512-F7YHWbFEsv0ar9Azybz7H//PnFeLxlTSPaHymY+UkH1CrF/KxDDFMogQuuTPzdkrn9fku/NI9K0K6rk3gb0tVQ==",
+        "url": "https://registry.npmjs.org/jsonata/-/jsonata-2.3.3.tgz",
+        "signature": "MEYCIQDQXgIpb7IGwSW7UnSn8/yy+gi/mV0U7bX5YhTR6RkJWwIhAPnsaKvrRURQ5EovEicpCt6BX5nJHoRCSfMttY7EsPTh"
+      },
+      {
+        "name": "protobufjs",
+        "path": "/app/node_modules/protobufjs",
+        "before": "7.2.6",
+        "version": "7.6.6",
+        "license": "BSD-3-Clause",
+        "integrity": "sha512-dYDWdjSl5RNb7SgPxGQcRU+GtvP7s2fpkrY0r432PcOIaZ0/rBcxEZnQN67iJhFuQiVw754JDoPruPCNdGsbjg==",
+        "url": "https://registry.npmjs.org/protobufjs/-/protobufjs-7.6.6.tgz",
+        "signature": "MEQCIE6u35KS1tVQUcKWbfeBDG04qTyxmKPK2IDBtXCTo0/sAiBRgo4JKspBgFPR80GVU8zQXuMF6rnFsYyVyv2U7N7FoA=="
+      }
+    ]
+  }
+}

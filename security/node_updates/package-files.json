@@ -1,0 +1,43 @@
+{
+  "jsonata": {
+    "archive_sha256": "e345f9394932465ca6b13d41c7f6e890b9d680f4968aab8e4ae1b5c5fe5c6dd0",
+    "file_count": 8,
+    "files_sha256": "844cf182b789d5bd5b4064f516b8828f3fd19e53ebc37816728a227d6eb6ed13",
+    "licenses": {
+      "LICENSE": "b8918d8758f30711632d30ab2f838b574b55b3fe3f05c54268a80683779bf6b8"
+    }
+  },
+  "piscina": {
+    "archive_sha256": "bd743e033674bcb292ad9535ab28e7714000f05d8d9fc5fab27e2e2cccb168d1",
+    "file_count": 149,
+    "files_sha256": "0b7cd6ad3239e2ce65d80d93f2b4ff420f4791863c106d14e15b9fb70ffd51a1",
+    "licenses": {
+      "LICENSE": "e6a61e886dfadfcc9769012705835b2ff7b9fa1c629fd27a4a32d0757a723d7c"
+    }
+  },
+  "protobufjs": {
+    "archive_sha256": "df0241b3046b505d27396da6eef107f14dffb108f77aa89cfd9611a928eb6dfe",
+    "file_count": 79,
+    "files_sha256": "86eaa1b64c57d511429f562feed31f31da6c7eb667f02348e1acd2d579d215b2",
+    "licenses": {
+      "LICENSE": "49d6a1c9a623784c61c6cb70f773f3457faceb1914a13c8560a9823b7631950c",
+      "google/LICENSE": "4ab87e6e3c0c0b78e47c77d49ec10c048f8a519fb8062e6e3217e3e6e9b0c6e9"
+    }
+  },
+  "proxy-addr": {
+    "archive_sha256": "ffcc8055b78b0852b2889a426ad3a3003b60bc79df704faca194157efa2b2587",
+    "file_count": 5,
+    "files_sha256": "34227973649585cf5dcea4e5aa22d8577b5881bd1c09bdea063fb3a0c87a155d",
+    "licenses": {
+      "LICENSE": "a7996721249a136fbcfc1c201bcb5f414f38a701d4a24f28abe65e16cfcce813"
+    }
+  },
+  "tar": {
+    "archive_sha256": "c6720e7bb10839d1bc01261741b12ec0e5f46d16f15f5e5691ce6bae561d85f6",
+    "file_count": 249,
+    "files_sha256": "e900f7346e02d99c793d6a43a0e8c002a6f2dd1d888538cd77a31937826767e9",
+    "licenses": {
+      "LICENSE.md": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+    }
+  }
+}
