@@ -41,6 +41,20 @@ python -I -B security/license_review/verify.py --source-kit /absolute/path/to/ca
 
 This repeats the publication checks, rejects common packaged artifact types and compares every ZIP byte against the project's reproducible source export. It cannot certify the origin or licensing of every text file. The existing prerelease-only rule stays in force. A successful verification grants no production or redistribution clearance.
 
+## Application dependency archives
+
+The isolated AFFiNE and Uptime Kuma trials reviewed five signed npm tarballs across two designs. The [current package lock](../../security/node_updates/lock.json) and [file receipt](../../security/node_updates/package-files.json) record four selected archives and five individual notices. The [earlier receipt](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/blob/dda752286f9d569132712c9e43357a7c515b8404/security/node_updates/package-files.json) also records the notice from the rejected npm tar update. All six notice hashes were verified.
+
+| Trial | Package | Declared license | Notice files in the package |
+| --- | --- | --- | --- |
+| AFFiNE | `piscina@5.4.0` | MIT | `LICENSE` |
+| AFFiNE | `proxy-addr@2.0.8` | MIT | `LICENSE` |
+| AFFiNE, rejected npm update only | `tar@7.5.24` | BlueOak-1.0.0 | `LICENSE.md` |
+| Uptime Kuma | `jsonata@2.3.3` | MIT | `LICENSE` |
+| Uptime Kuma | `protobufjs@7.6.6` | BSD-3-Clause | `LICENSE` and `google/LICENSE` |
+
+The protobufjs top-level notice excludes files with separate terms. Retain both files during any future packaging review. The trial checks the package manifests and notice presence again after installation. These files cover the reviewed archives, leaving the rest of each application and its transitive dependencies subject to separate review.
+
 ## Still open
 
 The [Redis and Meilisearch review](companion-notices.md) adds digest checks for the cache and search images, including the Meilisearch build statement. The [application dependency trial guide](../../security/node_updates/README.md) covers separate npm package changes and notice hashes.

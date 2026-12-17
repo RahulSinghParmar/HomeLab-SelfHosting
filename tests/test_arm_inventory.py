@@ -1,5 +1,6 @@
 """Offline identity and refusal tests. No Docker access or network calls."""
 import copy
+import json
 import os
 import unittest
 from unittest.mock import patch
@@ -9,6 +10,15 @@ from security.node_updates import arm_inventory as arm
 
 
 class ArmInventory(unittest.TestCase):
+    def test_preserved_publisher_scan(self):
+        raw = (arm.ROOT / 'docs/validation/arm-publisher-security.json').read_bytes()
+        self.assertEqual(arm.sha(raw), '03e25846c441f70502e08c860d19efe7cdd7e927c37149c8c79f65db9bbdcca2')
+        proof = arm.verify(json.loads(raw), '3789ab8d61ea38707cec0f6bf165a8c4078a71a5')
+        self.assertFalse(proof['applications_executed'])
+        self.assertFalse(proof['recovery_verified'])
+        self.assertEqual(sum(s['scan']['vulnerability_counts']['CRITICAL']
+                             for s in proof['roles'].values()), 23)
+
     def test_workstation_and_self_hosted_denied(self):
         with patch.dict(os.environ, {'RUNNER_ENVIRONMENT': 'self-hosted'}, clear=True), \
                 patch.object(arm, 'Build') as runtime, self.assertRaises(ConfigError):

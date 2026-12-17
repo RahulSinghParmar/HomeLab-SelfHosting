@@ -20,6 +20,8 @@ The trial uses three image IDs per application.
 
 Within a job each image is scanned against the same frozen databases. A scan tests installed package versions, while the application exercises test the original and candidate in independent storage. The parent supplies the matched scan comparison. There is no test claim for a parent-to-candidate data migration.
 
+AFFiNE uses Node directly for the server and database migration. The runtime-only experiment verifies the exact standalone npm tree and its two command links before removing them from the final filesystem. It retains Node and the application’s own tar dependency. Installing or updating packages with npm or npx inside this experimental container is unavailable. The parent layers still contain the upstream files, so image redistribution remains subject to their terms.
+
 ## Check the results
 
 Read the workflow and artifact metadata in GitHub. Confirm the exact head SHA, the workflow path, job success and the SHA-256 digest for the corresponding `node-update-affine` or `node-update-kuma` ZIP. For example, use the following commands with the chosen run ID.

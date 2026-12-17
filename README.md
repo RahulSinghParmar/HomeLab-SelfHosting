@@ -23,7 +23,9 @@ The control, monitoring, chat and utility profiles cover the pinned image candid
 
 The optional media review covers seven tested image upgrades, independent restores and the separate treatment of browser and build helpers. [Security batch 4 results](docs/validation/media-image-security.md)
 
-For the current release review, see [packaged license evidence](docs/validation/artifact-licenses.md) and [how to reproduce the image counts](security/reconcile/README.md). Third-party images and extension archives stay outside the source kit.
+For the current release review, see [packaged licenses](docs/validation/artifact-licenses.md), [cache and search components](docs/validation/companion-notices.md), [ARM64 publisher scans](docs/validation/arm-publisher-security.md) and [how to reproduce the image counts](security/reconcile/README.md). Third-party images and extension archives stay outside the source kit.
+
+The [AFFiNE and Uptime Kuma review](docs/validation/node-dependency-security.md) records 27 successful application checks and a rejected build. The two candidates remain isolated while outstanding image, licensing and recovery requirements are addressed.
 
 With Python 3.12 or later, run these read-only commands from the reviewed extracted source directory:
 

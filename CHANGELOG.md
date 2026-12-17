@@ -2,6 +2,10 @@
 
 ## Unreleased — Security candidates and acceptance reconciliation
 
+- Validate the runtime-only AFFiNE candidate and Uptime Kuma dependency updates in isolation. The two matched comparisons remove seven critical and 37 high package occurrences with 27 application checks. Preserve the earlier rejected tar update and the unresolved findings.
+
+- Check the Linux ARM64 publisher images for AFFiNE and Uptime Kuma separately from the amd64 rebuilds. Record the Redis and Meilisearch component review and six package notices.
+
 - Verify packaged notices and component identities in five pinned image layers and one extension archive. Check source-only kit contents and reproduce the 40-role image comparison without running a container.
 
 - Validate the Immich OpenEXR and AFFiNE Perl updates using pinned Debian archive inputs, fresh app image scans and 36 isolated upgrade and restore checks. Record remaining findings and matching live lifecycle snapshots.

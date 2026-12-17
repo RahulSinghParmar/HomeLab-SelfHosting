@@ -49,7 +49,11 @@ Batch 4 verifies seven optional media candidates across four Linux amd64 upgrade
 
 The cross-batch review reconciles 93 critical scanner occurrences and the SBOM license metadata for 40 candidate image records. The follow-up for Immich OpenEXR and AFFiNE Perl passed 36 isolated upgrade and restore checks. Fresh scans confirmed that the targeted package findings cleared. Exact image licenses and the broader security, access and recovery gates remain open. [Critical findings and license triage](validation/candidate-security-license-triage.md) · [Package update validation](validation/openexr-perl-security.md)
 
-The [packaged license review](validation/artifact-licenses.md) traces five publisher layers and an extension archive to their original bytes. It identifies a proprietary Stirling-PDF component and an unresolved AFFiNE edition. The [offline comparison](../security/reconcile/README.md) accounts for the two December 16 application replacements across the existing 40 image roles. The original release inventory and the candidate comparison have different scopes.
+The [packaged license review](validation/artifact-licenses.md) traces five publisher layers and an extension archive to their original bytes. It identifies a proprietary Stirling-PDF component and an unresolved AFFiNE edition. The [companion review](validation/companion-notices.md) adds 20 layer entries from two Redis versions and Meilisearch. The [offline comparison](../security/reconcile/README.md) accounts for the two December 16 application replacements across the existing 40 image roles. The original release inventory and the candidate comparison have different scopes.
+
+The [Linux ARM64 publisher inventory](validation/arm-publisher-security.md) checks the exact AFFiNE and Uptime Kuma child manifests and records 23 critical and 380 high package findings. ARM64 custom outputs and native application recovery still require separate evidence.
+
+The [December 18 dependency trials](validation/node-dependency-security.md) passed 27 checks on rebuilt Linux amd64 applications. AFFiNE and Uptime Kuma together went from 20 critical and 359 high occurrences on their OS-patched parents to 13 critical and 322 high. The 40-role comparison now has **81 critical occurrences across 27 CVE IDs and 3,278 high occurrences**. Only two rows were refreshed. Each of the 38 older rows retains its previous evidence date.
 
 Proceed in these batches, on disposable infrastructure:
 
@@ -84,5 +88,5 @@ When new evidence becomes available, review its original source, bytes, platform
 Recommended next command:
 
 ```text
-Continue Phase 10 — Validate the same-major AFFiNE and Uptime Kuma application dependency fixes in isolation, keeping running services unchanged.
+Continue Phase 10 — Validate Lidarr, Bazarr and Immich machine-learning security updates with isolated scans and recovery tests. Keep running services unchanged and v1.0.0 unpublished.
 ```
