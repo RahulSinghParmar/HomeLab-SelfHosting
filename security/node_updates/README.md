@@ -43,6 +43,8 @@ The command also accepts an extracted directory for debugging and records `archi
 
 ## Review a package change
 
+The generic secret scanner reported the **public** npm verification key in the source, history and generated archive. On 18 December 2026 the complete key record matched [npm's published signing keys](https://registry.npmjs.org/-/npm/v1/keys). The verifier parsed the public P-256 key and checked its DER fingerprint. The [review rule](../../homelab/security_review.py) retains the observation and binds the path, scanner rule, exact line, file hash and historical commit where applicable. Any change to the lock file requires a new review.
+
 Review the npm registry signing key, exact release signatures, integrity values, license files and extracted member hashes before changing the lock. Never install these packages into running containers. The remote registry is contacted only for the selected archives. The build uses no package lifecycle scripts. Test every changed package in the relevant application and retain unresolved findings.
 
 ```sh

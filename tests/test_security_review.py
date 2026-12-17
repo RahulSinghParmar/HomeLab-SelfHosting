@@ -101,6 +101,25 @@ class SecurityReviewTests(unittest.TestCase):
         changed=module.classify_secret_findings(scan,{file:blob+b'changed bytes\n'},'a'*40)
         self.assertEqual(changed['unreviewed_finding_count'],1)
 
+    def test_public_registry_signature_review_requires_exact_bytes(self):
+        name = 'security/node_updates/lock.json'
+        blob = (module.ROOT / name).read_bytes().replace(b'\r\n', b'\n')
+        row = dict(path=name, line=8, commit='', rule_id='generic-api-key', fingerprint_sha256='a'*64)
+        def review(finding, data=blob):
+            scan = dict(findings=[finding], finding_count=1, secrets_redacted=True)
+            return module.classify_secret_findings(scan, {name: data}, 'b'*40)
+        prefix = f'HomeLab-SelfHosting-{module.__version__}'
+        for path in (name, f'{prefix}.zip!{prefix}/' + name):
+            result = review(dict(row, path=path))
+            self.assertEqual(result['finding_count'], 1)
+            self.assertEqual(result['findings'][0]['classification'], 'verified-npm-registry-public-key')
+        for change in (dict(path=name + '.old'), dict(line=7), dict(commit='c'*40), dict(rule_id='other')):
+            self.assertEqual(review({**row, **change})['unreviewed_finding_count'], 1)
+        self.assertEqual(review(row, blob+b' ')['unreviewed_finding_count'], 1)
+        historical = dict(row, commit='7fd281cd15e98489a281e6686ac77afdbc10c9ae')
+        with mock.patch.object(module.releases, 'git', return_value=blob):
+            self.assertEqual(review(historical)['unreviewed_finding_count'], 1)
+
     def test_generated_checksum_triage_only_accepts_actual_manifest_entries(self):
         import hashlib
         from homelab import __version__,releases

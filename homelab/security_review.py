@@ -1,6 +1,7 @@
 """Reduced scanner evidence; unavailable scans and findings cannot become clearance."""
 from __future__ import annotations
 from collections import Counter
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -94,6 +95,29 @@ def reduce_trivy(report):
             'filters_or_suppressions_applied':False}
 
 
+def reviewed_registry_signature(item, path, files):
+    """Recognize one public P-256 SPKI verified against the npm registry on 2026-12-18."""
+    reviewed = {
+        '': '35b69a6d2ad7e5361dee8df5da08a6ad6f1ca972ee6607df2c0e3f9197facbac',
+        '7fd281cd15e98489a281e6686ac77afdbc10c9ae':
+            '513b0b1189cac3b75a17511371117e544ede52180e7077da2a9653feb00a4612',
+    }
+    commit = item['commit']
+    if (item['rule_id'] != 'generic-api-key' or path != 'security/node_updates/lock.json'
+            or item['line'] != 8 or commit not in reviewed):
+        return ''
+    blob = releases.git(ROOT, 'show', commit + ':' + path) if commit else files.get(path, b'')
+    if hashlib.sha256(blob).hexdigest() != reviewed[commit]:
+        return ''
+    line = hashlib.sha256(blob.splitlines()[7]).hexdigest()
+    if line != '13081043eb3c0384e7f58d0f2d118df18383dff37f076b199e3dc80340740cc1':
+        return ''
+    public_der = base64.b64decode(json.loads(blob)['key']['key'], validate=True)
+    if hashlib.sha256(public_der).hexdigest() != 'fb190a462123443500cbcdb6519623e7179e9f38d84ad4e9362b72d2b68b62c1':
+        return ''
+    return line
+
+
 def classify_secret_findings(scan, files, controller_sha):
     """Retain every observation; recognize only exact reviewed text/computed hashes."""
     rules=load_json(ROOT/'modules/releases/scanner-triage.json')
@@ -110,6 +134,10 @@ def classify_secret_findings(scan, files, controller_sha):
         classification='unreviewed'; binding=''
         if item['rule_id']=='generic-api-key':
             document_path=(item['path'][len(archive_prefix):] if item['commit']=='' and item['path'].startswith(archive_prefix) else item['path'])
+            reviewed = reviewed_registry_signature(item, document_path, files)
+            if reviewed:
+                classification = 'verified-npm-registry-public-key'
+                binding = reviewed
             for rule in rules['documentation']:
                 if (document_path,item['commit'],item['line'])!=(rule['path'],rule['commit'],rule['line']): continue
                 blob=(releases.git(ROOT,'show',item['commit']+':'+document_path) if item['commit'] else files.get(document_path,b''))
