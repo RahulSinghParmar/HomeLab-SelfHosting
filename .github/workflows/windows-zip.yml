@@ -1,0 +1,31 @@
+name: Published Windows installer trial
+on:
+  push:
+    branches: ['validation/windows-zip-1.0.0']
+permissions:
+  contents: read
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        apps: [glance]
+    runs-on: windows-2025
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/zip_trial
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify and extract published asset
+        run: python -I -B tools/zip_trial/download.py
+      - name: Provision clean Windows Linux container engine
+        shell: pwsh
+        run: ./tools/zip_trial/engine.ps1
+      - name: Run original launcher
+        run: python -I -B tools/zip_trial/test_install.py ${{ matrix.apps }}
