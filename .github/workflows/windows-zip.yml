@@ -1,4 +1,4 @@
-name: Windows client checks through Ubuntu on WSL2
+name: Isolated PDF candidate and internal bridge diagnostics
 on:
   push:
     branches: ['validation/windows-zip-1.0.0']
@@ -8,9 +8,9 @@ jobs:
   windows:
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 4
       matrix:
-        apps: [immich, paperless-ngx, firefly-iii, glance, karakeep]
+        apps: [stirling-pdf, vaultwarden, karakeep]
     runs-on: windows-2025
     timeout-minutes: 55
     steps:
@@ -24,8 +24,20 @@ jobs:
           python-version: '3.12'
       - name: Verify and extract published asset
         run: python -I -B tools/zip_trial/download.py
+      - name: Provision clean Windows Linux container engine
+        if: matrix.apps == 'stirling-pdf'
+        shell: pwsh
+        timeout-minutes: 10
+        run: ./tools/zip_trial/engine.ps1
+      - name: Try isolated PDF group candidate
+        if: matrix.apps == 'stirling-pdf'
+        run: python -I -B tools/zip_trial/pdf_probe.py
+      - name: Check both rotations with the group candidate
+        if: matrix.apps == 'stirling-pdf'
+        run: python -I -B tools/zip_trial/test_install.py stirling-pdf
       - name: Ubuntu on WSL2 with independent Windows HTTP client
         shell: pwsh
+        if: matrix.apps != 'stirling-pdf'
         env:
           APP_NAME: ${{ matrix.apps }}
         run: ./tools/zip_trial/ubuntu.ps1

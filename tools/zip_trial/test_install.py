@@ -33,7 +33,7 @@ def mark(label):
     print('OK',name,label,flush=True)
 
 def proc(args, label, reply='', timeout=1000):
-    if os.name=='nt' and label in ('exercise','install','seed','up','stop','remove'):
+    if (os.name=='nt' or os.getenv('TRIAL_WSL')=='1') and label in ('exercise','install','seed','up','stop','remove'):
         args = python[:-1] + [str(Path(__file__).with_name('trace_cli.py'))] + args[4:]
     result=subprocess.run(args, cwd=src, text=True, encoding='utf-8',errors='replace',
                           input=reply,capture_output=True,timeout=timeout)
@@ -72,6 +72,39 @@ def get(url):
     finally:
         c.close()
 
+def probe_internal_only():
+    if os.getenv('TRIAL_WSL')!='1' or name not in ('karakeep','vaultwarden'):
+        return
+    import ipaddress
+    cids=proc(['docker','ps','-q','--filter','label=com.docker.compose.service=app'],'find-app').split()
+    check(len(cids)==1,'one-runtime')
+    row=json.loads(proc(['docker','inspect',cids[0]],'app-probe'))[0]
+    check(row['Config']['Labels']['org.homelab.plan']==plan['plan_id'],'app-identity')
+    bindings=row['HostConfig']['PortBindings']
+    port=80 if name=='vaultwarden' else 3000
+    check(bindings=={str(port)+'/tcp':[{'HostIp':'127.0.0.1','HostPort':str(plan['port'])}]},'bindings')
+    nets=list(row['NetworkSettings']['Networks'].values())
+    check(len(nets)==1,'unique-network')
+    net=nets[0]
+    netinfo=json.loads(proc(['docker','network','inspect',net['NetworkID']],'network-probe'))[0]
+    check(netinfo['Internal'] and netinfo['Driver']=='bridge','internal-bridge')
+    api=ipaddress.ip_address(net['IPAddress'])
+    check(api.is_private and api in ipaddress.ip_network(netinfo['IPAM']['Config'][0]['Subnet']),'test-network')
+    published=any(row['NetworkSettings']['Ports'].values()) if row['NetworkSettings']['Ports'] else False
+    print('NET',name,'internal-only configured loopback, effective binding',published,'gateway',bool(net.get('Gateway')),flush=True)
+    session=http.client.HTTPConnection(str(api),port,timeout=10)
+    try:
+        session.request('GET',data_checks.CASES[name][2])
+        print('NET',name,'direct health',session.getresponse().status,flush=True)
+    except (OSError,http.client.HTTPException) as e:
+        print('NET',name,'direct health',type(e).__name__,flush=True)
+    finally:
+        session.close()
+    r=subprocess.run(['/mnt/c/Windows/System32/curl.exe','-sS','--max-time','8','--noproxy','*',
+                      '-o','NUL','-w','%{http_code}','http://127.0.0.1:'+str(plan['port'])+data_checks.CASES[name][2]],
+                      capture_output=True,timeout=15)
+    print('NET',name,'Windows client exit',r.returncode,'HTTP',int(r.stdout) if r.stdout.isdigit() else None,flush=True)
+
 def windows_client():
     if os.environ.get('TRIAL_WSL')!='1':
         return
@@ -108,6 +141,7 @@ def test():
                   plan['plan_id']+'\n',timeout=1900)
     check('http://127.0.0.1:'+str(plan['port']) in response and cmd('status')['state']=='running','initial-state')
     mark('confirmed-download-and-install')
+    probe_internal_only()
     if name in data_checks.CASES:
         deadline=time.monotonic()+80
         consecutive=0
@@ -134,6 +168,9 @@ def test():
     check(cmd('stop')['state']=='stopped','stop')
     check(cmd('up')['state']=='running','restart')
     suite.verify_after(name,cmd,get,check,mark)
+    if name=='stirling-pdf':
+        suite.exercise(name,cmd,get,check,mark)
+        mark('pdf-second-rotation')
     windows_client()
     mark('restart-verified')
     check(cmd('stop')['state']=='stopped','stop-after-test')
@@ -172,6 +209,7 @@ except Exception as exc:
                     logs=(logs.stdout+logs.stderr).lower()
                     keywords=['permission denied','operation not permitted','read-only file system','failed to start','address already in use','outofmemory','connection refused','no such file','database may be already in use','already exists','accessdeniedexception','invalid','fatal','segmentation fault','not writable','error creating bean','unable to access','oom','denied','failed to bind','cannot create','unsatisfieddependencyexception']
                     print('Health',row['State']['ExitCode'],row['State']['OOMKilled'],row['RestartCount'],[k for k in keywords if k.encode() in logs])
+                    print('Health signals',[(hint,code) for hint in ['settings.yml','awk','mkdir','logs','sed:','/configs/','/pipeline','/customfiles','/storage','cache','/tmp/','chown','chmod'] for code in ['permission denied','not permitted','cannot create','cannot open'] if any(hint.encode() in line and code.encode() in line for line in logs.splitlines())])
                     print('Health exceptions',sorted(set(re.findall(rb'[a-z]{1,70}exception',logs)))[:14])
                 for mount in row['Mounts']:
                     if mount['Type']=='bind' and 'Fresh Test' in mount['Source']:
