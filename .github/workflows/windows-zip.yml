@@ -1,4 +1,4 @@
-name: Windows engine comparison and PDF restart diagnosis
+name: Windows client checks through Ubuntu on WSL2
 on:
   push:
     branches: ['validation/windows-zip-1.0.0']
@@ -8,9 +8,9 @@ jobs:
   windows:
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 5
       matrix:
-        apps: [vaultwarden, nextcloud, stirling-pdf]
+        apps: [immich, paperless-ngx, firefly-iii, glance, karakeep]
     runs-on: windows-2025
     timeout-minutes: 55
     steps:
@@ -24,17 +24,8 @@ jobs:
           python-version: '3.12'
       - name: Verify and extract published asset
         run: python -I -B tools/zip_trial/download.py
-      - name: Provision clean Windows Linux container engine
-        if: matrix.apps == 'stirling-pdf'
-        shell: pwsh
-        timeout-minutes: 10
-        run: ./tools/zip_trial/engine.ps1
-      - name: Trial PDF service restart
-        if: matrix.apps == 'stirling-pdf'
-        run: python -I -B tools/zip_trial/test_install.py stirling-pdf
       - name: Ubuntu on WSL2 with independent Windows HTTP client
         shell: pwsh
-        if: matrix.apps != 'stirling-pdf'
         env:
           APP_NAME: ${{ matrix.apps }}
         run: ./tools/zip_trial/ubuntu.ps1
