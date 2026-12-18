@@ -69,7 +69,8 @@ for (const r of Object.values(replacements)) {
     const pkg = read(location(r)+'/package.json');
     const req = createRequire(location(r)+'/package.json');
     for (const [name,range] of Object.entries(pkg.dependencies || {})) {
-        const file = req.resolve.paths(name).map(p=>p+'/'+name+'/package.json').find(p=>fs.existsSync(p));
+        // A bare "punycode" resolves to a Node builtin. tr46 uses the npm package.
+        const file = req.resolve.paths(name+'/package.json').map(p=>p+'/'+name+'/package.json').find(p=>fs.existsSync(p));
         assert(file?.startsWith('/app/node_modules/'));
         assert(semver.satisfies(read(file).version,range));
     }
