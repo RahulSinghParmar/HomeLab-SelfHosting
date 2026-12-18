@@ -30,8 +30,15 @@ def paths(name,version):
     return ['/app/node_modules/'+folder+'cross-spawn']+([] if name=='affine' else [NPM])
 
 
+def sources(name):
+    files = {'patch.cjs':'patch.cjs','lock.json':'lock.json','Dockerfile':'Dockerfile'}
+    if name=='seerr':
+        files.update({'seerr.cjs':'seerr.cjs','Dockerfile':'Dockerfile.seerr'})
+    return files
+
+
 def context(name, image):
-    files = {f:packages.digest(source(f)) for f in ('Dockerfile','patch.cjs','lock.json')}
+    files = {f:packages.digest(source(src)) for f,src in sources(name).items()}
     parts = {'profile':name,'parent':image,'package':lock()['expected'],'files':files}
     return {**parts,'sha256':packages.digest(json.dumps(parts,sort_keys=True).encode())}
 
@@ -50,8 +57,8 @@ def patch(r,parent):
     r.mark('verify-cross-spawn-integrity-signature-and-license')
     ctx = r.work/'spawn-context'
     ctx.mkdir()
-    for f in ('Dockerfile','lock.json','patch.cjs'):
-        (ctx/f).write_bytes(source(f))
+    for f,src in sources(name).items():
+        (ctx/f).write_bytes(source(src))
     row = lock()['package']
     need(row['url']=='https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz','Unexpected archive')
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}),packages.Direct)
@@ -81,14 +88,18 @@ def patch(r,parent):
     smoke = r.work/'spawn-probe'
     smoke.mkdir()
     smoke.chmod(0o755)
-    for f in ('lock.json','patch.cjs'):
+    for f in sources(name).keys()-{'Dockerfile'}:
         (smoke/f).write_bytes(source(f))
         (smoke/f).chmod(0o644)
     r.mark('runtime-user-arguments-and-exit-status')
-    result = r.run(['docker','run','--rm','--network','none','--cap-drop','ALL','--read-only',
-                    '--security-opt','no-new-privileges:true','--pids-limit','80','--memory','512m',
-                    '--mount','type=bind,src='+str(smoke)+',dst=/patch,readonly','--entrypoint','node',
-                    iid,'/patch/patch.cjs','smoke',name],timeout=90,check=False)
+    command = ['docker','run','--rm','--network','none','--cap-drop','ALL','--read-only',
+               '--security-opt','no-new-privileges:true','--pids-limit','80','--memory','512m',
+               '--mount','type=bind,src='+str(smoke)+',dst=/patch,readonly','--entrypoint','node',iid]
+    result = r.run(command+['/patch/patch.cjs','smoke',name],timeout=90,check=False)
     diagnostic(result)
     need(json.loads(result.stdout)==paths(name,'7.1.2'), 'Unprobed package path')
+    if name=='seerr':
+        result = r.run(command+['/patch/seerr.cjs','smoke'],timeout=60,check=False)
+        diagnostic(result)
+        need(result.stdout.strip()==b'verified-next-bundle','Unverified Next.js package')
     return iid,context(name,before['Id'])

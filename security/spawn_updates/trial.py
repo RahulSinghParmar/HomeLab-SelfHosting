@@ -87,6 +87,15 @@ class Seerr(media.MediaLifecycle):
         need(row['Image']==self.runtime.images[key], 'Seerr image drift')
         self.details.setdefault('runtime',{})[label] = {
             'image':row['Image'],**observe(self.runtime,row['Id'],key)}
+        if key=='candidate':
+            script = ("const fs=require('node:fs');const d='/app/node_modules/.pnpm';"
+                      "const slots=fs.readdirSync(d).filter(s=>s.startsWith('next@16.4.2_'));"
+                      "const p=d+'/'+slots[0]+'/node_modules/next/dist/compiled/cross-spawn';"
+                      "if(slots.length!==1||require(p)!==require(process.argv[1]))process.exit(1);"
+                      "console.log(require(p+'/package.json').version)")
+            version = self.runtime.text(['docker','exec',row['Id'],'node','-e',script,build.paths('seerr','7.1.2')[0]])
+            need(version=='7.1.2','Next.js dependency regression')
+            self.details.setdefault('next_runtime',{})[label] = version
         return result
 
 
