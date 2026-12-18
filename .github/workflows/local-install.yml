@@ -1,0 +1,39 @@
+name: Guided local install smoke test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Launch and verify two disposable local projects
+        run: |
+          set -eu
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test -z "$(docker ps -aq)"
+          root="$RUNNER_TEMP/Local setup"
+          cli() { python -I -B homelab_cli.py "$@"; }
+          cli start --root "$root" --apps glance,kuma --plan-only
+          test -z "$(docker ps -aq)"
+          glance=$(jq -er '.plan_id' "$root/glance.json")
+          kuma=$(jq -er '.plan_id' "$root/uptime-kuma.json")
+          printf '%s\n%s\n' "$glance" "$kuma" | cli start --root "$root" --apps glance,kuma --resume
+          cli glance status --plan "$root/glance.json" | jq -e '.running == true'
+          cli kuma status --plan "$root/uptime-kuma.json" | jq -e '.services.kuma == "running"'
+          curl --noproxy '*' --retry 30 --retry-all-errors --retry-delay 2 -fsS --max-time 8 http://127.0.0.1:18081/home -o "$RUNNER_TEMP/glance.html"
+          grep -qi 'glance' "$RUNNER_TEMP/glance.html"
+          curl --noproxy '*' --retry 30 --retry-all-errors --retry-delay 2 -fsS --max-time 8 http://127.0.0.1:13001/dashboard -o "$RUNNER_TEMP/kuma.html"
+          grep -qi 'uptime kuma' "$RUNNER_TEMP/kuma.html"
+          for op in stop remove; do
+            cli glance "$op" --plan "$root/glance.json" --confirm "$glance"
+            cli kuma "$op" --plan "$root/uptime-kuma.json" --confirm "$kuma"
+          done
+          test -z "$(docker ps -aq)"

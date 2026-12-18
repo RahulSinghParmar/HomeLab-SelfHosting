@@ -1,6 +1,6 @@
 # Documentation
 
-Use this page as the entry point for the HomeLab-SelfHosting blueprint. Start with planning and safety, then open only the module you intend to test.
+**New here?** [Install locally](local-install.md) with the guided menu, or [plan without Docker](first-run.md). See the [latest image review](validation/trixie-security.md) for remaining limitations.
 
 **1.0.0-rc.1 handoff:** [Maintenance and recovery](maintenance-guide.md) · [All 21 modules, platforms and known limitations](release-support.md) · [Release notes](releases/v1.0.0-rc.1.md) · [Evidence custody](validation/release-handoff.md). Stable production acceptance remains blocked; application adapters retain their bounded experimental profiles.
 

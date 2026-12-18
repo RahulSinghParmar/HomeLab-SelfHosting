@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased — Security candidates and acceptance reconciliation
+## Unreleased — 1.0.0-rc.2
+
+- Add a [guided local installer](docs/local-install.md) for 11 app profiles, a Windows launcher, distinct local ports, digest-pinned downloads and resumable private plans. Existing image defaults stay in place.
+
+### Security candidates and acceptance reconciliation
 
 - Validate Paperless 3.6.2 with Django 5.2.20 and Debian Trixie headers in four additional image roles. Verify OCR content, upgrades, rollback and independent recovery across 90 checks. Paired scans recorded five fewer critical and 155 fewer high occurrences in the [isolated candidates](docs/validation/trixie-security.md).
 

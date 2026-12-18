@@ -1,52 +1,29 @@
 # HomeLab-SelfHosting
 
-Build a local-first homelab with understandable service selection, private configuration, controlled operations and tested recovery boundaries.
+Choose the apps you want to run on your own computer. The guided installer checks your local Docker engine, saves a private plan for each app and starts only the projects you confirm.
 
-**Current release candidate: 1.0.0-rc.1. Latest stable milestone: 0.8.0.** The [maintenance handoff](docs/maintenance-guide.md) and [21-module/platform support matrix](docs/release-support.md) are ready for review. Stable production acceptance remains blocked by security/dependency and wider recovery/access/user gates. This is a versioned blueprint with separately bounded experimental module adapters. The general planner does not install the complete catalog or take over an existing server.
+[Install locally](docs/local-install.md) · [Browse 21 modules](docs/README.md) · [Platform support](docs/release-support.md) · [Backup and recovery](docs/maintenance-guide.md)
 
-## Start here
+## Start in one command
 
-1. Follow [First run](docs/first-run.md) to verify the source ZIP, choose your platform and save private settings.
-2. Review [supported profiles, experimental features and limitations](docs/release-support.md).
-3. Open [the application documentation hub](docs/README.md) and choose one module's guide and validation record.
-4. Use new isolated storage and synthetic content before considering a production migration.
-
-For ongoing operation, use the [maintenance and recovery guide](docs/maintenance-guide.md). [Release notes](docs/releases/v1.0.0-rc.1.md) distinguish new package checks from historical application evidence; no running deployment is updated by publishing this kit.
-
-The post-RC1 [acceptance reconciliation and prioritized closure plan](docs/production-acceptance.md) recognizes the completed RC1 source-scanner gate and preserves nine open gates. It does not modify the published release, waive requirements or operate live services.
-
-Follow the [Nextcloud/code-server custom-image security review](docs/validation/custom-image-security.md) for separately tested hardening candidates, actual-output findings and recovery limits.
-
-The [personal-data application/database review](docs/validation/personal-data-security.md) records the separate seven-stack security experiment, same-major database boundaries and independent recovery evidence. Candidates do not automatically change installed services or module defaults.
-
-The control, monitoring, chat and utility profiles cover the pinned image candidates, authentication checks and isolated restore procedures. [Security batch 3 results](docs/validation/control-image-security.md)
-
-The optional media review covers seven tested image upgrades, independent restores and the separate treatment of browser and build helpers. [Security batch 4 results](docs/validation/media-image-security.md)
-
-For the current release review, see [packaged licenses](docs/validation/artifact-licenses.md), [cache and search components](docs/validation/companion-notices.md), [ARM64 publisher scans](docs/validation/arm-publisher-security.md) and [how to reproduce the image counts](security/reconcile/README.md). Third-party images and extension archives stay outside the source kit.
-
-The [AFFiNE and Uptime Kuma review](docs/validation/node-dependency-security.md) records 27 successful application checks and a rejected build. The two candidates remain isolated while outstanding image, licensing and recovery requirements are addressed.
-
-The [media security review](docs/validation/media-dependency-security.md) covers Lidarr, Bazarr and Immich ML. The three targeted candidates passed 34 checks and cleared 13 critical occurrences. The paired Immich server still has a critical finding, and Lidarr needs a supported runtime. Installer defaults remain unchanged.
-
-The [cross-spawn review](docs/validation/cross-spawn-security.md) verifies five dependency updates in AFFiNE, Uptime Kuma and Seerr. The isolated candidates passed 35 checks, including original and updated recovery. The release remains blocked by outstanding acceptance requirements.
-
-The [Go runtime review](docs/validation/go-runtime-security.md) covers four helpers in Uptime Kuma, Matrix Synapse and PostgreSQL. All 18 isolated checks passed. The updated Linux amd64 images cleared the reported Go findings. Installer defaults remain unchanged.
-
-The [Kuma dependency review](docs/validation/kuma-dependency-security.md) covers the MongoDB driver and npm tar. The isolated runtime passed nine lifecycle checks and seven scheduled MongoDB observations. It excludes standalone npm and npx. Five critical OS package findings remain.
-
-The [December 18 image refresh](docs/validation/critical-image-refresh.md) checked 40 candidate inventories against one vulnerability database. Five of the 62 critical package occurrences had a reported fix.
-
-The [Paperless and Debian Trixie trials](docs/validation/trixie-security.md) cleared those five occurrences. Paperless, code-server, two Nextcloud configurations and Firefly III passed 90 isolated upgrade and recovery checks. The updated comparison still contains 57 critical occurrences across 18 advisories. Installer defaults remain unchanged and production approval stays open.
-
-With Python 3.12 or later, run these read-only commands from the reviewed extracted source directory:
+Use this checkout or the RC2 source kit with Python 3.12+ and a local Linux amd64 Docker engine with Compose v2. On Windows, start Docker Desktop and double-click **Start-HomeLab.cmd**. From a terminal, run the following command in the project folder.
 
 ```sh
-python -I -B homelab_cli.py --version
-python -I -B homelab_cli.py catalog --json
+python -I -B homelab_cli.py start
 ```
 
-No Python packages or administrator terminal are needed for offline planning. Windows users without Python can use [the private runtime bootstrap](docs/windows-clean-install.md). Linux/macOS users can use [the isolated POSIX launcher](docs/linux-macos-compatibility.md). Neither path installs Docker or changes system policy.
+1. Pick apps by number or name. Try **Glance** first, or select **glance,kuma** for a dashboard and uptime monitoring.
+2. Choose unused local ports and a new private folder outside Git.
+3. Review the image digests and saved plan. Paste the full plan ID to launch each app. Press Enter to skip one.
+4. Open the printed local URL. Keep each plan for status, restart and recovery.
+
+**11 local profiles** cover Glance, Uptime Kuma, Beszel, Stirling-PDF, Paperless-ngx, AFFiNE, Nextcloud, Firefly III, Vaultwarden, Karakeep and Immich. The [installation guide](docs/local-install.md) includes port choices, planning without downloads and resuming skipped apps.
+
+**Release status** — 1.0.0-rc.2 is prepared for local trials. The latest published candidate is [RC1](docs/releases/v1.0.0-rc.1.md), which predates the menu. Use sample data and loopback access. [Production acceptance](docs/production-acceptance.md) remains open.
+
+### Planning without Docker
+
+Use [First run](docs/first-run.md) to prepare settings on Windows, Linux or macOS. Run `python -I -B homelab_cli.py catalog` for all 21 entries and their setup routes. The general planner writes no containers. Native services, public routes and Docker administration have dedicated guides.
 
 ## Choose what to host
 
@@ -70,11 +47,11 @@ Support depends on the module, platform and declared evidence. An image pin or s
 - [Application-aware recovery](docs/recovery.md) and [owner-operated backup design](docs/owner-operated-backups.md)
 - [Public access](docs/public-access.md) and [security policy](SECURITY.md)
 
-Choose installation/data/database/backup storage through private settings and reviewed module plans. One entry point preserves separate application databases, Compose projects, resource limits and recovery boundaries. It does not mean one giant shared container. Credentials, documents, workspaces and recovery keys stay outside Git.
+Project files and bind mounts use the chosen folder. Docker manages named volumes separately. Keep credentials, documents, workspaces and recovery keys outside Git.
 
 ## Release status and contribution
 
-[Security, privacy and dependency review](docs/security-review.md) records maintained scans, the Portainer TLS correction and current blockers. [Production release preparation](docs/production-release.md) describes reproducible source kits, checksums, static dependency inventory and the blocked stable-release assessment. Source ZIPs contain no container images, installed applications or private server data. The first-run rehearsal is an offline CLI exercise, separate from full application installation and hardware recovery.
+[Current candidate image results](docs/validation/trixie-security.md) · [Security, privacy and dependency review](docs/security-review.md) records maintained scans, the Portainer TLS correction and current blockers. [Production release preparation](docs/production-release.md) describes reproducible source kits, checksums, static dependency inventory and the blocked stable-release assessment. Source ZIPs contain no container images, installed applications or private server data. The first-run rehearsal is an offline CLI exercise, separate from full application installation and hardware recovery.
 
 See [the roadmap](docs/roadmap.md), [phase commands](docs/phase-prompts.md), [release history](docs/releases/README.md), [changelog](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md). Report security issues through [the security policy](SECURITY.md).
 

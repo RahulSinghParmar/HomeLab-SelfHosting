@@ -1,5 +1,7 @@
 # First run
 
+For the current checkout, use [guided local installation](local-install.md) to launch selected applications. This page covers offline planning and verification of the previously published RC1 kit.
+
 Start with a reviewed prerelease and offline planning. The general planner does not deploy the catalog. Individual application adapters have separate permissions, supported environments and recovery procedures. Keep your existing server running while learning the workflow.
 
 ## 1. Choose your environment

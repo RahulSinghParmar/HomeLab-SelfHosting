@@ -43,7 +43,13 @@ def main(arguments=None) -> int:
     parser = argparse.ArgumentParser(prog="homelab", description="Plan applications and run separately bounded module adapters.")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
-    listing = sub.add_parser("catalog", help="List all selectable, not-yet-deployable modules")
+    start = sub.add_parser("start", help="Choose apps, review local plans and start confirmed projects")
+    start.add_argument("--apps", help="Comma-separated app IDs. Omit for the interactive menu.")
+    start.add_argument("--root", type=Path, help="New private folder outside Git")
+    start.add_argument("--port", action="append", default=[], help="Override a local port with APP=NUMBER")
+    start.add_argument("--plan-only", action="store_true", help="Check Docker and save plans without starting apps")
+    start.add_argument("--resume", action="store_true", help="Use saved, unstarted plans with --apps and --root")
+    listing = sub.add_parser("catalog", help="List local start options and separate module guides")
     listing.add_argument("--json", action="store_true")
     wizard = sub.add_parser("configure", help="Save settings through wizard or validated file input")
     wizard.add_argument("--output", type=Path, required=True)
@@ -879,6 +885,9 @@ def main(arguments=None) -> int:
             action.add_argument('--confirm', required=True)
     args = parser.parse_args(arguments)
     try:
+        if args.command == 'start':
+            from .start import run
+            return run(args)
         if args.command == 'media':
             from . import media_acceleration as module
             capability = module.audit()
@@ -1612,8 +1621,10 @@ def main(arguments=None) -> int:
             if args.json:
                 print(json.dumps(rows, indent=2))
             else:
+                from .start import APPS
                 for row in rows:
-                    print(f"{row['id']:20} {row['kind']:8} not yet deployable")
+                    route = "start --apps " + row['id'] if row['id'] in APPS else "see docs/README.md"
+                    print(f"{row['id']:20} {row['kind']:8} {route}")
             return 0
         if args.command == "configure":
             config = validate_config(load_json(args.source), modules, planning) if args.source else configure(modules, planning)

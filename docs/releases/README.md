@@ -1,6 +1,6 @@
 # Releases and versioning
 
-Each published version maps to one immutable Git tag and one GitHub release created from the same reviewed commit.
+The [guided installer](../local-install.md) is prepared as 1.0.0-rc.2 and remains unpublished. Older prereleases without attached assets were retired. Their notes remain here for historical reference. Stable milestones and releases with attached evidence were retained.
 
 Current handoff: **[1.0.0-rc.1](v1.0.0-rc.1.md)**, a prerelease with [maintenance guidance](../maintenance-guide.md), [module/platform support boundaries](../release-support.md) and explicit stable blockers. Latest stable milestone: **[0.8.0](v0.8.0.md)**. A release-candidate label does not waive acceptance gates.
 

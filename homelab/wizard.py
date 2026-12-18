@@ -11,7 +11,7 @@ def configure(modules: dict, planning: dict, *, ask=input, tell=print) -> dict |
     tell("HomeLab settings wizard - planning only; nothing will be deployed.")
     ids = sorted(modules)
     for index, key in enumerate(ids, 1):
-        tell(f"{index:2}. {key} - {modules[key]['kind']}; module not yet deployable")
+        tell(f"{index:2}. {key} - {modules[key]['kind']}")
 
     def prompt(label, default):
         response = ask(f"{label} [{default}]: ").strip()

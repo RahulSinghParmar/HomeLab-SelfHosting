@@ -1,6 +1,6 @@
 # Release support and known limitations
 
-**1.0.0-rc.1 is a prerelease handoff, not stable production approval.** The latest stable milestone remains **0.8.0**, with its original bounded scope. Neither version certifies an entire homelab. This candidate packages the existing validated components and maintenance guidance without changing any running services, image pins, data or access routes.
+**1.0.0-rc.2 is an unpublished candidate** with [guided local setup](local-install.md) for 11 application profiles. The latest published candidate is 1.0.0-rc.1. The latest stable milestone remains **0.8.0** with its original scope. Existing application evidence describes the specific releases tested. Image defaults and production acceptance requirements are unchanged.
 
 The Python CLI, private settings, planning and source packaging have automated coverage. All application adapters remain experimental outside their recorded profiles. The general catalog deliberately remains `planned`: it is a selection/dependency map, not an all-module deployment promise. Read the exact module guide and evidence before execution. [First run](first-run.md) covers installation of the toolkit; [maintenance](maintenance-guide.md) covers ongoing ownership.
 
