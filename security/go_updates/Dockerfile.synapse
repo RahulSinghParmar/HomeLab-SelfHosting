@@ -1,0 +1,4 @@
+ARG BASE
+FROM ${BASE}
+# Follow the publisher's extracted package layout and status.d inventory.
+COPY root/ /

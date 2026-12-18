@@ -1,0 +1,46 @@
+{
+  "go": {
+    "version": "go1.27.5",
+    "sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
+  },
+  "healthcheck": {
+    "commit": "949f45d0deb5a2d16631e8b4cf1c3e0ac25a8b05",
+    "files": {
+      "healthcheck.go": "d16fd78404ed92d7e8b61f535790f4f508d807d5d76c2d9fbb275e2cd86f3f9e"
+    }
+  },
+  "gosu": {
+    "commit": "29b939aa5bd4dc588af765b8248f6e39150d2565",
+    "files": {
+      "go.mod": "216dbdc31af7371e368b90a85837c6dcf8aa7139cb449ecceaa0526d91900c3a",
+      "go.sum": "3f4d244f09dc5009ad68d99b2d99815f48fddf693fad8e734bbe820b315f43e7",
+      "main.go": "5b51466d021951038377ce7d2405087588bf86fb321299e749c73a6777865584",
+      "setup-user.go": "8baa6800c3a43b34ca39cfd4ff2c27a9af015ec985f814d7b6cf2446eeed5fba",
+      "version.go": "33d0903deb92a2ffb9e32e0367e78c22142bdbe231857d01b0911b91b248356a",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  "cloudflared": {
+    "version": "2026.12.2",
+    "deb": "a260a36f2ca67f64f71c8cdfda0e1c7a5c8bc32c6da0bb186f4a3e4481a11ac9",
+    "binary": "758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2"
+  },
+  "publishers": {
+    "kuma": "sha256:75c7166a0d32c7438d6e4f5cc199fe3366be501418f18c4ea3729596846dc8ec",
+    "synapse": "sha256:57e57fa22e7c36558e5819d203ff6cf1a2f3dcf149dfe067dfa5f24002a18f2b",
+    "database": "sha256:30eb8979c222d04f20fb56289b99a85fa4faad7926709b160434e223cb3075ac",
+    "element": "sha256:db2bc5911addcb8a23575e7f6a4556423abde1aaec347346a952185a4d5edd3a"
+  },
+  "originals": {
+    "synapse": {
+      "/usr/sbin/gosu": "14a0d13ec9b3fd06e1405200b73ee80dcca0de2aa480a80fe06565d6c3c48a03"
+    },
+    "database": {
+      "/usr/local/bin/gosu": "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac"
+    },
+    "kuma": {
+      "/app/extra/healthcheck": "09499dbbc361e701445b3b1e0bab1b513d433d9e35a63b62b1f7899531d1290f",
+      "/usr/bin/cloudflared": "97bb3b02d23a5980fc9c15a1a270e692da1923f103f920d5b16d4931d5ab55e7"
+    }
+  }
+}

@@ -14,7 +14,7 @@ from tools import matrix_trial
 from tools.stateful_security_trial import static_container
 
 
-def exercise(runtime):
+def exercise(runtime, *, helper_rebuild=False):
     checks = []
     details = {'version_observations': []}
     synapse_port, element_port = free_port(), free_port()
@@ -26,6 +26,11 @@ def exercise(runtime):
     compose_for = matrix.compose
     load_images = matrix.load_images
     old_run = matrix_trial.run
+    phases = {}
+    generation_image = None
+
+    def versions(phase):
+        return matrix.load_images() if phase == 'before' and not helper_rebuild else runtime.selected['matrix_images']
 
     def compose(plan):
         is_candidate = plan['images']['synapse']['image'] == runtime.selected['after']['synapse']
@@ -36,10 +41,18 @@ def exercise(runtime):
         finally:
             matrix.load_images = load_images
         spec['services']['synapse']['environment'].update(uid_env)
+        if helper_rebuild:
+            for role, service in spec['services'].items():
+                need(service['image'] == runtime.selected['after'][role], 'Matrix publisher drift')
+                service['image'] = runtime.actual[phases[plan['installation_id']]][role]
         return spec
 
     def run(arguments, *, input_bytes=None, check=True, timeout=300):
         if arguments[:2] == ['docker', 'run'] and arguments[-1] == 'generate':
+            if helper_rebuild:
+                need(arguments[-2] == runtime.selected['after']['synapse'] and generation_image,
+                     'Unbound Matrix generator')
+                arguments[-2] = generation_image
             flags = ['--network', 'none']
             for key, value in uid_env.items():
                 flags.extend(('-e', key + '=' + value))
@@ -59,8 +72,8 @@ def exercise(runtime):
                 'public_base_url': 'https://matrix-recovery.invalid/', 'element_base_url': 'https://element-recovery.invalid/',
                 'ports': {'synapse': synapse_port, 'element': element_port},
             })
-            images = matrix.load_images() if phase == 'before' else runtime.selected['matrix_images']
-            plan = matrix.make_plan(selection, images)
+            plan = matrix.make_plan(selection, versions(phase))
+            phases[plan['installation_id']] = phase
             pair = Path(plan['paths']['state']) / 'compose.json', plan['installation_id']
             runtime.register(*pair)
             return plan, pair
@@ -87,17 +100,22 @@ def exercise(runtime):
             web = runtime.text(['docker', 'exec', rows['element']['Id'], 'sed', '-n', '1p', '/app/version']).removeprefix('v')
             pg = runtime.text(['docker', 'exec', rows['database']['Id'], 'psql', '-U', 'synapse', '-d', 'synapse',
                                '-Atc', 'SHOW server_version'])
-            expected_versions = matrix.load_images() if phase == 'before' else runtime.selected['matrix_images']
+            expected_versions = versions(phase)
             need(server == expected_versions['synapse']['version'] and web == expected_versions['element']['version']
                  and re.match(r'^15\.\d+(?:\s|$)', pg) is not None, 'Matrix application or database version mismatch')
             details['version_observations'].append({'copy': Path(plan['paths']['state']).name, 'phase': phase,
                                                     'synapse': server, 'element': web, 'postgres': pg})
+            if helper_rebuild:
+                details['version_observations'][-1]['images'] = {k: v['Image'] for k, v in rows.items()}
             key = Path(plan['paths']['state']) / 'synapse' / (matrix_trial.SERVER_NAME + '.signing.key')
             return content, matrix_trial.key_sha256(key)
 
         def seed(phase, label, password):
+            nonlocal generation_image
             import secrets
             plan, pair = plan_for(phase, label)
+            if helper_rebuild:
+                generation_image = runtime.actual[phase]['synapse']
             registration_secret = secrets.token_hex(32)
             matrix_trial.write_runtime(plan, secrets.token_hex(24), registration_secret,
                                        secrets.token_hex(32), secrets.token_hex(32))

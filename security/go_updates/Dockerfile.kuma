@@ -1,0 +1,7 @@
+ARG BASE
+FROM ${BASE}
+RUN --mount=type=bind,source=cloudflared.deb,target=/tmp/cloudflared.deb \
+    set -eu; test "$(dpkg-query -W -f='${Version}' cloudflared)" = 2026.11.1; \
+    dpkg --install /tmp/cloudflared.deb; \
+    test "$(dpkg-query -W -f='${Version}' cloudflared)" = 2026.12.2
+COPY --chmod=0755 --chown=node:node healthcheck /app/extra/healthcheck

@@ -1,0 +1,53 @@
+name: Isolated Go runtime verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Select the disposable application trials
+        type: choice
+        options: [both, kuma, matrix]
+        default: both
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: "${{ matrix.profile }} dependency update and recovery"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: ${{ fromJSON(inputs.profile == 'both' && '["kuma","matrix"]' || format('["{0}"]', inputs.profile)) }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verify disposable runner and available tools
+        run: |
+          test "$GITHUB_ACTIONS" = true
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          node --version
+          python -B -m unittest discover -s tests -p 'test_go_updates.py'
+      - name: Build with locked dependencies and check the scanned images and all restores
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python -I -B security/go_updates/trial.py --profile "$PROFILE" \
+            --controller-sha "$GITHUB_SHA" --work-root "$RUNNER_TEMP/go-$PROFILE" \
+            --output "$RUNNER_TEMP/$PROFILE-proof.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: go-update-${{ matrix.profile }}
+          path: |
+            ${{ runner.temp }}/${{ matrix.profile }}-proof.json
+            ${{ runner.temp }}/${{ matrix.profile }}-*-sbom.json
+          if-no-files-found: warn
+          retention-days: 30
