@@ -53,7 +53,9 @@ The [packaged license review](validation/artifact-licenses.md) traces five publi
 
 The [Linux ARM64 publisher inventory](validation/arm-publisher-security.md) checks the exact AFFiNE and Uptime Kuma child manifests and records 23 critical and 380 high package findings. ARM64 custom outputs and native application recovery still require separate evidence.
 
-The [December 18 dependency trials](validation/node-dependency-security.md) passed 27 checks on rebuilt Linux amd64 applications. AFFiNE and Uptime Kuma together went from 20 critical and 359 high occurrences on their OS-patched parents to 13 critical and 322 high. The 40-role comparison now has **81 critical occurrences across 27 CVE IDs and 3,278 high occurrences**. Only two rows were refreshed. Each of the 38 older rows retains its previous evidence date.
+The [December 18 dependency trials](validation/node-dependency-security.md) passed 27 checks on rebuilt Linux amd64 applications. AFFiNE and Uptime Kuma together went from 20 critical and 359 high occurrences on their OS-patched parents to 13 critical and 322 high. This brought the earlier comparison to 81 critical and 3,278 high occurrences.
+
+The [media follow-up](validation/media-dependency-security.md) passed 34 checks. Lidarr, Bazarr and Immich ML cleared 13 critical occurrences. The paired Immich server retained one critical libxml2 finding. Replacing just these four roles gives **68 critical occurrences across 23 CVE IDs and 3,164 high occurrences** for 40 roles. The other 36 roles retain their prior scan dates. The unsupported .NET runtime, outstanding findings, licensing and platform coverage still block stable publication.
 
 Proceed in these batches, on disposable infrastructure:
 
@@ -88,5 +90,5 @@ When new evidence becomes available, review its original source, bytes, platform
 Recommended next command:
 
 ```text
-Continue Phase 10 — Validate Lidarr, Bazarr and Immich machine-learning security updates with isolated scans and recovery tests. Keep running services unchanged and v1.0.0 unpublished.
+Continue Phase 10 — Review the remaining cross-spawn findings in AFFiNE, Uptime Kuma and Seerr. Validate compatible fixes and independent recovery in isolation. Keep running services unchanged and v1.0.0 unpublished.
 ```

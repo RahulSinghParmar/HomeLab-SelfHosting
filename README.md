@@ -27,6 +27,8 @@ For the current release review, see [packaged licenses](docs/validation/artifact
 
 The [AFFiNE and Uptime Kuma review](docs/validation/node-dependency-security.md) records 27 successful application checks and a rejected build. The two candidates remain isolated while outstanding image, licensing and recovery requirements are addressed.
 
+The [media security review](docs/validation/media-dependency-security.md) covers Lidarr, Bazarr and Immich ML. The three targeted candidates passed 34 checks and cleared 13 critical occurrences. The paired Immich server still has a critical finding, and Lidarr needs a supported runtime. Installer defaults remain unchanged.
+
 With Python 3.12 or later, run these read-only commands from the reviewed extracted source directory:
 
 ```sh

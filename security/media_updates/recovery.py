@@ -9,13 +9,12 @@ from security.personal_data.functional import Functional, SERVICE_KEYS
 from security.personal_data.package_patch import inspect_image, TARGET_PATCHES, SHARP_SMOKE
 from security.media_updates.layers import pins
 
-TRUST = """
-import certifi, ssl
-context = ssl.create_default_context(cafile=certifi.where())
+CHECK_BUNDLE = """context = ssl.create_default_context(cafile=certifi.where())
 if not (context.verify_mode == ssl.CERT_REQUIRED and context.check_hostname
         and context.cert_store_stats()['x509_ca'] > 20):
     raise ValueError('CA bundle failed validation')
 """
+TRUST = '\nimport certifi, ssl\n' + CHECK_BUNDLE
 
 # In-memory ONNX Identity graph with a single float input, no model downloads.
 ML = TRUST + """
@@ -103,15 +102,15 @@ class Immich(Functional):
              'Unexpected Immich runtime identities')
         patch = TARGET_PATCHES['immich']
         app = rows['immich-server']['Id']
-        need(self.execute(app,'dpkg-query','-W','-f=$'+'{Version}',patch['package']) == patch['after'],
+        need(self.execute(app,'dpkg-query','-W','-f=${Version}',patch['package']) == patch['after'],
              'OpenEXR regression')
         need(self.execute(app,'sh','-ec','cd /usr/src/app/server && exec node -e "$1"','smoke',SHARP_SMOKE)
              == 'sharp-roundtrip-ok','Sharp regression')
         ml = rows['immich-machine-learning']['Id']
         live = json.loads(self.execute(ml,'/opt/venv/bin/python','-I','-B','-c',ML))
         need(live['anyio'] == ('4.2.0' if phase=='before' else pins()['anyio']['version']), 'Unexpected AnyIO')
-        check = ("from pip._vendor import certifi\nimport pip,ssl\n"+
-                 TRUST[TRUST.index('context = '):]+"\nprint(pip.__version__,certifi.__version__)")
+        check = ("from pip._vendor import certifi\nimport pip,ssl\n" + CHECK_BUNDLE +
+                 "\nprint(pip.__version__,certifi.__version__)")
         pip, vendored = self.execute(ml,'/usr/local/bin/python3','-I','-B','-c',check).split()
         # The runtime string retains a zero-padded month, unlike wheel metadata.
         need((pip,vendored)==(('26.2.1','2026.06.17') if phase=='before' else ('26.3.1','2026.10.23')),

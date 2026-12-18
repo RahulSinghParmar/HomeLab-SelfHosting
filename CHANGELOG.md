@@ -2,6 +2,8 @@
 
 ## Unreleased — Security candidates and acceptance reconciliation
 
+- Verify Lidarr, Bazarr and Immich ML in isolation with 34 upgrade and recovery checks. Record the rejected Bazarr 1.6.3 and AnyIO-only builds. Check vendored trust stores and reject new high or critical package findings even when totals fall.
+
 - Validate the runtime-only AFFiNE candidate and Uptime Kuma dependency updates in isolation. The two matched comparisons remove seven critical and 37 high package occurrences with 27 application checks. Preserve the earlier rejected tar update and the unresolved findings.
 
 - Check the Linux ARM64 publisher images for AFFiNE and Uptime Kuma separately from the amd64 rebuilds. Record the Redis and Meilisearch component review and six package notices.

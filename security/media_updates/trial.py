@@ -18,6 +18,7 @@ from security.custom_images.verify import scan_binding
 from security.media_images import trial as mt
 from security.media_updates.layers import LOCK, pins, digest, overlay
 from security.media_updates.recovery import Immich, Media
+from security.media_updates.verify import verify
 from security.node_updates.verify import SCOPE
 from security.personal_data import package_patch as patch
 from security.personal_data.runtime import Runtime
@@ -129,6 +130,8 @@ def trial(args):
               'scans':r.scans,'frozen_databases':r.database,'scanner_version':'0.77.0','lock_sha256':LOCK,
               **dict.fromkeys(SCOPE,False)}
     write_private(args.output,record)
+    r.mark('verify-recovery-and-compare-package-findings')
+    verify(name,args.controller_sha,record,r.sboms)
     print(json.dumps({'completed':name,'checks':len(checks)}))
 
 
