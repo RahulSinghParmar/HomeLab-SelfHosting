@@ -39,7 +39,12 @@ def media(args):
     row = data['components'][name]
     row['before'] = row['after']
     row['after'] = {'image':pins()[name]['ref'], 'version':'1.6.3' if name=='bazarr' else '3.1.6.5079'}
-    r = mt.MediaRuntime(args, mt.selected_images(name,data))
+    selected = mt.selected_images(name,data)
+    if name == 'bazarr':
+        # Address LinuxServer's Docker Hub repository directly with the same digests.
+        selected = {phase:{role:ref.replace('lscr.io/','docker.io/') for role,ref in refs.items()}
+                    for phase,refs in selected.items()}
+    r = mt.MediaRuntime(args, selected)
     r.probe_image = mt.probe_image(ROOT)
     r.pull(r.probe_image)
     add(r,'original',r.actual['before'][name])
