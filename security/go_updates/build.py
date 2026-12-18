@@ -10,7 +10,7 @@ from security.license_review.verify import download
 from security.personal_data.package_patch import inspect_image
 
 HERE = Path(__file__).resolve().parent
-LOCK = '9154764cf7659ae7beba24ecdd847370b8b4d224e15d5889744666d3aa7d5680'
+LOCK = '18858d73330af514db483eec9813d34cf55c1099afe718aca0fc112a109c9468'
 ROLES = {'kuma': ('kuma',), 'matrix': ('synapse', 'database')}
 LOCAL = '1.20-0+homelab1'
 FLAGS = ['-trimpath', '-buildvcs=false', '-ldflags=-s -w -buildid=']
@@ -37,6 +37,21 @@ def fetch(path, url, expected, limit=100_000):
         need(hashlib.file_digest(data, 'sha256').hexdigest() == expected, 'Upstream bytes changed')
 
 
+def pin_sys(folder, pin):
+    """Apply a single dependency change to already verified upstream manifests."""
+    mod, sums = folder/'go.mod', folder/'go.sum'
+    src = mod.read_bytes()
+    need(src.count(b'go 1.20\n') == src.count(b'golang.org/x/sys v0.1.0\n') == 1, 'Wrong upstream module')
+    version = pin['version'].encode()
+    mod.write_bytes(src.replace(b'go 1.20\n',b'go '+pin['go'].encode()+b'\n')
+                    .replace(b'x/sys v0.1.0\n',b'x/sys '+version+b'\n'))
+    keep = [line for line in sums.read_bytes().splitlines() if line.startswith(b'github.com/moby/sys/user ')]
+    need(len(keep)==2, 'Unexpected user dependency')
+    name = b'golang.org/x/sys '+version
+    sums.write_bytes(b'\n'.join([*keep, name+b' '+pin['module'].encode(),
+                                 name+b'/go.mod '+pin['manifest'].encode(),b'']))
+
+
 def compile_helper(r):
     r.mark('verify-compiler-and-upstream-sources')
     spec = lock()
@@ -54,6 +69,9 @@ def compile_helper(r):
     folder.mkdir()
     for f, checksum in row['files'].items():
         fetch(folder/f, 'https://raw.githubusercontent.com/'+url+f, checksum)
+    if not kuma:
+        pin_sys(folder,row['sys'])
+    inputs = {f:digest((folder/f).read_bytes()) for f in row['files']}
 
     original = r.env
     r.env = dict(original, GOTOOLCHAIN='local', GOWORK='off', GOENV='off', CGO_ENABLED='0',
@@ -70,7 +88,7 @@ def compile_helper(r):
         binary = r.work/name
         r.text(cmd+['build', *FLAGS, '-o', binary, *(['healthcheck.go'] if kuma else ['-mod=readonly', '.'])],
                timeout=420)
-        need(all(digest((folder/f).read_bytes()) == h for f,h in row['files'].items()), 'Input drift')
+        need(all(digest((folder/f).read_bytes()) == h for f,h in inputs.items()), 'Input drift')
         metadata = r.text([compiler, 'version', '-m', binary])
         need(metadata.splitlines()[0].endswith(go['version']) and 'CGO_ENABLED=0' in metadata,
              'Incorrect Go runtime or dynamic build')

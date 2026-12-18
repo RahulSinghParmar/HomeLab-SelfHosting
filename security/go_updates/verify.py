@@ -45,6 +45,12 @@ def runtimes(sbom, expected):
         need({libs[k] for k in linked if k in libs}=={expected[app['name']]},'Go helper is unbound')
 
 
+def go_findings(scan,sbom):
+    modules = {c['name'] for c in sbom['components'] if c.get('purl','').startswith('pkg:golang/')}
+    return [v for v in scan['vulnerabilities'] if v['package'] in modules or
+            v['package']=='stdlib' or v['package'].startswith('golang.org/')]
+
+
 def compare(role, original, candidate):
     targets = {'CVE-2025-68121'}
     if role=='kuma':
@@ -133,6 +139,11 @@ def verify(name,producer,r,sboms):
                  and env['sbom']['bomFormat']=='CycloneDX','Inventory not bound to output')
             sbom = env['sbom']
             runtimes(sbom,BASE[role] if key==src else dict.fromkeys(BASE[role],GO))
+            if key==dst:
+                need(not go_findings(r['scans'][key],sbom), 'Go dependency still flagged')
+                if role!='kuma':
+                    need({c['version'] for c in sbom['components'] if c['name']=='golang.org/x/sys'}
+                         =={build.lock()['gosu']['sys']['version']}, 'Unreviewed system library')
             packages = {(c['name'],c.get('version')) for c in sbom['components']}
             if role=='kuma':
                 spawn.inventory(name,'candidate',sbom)
