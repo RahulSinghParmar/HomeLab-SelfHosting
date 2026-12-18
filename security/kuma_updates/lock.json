@@ -1,0 +1,183 @@
+{
+  "database": {
+    "ref": "library/mongo:8.0@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c",
+    "manifest": "sha256:1330e3debc7dd71e268736767218376a66726de6bd8a0c401eaf15291204b181",
+    "image_id": "sha256:2da4d138b9b17c9a3a8b485987bc57e263d1ac7f5a3954a9cbef33b9021b1b1c"
+  },
+  "consumers": {
+    "app/extra/download-dist.js": "aafb63d7a5349286f77a2c3211739971ec9c126a047afc41431ecae77f578872",
+    "app/node_modules/@louislam/sqlite3/deps/extract.js": "5be353d29c0fabea29cfd34448c196da9506009c0b20fde55e01d4191941dd74",
+    "app/node_modules/@mapbox/node-pre-gyp/lib/install.js": "746054228a47eb0b8cdaa1feac1b1bbde26f3b591a809d88c2213a19b70792dc",
+    "app/node_modules/@mapbox/node-pre-gyp/lib/package.js": "2bba2be22c574d84de2a0677f69cdeeaacc38d53eb1619e8e51d98a668362b23",
+    "app/node_modules/@mapbox/node-pre-gyp/lib/testpackage.js": "e86a437efc298c308ccb5873c4f87c42c63e8095cca6f674640f011fcde8c6a0",
+    "app/node_modules/node-gyp/lib/install.js": "ddd4983c08feb8611054fff016f128f2871974ba4311570ccff30b585d5bd523"
+  },
+  "replacements": {
+    "tar": {
+      "package": {
+        "name": "tar",
+        "version": "8.1.9",
+        "license": "BlueOak-1.0.0",
+        "integrity": "sha512-Plyss5boVYRxjz6MJKWsEvXdCsIHqIheY/E/ZqbNIbsPhh0IBIvfumnSHzjeZT3tNV3k5+37+YR5sGoFi9ZIBg==",
+        "url": "https://registry.npmjs.org/tar/-/tar-8.1.9.tgz",
+        "signature": "MEUCIF6S/XX7Zx33qKnqv+5TXK0/T7KsgnghVCIu3J2FQ6xzAiEA27Mm+89guX/t3CpXaSIP/v5Do5ZAGo7Nh37G0Mqw0sI="
+      },
+      "expected": {
+        "archive_sha256": "05ebae98f888f03a43bb1e1a15725e5a7f2866152dc4daddc9978aacc1cb6e1e",
+        "licenses": {
+          "LICENSE.md": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+        },
+        "file_count": 341,
+        "files_sha256": "0ac4128bd8771b89c05f17eba6848c2b387b64e0363d6da9825d2fba9f7bbbe7"
+      },
+      "path": "node_modules/tar",
+      "before": "6.2.1"
+    },
+    "mongodb": {
+      "package": {
+        "name": "mongodb",
+        "version": "7.10.1",
+        "license": "Apache-2.0",
+        "integrity": "sha512-U6YbQgk4cW3Rj0JfCK/aIqIYeJiQufvj4IsLPrNY4jNyBCbxkSkkiv+Jy5sEY6lx1iWSgKAbr2yS2EL1gTWOPg==",
+        "url": "https://registry.npmjs.org/mongodb/-/mongodb-7.10.1.tgz",
+        "signature": "MEYCIQCGUrkC3QivIJ3RDLt2T1cO03YiW0AltNgt2qsizHftLwIhAIViSzAHt0/7bBlH3awtMoIg8e6o3ESurZxSVdx43flG"
+      },
+      "expected": {
+        "archive_sha256": "82ee29d12f05952b3c9f2385f0c4bb9e17dfe1bea5c19155ec1454c130001b90",
+        "licenses": {
+          "LICENSE.md": "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+        },
+        "file_count": 402,
+        "files_sha256": "c8759762e94f573f81323005346d1f8c56a0aa310571a275c580396abbc6c7ac"
+      },
+      "path": "node_modules/mongodb",
+      "before": "4.17.2"
+    },
+    "bson": {
+      "package": {
+        "name": "bson",
+        "version": "7.4.0",
+        "license": "Apache-2.0",
+        "integrity": "sha512-zFNJ0eg6BmjzPzZRrwJzh67B9BIRQglcfD9TLJen6hazs2OCBo8xzpRXhcAVhJF/L+7zUlyTgceVBszLqwiHOg==",
+        "url": "https://registry.npmjs.org/bson/-/bson-7.4.0.tgz",
+        "signature": "MEQCIAN9CISbuwiMgRPpqY9phIITMA1Strn2hq2eAhr0vM2pAiB/GXyxV0sgbKpNhmrr4iQdkrw1j8h4ELNBHg7ar5vMvQ=="
+      },
+      "expected": {
+        "archive_sha256": "fe52eefa7bd953426353202ccd24f291eb383574f28047454430d30ff6ab5b9f",
+        "licenses": {
+          "LICENSE.md": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "file_count": 47,
+        "files_sha256": "8cf8228ac3ec39f8cb68c78ec9be95f457c271769e982fb9cd397595949d16fc"
+      },
+      "path": "node_modules/bson",
+      "before": "4.7.2"
+    },
+    "mongodb-connection-string-url": {
+      "package": {
+        "name": "mongodb-connection-string-url",
+        "version": "7.0.3",
+        "license": "Apache-2.0",
+        "integrity": "sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==",
+        "url": "https://registry.npmjs.org/mongodb-connection-string-url/-/mongodb-connection-string-url-7.0.3.tgz",
+        "signature": "MEUCIGexIrfS8FvQYlFKuxrV/ymoP7cq+a2E34Fb61kp4FtYAiEAoJJrf9DXfxDIbfEPpuf0IQDa1MmuDtJYiJ8Y+WzdCF4="
+      },
+      "expected": {
+        "archive_sha256": "dfe7cff4c5fb46a2937632ba2ad15f41a33959fa2b2e57bb156e8d4b595fa239",
+        "licenses": {
+          "LICENSE": "9319b9e67046c5e387d71b1a12a757a859da23a957c8c5b0af0b7a925062735b"
+        },
+        "file_count": 10,
+        "files_sha256": "1dfadd926260c28a9af153b7e3dd0343af93e6f25b5914a940c362f9c37350b9"
+      },
+      "path": "node_modules/mongodb-connection-string-url",
+      "before": "2.6.0"
+    },
+    "whatwg-url": {
+      "package": {
+        "name": "whatwg-url",
+        "version": "15.1.0",
+        "license": "MIT",
+        "integrity": "sha512-2ytDk0kiEj/yu90JOAp44PVPUkO9+jVhyf+SybKlRHSDlvOOZhdPIrr7xTH64l4WixO2cP+wQIcgujkGBPPz6g==",
+        "url": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-15.1.0.tgz",
+        "signature": "MEUCIHL4dFhY6Aazk2biRGp7m4LCZ1zdBPTlXu0L302iqj3UAiEA73jr9AJHs1ZTvNP6573i+5r922sHpITz6Pyl3Pts1kI="
+      },
+      "expected": {
+        "archive_sha256": "278537dd22cd3614905472d13a1c8bab79d5f136b21f7e1e6bd3a9701a6e8bdd",
+        "licenses": {
+          "LICENSE.txt": "db480f236292a093e77a83c35431a8496624e1e664a3547768a9ce2bdde39877"
+        },
+        "file_count": 17,
+        "files_sha256": "1ee844259dc8284b9e63179338807611236e2e3cfae1baf923a91e3160de6f9f"
+      },
+      "path": "node_modules/mongodb-connection-string-url/node_modules/whatwg-url",
+      "before": "11.0.0"
+    },
+    "tr46": {
+      "package": {
+        "name": "tr46",
+        "version": "6.0.0",
+        "license": "MIT",
+        "integrity": "sha512-bLVMLPtstlZ4iMQHpFHTR7GAGj2jxi8Dg0s2h2MafAE4uSWF98FC/3MomU51iQAMf8/qDUbKWf5GxuvvVcXEhw==",
+        "url": "https://registry.npmjs.org/tr46/-/tr46-6.0.0.tgz",
+        "signature": "MEUCIQDdMrhbjDWvShw0S6Czz96oPt0IpLhMzBgnHffLeGBjnwIgbKCBcI0Q6iwEZnZXsAht3mx5p5j0vU3BiGfR6sPO4m0="
+      },
+      "expected": {
+        "archive_sha256": "8737146639e92140a7bf77090b8a09539ec7610b60fcf9a412567cb7280e2881",
+        "licenses": {
+          "LICENSE.md": "499d6d466d064e0460427967a344e2a32fcb86ea8c6cd1a285ec4f1fa03fba67"
+        },
+        "file_count": 7,
+        "files_sha256": "729a67304fd27a997d300959b665fc7090c3bbeea89e2735af56a7ec9fbe714b"
+      },
+      "path": "node_modules/mongodb-connection-string-url/node_modules/tr46",
+      "before": "3.0.0"
+    },
+    "webidl-conversions": {
+      "package": {
+        "name": "webidl-conversions",
+        "version": "8.0.1",
+        "license": "BSD-2-Clause",
+        "integrity": "sha512-BMhLD/Sw+GbJC21C/UgyaZX41nPt8bUTg+jWyDeg7e7YN4xOM05YPSIXceACnXVtqyEw/LMClUQMtMZ+PGGpqQ==",
+        "url": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-8.0.1.tgz",
+        "signature": "MEUCIQCIHr8r4/77ArQptbN4hPpM/83S6eQz48Up7cogZipSnAIgPomzEiCflxU63H1fdOR+26CywKQDRKQfGpq5CRisTR8="
+      },
+      "expected": {
+        "archive_sha256": "016809c2063e0f2066d11deec4fa7d563455b454fab66c3563ab5b52cccbb9e9",
+        "licenses": {
+          "LICENSE.md": "a889cc4dbee2ae172c179856b25d75b0b7a5a136e1b97109b9b590b2ff1a879c"
+        },
+        "file_count": 4,
+        "files_sha256": "8ec69b5472e86a2203154b620532ea156c41be587b330be6d51c4b40ea1dad17"
+      },
+      "path": "node_modules/mongodb-connection-string-url/node_modules/webidl-conversions",
+      "before": null
+    },
+    "@types/whatwg-url": {
+      "package": {
+        "name": "@types/whatwg-url",
+        "version": "13.0.0",
+        "license": "MIT",
+        "integrity": "sha512-N8WXpbE6Wgri7KUSvrmQcqrMllKZ9uxkYWMt+mCSGwNc0Hsw9VQTW7ApqI4XNrx6/SaM2QQJCzMPDEXE058s+Q==",
+        "url": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-13.0.0.tgz",
+        "signature": "MEYCIQCyXD/ekx5D//TXVNFjjO3gBQxBSt8q2z5T8BI9OmehBwIhAL/Cb6CDGZ9gxJU49TbukdZPaGPqCkIjZRB3Jc+ThR+Z"
+      },
+      "expected": {
+        "archive_sha256": "6816671c9c679b021ae67de35517cdfbaca9bddf98499a3ee5368e7fbc2a0774",
+        "members": {
+          "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "README.md": "82d822702475b4a87d8a49b75d908be02e2eb8b38e3d0a0f99ab7974372e53c6",
+          "index.d.ts": "6ac066e6c4ed2c7177e20516664165e9c9db7c20ec463a57f45f9bf276efb337",
+          "package.json": "bee71f7589fb709cffd4aacd78b1ecdb14b96df06f7a6ef5cdfb5d9ad92dd1fc",
+          "webidl2js-wrapper.d.ts": "863e712524bb7e66fed30f540c8714fe1e3b80a9a7da4cd703a101b1572f817e",
+          "lib/URL-impl.d.ts": "128d40b31c7298afdeeada6fc4e26e7f56ebbcb5ba7e8c6a99321d0d19fdc288",
+          "lib/URL.d.ts": "fe852f349f2bcd81744041867af489b243356fdfdbad2c1f1ac9162a54bed4be",
+          "lib/URLSearchParams-impl.d.ts": "ab07a62add263807115dc92c1302bf6d5acf15abad64d7356b04682fc2a47a10",
+          "lib/URLSearchParams.d.ts": "3cc63492dddb843b2ed8b83bab13b86caebdcf6599d1fc871d8bebfc691b3557"
+        }
+      },
+      "path": "node_modules/@types/whatwg-url",
+      "before": "8.2.2"
+    }
+  }
+}

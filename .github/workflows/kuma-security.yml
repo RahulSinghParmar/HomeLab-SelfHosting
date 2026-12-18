@@ -1,0 +1,40 @@
+name: Isolated Uptime Kuma dependency verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: kuma dependency update and recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Check test runner and verifier
+        run: |
+          test "$GITHUB_ACTIONS" = true
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          node --version
+          python -B -m unittest discover -s tests -p 'test_kuma_updates.py'
+      - name: Compare images, archive compatibility, live checks and two-way recovery
+        run: |
+          python -I -B security/kuma_updates/trial.py --controller-sha "$GITHUB_SHA" \
+            --work-root "$RUNNER_TEMP/kuma-deps" --output "$RUNNER_TEMP/kuma-proof.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: kuma-update-kuma
+          path: |
+            ${{ runner.temp }}/kuma-proof.json
+            ${{ runner.temp }}/kuma-*-sbom.json
+          if-no-files-found: warn
+          retention-days: 30
