@@ -1,0 +1,36 @@
+{
+  "anyio": {
+    "name": "anyio",
+    "sha256": "9f505dda5ac9f0c8309b5e8bd445a8c2bf7246f3ce950121e45ea15bc41d1494",
+    "size": 125813,
+    "url": "https://files.pythonhosted.org/packages/da/35/f2287558c17e29fafc8ef3daf819bb9834061cfa43bff8014f7df7f63bdc/anyio-4.14.2-py3-none-any.whl",
+    "version": "4.14.2"
+  },
+  "bazarr": {
+    "image_id": "sha256:46724fc741f2aa82e96c3b90b02b47436e0be9703f92329e23aafd9e686a0b4e",
+    "manifest": "sha256:441cdf39e49ab2a972561742285c263fa885f592b513bec503cb9bb4c12cf8cd",
+    "ref": "lscr.io/linuxserver/bazarr:v1.6.3-ls377@sha256:eadd15749fabef3d6a8e4c65488bf71ee4df82e16c8bc7a030abedb0078d3fdb"
+  },
+  "dotnet": {
+    "after": "0657c9f15f36fb9e0db7329cc621745d3825220d09b381e31acc2225318e0bc2",
+    "before": "c0328ab634757968da8fc583cd22b853cb3487549654a2435787b1e1bd80ffd5",
+    "configuration": "08543e8cbdbd9d4a1f9c0bfb3fc4fb08092089c0b9a8c53a81f24c45bf168e79",
+    "sha512": "d8b83f18d8bbd1d7bd62f2dba2d43f06cfccba351b875a7654643c1e57aa3b4bba297c824e52451604578ac322301d74a706528f2d2e19586cf7d1675e33c0a2",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/8.0.34/aspnetcore-runtime-8.0.34-linux-musl-x64.tar.gz"
+  },
+  "lidarr": {
+    "image_id": "sha256:46da5777cbf0d0921bd64bc7c4b509298fe85b5223831956fc987509f0d8b926",
+    "manifest": "sha256:6713e0119fc5f56fd3beedd71f2f517a69d205233f0fee49b221fb4e0107f12b",
+    "ref": "lscr.io/linuxserver/lidarr:3.1.6.5079-ls53@sha256:840da67c4cb3994238e3d05002851a0ff8f311eb0a37e622720b1e909ee987c9"
+  },
+  "ml": {
+    "image_id": "sha256:97195546450b2bee382f0cb71e8b34eddb72087a416aa4ebac6c9d1f4698d718",
+    "manifest": "sha256:340428a7909778420429471f16ad6e0004065b2024f3e971e5069bb2cf3523af",
+    "ref": "ghcr.io/immich-app/immich-machine-learning:v3.4.3@sha256:a8a8c972335745250e80b45d4bbaa5f011c3d66f17729f4ecb0ce9147d07525d"
+  },
+  "server": {
+    "image_id": "sha256:4e19f7f6098ab7abe4ee008f611d4ec3401431bd44d315a4e96cc649a0683155",
+    "manifest": "sha256:ddf4f32a1ad225879015f9889ea86efe2aebc165fa81c8061fce6e31ddbe5d49",
+    "ref": "ghcr.io/immich-app/immich-server:v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440"
+  }
+}

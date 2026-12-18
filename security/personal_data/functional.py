@@ -163,6 +163,10 @@ class Functional:
             for key, config in (('command','Cmd'), ('entrypoint','Entrypoint')):
                 if key in spec: need(row['Config'][config] == compose_literal(spec[key]), 'Candidate command changed')
 
+    def upgrade_spec(self, original):
+        return candidate_spec(self.name, original, self.selected['after'], self.r.actual['after'],
+                              package_only=self.r.package_only)
+
     def run(self, probe=False):
         before = self.r.controllers['before']; after = self.r.controllers['after']
         reference, initial = self.r.reference()
@@ -182,8 +186,7 @@ class Functional:
             self.passed('application-consistent-pre-upgrade-backup'); self.r.stop(before, source)
             original = json.loads(pair[0].read_bytes())
             references = {role: static_container(row) for role,row in self.r.rows(pair).items()}
-            candidate = candidate_spec(self.name, original, self.selected['after'], self.r.actual['after'],
-                                       package_only=self.r.package_only)
+            candidate = self.upgrade_spec(original)
             if self.name == 'karakeep':
                 self.old_search = str(Path(source['root'])/'search'); target = self.r.work/'candidate-derived-search'
                 create_private_directory(target); self.new_search = str(target)

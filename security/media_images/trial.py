@@ -129,6 +129,9 @@ def remove_seerr_log_aliases(config):
 
 
 class MediaLifecycle:
+    # Follow-up trials can exercise a previously reviewed publisher as baseline.
+    reviewed_baseline = False
+
     def __init__(self, runtime, data):
         self.runtime = runtime
         self.roles = GROUPS[runtime.profile]
@@ -144,10 +147,10 @@ class MediaLifecycle:
         manifest = media.load_images()
         for role in self.roles:
             manifest['components'][role] = {'version': self.data['components'][role][phase]['version'],
-                                            'image': self.runtime.actual[phase][role]}
+                                            'image': self.runtime.selected[phase][role]}
         loader = media.load_images
         try:
-            if phase == 'after':
+            if phase == 'after' or self.reviewed_baseline:
                 media.load_images = lambda: manifest
             plan = media.make_plan(selection, manifest)
             config = media.compose(plan, trial_internal_network=True)
@@ -159,7 +162,9 @@ class MediaLifecycle:
                     copy_tree(restore/area, Path(target))
             else:
                 previous.prepare_roots(plan)
-        for service in config['services'].values():
+        for role, service in config['services'].items():
+            need(service['image'] == self.runtime.selected[phase][role], 'Unexpected plan image')
+            service['image'] = self.runtime.actual[phase][role]
             service['restart'] = 'no'
         if 'seerr' in self.roles:
             config['services']['seerr']['user'] = f'{os.getuid()}:{os.getgid()}'
