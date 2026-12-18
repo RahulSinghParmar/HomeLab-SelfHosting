@@ -58,10 +58,12 @@ def together(launcher, wsl, source):
         assert len(ids) >= 11
         # Inspect only synthetic project IDs, role and lifecycle fields. The
         # one-shot migration must have completed successfully exactly once.
+        # Docker omits Health when no healthcheck was defined. Accessing
+        # .State.Health directly can fail the entire multi-container query.
         fields = ('{{.Id}} {{index .Config.Labels "org.homelab.plan"}} '
                   '{{index .Config.Labels "com.docker.compose.service"}} '
                   '{{.State.Status}} {{.State.ExitCode}} {{.RestartCount}} '
-                  '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}')
+                  '{{with index .State "Health"}}{{.Status}}{{else}}none{{end}}')
         rows = subprocess.check_output(wsl+['docker','inspect','--format',fields,*ids],
                                        text=True).splitlines()
         projects, active, migrations = set(), set(), 0
@@ -72,7 +74,7 @@ def together(launcher, wsl, source):
                 assert key==plans['affine']['plan_id'] and status=='exited' and code=='0'
                 migrations += 1
                 continue
-            assert status=='running' and health not in ('unhealthy','starting'), (role, status, health)
+            assert status=='running' and health in ('healthy','none'), (role, status, health)
             projects.add(key)
             active.add((cid,restarts))
         assert migrations==1 and projects=={p['plan_id'] for p in plans.values()}
