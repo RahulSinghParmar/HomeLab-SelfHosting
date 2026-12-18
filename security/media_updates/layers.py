@@ -5,6 +5,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import tarfile
+import zipfile
 
 from homelab.config import need
 from security.license_review.verify import download, sha
@@ -15,6 +16,14 @@ LOCK = '129ac3e7a4bc3c3b707c0cb18876e276546da86578f71eaa6ca380d1291948f8'
 PACKS = ('Microsoft.NETCore.App', 'Microsoft.AspNetCore.App')
 OLD, NEW = '8.0.27', '8.0.34'
 BIN = '/app/lidarr/bin'
+BAZARR_BASE = 'sha256:ef9b36e0b885db6dcd52e5f65fcd6e9bdb257e3bbb409479f7d937814ee4ae63'
+CERTIFI_SHA = 'e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1'
+CERTIFI_URL = ('https://files.pythonhosted.org/packages/32/d1/'
+               'a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl')
+BAZARR_INSTALL = ('RUN --mount=type=bind,source=.,target=/patch,ro '
+                  'cd /app/bazarr/bin/libs && python3 -I -B -c "import shutil; '
+                  "shutil.rmtree('certifi'); shutil.rmtree('certifi-2026.6.17.dist-info')\" && "
+                  'python3 -I -B -m zipfile -e /patch/certifi.whl .\n')
 PIP_FILE = 'pip-26.3.1-py3-none-any.whl'
 PIP_URL = ('https://files.pythonhosted.org/packages/81/58/'
            '267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/'+PIP_FILE)
@@ -134,7 +143,8 @@ def capture(runtime, image):
 
 def overlay(runtime, role, parent):
     info = inspect_image(runtime, parent)
-    need(info['Id'] == pins()[role]['image_id'] and not info['Config'].get('User'), 'Unexpected publisher image')
+    expected = BAZARR_BASE if role=='bazarr' else pins()[role]['image_id']
+    need(info['Id'] == expected and not info['Config'].get('User'), 'Unexpected publisher image')
     ctx = runtime.work/'runtime-input'
     ctx.mkdir()
     base = 'media-reviewed-'+role+':base'
@@ -151,6 +161,18 @@ def overlay(runtime, role, parent):
             out.chmod(modes[name])
         commands = 'COPY runtime/ '+BIN+'/\n'
         identity = fingerprint(changes,changes)
+    elif role == 'bazarr':
+        data = download(CERTIFI_URL,limit=135_082)
+        need(sha(data)==CERTIFI_SHA, 'Unexpected Certifi wheel')
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            files = archive.namelist()
+            need(len(files)==len(set(files))==12 and 'certifi/cacert.pem' in files
+                 and 'certifi-2026.10.23.dist-info/licenses/LICENSE' in files
+                 and all(f.startswith(('certifi/','certifi-2026.10.23.dist-info/'))
+                         and '..' not in PurePosixPath(f).parts for f in files),'Unexpected trust bundle layout')
+        (ctx/'certifi.whl').write_bytes(data)
+        commands = BAZARR_INSTALL
+        identity = sha(data)
     else:
         need(role == 'ml', 'Unexpected installation')
         wheel = pins()['anyio']

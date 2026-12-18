@@ -38,7 +38,8 @@ def media(args):
         data['components']['radarr']['before'] = data['components']['radarr']['after']
     row = data['components'][name]
     row['before'] = row['after']
-    row['after'] = {'image':pins()[name]['ref'], 'version':'1.6.3' if name=='bazarr' else '3.1.6.5079'}
+    if name == 'lidarr':
+        row['after'] = {'image':pins()[name]['ref'], 'version':'3.1.6.5079'}
     selected = mt.selected_images(name,data)
     if name == 'bazarr':
         # Address LinuxServer's Docker Hub repository directly with the same digests.
@@ -52,13 +53,10 @@ def media(args):
     parent = r.selected['after'][name]
     if name == 'lidarr':
         add(r,'publisher',parent)
-        r.mark('verify-and-replace-musl-runtime')
-        candidate, context = overlay(r,name,parent)
-        r.actual['after'][name] = candidate
-        add(r,'candidate',candidate,context)
-    else:
-        add(r,'candidate',parent)
-        need(r.images['candidate']==pins()[name]['image_id'],'Unexpected Bazarr publisher')
+    r.mark('verify-and-replace-'+('musl-runtime' if name=='lidarr' else 'bazarr-certifi'))
+    candidate, context = overlay(r,name,parent)
+    r.actual['after'][name] = candidate
+    add(r,'candidate',candidate,context)
     return r, Media(r,data)
 
 
