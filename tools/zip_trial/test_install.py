@@ -72,6 +72,23 @@ def get(url):
     finally:
         c.close()
 
+def windows_client():
+    if os.environ.get('TRIAL_WSL')!='1':
+        return
+    endpoint=data_checks.CASES[name][2] if name in data_checks.CASES else {
+        'glance':'/home','uptime-kuma':'/dashboard','beszel':'/api/beszel/first-run',
+        'stirling-pdf':'/api/v1/info/status'}[name]
+    deadline=time.monotonic()+70
+    while True:
+        p=subprocess.run(['/mnt/c/Windows/System32/curl.exe','-sS','--max-time','8',
+                          '--noproxy','*','-o','NUL','-w','%{http_code}',
+                          'http://127.0.0.1:'+str(plan['port'])+endpoint],capture_output=True,timeout=15)
+        if p.returncode==0 and re.fullmatch(rb'(?:2[0-9][0-9]|30[12378])',p.stdout):
+            mark('windows-client-'+p.stdout.decode())
+            return
+        check(time.monotonic()<deadline,'windows-loopback-unavailable')
+        time.sleep(3)
+
 def test():
     global plan
     check(os.getenv('RUNNER_ENVIRONMENT')=='github-hosted' and not root.exists(),'fresh-root')
@@ -113,9 +130,11 @@ def test():
     suite=data_checks if name in data_checks.CASES else utilities
     suite.exercise(name,cmd,get,check,mark)
     mark('application-exercise')
+    windows_client()
     check(cmd('stop')['state']=='stopped','stop')
     check(cmd('up')['state']=='running','restart')
     suite.verify_after(name,cmd,get,check,mark)
+    windows_client()
     mark('restart-verified')
     check(cmd('stop')['state']=='stopped','stop-after-test')
     check(cmd('remove')['state']=='removed','remove')
@@ -148,6 +167,12 @@ except Exception as exc:
                 row=json.loads(subprocess.check_output(['docker','inspect',cid],timeout=30))[0]
                 print('container',row['Config']['Labels'].get('com.docker.compose.service'),row['State']['Status'],row['State'].get('Health',{}).get('Status'))
                 print('Limits',[(k,row['HostConfig'].get(k)) for k in ('Memory','MemoryReservation','MemorySwap','NanoCpus','PidsLimit')])
+                if name=='stirling-pdf':
+                    logs=subprocess.run(['docker','logs','--tail','400',cid],capture_output=True,timeout=20)
+                    logs=(logs.stdout+logs.stderr).lower()
+                    keywords=['permission denied','operation not permitted','read-only file system','failed to start','address already in use','outofmemory','connection refused','no such file','database may be already in use','already exists','accessdeniedexception','invalid','fatal','segmentation fault','not writable','error creating bean','unable to access','oom','denied','failed to bind','cannot create','unsatisfieddependencyexception']
+                    print('Health',row['State']['ExitCode'],row['State']['OOMKilled'],row['RestartCount'],[k for k in keywords if k.encode() in logs])
+                    print('Health exceptions',sorted(set(re.findall(rb'[a-z]{1,70}exception',logs)))[:14])
                 for mount in row['Mounts']:
                     if mount['Type']=='bind' and 'Fresh Test' in mount['Source']:
                         print('test mount', mount['Source'])
