@@ -152,7 +152,10 @@ class WindowsLauncherTests(unittest.TestCase):
                     argv, stdin = json.loads(result.stdout)
                     self.assertEqual(stdin, confirmation)
                     self.assertEqual(argv[:5], ['--distribution', 'Ubuntu-24.04', '--user', 'alex', '--cd'])
-                    self.assertEqual(Path(argv[5]), wrapper.parent)
+                    # Windows may give Python an 8.3 TEMP alias while
+                    # PowerShell expands the script directory to its long name.
+                    # Compare the actual directory and keep all other args exact.
+                    self.assertTrue(Path(argv[5]).samefile(wrapper.parent))
                     self.assertEqual(argv[6:11], ['--exec', '/usr/bin/python3', '-I', '-B', '-c'])
                     self.assertEqual(argv[11], PREFLIGHT)
                     self.assertEqual(argv[12:], ['Resume', 'Fresh Test', 'glance,uptime-kuma'])
