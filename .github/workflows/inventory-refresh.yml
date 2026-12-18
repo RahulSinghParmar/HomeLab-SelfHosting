@@ -1,0 +1,33 @@
+name: Recheck recorded image inventories
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  refresh:
+    name: Rescan 40 pinned candidate inventories
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verify roster and download authenticated pinned archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I -B security/refresh/trial.py fetch
+      - name: Refresh vulnerability data once and check all inventories
+        run: python -I -B security/refresh/trial.py scan
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: candidate-inventory-refresh
+          path: ${{ runner.temp }}/refresh/refresh.json
+          if-no-files-found: error
+          retention-days: 30

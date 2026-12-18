@@ -1,0 +1,152 @@
+{
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48786909064/job/149989535210": {
+    "id": 16523994015,
+    "name": "custom-image-nextcloud",
+    "sha256": "f592af575d26f3ec62da3cdeddee6e7c29369f362e2a1f35f881ec5a4bb86c36",
+    "size": 153574
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48793591686/job/150012781096": {
+    "id": 16527029018,
+    "name": "custom-image-code-server",
+    "sha256": "95a0341041042542be8a6e2843e24b8fd039cca4b5c39303fd160ce21d99eaf5",
+    "size": 260405
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835134570/job/150159739019": {
+    "id": 16550968859,
+    "name": "personal-data-nextcloud",
+    "sha256": "92d9145fdf4dc4fd451bdfb5cd20edd51c0ed9cb8920dbe011d44487bfd4020a",
+    "size": 174717
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835140285/job/150159757042": {
+    "id": 16552550281,
+    "name": "personal-data-paperless",
+    "sha256": "aa5ed4c27131744a26c4404be0c1e9cc4008dcc7daaa78b4dcac4bc70cd35fe6",
+    "size": 453147
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835452292/job/150160858913": {
+    "id": 16550869902,
+    "name": "personal-data-vaultwarden",
+    "sha256": "b431046c625df782cf923f2610b8f056cbe488520ba00382e6805ea7a9df63bc",
+    "size": 11961
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48836785027/job/150165614823": {
+    "id": 16553041533,
+    "name": "personal-data-immich",
+    "sha256": "03c85a6e134a2849702241bc55338ea468c98ad272c30cfb7dd0014949587727",
+    "size": 326594
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48840628931/job/150179321577": {
+    "id": 16554739709,
+    "name": "personal-data-firefly",
+    "sha256": "6c32ea6749f120a957b56a128c79568c9ba00b0af6b8676b715d0b4f77df13dc",
+    "size": 157596
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48845990592/job/150198410700": {
+    "id": 16556378112,
+    "name": "personal-data-karakeep",
+    "sha256": "fc7bc8e232c22f5ba98600a18a6ec083257e4f94b9d29a40c5b7da0557dea999",
+    "size": 297575
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48847439989/job/150203604091": {
+    "id": 16556609484,
+    "name": "personal-data-affine",
+    "sha256": "7943bbecb21c27720fd78341295d11dba53b540f8fd144b7a059cef4f8d1b841",
+    "size": 199985
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48906247254/job/150409805089": {
+    "id": 16586352504,
+    "name": "control-image-portainer",
+    "sha256": "beb156b9921cd3eb8c778cd1af8e103cef480ed55443c8d9f297ec5fe5452b63",
+    "size": 228728
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48906629749/job/150411115966": {
+    "id": 16586498057,
+    "name": "control-image-matrix",
+    "sha256": "6c3abecb01a3e9793336ed795a7b7b36c810d6eb4bbc7e045989efe6ad03b947",
+    "size": 89940
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48908207961/job/150416525796": {
+    "id": 16588020007,
+    "name": "control-image-beszel",
+    "sha256": "5ef0f5c7e8dd1c3cb879a477092cb4f3d2c8d8f8fc681dedb0a040ee24e2a447",
+    "size": 23332
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48909636567/job/150421433714": {
+    "id": 16588441980,
+    "name": "control-image-stirling",
+    "sha256": "3e440c77e4506cc720b6b4223258a306f8f4db72f4034e77646b43eb9b4d93a1",
+    "size": 153204
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042110291/job/150850743892": {
+    "id": 16645896106,
+    "name": "batch4-media-index",
+    "sha256": "91815c5c4b736fe63edaa6c3a35a10ed3876a420bc8ca9fad5b9048bc8e94c05",
+    "size": 252627
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042112646/job/150850751541": {
+    "id": 16645189286,
+    "name": "batch4-media-video",
+    "sha256": "5ed86973a1f4ce7cdab00a7871021ecd380727bfb53af7716f59a93c73363827",
+    "size": 327369
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042540508/job/150852126299": {
+    "id": 16645138035,
+    "name": "batch4-media-client",
+    "sha256": "7b0af7d738d3c2b46121b4fe4c788035b7007a21a5fc345035c9b13dd567946a",
+    "size": 24056
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49043284110/job/150854526405": {
+    "id": 16646148034,
+    "name": "batch4-browser",
+    "sha256": "5f6784392179686071858165aa0373f2fc953a5ac3169d539ff77252d9692811",
+    "size": 156050
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49043289699/job/150854542921": {
+    "id": 16645139043,
+    "name": "batch4-jellyfin",
+    "sha256": "10ad4fdecedeb91ae40418711f30a44437c13f79037806a553cea4468edc4518",
+    "size": 67497
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50221241463/job/154889076131": {
+    "id": 17193985871,
+    "name": "media-update-lidarr",
+    "sha256": "9d8b38c5af147bbc55635d6364373bdfb4e83573479b7b9cf41a87c74fd46a2c",
+    "size": 191476
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50222971858/job/154894680949": {
+    "id": 17194459713,
+    "name": "media-update-bazarr",
+    "sha256": "676a5ee7eca34ca76eb4ed3272539db270b0b1260f74069764cc46b8fc499d39",
+    "size": 60716
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50223412907/job/154896110183": {
+    "id": 17193509456,
+    "name": "media-update-immich",
+    "sha256": "6edd80dc3a1a7019b1288c765d8a384c330a955db9781862cebc22bec8e2c262",
+    "size": 273806
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50226247942/job/154905364619": {
+    "id": 17195822939,
+    "name": "spawn-update-affine",
+    "sha256": "98280a65cb6eeefb462a6a4d0118efbba4ea1c608614f3a4c2c8c0e1bb177c08",
+    "size": 98865
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50227174467/job/154908351560": {
+    "id": 17195662859,
+    "name": "spawn-update-seerr",
+    "sha256": "263e7e47c9524dc7fcb1130ea2cec3132f4cc740e881be131a6bbbeeb49133b8",
+    "size": 151936
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50232575593/job/154925895814": {
+    "id": 17198621640,
+    "name": "go-update-matrix",
+    "sha256": "ba192007fffbb951cade4f0fd78da79a9a68d964fe12cea2a103fee9f48d93ca",
+    "size": 77978
+  },
+  "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50236370224/job/154938264495": {
+    "id": 17199468273,
+    "name": "kuma-update-kuma",
+    "sha256": "91266f5dd43076fdcd0fa8e52e80a3e4cd6439cda82e5f7fc4b07174cec903de",
+    "size": 173222
+  }
+}
