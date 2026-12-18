@@ -53,8 +53,9 @@ class Media(mt.MediaLifecycle):
 
     def content(self, plan, pair, cred, phase, label, shared, *, seed=False):
         result = super().content(plan, pair, cred, phase, label, shared, seed=seed)
-        name, = self.roles
-        row = self.runtime.bind_images(pair)[name]
+        name = self.runtime.profile
+        rows = self.runtime.bind_images(pair)
+        row = rows[name]
         observed = {'image':row['Image']}
         if name == 'lidarr':
             status = mt.fixtures.value(plan['ports'][name], '/api/v1/system/status', key=cred[name])
@@ -62,6 +63,7 @@ class Media(mt.MediaLifecycle):
             need(version == ('8.0.27' if phase == 'before' else '8.0.34'), 'Unexpected live .NET version')
             observed['dotnet'] = version
         else:
+            observed['companion'] = rows['radarr']['Image']
             script = ("import sys\nsys.path.insert(0, '/app/bazarr/bin/libs')\n"+TRUST+
                       "\nprint(certifi.__version__, certifi.where())")
             version, path = self.runtime.text(['docker','exec',row['Id'],'python3','-I','-B','-c',script]).split()

@@ -31,8 +31,11 @@ def add(r, key, ref, inputs=None):
 
 def media(args):
     name = args.profile
-    mt.GROUPS[name] = (name,)
+    mt.GROUPS[name] = ('bazarr','radarr') if name == 'bazarr' else (name,)
     data = mt.policy()
+    if name == 'bazarr':
+        # Respect the library manager dependency, keep the companion fixed.
+        data['components']['radarr']['before'] = data['components']['radarr']['after']
     row = data['components'][name]
     row['before'] = row['after']
     row['after'] = {'image':pins()[name]['ref'], 'version':'1.6.3' if name=='bazarr' else '3.1.6.5079'}
@@ -101,6 +104,8 @@ def trial(args):
     for key, image in r.images.items():
         r.scan(key)
         scan_binding(r.scans[key],image,r.contexts[key])
+        print(json.dumps({'critical_packages':sorted({v['package'] for v in r.scans[key]['vulnerabilities']
+                                                       if v['severity']=='CRITICAL'})}),flush=True)
         write_private(args.output.with_name(name+'-'+key+'-sbom.json'),r.sboms[key])
         print(json.dumps({'variant':key,'counts':r.scans[key]['vulnerability_counts']}),flush=True)
     if name == 'immich':

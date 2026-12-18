@@ -42,7 +42,9 @@ def donor(payload):
     with tarfile.open(fileobj=io.BytesIO(payload), mode='r:gz') as archive:
         for item in archive:
             path = PurePosixPath(item.name)
-            if not item.isfile():
+            # Both frameworks have a .version marker. Neither marker belongs to
+            # the self-contained runtime. Keep the native createdump utility.
+            if not item.isfile() or path.name == '.version':
                 continue
             if path.parent.as_posix() in {'shared/'+name+'/'+NEW for name in PACKS} | {'host/fxr/'+NEW}:
                 need(path.name not in files and item.size < 100_000_000, 'Duplicate or oversized runtime member')
