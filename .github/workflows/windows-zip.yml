@@ -1,4 +1,4 @@
-name: Windows path fix and combined menu check
+name: Windows resource and loopback checks
 on:
   push:
     branches: ['validation/windows-zip-1.0.0']
@@ -8,9 +8,9 @@ jobs:
   windows:
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 6
       matrix:
-        apps: [glance, vaultwarden, all-plans]
+        apps: [vaultwarden, immich, nextcloud, karakeep, paperless-ngx, firefly-iii]
     runs-on: windows-2025
     timeout-minutes: 55
     steps:
@@ -28,12 +28,5 @@ jobs:
         shell: pwsh
         timeout-minutes: 10
         run: ./tools/zip_trial/engine.ps1
-      - name: Check all eleven unmodified plans
-        if: matrix.apps == 'all-plans'
-        run: python -I -B tools/zip_trial/combined.py
-      - name: Apply isolated Windows drive candidate
-        if: matrix.apps != 'all-plans'
-        run: python -I -B tools/zip_trial/candidate.py
-      - name: Run launcher with isolated candidate
-        if: matrix.apps != 'all-plans'
+      - name: Run original launcher
         run: python -I -B tools/zip_trial/test_install.py ${{ matrix.apps }}
