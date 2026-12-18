@@ -15,9 +15,36 @@ from homelab.privatefs import windows_acl
 
 
 class ReleasePreparationTests(unittest.TestCase):
-    def test_stable_archive_cannot_be_selected(self):
+    def test_unreviewed_stable_archive_cannot_be_selected(self):
         with self.assertRaises(ConfigError):
             module.archive_bytes({}, {}, 'a'*40, '1.0.0')
+        with self.assertRaises(ConfigError):
+            module.archive_bytes({}, {}, 'a'*40, '1.0.1')
+
+    def test_installation_kit_preserves_runtime_and_production_boundaries(self):
+        root = module.ROOT
+        paths = ['Start-HomeLab.cmd', 'homelab_cli.py', 'bootstrap.sh', 'bootstrap.ps1',
+                 'setup-windows.ps1', 'docs/release-support.json', 'docs/local-install.md',
+                 'docs/releases/v1.0.0.md', 'LICENSE']
+        for directory in ('homelab', 'modules', 'catalog'):
+            paths.extend(p.relative_to(root).as_posix() for p in (root/directory).rglob('*')
+                         if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc')
+        files = {name: (root/name).read_bytes().replace(b'\r\n', b'\n') for name in paths}
+        result = module.archive_bytes(files, {}, 'a'*40, '1.0.0')
+        with zipfile.ZipFile(io.BytesIO(result)) as archive:
+            manifest = json.loads(archive.read('HomeLab-SelfHosting-1.0.0/RELEASE-MANIFEST.json'))
+        self.assertEqual(manifest['release_scope'], 'local-installation-toolkit')
+        self.assertFalse(manifest['production_approved'])
+        self.assertFalse(manifest['stable_publication_allowed'])
+        for name in ['homelab/start.py', 'Start-HomeLab.cmd', 'catalog/services.json']:
+            with self.subTest(name=name), self.assertRaises(ConfigError):
+                module.check_installer({**files, name: files[name]+b' '}, '1.0.0')
+        record = json.loads(files['docs/release-support.json'])
+        for key, value in [('stable_publication_allowed',True), ('release_scope','full-production'),
+                           ('phase10_complete',True), ('general_catalog_installer',True)]:
+            edited = json.dumps({**record,key:value}).encode()
+            with self.subTest(key=key), self.assertRaises(ConfigError):
+                module.check_installer({**files,'docs/release-support.json':edited}, '1.0.0')
 
     def test_source_archive_is_deterministic_and_has_exact_hash_manifest(self):
         files = {'README.md': b'Synthetic release\n', 'bootstrap.sh': b'echo ready\n'}

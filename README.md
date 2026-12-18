@@ -6,7 +6,7 @@ Choose the apps you want to run on your own computer. The guided installer check
 
 ## Start in one command
 
-Use this checkout or the RC2 source kit with Python 3.12+ and a local Linux amd64 Docker engine with Compose v2. On Windows, start Docker Desktop and double-click **Start-HomeLab.cmd**. From a terminal, run the following command in the project folder.
+Download the [v1.0.0 installation ZIP](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/releases/download/v1.0.0/HomeLab-SelfHosting-1.0.0.zip), [verify the checksum](docs/first-run.md) and extract it. You need Python 3.12+ and a local Linux amd64 Docker engine with Compose v2. On Windows, start Docker Desktop and double-click **Start-HomeLab.cmd**. From a terminal, run the following command in the project folder.
 
 ```sh
 python -I -B homelab_cli.py start
@@ -19,7 +19,7 @@ python -I -B homelab_cli.py start
 
 **11 local profiles** cover Glance, Uptime Kuma, Beszel, Stirling-PDF, Paperless-ngx, AFFiNE, Nextcloud, Firefly III, Vaultwarden, Karakeep and Immich. The [installation guide](docs/local-install.md) includes port choices, planning without downloads and resuming skipped apps.
 
-**Release status** — 1.0.0-rc.2 is prepared for local trials. The latest published candidate is [RC1](docs/releases/v1.0.0-rc.1.md), which predates the menu. Use sample data and loopback access. [Production acceptance](docs/production-acceptance.md) remains open.
+**[v1.0.0 release notes](docs/releases/v1.0.0.md)** — This release covers the local installer. Application profiles remain experimental. Use sample data and loopback access. [Production acceptance](docs/production-acceptance.md) remains open.
 
 ### Planning without Docker
 

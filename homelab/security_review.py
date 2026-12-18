@@ -122,9 +122,7 @@ def classify_secret_findings(scan, files, controller_sha):
     """Retain every observation; recognize only exact reviewed text/computed hashes."""
     rules=load_json(ROOT/'modules/releases/scanner-triage.json')
     need(rules['contract']==CONTRACT,'Triage policy mismatch')
-    manifest={'kind':'homelab-source-release-manifest','contract':releases.CONTRACT,'version':__version__,
-              'source_commit':controller_sha,'stable_publication_allowed':False,
-              'files':{name:hashlib.sha256(payload).hexdigest() for name,payload in sorted(files.items())}}
+    manifest = releases.source_manifest(files, controller_sha, __version__)
     payload=releases.json_bytes(manifest); lines=payload.splitlines()
     archive_path=f'HomeLab-SelfHosting-{__version__}.zip!HomeLab-SelfHosting-{__version__}/RELEASE-MANIFEST.json'
     archive_prefix=f'HomeLab-SelfHosting-{__version__}.zip!HomeLab-SelfHosting-{__version__}/'

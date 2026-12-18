@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased — 1.0.0-rc.2
+## [1.0.0](docs/releases/v1.0.0.md) — Local installation toolkit
+
+- Package a reproducible installation ZIP with versioned instructions and a file manifest. Application profiles remain experimental. Full production certification is outside this release.
 
 - Add a [guided local installer](docs/local-install.md) for 11 app profiles, a Windows launcher, distinct local ports, digest-pinned downloads and resumable private plans. Existing image defaults stay in place.
 

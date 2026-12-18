@@ -10,7 +10,7 @@ from tools.production_acceptance_trial import policy as acceptance_policy
 
 
 def validate_phase10(root=ROOT):
-    if __version__ != '1.0.0-rc.2': raise ValueError('Phase 10 version drift')
+    if __version__ != '1.0.0': raise ValueError('Phase 10 version drift')
     support(root)
     acceptance_policy(root)
     for relative in ('docs/production-acceptance.md','docs/validation/production-acceptance.json',

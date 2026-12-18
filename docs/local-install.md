@@ -1,6 +1,6 @@
 # Install applications locally
 
-Use the extracted RC2 source or the matching reviewed checkout. The older RC1 release predates this menu. Start with Glance and sample data. Each selected application uses a new Compose project. The launcher leaves existing deployments alone.
+Extract the [v1.0.0 installation ZIP](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/releases/download/v1.0.0/HomeLab-SelfHosting-1.0.0.zip) or use the matching checkout. Start with Glance and sample data. Each selected application uses a new Compose project. The launcher leaves existing deployments alone.
 
 ## Before you begin
 

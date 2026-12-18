@@ -1,8 +1,8 @@
 # First run
 
-For the current checkout, use [guided local installation](local-install.md) to launch selected applications. This page covers offline planning and verification of the previously published RC1 kit.
+Use [guided local installation](local-install.md) to launch selected applications. This page covers source verification and offline planning.
 
-Start with a reviewed prerelease and offline planning. The general planner does not deploy the catalog. Individual application adapters have separate permissions, supported environments and recovery procedures. Keep your existing server running while learning the workflow.
+Start with the local toolkit. The general planner allows you to explore 21 modules offline. Application adapters have separate permissions, supported environments and recovery procedures.
 
 ## 1. Choose your environment
 
@@ -10,15 +10,15 @@ Read the [support matrix and module boundaries](release-support.md). Windows amd
 
 On Windows without Python, follow [private Windows setup](windows-clean-install.md). It does not install Docker or reboot. If script policy prevents a launcher from running, use an available Python interpreter; do not weaken the policy to follow this guide.
 
-Obtain the reviewed source ZIP and `SHA256SUMS` from [the releases page](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/releases). Verify the ZIP before extraction:
+Download the named ZIP and `SHA256SUMS` from the [v1.0.0 release](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/releases/tag/v1.0.0). Calculate the hash before extraction.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\HomeLab-SelfHosting-1.0.0-rc.1.zip
+Get-FileHash -Algorithm SHA256 .\HomeLab-SelfHosting-1.0.0.zip
 ```
 
 ```sh
-sha256sum HomeLab-SelfHosting-1.0.0-rc.1.zip
-# macOS: shasum -a 256 HomeLab-SelfHosting-1.0.0-rc.1.zip
+sha256sum HomeLab-SelfHosting-1.0.0.zip
+# macOS: shasum -a 256 HomeLab-SelfHosting-1.0.0.zip
 ```
 
 Compare the result with the matching `SHA256SUMS` line from the same trusted release. A checksum detects changed bytes; it does not establish the publisher's identity by itself. The ZIP contains a per-file `RELEASE-MANIFEST.json`. Source archives exclude your server settings, data, container images and recovery keys.
@@ -68,7 +68,7 @@ The plan retains `execution_allowed: false` and no deployment operations. Exit 0
 
 Open [the documentation hub](README.md) and read the selected module's guide, validation record and restore procedure. Begin with new isolated storage and synthetic content. Review the complete plan ID before a module-specific apply. Do not point a trial at production data or replace an existing Compose project.
 
-Follow [daily operations](operations.md), [troubleshooting](troubleshooting.md) and [controlled updates/rollback](upgrade-rollback.md). Public routing is a separate opt-in step in [public access](public-access.md). The [production release checklist](production-release.md) explains why stable `1.0.0` remains blocked.
+See [daily operations](operations.md), [troubleshooting](troubleshooting.md) and [controlled updates](upgrade-rollback.md). Keep trial profiles private. See [production prerequisites](production-release.md) before considering a migration.
 
 For an actual selected application install, rendered browser checks and controlled recovery, continue with [the new-user application walkthrough](new-user-walkthrough.md).
 

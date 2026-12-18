@@ -1,4 +1,4 @@
-"""Read-only release assessment and reproducible, tracked-source prerelease kits."""
+"""Read-only release assessment and reproducible, tracked-source installation kits."""
 from __future__ import annotations
 
 import hashlib
@@ -20,6 +20,9 @@ from .privatefs import safe_path
 from .recovery_readiness import policy as recovery_policy
 
 CONTRACT = 'production-release-preparation-v1'
+INSTALLER_SCOPE = 'local-installation-toolkit'
+# Runtime from 4c1d3985449bdbbb65e9570814cd2554c4f585d9 with only version labels normalized.
+INSTALLER_DIGEST = 'adadb7ce7f2ab0e6ea95c40c903fc454f81db82fe4cee9a7b049586cf89c847e'
 ADDITIONAL_GATES = [
     'phase8-external-access-policy-and-client-acceptance',
     'maintained-secret-scanner-and-full-history-review',
@@ -168,16 +171,56 @@ def inventory(files):
             'reproducible_custom_image_builds_certified': False}
 
 
+def installer_digest(files):
+    """Match RC2 application code and image inputs independently of documentation and package metadata."""
+    selected = {}
+    for name, data in files.items():
+        if name in ('homelab/releases.py', 'homelab/security_review.py'):
+            continue
+        if name.startswith(('homelab/', 'modules/', 'catalog/')) or name in (
+                'Start-HomeLab.cmd', 'homelab_cli.py', 'bootstrap.sh', 'bootstrap.ps1', 'setup-windows.ps1'):
+            if name in ('homelab/__init__.py', 'catalog/services.json'):
+                data = data.replace(b'"1.0.0-rc.2"', b'"1.0.0"', 1)
+            selected[name] = hashlib.sha256(data).hexdigest()
+    return hashlib.sha256(json_bytes(selected)).hexdigest()
+
+
+def check_installer(files, version):
+    need(version == __version__ == '1.0.0' and installer_digest(files) == INSTALLER_DIGEST,
+         'Local installer inputs differ from reviewed RC2')
+    metadata = json.loads(files['docs/release-support.json'])
+    need(metadata['version'] == json.loads(files['catalog/services.json'])['release'] == version
+         and b'__version__ = "1.0.0"' in files['homelab/__init__.py']
+         and metadata['release_scope'] == INSTALLER_SCOPE
+         and metadata['stable_publication_allowed'] is False
+         and metadata['phase10_complete'] is False
+         and metadata['general_catalog_installer'] is False
+         and metadata['module_support'] == 'experimental-with-recorded-profiles'
+         and files.get('docs/releases/v1.0.0.md') and files.get('docs/local-install.md'),
+         'Local installer scope, version or support record changed')
+
+
+def source_manifest(files, commit, version):
+    manifest = {'kind': 'homelab-source-release-manifest', 'contract': CONTRACT,
+                'version': version, 'source_commit': commit, 'stable_publication_allowed': False,
+                'files': {name: hashlib.sha256(payload).hexdigest() for name, payload in sorted(files.items())}}
+    if version == '1.0.0':
+        manifest.update(release_scope=INSTALLER_SCOPE, production_approved=False,
+                        installer_inputs_sha256=INSTALLER_DIGEST)
+    return manifest
+
+
 def archive_bytes(files, modes, commit, version):
-    need(re.fullmatch(r'\d+\.\d+\.\d+-(?:alpha|rc)\.\d+', version),
-         'This preparatory packager only permits prereleases; stable promotion is blocked')
+    if version == '1.0.0':
+        check_installer(files, version)
+    else:
+        need(re.fullmatch(r'\d+\.\d+\.\d+-(?:alpha|rc)\.\d+', version),
+             'Unsupported release scope. Full production approval remains blocked.')
     need('RELEASE-MANIFEST.json' not in files and len({name.casefold() for name in files}) == len(files),
          'Reserved manifest or case-colliding member')
     for name in files:
         portable_name(name)
-    manifest = {'kind': 'homelab-source-release-manifest', 'contract': CONTRACT,
-                'version': version, 'source_commit': commit, 'stable_publication_allowed': False,
-                'files': {name: hashlib.sha256(payload).hexdigest() for name, payload in sorted(files.items())}}
+    manifest = source_manifest(files, commit, version)
     members = {**files, 'RELEASE-MANIFEST.json': json_bytes(manifest)}
     output = io.BytesIO()
     with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_STORED) as archive:
@@ -218,6 +261,9 @@ def verify_first_run(reports, controller_sha):
 
 def package(destination: Path, recovery_review: Path):
     assessment = assess(recovery_review)
+    installer = __version__ == '1.0.0'
+    if installer:
+        assessment.update(release_scope=INSTALLER_SCOPE, production_approved=False)
     commit, files, modes = source_files()
     scan_source(files)
     need(files['homelab/__init__.py'] == (ROOT/'homelab/__init__.py').read_bytes(), 'Running/source version mismatch')
@@ -238,7 +284,7 @@ def package(destination: Path, recovery_review: Path):
             stream.write(payload)
             stream.flush()
             os.fsync(stream.fileno())
-    return {'kind': 'homelab-prerelease-source-package', 'contract': CONTRACT, 'version': __version__,
+    return {'kind': 'homelab-local-installer' if installer else 'homelab-prerelease-source-package', 'contract': CONTRACT, 'version': __version__,
             'source_commit': commit, 'file_count': len(files), 'artifact_count': len(artifacts),
             'source_archive_sha256': hashlib.sha256(archive).hexdigest(),
             'stable_publication_allowed': False, 'phase10_complete': False, 'services_changed': False}

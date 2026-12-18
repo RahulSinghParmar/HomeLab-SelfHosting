@@ -94,11 +94,12 @@ class ArtifactLicenses(unittest.TestCase):
         commit = "0" * 40
         files = {"LICENSE": b"MIT License"}
         modes = {"LICENSE": 0o100644}
-        with tempfile.TemporaryDirectory() as temp, patch.object(
+        # Exercise the historical prerelease format on a minimal synthetic input.
+        with tempfile.TemporaryDirectory() as temp, patch('homelab.__version__', '1.0.0-rc.2'), patch.object(
             releases, "source_files", return_value=(commit, files, modes)
         ):
             archive = Path(temp) / "source.zip"
-            archive.write_bytes(releases.archive_bytes(files, modes, commit, releases.__version__))
+            archive.write_bytes(releases.archive_bytes(files, modes, commit, '1.0.0-rc.2'))
             self.assertEqual(v.verify_source_kit(archive)["source_commit"], commit)
             archive.write_bytes(archive.read_bytes() + b"extra")
             with self.assertRaisesRegex(ValueError, "differs"):

@@ -1,8 +1,8 @@
 # Releases and versioning
 
-The [guided installer](../local-install.md) is prepared as 1.0.0-rc.2 and remains unpublished. Older prereleases without attached assets were retired. Their notes remain here for historical reference. Stable milestones and releases with attached evidence were retained.
+**[v1.0.0 — Local installation toolkit](v1.0.0.md)** includes guided setup for 11 applications. Earlier prereleases without attached assets have been retired. Their historical notes remain below.
 
-Current handoff: **[1.0.0-rc.1](v1.0.0-rc.1.md)**, a prerelease with [maintenance guidance](../maintenance-guide.md), [module/platform support boundaries](../release-support.md) and explicit stable blockers. Latest stable milestone: **[0.8.0](v0.8.0.md)**. A release-candidate label does not waive acceptance gates.
+[Installation](../local-install.md) · [Maintenance](../maintenance-guide.md) · [Module and platform support](../release-support.md) · [Full production criteria](../production-acceptance.md)
 
 ## Version policy
 
@@ -28,7 +28,9 @@ Never reuse a version or move an existing tag. If a published release needs corr
 7. Create an annotated tag and matching GitHub release from that commit; mark alpha/RC versions as prereleases.
 8. Start the next update from a clean synchronized branch.
 
-## Published notes
+## Release history
+
+- [1.0.0](v1.0.0.md) — Guided local installation toolkit
 
 - [0.1.0](v0.1.0.md) — repository foundation
 - [0.2.0](v0.2.0.md) — configuration discovery

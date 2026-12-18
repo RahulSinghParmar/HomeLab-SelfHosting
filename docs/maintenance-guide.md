@@ -1,6 +1,6 @@
 # Maintenance and recovery guide
 
-**Release candidate: 1.0.0-rc.1. Stable production acceptance is blocked.** Use the [module/platform matrix](release-support.md) before installing or updating a service. This source release changes no running server. The toolkit supports reviewed planning and bounded adapters; it is not an unattended installer for the whole catalog.
+**Local installation toolkit v1.0.0.** Use the [module and platform matrix](release-support.md) before installing or updating a service. The launcher starts only explicitly confirmed profiles. Production acceptance remains open.
 
 ## Keep one private operations record
 
