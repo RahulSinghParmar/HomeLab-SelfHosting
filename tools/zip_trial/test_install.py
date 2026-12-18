@@ -1,17 +1,119 @@
-import subprocess, sys, os, json
+"""Exercise the immutable release via its public commands, with disposable storage only."""
+import http.client
+import json
+import os
 from pathlib import Path
-assert os.getenv('RUNNER_ENVIRONMENT')=='github-hosted'
-d=Path(os.environ['RUNNER_TEMP'])
-src=d/'Published Kit/HomeLab-SelfHosting-1.0.0'
-root=d/'Fresh Test'
-r=subprocess.run([os.environ['COMSPEC'],'/d','/c','Start-HomeLab.cmd'],cwd=src,input=f'glance\n\n{root}\n\n\n',text=True,capture_output=True,timeout=150)
-print('Menu',r.returncode,'Skipped glance.' in r.stdout)
-if r.returncode: print(r.stderr[-280:]);sys.exit(1)
-plan=json.loads((root/'glance.json').read_bytes())
-assert plan['platform']=='windows' and plan['access']=='loopback'
-p=subprocess.run([sys.executable,'-I','-B','homelab_cli.py','start','--resume','--root',str(root),'--apps','glance'],cwd=src,input=plan['plan_id']+'\n',text=True,timeout=400)
-if p.returncode:
-    subprocess.run(['docker','ps','-a','--format','{{.ID}} {{.Status}}'])
-    for cid in subprocess.check_output(['docker','ps','-aq']).decode().split():
-        subprocess.run(['docker','inspect','--format','{{json .Mounts}}',cid])
+import re
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import data_checks
+import utilities
+
+APPS = {'glance':'glance', 'uptime-kuma':'kuma', 'beszel':'beszel', 'stirling-pdf':'stirling',
+        'paperless-ngx':'paperless', 'affine':'affine', 'nextcloud':'nextcloud', 'firefly-iii':'firefly',
+        'vaultwarden':'vaultwarden', 'karakeep':'karakeep', 'immich':'immich'}
+base = Path(os.environ['RUNNER_TEMP'])
+src = base/'Published Kit/HomeLab-SelfHosting-1.0.0'
+python = [sys.executable, '-I', '-B', 'homelab_cli.py']
+name = sys.argv[1]
+app = APPS[name]
+root = base/'Fresh Test'
+path = root/(name+'.json')
+stages = []
+
+def check(condition, reason):
+    if not condition:
+        raise RuntimeError(reason)
+
+def mark(label):
+    stages.append(label)
+    print('OK',name,label,flush=True)
+
+def proc(args, label, reply='', timeout=1000):
+    result=subprocess.run(args, cwd=src, text=True, encoding='utf-8',errors='replace',
+                          input=reply,capture_output=True,timeout=timeout)
+    if result.returncode:
+        reason=next((s for s in result.stderr.splitlines() if s.startswith('ERROR: ')), '')
+        # Only CLI diagnostics and stage names may appear in logs.
+        if not re.fullmatch(r'ERROR: [A-Za-z0-9 ;.,()_/-]{1,180}',reason):
+            reason='exit '+str(result.returncode)
+        step=[s.split(' ')[0] for s in result.stdout.splitlines() if s.startswith(('Starting ', 'Fetching '))]
+        raise RuntimeError(label+' '+str(step[-1:])+' '+reason)
+    return result.stdout
+
+def cmd(verb,*extra):
+    args=python+[app,verb,'--plan',str(path)]
+    if verb not in ('status','inspect-monitors','inspect-metrics'):
+        args+=['--confirm', plan['plan_id']]
+    return json.loads(proc(args+list(extra),verb,timeout=1450))
+
+def get(url):
+    c=http.client.HTTPConnection('127.0.0.1',plan['port'],timeout=8)
+    try:
+        c.request('GET',url)
+        r=c.getresponse()
+        return r.status,r.read(2500000)
+    except http.client.HTTPException:
+        raise OSError('temporary HTTP response')
+    finally:
+        c.close()
+
+def test():
+    global plan
+    check(os.getenv('RUNNER_ENVIRONMENT')=='github-hosted' and not root.exists(),'fresh-root')
+    check(not proc(['docker','ps','-aq'],'empty-engine').strip(),'foreign-containers')
+    if os.name=='nt':
+        output=proc([os.environ['COMSPEC'],'/d','/c','Start-HomeLab.cmd'],'launcher',
+                    f'{name}\n\n{root}\n\n\n')
+    else:
+        output=proc(python+['start'],'launcher',f'{name}\n\n{root}\n\n')
+    plan=json.loads(path.read_bytes())
+    check(plan['platform']==('windows' if os.name=='nt' else 'linux') and plan['access']=='loopback'
+          and not plan['docker_socket'] and 'Skipped '+name+'.' in output,'menu-plan')
+    check(not proc(['docker','ps','-aq'],'skip-check').strip(),'unexpected-start')
+    mark('launcher-plan-and-skip')
+    response=proc(python+['start','--apps',name,'--resume','--root',str(root)],'install',
+                  plan['plan_id']+'\n',timeout=1900)
+    check('http://127.0.0.1:'+str(plan['port']) in response and cmd('status')['state']=='running','initial-state')
+    mark('confirmed-download-and-install')
+    if name=='affine':
+        browser=json.loads((src/'modules/affine/browser.json').read_bytes())['image']
+        check(re.fullmatch('mcr.microsoft.com/playwright@sha256:[0-9a-f]{64}',browser),'browser-pin')
+        proc(['docker','pull','--platform','linux/amd64',browser],'exercise-browser')
+        mark('additional-test-browser')
+    suite=data_checks if name in data_checks.CASES else utilities
+    suite.exercise(name,cmd,get,check,mark)
+    mark('application-exercise')
+    check(cmd('stop')['state']=='stopped','stop')
+    check(cmd('up')['state']=='running','restart')
+    suite.verify_after(name,cmd,get,check,mark)
+    mark('restart-verified')
+    check(cmd('stop')['state']=='stopped','stop-after-test')
+    check(cmd('remove')['state']=='removed','remove')
+    check(not proc(['docker','ps','-aq'],'cleanup').strip(),'cleanup')
+    mark('cleanup')
+
+try:
+    test()
+except Exception as exc:
+    error=str(exc)[:220] if isinstance(exc,RuntimeError) else type(exc).__name__
+    print('FAILED',name,stages,error,flush=True)
+    if os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted':
+        if 'launcher-plan-and-skip' in stages and name=='glance' and 'mount source drift' in error:
+            try:
+                utilities.verify_after(name,cmd,get,check,mark)
+                print('Direct checks only. Installation failed ownership validation.')
+            except Exception:
+                print('Direct verification unavailable.')
+        if 'launcher-plan-and-skip' in stages:
+            for cid in subprocess.check_output(['docker','ps','-aq'],timeout=30).decode().split():
+                row=json.loads(subprocess.check_output(['docker','inspect',cid],timeout=30))[0]
+                print('container',row['Config']['Labels'].get('com.docker.compose.service'),row['State']['Status'],row['State'].get('Health',{}).get('Status'))
+                for mount in row['Mounts']:
+                    if mount['Type']=='bind' and 'Fresh Test' in mount['Source']:
+                        print('test mount', mount['Source'])
+        subprocess.run(['docker','ps','-a','--format','{{.Label "com.docker.compose.service"}} {{.Status}}'],timeout=30)
     sys.exit(1)

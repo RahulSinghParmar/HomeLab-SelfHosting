@@ -8,9 +8,9 @@ jobs:
   windows:
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 6
       matrix:
-        apps: [glance]
+        apps: ["immich","affine","nextcloud","firefly-iii","paperless-ngx","karakeep","vaultwarden","beszel","stirling-pdf","uptime-kuma","glance"]
     runs-on: windows-2025
     timeout-minutes: 55
     steps:
@@ -26,6 +26,7 @@ jobs:
         run: python -I -B tools/zip_trial/download.py
       - name: Provision clean Windows Linux container engine
         shell: pwsh
+        timeout-minutes: 10
         run: ./tools/zip_trial/engine.ps1
       - name: Run original launcher
         run: python -I -B tools/zip_trial/test_install.py ${{ matrix.apps }}
