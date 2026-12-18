@@ -38,6 +38,21 @@ def run(*args, data=None):
     return subprocess.check_output(args, input=data, timeout=240)
 
 
+def primary_keys(listing):
+    found = []
+    primary = False
+    for line in listing:
+        fields = line.split(':')
+        if fields[0] in ('pub', 'sub'):
+            need(not primary, 'Primary fingerprint missing')
+            primary = fields[0] == 'pub'
+        elif fields[0] == 'fpr' and primary:
+            # GnuPG may emit designated revokers (rvk) between pub and fpr.
+            found.append(fields[9])
+            primary = False
+    need(not primary and sorted(found) == sorted(KEYS.values()), 'Archive key fingerprint mismatch')
+
+
 def keyring(root):
     gpg = ['gpg', '--homedir', str(root), '--no-options', '--batch']
     for name in KEYS:
@@ -46,8 +61,7 @@ def keyring(root):
     ring = root / 'archive.gpg'
     ring.write_bytes(run(*gpg, '--export', *KEYS.values()))
     listing = run(*gpg, '--with-colons', '--show-keys', ring).decode().splitlines()
-    found = {listing[i+1].split(':')[9] for i, line in enumerate(listing) if line.startswith('pub:')}
-    need(found == set(KEYS.values()), 'Archive key fingerprint mismatch')
+    primary_keys(listing)
     return ring
 
 
