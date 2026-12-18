@@ -1,0 +1,19 @@
+{
+  "package": {
+    "name": "cross-spawn",
+    "before": "7.0.6",
+    "version": "7.1.2",
+    "license": "MIT",
+    "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+    "url": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
+    "signature": "MEUCIQC3XHjP0z5KaGuIaP0DFA3aFcKcwwvUe8ueu+PK4wt7xQIgXm72dDhHuXFedP8ggDzfYVSNhDmy2S2cm/bUof8n6zQ="
+  },
+  "expected": {
+    "archive_sha256": "0410553aef3843250cad63603c4d808217ac1ed9f16381879b8617696f64c101",
+    "licenses": {
+      "LICENSE": "aaa78451b6fecd1b9c4594c796c133c0e90cad100372ff8bc6de615e9ef9adf1"
+    },
+    "file_count": 9,
+    "files_sha256": "b44d8eadedddaa5e5eb46409134a179d5133be8c64f3212d9bd1e8f78291417b"
+  }
+}
