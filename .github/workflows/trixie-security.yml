@@ -1,0 +1,49 @@
+name: Hardened Paperless and Trixie upgrade trials
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        description: Paired application trial
+        options: [all, paperless, firefly, nextcloud-data, nextcloud-custom, code-server]
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  trial:
+    name: Paired update and recovery for ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: ${{ fromJSON(inputs.profile == 'all' && '["paperless","code-server","nextcloud-custom","nextcloud-data","firefly"]' || format('["{0}"]', inputs.profile)) }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Require disposable host and free unused preinstalled SDK space
+        run: |
+          test "$GITHUB_ACTIONS" = true
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          test "$GITHUB_REF" = refs/heads/main
+          sudo rm -rf -- /usr/local/lib/android /opt/ghc
+      - name: Validate inputs and compare isolated installs and independent restores
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python -B -m unittest discover -s tests -p test_trixie_build.py
+          python -I -B security/trixie_updates/trial.py "$PROFILE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: trixie-${{ matrix.profile }}
+          path: ${{ runner.temp }}/paired-evidence/*.json
+          if-no-files-found: error
+          retention-days: 30
