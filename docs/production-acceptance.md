@@ -65,6 +65,8 @@ The [Kuma driver and archive review](validation/kuma-dependency-security.md) cle
 
 The [December 18 refresh](validation/critical-image-refresh.md) checked the same 40 inventories against one Trivy database and found **62 critical occurrences across 20 CVE IDs and 3,389 high occurrences**. All five additional critical occurrences have reported fixes. Four involve Linux headers and one involves Django in the Paperless candidate. Keep the original image and inventory counts separate from the publisher comparison. Signed Debian availability, component checks and successful synthetic restores do not authorize deployment or close the security and license gate.
 
+The [follow-up trials](validation/trixie-security.md) verified all five fixes in isolated Linux amd64 images. Fresh scans of five rebuilt baselines and five candidates used the same vulnerability database as the refresh. Replacing only those five roles leaves **57 critical occurrences across 18 CVE IDs and 3,234 high occurrences**. None of the remaining critical entries lists a fixed version in this scan. The 90 successful application checks covered restarts, rollback from original backups and independent candidate restores. The header update leaves the ksmbd finding open. Host kernel exposure, interrupted migrations and deployment on other platforms require separate evidence.
+
 Proceed in these batches, on disposable infrastructure:
 
 1. **S1 — Custom outputs:** build the pinned Nextcloud and code-server definitions away from production; record output digests, installed-package/SBOM evidence and license inventory; scan those actual outputs. Select compatible changes from that evidence. Acceptance requires actual content, backup and recovery behavior, not a base-image scan alone.
@@ -95,8 +97,8 @@ The `controller_commit` in the output identifies the **verifier**, while `assess
 
 When new evidence becomes available, review its original source, bytes, platform, execution scope and required content. Add an implemented intake update and matching tests; never edit the historical report or substitute booleans. Existing RC1 assets/tags remain immutable. This development follow-up is not a new stable release and does not alter the current [support boundaries](release-support.md).
 
-Recommended next command:
+## Recommended next review
 
 ```text
-Continue Phase 10 — Validate the Paperless Django fix and Trixie header updates in isolated builds with fresh scans, upgrade and recovery tests. Keep running services unchanged and v1.0.0 unpublished.
+Continue Phase 10 — Investigate Karakeep's FFmpeg and Mbed TLS findings and validate supported fixes or mitigations in isolation. Keep running services unchanged and v1.0.0 unpublished.
 ```

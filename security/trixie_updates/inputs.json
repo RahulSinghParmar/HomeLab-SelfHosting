@@ -1,0 +1,42 @@
+{
+  "code-server": {
+    "archive": "429b7f85d5ad63eaac07680768b2f7c2355b5b436b88ea07141c970c03e6d099",
+    "artifact_id": 17202078849,
+    "commit": "af3733f53b218c575da80609485afcfbcc6e7169",
+    "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50242200373/job/154957213743",
+    "name": "trixie-code-server",
+    "size": 281009
+  },
+  "firefly": {
+    "archive": "989574b137083ee52cc0d1af803d7f96b493d062df253730fa48971f3738ec2e",
+    "artifact_id": 17203342767,
+    "commit": "af3733f53b218c575da80609485afcfbcc6e7169",
+    "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50242200373/job/154957213301",
+    "name": "trixie-firefly",
+    "size": 104689
+  },
+  "nextcloud-custom": {
+    "archive": "063a75e304333a4117bb8425f42a040465b783696096b445049af93060ff6a1a",
+    "artifact_id": 17203371078,
+    "commit": "af3733f53b218c575da80609485afcfbcc6e7169",
+    "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50242200373/job/154957213537",
+    "name": "trixie-nextcloud-custom",
+    "size": 137779
+  },
+  "nextcloud-data": {
+    "archive": "df1cdabf4420f5654aa9b75636502be660c48df97cd9ca702da911ac7bde8b94",
+    "artifact_id": 17203216921,
+    "commit": "af3733f53b218c575da80609485afcfbcc6e7169",
+    "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50242200373/job/154957213458",
+    "name": "trixie-nextcloud-data",
+    "size": 137628
+  },
+  "paperless": {
+    "archive": "1de58f0a1a9a63b40ed0eba42aa73b9b74b7232a827de65149981f5df3041543",
+    "artifact_id": 17203950254,
+    "commit": "af3733f53b218c575da80609485afcfbcc6e7169",
+    "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50242200373/job/154957213563",
+    "name": "trixie-paperless",
+    "size": 385304
+  }
+}

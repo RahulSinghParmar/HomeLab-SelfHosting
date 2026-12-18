@@ -35,7 +35,9 @@ The [Go runtime review](docs/validation/go-runtime-security.md) covers four help
 
 The [Kuma dependency review](docs/validation/kuma-dependency-security.md) covers the MongoDB driver and npm tar. The isolated runtime passed nine lifecycle checks and seven scheduled MongoDB observations. It excludes standalone npm and npx. Five critical OS package findings remain.
 
-The [December 18 image refresh](docs/validation/critical-image-refresh.md) checks all 40 candidate inventories against one vulnerability database. Five of the 62 critical package occurrences have a reported fix. The review covers Karakeep, code-server, Paperless and signed Debian package availability. Production approval remains open.
+The [December 18 image refresh](docs/validation/critical-image-refresh.md) checked 40 candidate inventories against one vulnerability database. Five of the 62 critical package occurrences had a reported fix.
+
+The [Paperless and Debian Trixie trials](docs/validation/trixie-security.md) cleared those five occurrences. Paperless, code-server, two Nextcloud configurations and Firefly III passed 90 isolated upgrade and recovery checks. The updated comparison still contains 57 critical occurrences across 18 advisories. Installer defaults remain unchanged and production approval stays open.
 
 With Python 3.12 or later, run these read-only commands from the reviewed extracted source directory:
 
