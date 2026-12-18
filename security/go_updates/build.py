@@ -130,10 +130,9 @@ def probe(r, role, image, expected, candidate):
                  'Wrong gosu build')
         result = r.run(cmd+['65534:65534','sh','-c','id -u; id -g; exit 37'],check=False)
         need(result.stdout == b'65534\n65534\n' and result.returncode == 37, 'User or exit status drift')
-        # gosu 1.17 used log.Fatal (1). 1.20 uses the shell's command-not-found code.
-        code = 1 if role == 'synapse' and not candidate else 127
+        # Both releases fail directly in exec.LookPath, before a shell runs.
         missing = r.run(cmd+['65534:65534','/no-such-command'],check=False)
-        need(missing.returncode == code and b'/no-such-command' in missing.stderr,
+        need(missing.returncode == 1 and b'/no-such-command' in missing.stderr,
              'Missing executable handling changed')
 
 
