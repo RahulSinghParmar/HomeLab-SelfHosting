@@ -43,8 +43,8 @@ def _member(filename, data, digests):
     return json.loads(data, object_pairs_hook=unique, parse_constant=invalid)
 
 
-def _read(name, path, artifact, digests):
-    filenames = {f'{name}-proof.json'} | {f'{name}-{phase}-sbom.json' for phase in verify.PHASES}
+def _read(name, path, artifact, digests, *, phases=verify.PHASES):
+    filenames = {f'{name}-proof.json'} | {f'{name}-{phase}-sbom.json' for phase in phases}
     need(not path.is_symlink(), 'Refusing linked evidence source')
     if path.is_dir():
         members = {}

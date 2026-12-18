@@ -21,7 +21,7 @@ from security.node_updates.verify import SCOPE
 from security.personal_data.functional import Functional, candidate_spec, SERVICE_KEYS
 from security.personal_data.package_patch import inspect_image, TARGET_PATCHES
 from security.personal_data.runtime import Runtime
-from security.spawn_updates import build
+from security.spawn_updates import build, verify
 
 
 def observe(r,container,phase):
@@ -46,7 +46,7 @@ class Affine(Functional):
         need(ids=={s:v['Image'] for s,v in rows.items()},'Application or migration image mismatch')
         app = rows['affine']['Id']
         spec = TARGET_PATCHES['affine']
-        perl = self.execute(app,'dpkg-query','-W','-f=$'+'{Version}',spec['package'])
+        perl = self.execute(app,'dpkg-query','-W','-f=${Version}',spec['package'])
         need(perl==spec['after'],'Previous Perl fix regressed')
         key = 'original' if phase=='before' else 'candidate'
         self.details['version_observations'][-1].update(service_images=ids,package_version=perl,
@@ -164,6 +164,8 @@ def trial(args):
              'perl_build':getattr(r,'package_build',None),'runtime_smoke':True,
              **dict.fromkeys(SCOPE,False)}
     write_private(args.output,proof)
+    r.mark('verify-runtime-inventories-and-recovery')
+    verify.verify(name,args.controller_sha,proof,r.sboms)
     print(json.dumps({'completed':name,'checks':len(checks)}))
 
 

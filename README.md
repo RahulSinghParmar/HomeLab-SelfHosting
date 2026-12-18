@@ -29,6 +29,8 @@ The [AFFiNE and Uptime Kuma review](docs/validation/node-dependency-security.md)
 
 The [media security review](docs/validation/media-dependency-security.md) covers Lidarr, Bazarr and Immich ML. The three targeted candidates passed 34 checks and cleared 13 critical occurrences. The paired Immich server still has a critical finding, and Lidarr needs a supported runtime. Installer defaults remain unchanged.
 
+The [cross-spawn review](docs/validation/cross-spawn-security.md) verifies five dependency updates in AFFiNE, Uptime Kuma and Seerr. The isolated candidates passed 35 checks, including original and updated recovery. The release remains blocked by outstanding acceptance requirements.
+
 With Python 3.12 or later, run these read-only commands from the reviewed extracted source directory:
 
 ```sh

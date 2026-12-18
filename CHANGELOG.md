@@ -2,6 +2,8 @@
 
 ## Unreleased — Security candidates and acceptance reconciliation
 
+- Verify cross-spawn 7.1.2 in AFFiNE, Uptime Kuma and Seerr. Check five installed copies and the unversioned Next.js bundle. Record 35 successful checks and the removal of five critical and ten high occurrences from the isolated candidates.
+
 - Verify Lidarr, Bazarr and Immich ML in isolation with 34 upgrade and recovery checks. Record the rejected Bazarr 1.6.3 and AnyIO-only builds. Check vendored trust stores and reject new high or critical package findings even when totals fall.
 
 - Validate the runtime-only AFFiNE candidate and Uptime Kuma dependency updates in isolation. The two matched comparisons remove seven critical and 37 high package occurrences with 27 application checks. Preserve the earlier rejected tar update and the unresolved findings.
