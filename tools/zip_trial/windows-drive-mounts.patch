@@ -1,0 +1,63 @@
+--- /dev/null
++++ b/homelab/bind_source.py
+@@ -0,0 +1,22 @@
++"""Match local Windows bind sources, including WSL's default drive mapping."""
++import os
++import re
++from pathlib import PureWindowsPath
++
++
++def matches_bind(source, path, *, windows=None):
++    if not isinstance(source, str) or not source or '\x00' in source:
++        return False
++    expected = os.fspath(path)
++    if not (os.name == 'nt' if windows is None else windows):
++        return source == expected
++    host = PureWindowsPath(expected)
++    if not host.is_absolute() or not re.fullmatch('[A-Za-z]:', host.drive) or '..' in host.parts:
++        return False
++    if source.startswith('/'):
++        # Exact drive, all path components, and case must match the reviewed
++        # path. Reject aliases, traversal, suffix matches and other mount roots.
++        return source == '/mnt/' + host.drive[0].lower() + '/' + '/'.join(host.parts[1:])
++    if not re.match(r'^[a-zA-Z]:[\\/]', source):
++        return False
++    return source.replace('/', '\\').lower() == str(host).lower()
+--- a/homelab/glance.py
++++ b/homelab/glance.py
+@@ -9,6 +9,7 @@
+ import uuid
+ 
+ from .config import ROOT, ConfigError, canonical, keys, load_json, need
++from .bind_source import matches_bind
+ from .doctor import host_platform, local_endpoint
+ from .io import write_private
+ from .privatefs import atomic_json, create_lock_file, create_private_directory, operation_lock, read_private, safe_path, verify_private
+@@ -110,7 +111,7 @@
+                 need(host['CapDrop'] == ['ALL'] and 'no-new-privileges:true' in host['SecurityOpt'], 'Container privilege drift')
+                 need(len(row['Mounts']) == 1 and row['Mounts'][0]['Destination'] == '/app/config/glance.yml' and row['Mounts'][0]['RW'] is False, 'Container mount drift')
+                 mount = row['Mounts'][0]
+-                need(mount['Type'] == 'bind' and os.path.normcase(mount['Source']) == os.path.normcase(str(Path(plan['root']) / 'glance.yml')), 'Container mount source drift')
++                need(mount['Type'] == 'bind' and matches_bind(mount['Source'], Path(plan['root']) / 'glance.yml'), 'Container mount source drift')
+                 need(not host['Privileged'] and not host.get('CapAdd') and not host.get('Devices') and not host.get('DeviceRequests'), 'Container privilege/device drift')
+                 need(host['RestartPolicy']['Name'] == 'unless-stopped' and host['LogConfig'] == {'Type': 'json-file', 'Config': {'max-size': '5m', 'max-file': '2'}}, 'Container lifecycle/logging drift')
+                 need(set(row['NetworkSettings']['Networks']) == {project(plan) + '_default'}, 'Unexpected container network')
+--- a/homelab/vaultwarden.py
++++ b/homelab/vaultwarden.py
+@@ -16,6 +16,7 @@
+ import uuid
+ 
+ from .config import ROOT, ConfigError, canonical, keys, load_json, need
++from .bind_source import matches_bind
+ from .doctor import host_platform
+ from .glance import docker, local_runtime, port_free
+ from .privatefs import (atomic_json, create_lock_file, create_private_directory,
+@@ -214,7 +215,7 @@
+              'Vaultwarden temporary-filesystem drift')
+         mounts = [item for item in row['Mounts'] if item['Type'] != 'tmpfs']
+         need(len(mounts) == 1 and mounts[0]['Type'] == 'bind'
+-             and Path(mounts[0]['Source']).resolve() == (Path(plan['root']) / 'data').resolve()
++             and matches_bind(mounts[0]['Source'], Path(plan['root']) / 'data')
+              and mounts[0]['Destination'] == '/data' and mounts[0]['RW'],
+              'Vaultwarden data mount drift')
+         need(set(row['NetworkSettings']['Networks']) == {project(plan) + '_default'},

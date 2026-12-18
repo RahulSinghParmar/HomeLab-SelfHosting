@@ -1,4 +1,4 @@
-name: Published Windows installer trial
+name: Windows path fix and combined menu check
 on:
   push:
     branches: ['validation/windows-zip-1.0.0']
@@ -8,9 +8,9 @@ jobs:
   windows:
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 4
       matrix:
-        apps: ["immich","affine","nextcloud","firefly-iii","paperless-ngx","karakeep","vaultwarden","beszel","stirling-pdf","uptime-kuma","glance"]
+        apps: [glance, vaultwarden, all-plans]
     runs-on: windows-2025
     timeout-minutes: 55
     steps:
@@ -28,5 +28,12 @@ jobs:
         shell: pwsh
         timeout-minutes: 10
         run: ./tools/zip_trial/engine.ps1
-      - name: Run original launcher
+      - name: Check all eleven unmodified plans
+        if: matrix.apps == 'all-plans'
+        run: python -I -B tools/zip_trial/combined.py
+      - name: Apply isolated Windows drive candidate
+        if: matrix.apps != 'all-plans'
+        run: python -I -B tools/zip_trial/candidate.py
+      - name: Run launcher with isolated candidate
+        if: matrix.apps != 'all-plans'
         run: python -I -B tools/zip_trial/test_install.py ${{ matrix.apps }}
