@@ -40,6 +40,8 @@ Choose **one engine** for a given installation. Use a dedicated distribution wit
 
 ## Launch from Windows
 
+**Keep one Ubuntu terminal open while you use the apps.** You can minimize it. Closing the last session can let WSL shut down even while Docker services are running, as [Microsoft explains](https://devblogs.microsoft.com/commandline/systemd-support-is-now-available-in-wsl/). If a working page becomes unavailable after you close Ubuntu, open the same distribution, wait for the engine and check the existing project before starting a new install.
+
 Use a kit that contains both **Start-HomeLab-WSL.cmd** and **Start-HomeLab-WSL.ps1**. The original v1.0.0 ZIP predates these two launchers. Verify the checksum of the matching download and extract it to a local Windows drive. Open PowerShell in the extracted folder. If Windows marks the PowerShell file as downloaded, review it before using `Unblock-File -LiteralPath .\Start-HomeLab-WSL.ps1`. Follow any organization policy that requires signed scripts.
 
 ```powershell

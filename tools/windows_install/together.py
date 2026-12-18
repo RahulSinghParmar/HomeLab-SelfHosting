@@ -63,30 +63,49 @@ def together(launcher, wsl, source):
         fields = ('{{.Id}} {{index .Config.Labels "org.homelab.plan"}} '
                   '{{index .Config.Labels "com.docker.compose.service"}} '
                   '{{.State.Status}} {{.State.ExitCode}} {{.RestartCount}} '
+                  '{{.State.StartedAt}} {{.State.OOMKilled}} '
                   '{{with index .State "Health"}}{{.Status}}{{else}}none{{end}}')
         rows = subprocess.check_output(wsl+['docker','inspect','--format',fields,*ids],
                                        text=True).splitlines()
-        projects, active, migrations = set(), set(), 0
+        projects, active, migrations, pending = set(), set(), 0, []
         assert len(rows)==len(ids)
         for line in rows:
-            cid, key, role, status, code, restarts, health = line.split()
+            cid, key, role, status, code, restarts, started, oom, health = line.split()
+            assert oom == 'false', (role, 'memory exhaustion')
             if role == 'migration':
                 assert key==plans['affine']['plan_id'] and status=='exited' and code=='0'
                 migrations += 1
                 continue
-            assert status=='running' and health in ('healthy','none'), (role, status, health)
+            assert status=='running' and health in ('healthy','none','starting'), (role, status, health, restarts)
+            if health == 'starting':
+                pending.append(role)
             projects.add(key)
-            active.add((cid,restarts))
+            active.add((cid, restarts, started))
         assert migrations==1 and projects=={p['plan_id'] for p in plans.values()}
-        print('OK all AFFiNE migration exited successfully')
-        return active
+        assert len(active) == 28, ('unexpected active count', len(active))
+        return active, pending
 
+    # Observe the same running instances throughout startup and both probe
+    # rounds. A fresh start time invalidates the check even when the Docker
+    # restart count did not change. Never accept a pending or unhealthy probe.
+    initial, pending = state()
+    deadline = time.monotonic() + 180
+    while pending:
+        print('Waiting for initial probes', sorted(pending), flush=True)
+        assert time.monotonic() < deadline, ('initial health timeout', pending)
+        time.sleep(5)
+        current, pending = state()
+        assert current == initial, 'Container start or identity changed during initialization'
+    print('OK all AFFiNE migration exited successfully', flush=True)
+    print('OK all stable initial health', flush=True)
     time.sleep(45)
-    initial = state()
     for iteration in range(2):
         time.sleep(30)
         with ThreadPoolExecutor(max_workers=11) as pool:
             for name, code in pool.map(probe, plans):
                 print('OK all', name, 'Windows HTTP',code)
-        assert state()==initial
+        current, pending = state()
+        assert not pending, ('health became starting after readiness', pending)
+        assert current == initial, 'Container start or identity changed after readiness'
+        print('OK all AFFiNE migration exited successfully', flush=True)
     print('OK all',len(initial),'containers running across all 11 apps on one Windows machine')

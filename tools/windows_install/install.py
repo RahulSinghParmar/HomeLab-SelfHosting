@@ -18,7 +18,16 @@ if app == 'all':
     import sys
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     from together import together
-    together(launcher,wsl,source)
+    # Match a user leaving the Ubuntu session open. systemd services alone
+    # cannot keep WSL alive during the quiet periods between Windows probes.
+    # The pipe is closed automatically on success and on failure.
+    with subprocess.Popen(wsl + ['/bin/cat'], stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE) as session:
+        session.stdin.write(b'ubuntu-session\n')
+        session.stdin.flush()
+        assert session.stdout.readline().strip() == b'ubuntu-session'
+        together(launcher, wsl, source)
+        assert session.poll() is None
     raise SystemExit(0)
 
 opts = ['-Apps',app, '-RootName','Fresh Test']

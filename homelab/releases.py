@@ -24,7 +24,7 @@ INSTALLER_SCOPE = 'local-installation-toolkit'
 INSTALLER_VERSION = '1.0.1'
 INSTALLER_ENTRYPOINTS = {'Start-HomeLab.cmd', 'Start-HomeLab-WSL.cmd', 'Start-HomeLab-WSL.ps1',
                          'homelab_cli.py', 'bootstrap.sh', 'bootstrap.ps1', 'setup-windows.ps1'}
-INSTALLER_DIGEST = '949b65040b9ba7247642eeda2cbb2dd899de253f5a69b4fd060309bce84e691e'
+INSTALLER_DIGEST = '72a575595888913be3e82b5fe2641cd65b901c9e709db7f15fa8206d1619fe05'
 ADDITIONAL_GATES = [
     'phase8-external-access-policy-and-client-acceptance',
     'maintained-secret-scanner-and-full-history-review',
