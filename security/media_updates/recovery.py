@@ -113,7 +113,8 @@ class Immich(Functional):
         check = ("from pip._vendor import certifi\nimport pip,ssl\n"+
                  TRUST[TRUST.index('context = '):]+"\nprint(pip.__version__,certifi.__version__)")
         pip, vendored = self.execute(ml,'/usr/local/bin/python3','-I','-B','-c',check).split()
-        need((pip,vendored)==(('26.2.1','2026.6.17') if phase=='before' else ('26.3.1','2026.10.23')),
+        # The runtime string retains a zero-padded month, unlike wheel metadata.
+        need((pip,vendored)==(('26.2.1','2026.06.17') if phase=='before' else ('26.3.1','2026.10.23')),
              'Unexpected system pip trust bundle')
         live.update(pip=pip, pip_certifi=vendored)
         observation.update(images=images, ml=live, openexr=patch['after'], sharp_roundtrip=True)
