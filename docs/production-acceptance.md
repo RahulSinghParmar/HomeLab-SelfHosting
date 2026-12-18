@@ -57,7 +57,9 @@ The [December 18 dependency trials](validation/node-dependency-security.md) pass
 
 The [media follow-up](validation/media-dependency-security.md) passed 34 checks. Lidarr, Bazarr and Immich ML cleared 13 critical occurrences. The paired Immich server retained one critical libxml2 finding. Replacing just these four roles gives **68 critical occurrences across 23 CVE IDs and 3,164 high occurrences** for 40 roles. The other 36 roles retain their prior scan dates. The unsupported .NET runtime, outstanding findings, licensing and platform coverage still block stable publication.
 
-The [cross-spawn follow-up](validation/cross-spawn-security.md) verified five installations and passed 35 application checks. The three matched scans cleared five critical and ten high occurrences. The 40-role comparison now contains **63 critical occurrences across 22 CVE IDs and 3,160 high occurrences**, with 37 roles retaining older scan dates. Six critical occurrences have scanner-listed fixes. The image and license gate remains blocked.
+The [cross-spawn follow-up](validation/cross-spawn-security.md) verified five installations and passed 35 application checks. The three matched scans cleared five critical and ten high occurrences. This brought the 40-role comparison to 63 critical occurrences across 22 CVE IDs and 3,160 high occurrences.
+
+The [Go runtime follow-up](validation/go-runtime-security.md) cleared four critical and 103 high occurrences across three matched image pairs. Uptime Kuma and Matrix passed 18 isolated application and recovery checks. The 40-role comparison now contains **59 critical occurrences across 20 CVE IDs and 3,079 high occurrences**. Thirty-seven roles retain older scan dates. The two remaining critical occurrences with scanner-listed fixes are in Kuma's MongoDB driver and tar. Image security and license review remain open.
 
 Proceed in these batches, on disposable infrastructure:
 
@@ -92,5 +94,5 @@ When new evidence becomes available, review its original source, bytes, platform
 Recommended next command:
 
 ```text
-Continue Phase 10 — Review the remaining Go runtime findings in Uptime Kuma and Matrix. Identify the affected binaries and validate compatible fixes and recovery in isolation. Keep running services unchanged and v1.0.0 unpublished.
+Continue Phase 10 — Review Uptime Kuma's MongoDB driver and tar findings. Validate compatible fixes, monitor behavior and recovery in isolation. Keep running services unchanged and v1.0.0 unpublished.
 ```

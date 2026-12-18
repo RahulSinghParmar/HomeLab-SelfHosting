@@ -31,6 +31,8 @@ The [media security review](docs/validation/media-dependency-security.md) covers
 
 The [cross-spawn review](docs/validation/cross-spawn-security.md) verifies five dependency updates in AFFiNE, Uptime Kuma and Seerr. The isolated candidates passed 35 checks, including original and updated recovery. The release remains blocked by outstanding acceptance requirements.
 
+The [Go runtime review](docs/validation/go-runtime-security.md) covers four helpers in Uptime Kuma, Matrix Synapse and PostgreSQL. All 18 isolated checks passed. The updated Linux amd64 images cleared the reported Go findings. Installer defaults remain unchanged.
+
 With Python 3.12 or later, run these read-only commands from the reviewed extracted source directory:
 
 ```sh

@@ -2,6 +2,8 @@
 
 ## Unreleased — Security candidates and acceptance reconciliation
 
+- Validate Go 1.27.5 in four Uptime Kuma and Matrix helpers. The three isolated image comparisons cleared four critical and 103 high occurrences. Verify independent recovery of both original and updated installations with 18 checks.
+
 - Verify cross-spawn 7.1.2 in AFFiNE, Uptime Kuma and Seerr. Check five installed copies and the unversioned Next.js bundle. Record 35 successful checks and the removal of five critical and ten high occurrences from the isolated candidates.
 
 - Verify Lidarr, Bazarr and Immich ML in isolation with 34 upgrade and recovery checks. Record the rejected Bazarr 1.6.3 and AnyIO-only builds. Check vendored trust stores and reject new high or critical package findings even when totals fall.
