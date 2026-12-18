@@ -6,10 +6,16 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
+import zlib
 
 from homelab import immich as i
 from homelab.config import ConfigError, ROOT
 from homelab.privatefs import atomic_json, create_private_directory
+
+LEGACY_PNG = bytes.fromhex(
+    "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c489"
+    "0000000d49444154789c6360f8cff00000040101005f9719890000000049454e44ae426082"
+)
 
 
 class ImmichTests(unittest.TestCase):
@@ -83,6 +89,20 @@ class ImmichTests(unittest.TestCase):
         self.assertNotIn(b"deviceAssetId", body)
         self.assertNotIn(b"deviceId", body)
 
+    def test_fixture_png_decodes_and_has_valid_chunk_checksums(self):
+        data = i.FIXTURE_BODY
+        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+        offset = 8
+        for kind in (b"IHDR", b"IDAT", b"IEND"):
+            size = int.from_bytes(data[offset:offset+4], "big")
+            chunk = data[offset+4:offset+8+size]
+            self.assertEqual(chunk[:4], kind)
+            offset += size + 12
+            self.assertEqual(zlib.crc32(chunk), int.from_bytes(data[offset-4:offset], "big"))
+            if kind == b"IDAT":
+                self.assertEqual(zlib.decompress(chunk[4:]), b"\x00\x00\xff\x00\xe0")
+        self.assertEqual(offset, len(data))
+
     def test_fixture_evidence_requires_exact_original_download(self):
         response = MagicMock()
         response.status = 200
@@ -90,15 +110,27 @@ class ImmichTests(unittest.TestCase):
         response.headers.get_content_type.return_value = "image/png"
         response.__enter__.return_value = response
         with patch.object(i, "_login", return_value="token"), \
-                patch.object(i.urllib.request, "urlopen", return_value=response):
+                patch.object(i.urllib.request.OpenerDirector, "open", return_value=response):
             evidence = i._fixture_evidence(self.plan, self.credentials, "asset-id")
         self.assertEqual(evidence["sha256"], hashlib.sha256(i.FIXTURE_BODY).hexdigest())
         self.assertTrue(evidence["original_verified"])
         response.read.return_value = b"changed"
         with patch.object(i, "_login", return_value="token"), \
-                patch.object(i.urllib.request, "urlopen", return_value=response), \
+                patch.object(i.urllib.request.OpenerDirector, "open", return_value=response), \
                 self.assertRaises(ConfigError):
             i._fixture_evidence(self.plan, self.credentials, "asset-id")
+
+    def test_legacy_evidence_only_matches_the_legacy_marker(self):
+        with patch.object(i, "_login", return_value="token"), \
+                patch.object(i, "_request", return_value=(200, LEGACY_PNG, MagicMock())), \
+                patch.object(i, "read_private", return_value={"asset_id": "asset-id"}) as marker:
+            evidence = i._fixture_evidence(self.plan, self.credentials)
+            self.assertEqual(evidence["sha256"], i.LEGACY_FIXTURE_SHA256)
+            with self.assertRaises(ConfigError):
+                i._fixture_evidence(self.plan, self.credentials, "asset-id")
+            marker.return_value["sha256"] = i.FIXTURE_SHA256
+            with self.assertRaises(ConfigError):
+                i._fixture_evidence(self.plan, self.credentials)
 
     def test_restore_is_scoped_and_excludes_derived_and_ml_cache(self):
         backup = self.base / "backup"
@@ -165,7 +197,7 @@ class ImmichBackupTests(unittest.TestCase):
         self.credentials = {"database_password": "1" * 64,
                             "admin_password": "2" * 64}
         atomic_json(self.root / "credentials.json", self.credentials)
-        atomic_json(self.root / "fixture.json", {"asset_id": "asset-id"})
+        atomic_json(self.root / "fixture.json", {"asset_id": "asset-id", "sha256": i.FIXTURE_SHA256})
         for name, content in (("compose.private.json", '{"services":{}}\n'),
                               ("sanitized-config.json", '{"kind":"fixture"}\n')):
             path = self.root / name
@@ -227,6 +259,22 @@ class ImmichBackupTests(unittest.TestCase):
         plan = i.make_plan(self.root.parent / "restore", 18061, runtime, self.root)
         self.assertEqual(plan["recovery"]["method"],
                          "quiesced-postgres-protected-originals")
+
+    def test_legacy_backup_requires_the_original_legacy_bytes(self):
+        atomic_json(self.root / "fixture.json", {"asset_id": "asset-id"}, replace=True)
+        checksum = hashlib.sha256(LEGACY_PNG).hexdigest()
+        self.manifest["fixture"]["sha256"] = checksum
+        self.manifest["summary"] = i.backup_summary(self.manifest)
+        atomic_json(self.root / "manifest.json", self.manifest, replace=True)
+        with self.assertRaises(ConfigError):
+            i.verify_backup(self.root)
+        (self.root / "filesystem/upload/user/asset.png").write_bytes(LEGACY_PNG)
+        self.manifest["trees"]["upload"]["user/asset.png"] = checksum
+        for item in self.manifest["file_inventory"]:
+            if item["path"] == "upload/user/asset.png":
+                item["sha256"] = checksum
+        atomic_json(self.root / "manifest.json", self.manifest, replace=True)
+        self.assertEqual(i.verify_backup(self.root)["fixture"]["sha256"], checksum)
 
     def test_changed_original_database_or_manifest_is_refused(self):
         cases = (self.root / "filesystem/upload/user/asset.png",

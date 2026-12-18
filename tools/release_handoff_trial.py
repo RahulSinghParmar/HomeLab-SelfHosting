@@ -32,7 +32,7 @@ def support(root=ROOT):
     record = json.loads((root/'docs/release-support.json').read_bytes())
     need(record['contract'] == 'release-handoff-v1' and record['version'] == __version__
          and (re.fullmatch(r'1\.0\.0-rc\.\d+', __version__) or
-              (__version__ == '1.0.0' and record.get('release_scope') == releases.INSTALLER_SCOPE)),
+              (__version__ == releases.INSTALLER_VERSION and record.get('release_scope') == releases.INSTALLER_SCOPE)),
          'Expected a prerelease or the scoped local installer')
     need(record['stable_publication_allowed'] is False and record['phase10_complete'] is False
          and record['general_catalog_installer'] is False

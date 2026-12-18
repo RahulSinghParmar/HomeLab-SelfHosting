@@ -31,6 +31,8 @@ AREAS = {
 MEMORY_MIB = 1536
 CPUS = 2
 PIDS = 512
+APP_GID = '1001'
+LEGACY_CONTRACT = 'stirling-isolated-v1'
 
 
 def docker_capabilities(values):
@@ -72,7 +74,7 @@ def make_plan(root, port, runtime, backup=None):
         manifest = verify_backup(source)
         recovery = {'path': str(source), 'manifest_id': digest(manifest)}
     plan = {
-        'kind': 'homelab-stirling-plan', 'contract': 'stirling-isolated-v1',
+        'kind': 'homelab-stirling-plan', 'contract': 'stirling-isolated-v2',
         'platform': host_platform(), 'root': str(root), 'port': port, 'runtime': runtime,
         'image': load_json(MODULE / 'image.json')['image'], 'recovery': recovery,
         'limits': {'memory_mib': MEMORY_MIB, 'cpus': CPUS, 'pids': PIDS,
@@ -81,18 +83,26 @@ def make_plan(root, port, runtime, backup=None):
         'access': 'loopback', 'network': 'dedicated-bridge-outbound-allowed',
         'docker_socket': False, 'authentication': 'disabled-loopback-trial-only',
         'capabilities': ['CHOWN', 'SETGID', 'SETUID'],
+        'group_add': [APP_GID],
     }
     plan['plan_id'] = digest(plan)
     return plan
 
 
 def validate_plan(plan):
+    legacy = isinstance(plan, dict) and plan.get('contract') == LEGACY_CONTRACT
     keys(plan, {'kind', 'contract', 'platform', 'root', 'port', 'runtime', 'image', 'recovery',
-                'limits', 'access', 'network', 'docker_socket', 'authentication', 'capabilities', 'plan_id'},
+                'limits', 'access', 'network', 'docker_socket', 'authentication', 'capabilities', 'plan_id'}
+         | (set() if legacy else {'group_add'}),
          'Stirling-PDF plan')
     backup = plan['recovery']['path'] if plan['recovery'] is not None else None
-    need(canonical(plan) == canonical(make_plan(plan['root'], plan['port'], plan['runtime'], backup)),
-         'Plan/image/recovery drift; review a new plan')
+    expected = make_plan(plan['root'], plan['port'], plan['runtime'], backup)
+    if legacy:
+        # Preserve the exact original ownership labels and Compose for existing installs.
+        expected['contract'] = LEGACY_CONTRACT
+        del expected['group_add'], expected['plan_id']
+        expected['plan_id'] = digest(expected)
+    need(canonical(plan) == canonical(expected), 'Plan/image/recovery drift; review a new plan')
     return plan
 
 
@@ -113,7 +123,7 @@ def compose(plan, owner):
         'SPRINGDOC_SWAGGER_UI_ENABLED': 'false', 'STIRLING_AOT_ENABLE': 'false',
         'STIRLING_JVM_PROFILE': 'balanced', 'SYSTEMFILEUPLOADLIMIT': '50MB',
         'JAVA_CUSTOM_OPTS': '-Xms128m -Xmx768m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC',
-        'UMASK': '027', 'PUID': '1001', 'PGID': '1001',
+        'UMASK': '027', 'PUID': '1001', 'PGID': APP_GID,
     }
     volumes = []
     for name, target in AREAS.items():
@@ -133,6 +143,9 @@ def compose(plan, owner):
                         'interval': '30s', 'timeout': '15s', 'start_period': '120s', 'retries': 5},
         'logging': {'driver': 'json-file', 'options': {'max-size': '10m', 'max-file': '2'}},
     }
+    if 'group_add' in plan:
+        # Startup needs the application's group to reopen persisted files on restart.
+        service['group_add'] = plan['group_add']
     return {'services': {'stirling': service},
             'volumes': {name: {'labels': tags(plan, owner)} for name in AREAS},
             'networks': {'default': {'driver': 'bridge', 'labels': tags(plan, owner)}}}
@@ -164,6 +177,8 @@ def inventory(plan, owner):
                      'Privilege/device drift')
                 need('no-new-privileges:true' in host['SecurityOpt'] and host['PidsLimit'] == PIDS,
                      'Security/process drift')
+                groups = host.get('GroupAdd')
+                need(([] if groups is None else groups) == plan.get('group_add', []), 'Startup group drift')
                 need(host.get('Tmpfs') == expected_tmpfs(), 'Temporary-filesystem drift')
                 need((row['Config'].get('Healthcheck') or {}) == expected_healthcheck(),
                      'Health-check drift')
@@ -223,6 +238,7 @@ def prepare(plan):
     root = Path(plan['root'])
     if root.exists():
         return state_read(plan)
+    need(plan['contract'] != LEGACY_CONTRACT, 'Review a new Stirling-PDF plan before a fresh installation')
     inventory(plan, None)
     context = plan['runtime']['context']
     names = [project(plan) + '_default', *(project(plan) + '_' + name for name in AREAS)]

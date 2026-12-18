@@ -30,6 +30,7 @@ class GuidedStartTests(unittest.TestCase):
         self.enterContext(patch.object(start.glance, 'port_free'))
         self.runtime = self.enterContext(patch.object(start.glance, 'local_runtime', return_value=RUNTIME))
         self.docker = self.enterContext(patch.object(start.glance, 'docker'))
+        self.ready = self.enterContext(patch.object(start, 'wait_for_service'))
         self.up = self.enterContext(patch.object(start.glance, 'operate',
                                    return_value=dict(state='running', url='http://127.0.0.1:18081')))
 
@@ -51,6 +52,7 @@ class GuidedStartTests(unittest.TestCase):
         self.up.assert_not_called()
         saved = start.read_private(self.args.root/'glance.json')
         self.launch(lambda _: saved['plan_id'])
+        self.ready.assert_called_once_with('glance', 18081)
         self.up.assert_called_once_with(saved, 'up', saved['plan_id'])
         self.assertEqual(self.docker.call_args.args[0], ['pull','--platform','linux/amd64',saved['image']])
 
@@ -61,7 +63,17 @@ class GuidedStartTests(unittest.TestCase):
         self.assertEqual(self.docker.call_count,1)
         self.up.assert_not_called()
 
+    def test_unsupported_limits_stop_before_storage_or_pulls(self):
+        self.args.apps = 'glance,vaultwarden,karakeep'
+        self.docker.return_value = 'true false'
+        with self.assertRaisesRegex(ConfigError, 'swap limits'):
+            self.launch(lambda _: self.fail('should stop before prompts'))
+        self.assertFalse(self.args.root.exists())
+        self.assertFalse(any(c.args[0][0] == 'pull' for c in self.docker.call_args_list))
+        self.up.assert_not_called()
+
     def test_application_images_are_pinned(self):
+        self.assertEqual(set(start.APPS), set(start.PROBES))
         for name, (key,port) in start.APPS.items():
             module = start.import_module('homelab.' + key)
             plan = module.make_plan(self.args.root.parent/name, port, RUNTIME)

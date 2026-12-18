@@ -3,7 +3,7 @@ import copy
 from contextlib import nullcontext
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import socket
 import subprocess
 import tempfile
@@ -11,7 +11,37 @@ import unittest
 from unittest.mock import patch
 
 from homelab import glance as g
+from homelab.bind_source import matches_bind
 from homelab.config import ConfigError, ROOT
+
+
+class BindSourceTests(unittest.TestCase):
+    target = r'D:\a\_temp\Fresh Test\glance\glance.yml'
+    guest = '/mnt/d/a/_temp/Fresh Test/glance/glance.yml'
+    desktop = '/run/desktop/mnt/host/d/a/_temp/Fresh Test/glance/glance.yml'
+
+    def test_windows_drive_forms(self):
+        for source in (self.target, self.target.lower(), self.target.replace('\\', '/'),
+                       self.guest, self.desktop):
+            with self.subTest(source=source):
+                self.assertTrue(matches_bind(source, self.target, windows=True))
+
+    def test_rejects_aliases_and_other_mounts(self):
+        for source in (None, '', self.guest.lower(), self.guest.replace('/d/', '/c/'),
+                       self.guest + '/..', self.guest.replace('/a/', '/a/b/../'),
+                       self.guest.replace('/a/', '/a//'), self.guest + '\x00', '/other' + self.guest,
+                       self.desktop + '.bak', self.desktop.replace('Test', 'test'),
+                       self.desktop.replace('/d/', '/c/'), self.target.replace('a\\', 'a\\.\\'),
+                       r'\\server\share\glance.yml', r'D:glance.yml', '../glance.yml'):
+            with self.subTest(source=source):
+                self.assertFalse(matches_bind(source, self.target, windows=True))
+        for path in (r'\\server\share\file', r'D:\other\..\file', r'D:\.\file'):
+            self.assertFalse(matches_bind(path, path, windows=True))
+
+    def test_posix_is_exact(self):
+        self.assertTrue(matches_bind('/tmp/file', '/tmp/file', windows=False))
+        self.assertFalse(matches_bind('/tmp/File', '/tmp/file', windows=False))
+        self.assertFalse(matches_bind(self.guest, self.target, windows=False))
 
 
 class GlanceTests(unittest.TestCase):
@@ -85,6 +115,19 @@ class GlanceTests(unittest.TestCase):
 
     def test_inventory_accepts_exact_owned_resources(self):
         self.assertEqual(len(self.inspect()['containers']), 1)
+
+    def test_windows_guest_source_still_requires_exact_read_only_bind(self):
+        self.plan['root'] = str(PureWindowsPath(BindSourceTests.target).parent)
+        with patch.object(g, 'Path', PureWindowsPath), patch.object(
+                g, 'matches_bind', side_effect=lambda source, path: matches_bind(source, path, windows=True)):
+            container, _ = self.rows()
+            mount = container['Mounts'][0]
+            mount['Source'] = BindSourceTests.guest
+            self.assertEqual(len(self.inspect(container)['containers']), 1)
+            for change in ({'Source': BindSourceTests.guest + '.tmp'}, {'Type': 'volume'},
+                           {'RW': True}, {'Destination': '/other'}):
+                with self.subTest(change=change), patch.dict(mount, change), self.assertRaises(ConfigError):
+                    self.inspect(container)
 
     def test_linux_uses_private_file_owner_without_extra_capabilities(self):
         with (patch.object(g, 'host_platform', return_value='linux'),

@@ -1,5 +1,7 @@
 """Guided, loopback-only launch using the existing per-app deployment contracts."""
 from importlib import import_module
+import http.client
+import time
 from pathlib import Path
 import re
 
@@ -21,6 +23,42 @@ APPS = {
     'karakeep': ('karakeep', 18060),
     'immich': ('immich', 18070),
 }
+
+
+PROBES = {
+    'glance': '/home', 'uptime-kuma': '/dashboard', 'beszel': '/api/beszel/first-run',
+    'stirling-pdf': '/api/v1/info/status', 'paperless-ngx': '/', 'affine': '/',
+    'nextcloud': '/status.php', 'firefly-iii': '/health', 'vaultwarden': '/alive',
+    'karakeep': '/api/health', 'immich': '/api/server/ping',
+}
+
+
+def wait_for_service(name, port, timeout=240):
+    """Check the published endpoint directly. Never follow redirects or use system proxies."""
+    deadline = time.monotonic() + timeout
+    detail = 'not ready'
+    while time.monotonic() < deadline:
+        connection = http.client.HTTPConnection('127.0.0.1', port, timeout=5)
+        try:
+            connection.request('GET', PROBES[name])
+            response = connection.getresponse()
+            if response.status == 200:
+                return
+            if name in ('paperless-ngx', 'affine') and response.status in (301, 302, 303, 307, 308):
+                location = response.getheader('Location', '')
+                if location.startswith('/') and not location.startswith('//'):
+                    return
+                if location.startswith(f'http://127.0.0.1:{port}/'):
+                    return
+            detail = f'HTTP {response.status}'
+        except (http.client.HTTPException, OSError) as error:
+            detail = type(error).__name__
+        finally:
+            connection.close()
+        time.sleep(2)
+    raise ConfigError(f'{name} started but http://127.0.0.1:{port} did not pass its local check '
+                      f'({detail}). Retain the project. Check port forwarding and service health. '
+                      'See docs/local-install.md before retrying.')
 
 
 def select(value):
@@ -92,6 +130,13 @@ def run(args, ask=input, tell=print):
     tell('Checking local Docker and Compose...')
     runtime = glance.local_runtime()
     glance.docker(['compose', 'version'], context=runtime['context'])
+    if {'vaultwarden', 'karakeep'} & set(selected):
+        limits = glance.docker(['info', '--format', '{{.MemoryLimit}} {{.SwapLimit}}'],
+                               context=runtime['context'])
+        need(limits == 'true true',
+             'Vaultwarden and Karakeep require enforced memory and swap limits. '
+             'Select a compatible local engine or use Start-HomeLab-WSL.cmd with a dedicated '
+             'Ubuntu engine. See docs/windows-wsl.md. No downloads or project changes.')
     if not args.resume:
         create_private_directory(folder)
     tell(f'Keep these private plans and this toolkit version for maintenance. Folder {folder}')
@@ -99,7 +144,8 @@ def run(args, ask=input, tell=print):
     for name, port in bindings.items():
         key = APPS[name][0]
         module = import_module('.' + key, __package__)
-        plan = module.make_plan(folder / name, port, runtime)
+        options = {'web': True} if name in ('vaultwarden', 'karakeep') else {}
+        plan = module.make_plan(folder / name, port, runtime, **options)
         need(plan['access'] == 'loopback' and plan['docker_socket'] is False
              and plan['root'] == str(folder / name) and plan['port'] == port,
              'Unexpected access or storage in application plan.')
@@ -136,6 +182,8 @@ def run(args, ask=input, tell=print):
             glance.docker(['pull', '--platform', 'linux/amd64', ref], context=runtime['context'], timeout=1800)
         tell(f'Starting {name}...')
         result = module.operate(plan, 'up', confirm)
+        tell('Checking the local application endpoint...')
+        wait_for_service(name, plan['port'])
         tell(f'{name}  {result["state"]}  {result["url"]}')
         tell('Open the local URL and complete the first-login checks in the module guide.')
     return 0

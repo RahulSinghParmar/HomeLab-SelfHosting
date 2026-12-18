@@ -13,7 +13,6 @@ import secrets
 import shutil
 import stat
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
@@ -21,6 +20,7 @@ import uuid
 from .config import ROOT, ConfigError, canonical, keys, load_json, need
 from .doctor import host_platform
 from .glance import docker, local_runtime, port_free
+from .loopback import request_bytes
 from .privatefs import (atomic_json, create_lock_file, create_private_directory,
                         operation_lock, read_private, safe_path, verify_private, windows_acl,
                         windows_tree_acl)
@@ -457,16 +457,9 @@ def _api_request(plan, token, method, path, *, payload=None, body=None,
         headers['Content-Type'] = content_type
     request = urllib.request.Request('http://127.0.0.1:' + str(plan['port']) + path,
                                      data=body, method=method, headers=headers)
-    try:
-        with urllib.request.urlopen(request, timeout=45) as response:
-            data = response.read()
-            need(response.status in expected, 'Unexpected Firefly API response')
-            return response.status, data
-    except urllib.error.HTTPError as error:
-        raise ConfigError('Firefly API request failed with HTTP status '
-                          + str(error.code) + ' without exposing credentials') from error
-    except (OSError, TimeoutError) as error:
-        raise ConfigError('Firefly API request did not complete') from error
+    status, data, _ = request_bytes(request, service='Firefly API',
+                                    expected=expected, timeout=45)
+    return status, data
 
 
 def _json_api(plan, token, method, path, *, payload=None, expected=(200, 201)):

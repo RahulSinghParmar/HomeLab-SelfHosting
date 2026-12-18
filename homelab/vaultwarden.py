@@ -22,6 +22,8 @@ from .privatefs import (atomic_json, create_lock_file, create_private_directory,
                         operation_lock, read_private, safe_path, verify_private,
                         windows_acl)
 from .sandbox import digest, pending_guard
+from . import local_web
+from .bind_source import matches_bind
 
 
 MODULE = ROOT / 'modules/vaultwarden'
@@ -53,7 +55,7 @@ def runtime_user():
     return {'uid': 0, 'gid': 0, 'source': 'container-root'}
 
 
-def make_plan(root, port, runtime, backup=None):
+def make_plan(root, port, runtime, backup=None, *, web=False):
     root = safe_path(Path(root))
     need(root.parent.is_dir() and '$' not in str(root),
          'Choose an absent installation under an existing local parent without interpolation characters')
@@ -83,6 +85,9 @@ def make_plan(root, port, runtime, backup=None):
         'derived_material': ['container-image', 'web-vault-assets', 'icon-cache',
                              'temporary-files', 'sqlite-wal', 'sqlite-shm'],
     }
+    if web:
+        plan['contract'] = 'vaultwarden-loopback-v2'
+        plan['web'] = local_web.profile(browser_specification()['image'], 80)
     plan['plan_id'] = digest(plan)
     return plan
 
@@ -92,10 +97,10 @@ def validate_plan(plan):
                 'runtime', 'images',
                 'recovery', 'limits', 'access', 'network', 'docker_socket', 'admin',
                 'mail', 'registration', 'recovery_method', 'authoritative_material',
-                'derived_material', 'plan_id'}, 'Vaultwarden plan')
+                'derived_material', 'plan_id'} | ({'web'} if 'web' in plan else set()), 'Vaultwarden plan')
     backup = plan['recovery']['path'] if plan['recovery'] is not None else None
     need(canonical(plan) == canonical(make_plan(plan['root'], plan['port'],
-                                                plan['runtime'], backup)),
+                                                plan['runtime'], backup, web='web' in plan)),
          'Plan/image/recovery drift; review a new plan')
     return plan
 
@@ -157,9 +162,10 @@ def compose(plan, owner):
         'logging': {'driver': 'json-file',
                     'options': {'max-size': '10m', 'max-file': '3'}},
     }
-    return {'services': {SERVICE: service},
+    spec = {'services': {SERVICE: service},
             'networks': {'default': {'driver': 'bridge', 'internal': True,
                                      'labels': tags(plan, owner)}}}
+    return local_web.configure(plan, spec, tags(plan, owner))
 
 
 def compose_args(plan):
@@ -173,7 +179,7 @@ def inventory(plan, owner):
     found = {'containers': {}, 'networks': []}
     ids = docker(['ps', '-aq', '--filter',
                   'label=com.docker.compose.project=' + project(plan)], context=context).split()
-    need(len(ids) <= 1, 'Unexpected Vaultwarden project containers')
+    need(len(ids) <= len(local_web.roles(plan, [SERVICE])), 'Unexpected Vaultwarden project containers')
     rows = json.loads(docker(['inspect'] + ids, context=context)) if ids else []
     for row in rows:
         labels = row['Config'].get('Labels') or {}
@@ -181,6 +187,11 @@ def inventory(plan, owner):
                                        for key, value in tags(plan, owner).items()),
              'Foreign Vaultwarden resource; no adoption or mutation')
         role = labels.get('com.docker.compose.service')
+        if role == 'web' and 'web' in plan:
+            need(role not in found['containers'], 'Duplicate loopback listener')
+            local_web.inspect(plan, project(plan), row, compose(plan, owner)['services']['web'])
+            found['containers'][role] = row
+            continue
         need(role == SERVICE and role not in found['containers'],
              'Unexpected or duplicate Vaultwarden service')
         need(row['Config']['Image'] == plan['images']['app'], 'Vaultwarden image drift')
@@ -203,7 +214,7 @@ def inventory(plan, owner):
              and host['LogConfig'] == {'Type': 'json-file',
                                        'Config': {'max-size': '10m', 'max-file': '3'}},
              'Vaultwarden lifecycle/logging drift')
-        expected_ports = {'80/tcp': [{'HostIp': '127.0.0.1',
+        expected_ports = {} if 'web' in plan else {'80/tcp': [{'HostIp': '127.0.0.1',
                                       'HostPort': str(plan['port'])}]}
         need((host.get('PortBindings') or {}) == expected_ports,
              'Vaultwarden port binding drift')
@@ -214,7 +225,7 @@ def inventory(plan, owner):
              'Vaultwarden temporary-filesystem drift')
         mounts = [item for item in row['Mounts'] if item['Type'] != 'tmpfs']
         need(len(mounts) == 1 and mounts[0]['Type'] == 'bind'
-             and Path(mounts[0]['Source']).resolve() == (Path(plan['root']) / 'data').resolve()
+             and matches_bind(mounts[0]['Source'], Path(plan['root']) / 'data')
              and mounts[0]['Destination'] == '/data' and mounts[0]['RW'],
              'Vaultwarden data mount drift')
         need(set(row['NetworkSettings']['Networks']) == {project(plan) + '_default'},
@@ -225,15 +236,14 @@ def inventory(plan, owner):
         found['containers'][role] = row
     ids = docker(['network', 'ls', '-q', '--filter',
                   'label=com.docker.compose.project=' + project(plan)], context=context).split()
-    need(len(ids) <= 1, 'Unexpected Vaultwarden project networks')
+    need(len(ids) <= (2 if 'web' in plan else 1), 'Unexpected Vaultwarden project networks')
     networks = json.loads(docker(['network', 'inspect'] + ids, context=context)) if ids else []
     for row in networks:
         labels = row.get('Labels') or {}
         need(owner is not None and all(labels.get(key) == value
                                        for key, value in tags(plan, owner).items()),
              'Foreign Vaultwarden network; no adoption or mutation')
-        need(row['Name'] == project(plan) + '_default' and row['Driver'] == 'bridge'
-             and row['Internal'], 'Vaultwarden network drift')
+        local_web.check_network(plan, project(plan), row)
     found['networks'] = networks
     return found
 
@@ -495,12 +505,13 @@ def operate(plan, action, confirmation=None):
                        context=context, timeout=300)
                 resources = inventory(plan, state['owner'])
                 containers = resources['containers']
-            need(set(containers) == {SERVICE}, 'Incomplete Vaultwarden creation')
-            need(not containers[SERVICE]['State'].get('Paused'),
+            need(set(containers) == local_web.roles(plan, [SERVICE]), 'Incomplete Vaultwarden creation')
+            need(not any(row['State'].get('Paused') for row in containers.values()),
                  'Paused Vaultwarden state requires manual review')
-            if not containers[SERVICE]['State']['Running']:
-                port_free(plan['port'])
-                docker(compose_args(plan) + ['start', SERVICE], context=context, timeout=180)
+            if not all(row['State']['Running'] for row in containers.values()):
+                if not containers.get('web', containers[SERVICE])['State']['Running']:
+                    port_free(plan['port'])
+                docker(compose_args(plan) + ['start'], context=context, timeout=180)
             wait_health(plan)
             if plan['recovery'] and state['recovery'] is None:
                 source = verify_backup(Path(plan['recovery']['path']))
@@ -516,13 +527,13 @@ def operate(plan, action, confirmation=None):
                                      'browser_fingerprint': digest(source['browser'])}
             state['status'] = 'running'
         elif action == 'stop':
-            need(set(containers) == {SERVICE}
+            need(set(containers) == local_web.roles(plan, [SERVICE])
                  and state['status'] not in ('removing', 'removed'),
                  'No complete owned Vaultwarden deployment to stop')
-            need(not containers[SERVICE]['State'].get('Paused'),
+            need(not any(row['State'].get('Paused') for row in containers.values()),
                  'Paused Vaultwarden state requires manual review')
-            if containers[SERVICE]['State']['Running']:
-                docker(compose_args(plan) + ['stop', '--timeout', '30', SERVICE],
+            if any(row['State']['Running'] for row in containers.values()):
+                docker(compose_args(plan) + ['stop', '--timeout', '30'],
                        context=context, timeout=120)
             state['status'] = 'stopped'
         elif action == 'remove':
@@ -556,7 +567,7 @@ def exercise(plan, confirmation):
     with operation_lock(root / 'operation.lock'):
         state = state_read(plan)
         resources = inventory(plan, state['owner'])
-        need(state['status'] == 'running' and set(resources['containers']) == {SERVICE}
+        need(state['status'] == 'running' and set(resources['containers']) == local_web.roles(plan, [SERVICE])
              and resources['containers'][SERVICE]['State']['Running'],
              'Start the complete owned Vaultwarden project before exercise')
         need(not (root / 'browser-fixture.json').exists(),
@@ -680,7 +691,7 @@ def backup(plan, destination, confirmation):
     with operation_lock(root / 'operation.lock'):
         state = state_read(plan)
         resources = inventory(plan, state['owner'])
-        need(state['status'] == 'running' and set(resources['containers']) == {SERVICE}
+        need(state['status'] == 'running' and set(resources['containers']) == local_web.roles(plan, [SERVICE])
              and resources['containers'][SERVICE]['State']['Running'],
              'Start the complete owned Vaultwarden project before backup')
         browser = read_private(root / 'browser-fixture.json')

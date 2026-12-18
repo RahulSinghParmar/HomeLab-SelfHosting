@@ -12,7 +12,6 @@ import secrets
 import shutil
 import stat
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
@@ -20,6 +19,7 @@ import uuid
 from .config import ROOT, ConfigError, canonical, keys, load_json, need
 from .doctor import host_platform
 from .glance import docker, local_runtime, port_free
+from .loopback import request_bytes
 from .privatefs import (atomic_json, create_lock_file, create_private_directory,
                         operation_lock, read_private, safe_path, verify_private, windows_acl,
                         windows_tree_acl)
@@ -409,17 +409,11 @@ def webdav_request(plan, credentials, method, name=FIXTURE_NAME, body=None,
     request = urllib.request.Request(url, data=body, method=method,
                                      headers={'Authorization': _auth_header(credentials),
                                               'X-Requested-With': 'XMLHttpRequest'})
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            payload = response.read()
-            need(response.status in expected, 'Unexpected WebDAV response')
-            return response.status, payload
-    except urllib.error.HTTPError as error:
-        if error.code in expected:
-            return error.code, error.read()
-        raise ConfigError('Nextcloud WebDAV request failed without exposing credentials') from error
-    except (OSError, TimeoutError) as error:
-        raise ConfigError('Nextcloud WebDAV request was unavailable') from error
+    if method == 'PUT':
+        request.add_header('If-None-Match', '*')
+    status, payload, _ = request_bytes(request, service='Nextcloud WebDAV',
+                                       expected=expected, timeout=30)
+    return status, payload
 
 
 def fixture_evidence(plan, credentials):
@@ -618,10 +612,8 @@ def exercise(plan, confirmation):
         need(state['status'] == 'running' and set(resources['containers']) == set(SERVICES),
              'Start the complete owned Nextcloud project before exercise')
         credentials = read_private(root / 'credentials.json')
-        try:
-            webdav_request(plan, credentials, 'GET', expected=(404,))
-        except ConfigError as error:
-            raise ConfigError('Synthetic fixture already exists; use a fresh project') from error
+        existing, _ = webdav_request(plan, credentials, 'GET', expected=(200, 404))
+        need(existing == 404, 'Synthetic fixture already exists; use a fresh project')
         status, _ = webdav_request(plan, credentials, 'PUT', body=FIXTURE_BODY,
                                    expected=(201, 204))
         evidence = fixture_evidence(plan, credentials)

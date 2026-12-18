@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 
 const fail = error => {
   process.stdout.write(JSON.stringify({kind: 'karakeep-browser-error-v1',
-    message: String(error?.message || error).slice(0, 800)}) + '\n');
+    message: 'Synthetic browser operation failed'}) + '\n');
   process.exit(1);
 };
 process.on('uncaughtException', fail);
@@ -13,12 +13,11 @@ process.on('unhandledRejection', fail);
 const TITLE = 'HomeLab Karakeep Phase 5 recovery marker v1';
 const BODY = 'Synthetic searchable bookmark survives database and search-index recovery.';
 const ASSET_NAME = 'phase5-karakeep-asset.png';
-const ASSET = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9Z7j8AAAAASUVORK5CYII=', 'base64');
+const ASSET = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64');
 const SEARCH = 'search-index recovery';
 const action = process.env.KARAKEEP_BROWSER_ACTION;
 const baseUrl = process.env.KARAKEEP_BROWSER_BASE_URL;
 const screenshot = process.env.KARAKEEP_BROWSER_SCREENSHOT;
-const inputPath = '/credentials/credentials.json';
 const secretOutput = '/evidence/private-credentials.json';
 
 function requireInput(ok, message) { if (!ok) throw new Error(message); }
@@ -26,7 +25,12 @@ requireInput(['seed', 'verify', 'restore'].includes(action), 'invalid action');
 requireInput(baseUrl === 'http://karakeep-web:3000', 'invalid internal application URL');
 requireInput(screenshot?.startsWith('/evidence/') && screenshot.endsWith('.png'),
   'invalid screenshot path');
-const credentials = JSON.parse(fs.readFileSync(inputPath, 'utf8'));
+let payload = '';
+for await (const chunk of process.stdin) {
+  payload += chunk;
+  requireInput(payload.length <= 65536, 'oversized fixture input');
+}
+const credentials = JSON.parse(payload);
 requireInput(credentials.fixture_email?.endsWith('@example.invalid'), 'invalid synthetic email');
 requireInput(credentials.fixture_password?.length >= 28, 'invalid synthetic password');
 const sha256 = value => crypto.createHash('sha256').update(value).digest('hex');
@@ -53,7 +57,6 @@ async function registerAndCreateKey(page) {
   const key = await page.getByRole('dialog').locator('input[readonly]').inputValue({ timeout: 30_000 });
   requireInput(key.length >= 24, 'API key was not rendered');
   credentials.api_key = key;
-  fs.writeFileSync(secretOutput, JSON.stringify(credentials, null, 2) + '\n', { mode: 0o600 });
 }
 
 async function login(page) {
@@ -103,7 +106,8 @@ async function verify(page, expected) {
   requireInput(assetBookmark?.content?.assetId === expected.assetId, 'asset bookmark mismatch');
   await waitForSearch(expected.textId);
   const downloaded = Buffer.from(await (await api('/api/v1/assets/' + expected.assetId)).arrayBuffer());
-  requireInput(downloaded.equals(ASSET), 'asset bytes mismatch');
+  requireInput(downloaded.equals(ASSET) ||
+    (action !== 'seed' && sha256(downloaded) === '613fe786197ef233bcb1b6d3ab7647c7b3c985889d0d56bca6d28b60e3cfe126'), 'asset bytes mismatch');
   await page.goto(baseUrl + '/dashboard/preview/' + expected.textId,
     {waitUntil: 'networkidle', timeout: 60_000});
   const rendered = page.getByText(TITLE, {exact: true});
@@ -138,7 +142,7 @@ try {
     await registerAndCreateKey(page);
     identifiers = await seed();
     credentials.identifiers = identifiers;
-    fs.writeFileSync(secretOutput, JSON.stringify(credentials, null, 2) + '\n', {mode: 0o600});
+    fs.writeFileSync(secretOutput, JSON.stringify({api_key: credentials.api_key, identifiers}, null, 2) + '\n', {mode: 0o600});
   } else {
     await login(page);
   }

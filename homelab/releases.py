@@ -21,8 +21,10 @@ from .recovery_readiness import policy as recovery_policy
 
 CONTRACT = 'production-release-preparation-v1'
 INSTALLER_SCOPE = 'local-installation-toolkit'
-# Runtime from 4c1d3985449bdbbb65e9570814cd2554c4f585d9 with only version labels normalized.
-INSTALLER_DIGEST = 'adadb7ce7f2ab0e6ea95c40c903fc454f81db82fe4cee9a7b049586cf89c847e'
+INSTALLER_VERSION = '1.0.1'
+INSTALLER_ENTRYPOINTS = {'Start-HomeLab.cmd', 'Start-HomeLab-WSL.cmd', 'Start-HomeLab-WSL.ps1',
+                         'homelab_cli.py', 'bootstrap.sh', 'bootstrap.ps1', 'setup-windows.ps1'}
+INSTALLER_DIGEST = 'ba0b2d2e507c03bb85f36c4e165471b0ff82e7c44dbdfa80816b91b35266a74f'
 ADDITIONAL_GATES = [
     'phase8-external-access-policy-and-client-acceptance',
     'maintained-secret-scanner-and-full-history-review',
@@ -172,31 +174,28 @@ def inventory(files):
 
 
 def installer_digest(files):
-    """Match RC2 application code and image inputs independently of documentation and package metadata."""
+    """Hash exact application, image, catalog and launcher inputs for the installer."""
     selected = {}
     for name, data in files.items():
         if name in ('homelab/releases.py', 'homelab/security_review.py'):
             continue
-        if name.startswith(('homelab/', 'modules/', 'catalog/')) or name in (
-                'Start-HomeLab.cmd', 'homelab_cli.py', 'bootstrap.sh', 'bootstrap.ps1', 'setup-windows.ps1'):
-            if name in ('homelab/__init__.py', 'catalog/services.json'):
-                data = data.replace(b'"1.0.0-rc.2"', b'"1.0.0"', 1)
+        if name.startswith(('homelab/', 'modules/', 'catalog/')) or name in INSTALLER_ENTRYPOINTS:
             selected[name] = hashlib.sha256(data).hexdigest()
     return hashlib.sha256(json_bytes(selected)).hexdigest()
 
 
 def check_installer(files, version):
-    need(version == __version__ == '1.0.0' and installer_digest(files) == INSTALLER_DIGEST,
-         'Local installer inputs differ from reviewed RC2')
+    need(version == __version__ == INSTALLER_VERSION and INSTALLER_ENTRYPOINTS <= files.keys()
+         and installer_digest(files) == INSTALLER_DIGEST, 'Local installer inputs differ from reviewed version')
     metadata = json.loads(files['docs/release-support.json'])
     need(metadata['version'] == json.loads(files['catalog/services.json'])['release'] == version
-         and b'__version__ = "1.0.0"' in files['homelab/__init__.py']
+         and f'__version__ = "{INSTALLER_VERSION}"'.encode() in files['homelab/__init__.py']
          and metadata['release_scope'] == INSTALLER_SCOPE
          and metadata['stable_publication_allowed'] is False
          and metadata['phase10_complete'] is False
          and metadata['general_catalog_installer'] is False
          and metadata['module_support'] == 'experimental-with-recorded-profiles'
-         and files.get('docs/releases/v1.0.0.md') and files.get('docs/local-install.md'),
+         and files.get(f'docs/releases/v{INSTALLER_VERSION}.md') and files.get('docs/local-install.md'),
          'Local installer scope, version or support record changed')
 
 
@@ -204,14 +203,14 @@ def source_manifest(files, commit, version):
     manifest = {'kind': 'homelab-source-release-manifest', 'contract': CONTRACT,
                 'version': version, 'source_commit': commit, 'stable_publication_allowed': False,
                 'files': {name: hashlib.sha256(payload).hexdigest() for name, payload in sorted(files.items())}}
-    if version == '1.0.0':
+    if version == INSTALLER_VERSION:
         manifest.update(release_scope=INSTALLER_SCOPE, production_approved=False,
                         installer_inputs_sha256=INSTALLER_DIGEST)
     return manifest
 
 
 def archive_bytes(files, modes, commit, version):
-    if version == '1.0.0':
+    if version == INSTALLER_VERSION:
         check_installer(files, version)
     else:
         need(re.fullmatch(r'\d+\.\d+\.\d+-(?:alpha|rc)\.\d+', version),
@@ -261,7 +260,7 @@ def verify_first_run(reports, controller_sha):
 
 def package(destination: Path, recovery_review: Path):
     assessment = assess(recovery_review)
-    installer = __version__ == '1.0.0'
+    installer = __version__ == INSTALLER_VERSION
     if installer:
         assessment.update(release_scope=INSTALLER_SCOPE, production_approved=False)
     commit, files, modes = source_files()

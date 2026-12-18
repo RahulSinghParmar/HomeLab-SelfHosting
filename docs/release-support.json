@@ -1,6 +1,6 @@
 {
   "contract": "release-handoff-v1",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "release_scope": "local-installation-toolkit",
   "stable_publication_allowed": false,
   "phase10_complete": false,

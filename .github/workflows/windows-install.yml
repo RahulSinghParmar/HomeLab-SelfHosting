@@ -1,0 +1,30 @@
+name: Windows installation acceptance
+on:
+  push:
+    branches: ['codex/windows-1.0.1']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        apps: [glance, vaultwarden, karakeep, stirling-pdf]
+    runs-on: windows-2025
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Package and verify the exact commit
+        run: python -I -B tools/windows_install/package.py
+      - name: Ubuntu on WSL2 with independent Windows HTTP client
+        shell: pwsh
+        env:
+          APP_NAME: ${{ matrix.apps }}
+        run: ./tools/windows_install/trial.ps1

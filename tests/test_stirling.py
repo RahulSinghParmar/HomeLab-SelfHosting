@@ -57,6 +57,7 @@ class StirlingTests(unittest.TestCase):
                        'Healthcheck': s.expected_healthcheck()},
             'HostConfig': {'ReadonlyRootfs': True, 'Privileged': False, 'CapDrop': ['ALL'],
                            'CapAdd': ['CAP_' + value for value in self.plan['capabilities']],
+                           'GroupAdd': ['1001'],
                            'Devices': None, 'DeviceRequests': None,
                            'SecurityOpt': ['no-new-privileges:true'], 'PidsLimit': s.PIDS,
                            'Tmpfs': s.expected_tmpfs(),
@@ -118,6 +119,8 @@ class StirlingTests(unittest.TestCase):
         self.assertTrue(service['read_only'])
         self.assertEqual(service['cap_drop'], ['ALL'])
         self.assertEqual(service['cap_add'], ['CHOWN', 'SETGID', 'SETUID'])
+        self.assertEqual(service['group_add'], ['1001'])
+        self.assertEqual(service['group_add'], [service['environment']['PGID']])
         self.assertNotIn('docker.sock', json.dumps(spec))
         self.assertEqual(service['mem_limit'], '1536m')
         self.assertEqual(service['cpus'], 2)
@@ -128,6 +131,37 @@ class StirlingTests(unittest.TestCase):
 
     def test_inventory_accepts_exact_owned_resources(self):
         self.assertEqual(set(self.inspect(self.resources())['containers']), {'stirling'})
+
+    def test_startup_group_bound_to_plan_and_inventory(self):
+        for groups in (None, [], ['0'], ['1001', '0']):
+            changed = {**self.plan, 'group_add': groups}
+            del changed['plan_id']
+            changed['plan_id'] = s.digest(changed)
+            with self.subTest(groups=groups), self.assertRaises(ConfigError):
+                s.validate_plan(changed)
+            resources = self.resources()
+            resources['containers']['stirling']['HostConfig']['GroupAdd'] = groups
+            with self.subTest(groups=groups), self.assertRaisesRegex(ConfigError, 'Startup group'):
+                self.inspect(resources)
+
+    def test_legacy_plan_preserves_ownership_and_does_not_adopt_new_group(self):
+        current = self.plan['plan_id']
+        self.plan['contract'] = 'stirling-isolated-v1'
+        del self.plan['group_add'], self.plan['plan_id']
+        self.plan['plan_id'] = s.digest(self.plan)
+        s.validate_plan(self.plan)
+        self.assertNotEqual(self.plan['plan_id'], current)
+        self.assertNotIn('group_add', s.compose(self.plan, self.owner)['services']['stirling'])
+        resources = self.resources()
+        with self.assertRaisesRegex(ConfigError, 'Startup group'):
+            self.inspect(resources)
+        del resources['containers']['stirling']['HostConfig']['GroupAdd']
+        self.assertIn('stirling', self.inspect(resources)['containers'])
+        with patch.object(s, 'docker') as docker, self.assertRaisesRegex(ConfigError, 'fresh installation'):
+            s.prepare(self.plan)
+        docker.assert_not_called()
+        with self.assertRaises(ConfigError):
+            s.validate_plan({**self.plan, 'plan_id': current})
 
     def test_inventory_refuses_privilege_resource_port_mount_and_foreign_drift(self):
         changes = [

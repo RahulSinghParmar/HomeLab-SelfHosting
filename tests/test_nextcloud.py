@@ -105,7 +105,7 @@ class NextcloudTests(unittest.TestCase):
         response.status = 200
         response.read.return_value = n.FIXTURE_BODY
         response.__enter__.return_value = response
-        with patch.object(n.urllib.request, 'urlopen', return_value=response) as opened:
+        with patch.object(n.urllib.request.OpenerDirector, 'open', return_value=response) as opened:
             status, payload = n.webdav_request(self.plan, self.credentials, 'GET')
         self.assertEqual((status, payload), (200, n.FIXTURE_BODY))
         request = opened.call_args.args[0]
@@ -113,6 +113,22 @@ class NextcloudTests(unittest.TestCase):
                          'http://127.0.0.1:18030/remote.php/dav/files/'
                          'homelab-admin/phase5-nextcloud-recovery.txt')
         self.assertTrue(request.headers['Authorization'].startswith('Basic '))
+
+    def test_exercise_only_reports_an_existing_fixture_for_http_200(self):
+        state = {'status': 'running', 'owner': self.owner}
+        with patch.object(n, 'local_runtime', return_value=self.runtime), \
+                patch.object(n, 'operation_lock'), patch.object(n, 'state_read', return_value=state), \
+                patch.object(n, 'inventory', return_value={'containers': n.SERVICES}), \
+                patch.object(n, 'read_private', return_value=self.credentials), \
+                patch.object(n, 'webdav_request') as webdav:
+            webdav.return_value = (200, b'existing')
+            with self.assertRaisesRegex(ConfigError, 'already exists'):
+                n.exercise(self.plan, self.plan['plan_id'])
+            webdav.assert_called_once_with(self.plan, self.credentials, 'GET', expected=(200, 404))
+            webdav.side_effect = ConfigError('Nextcloud WebDAV GET returned HTTP 401')
+            with self.assertRaisesRegex(ConfigError, 'HTTP 401'):
+                n.exercise(self.plan, self.plan['plan_id'])
+            self.assertEqual(webdav.call_count, 2)
 
     def test_fixture_evidence_requires_exact_downloaded_bytes(self):
         with patch.object(n, 'webdav_request', return_value=(200, n.FIXTURE_BODY)):

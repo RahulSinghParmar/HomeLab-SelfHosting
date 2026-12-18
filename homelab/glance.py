@@ -8,6 +8,7 @@ import socket
 import subprocess
 import uuid
 
+from .bind_source import matches_bind
 from .config import ROOT, ConfigError, canonical, keys, load_json, need
 from .doctor import host_platform, local_endpoint
 from .io import write_private
@@ -110,7 +111,8 @@ def inventory(plan, owner):
                 need(host['CapDrop'] == ['ALL'] and 'no-new-privileges:true' in host['SecurityOpt'], 'Container privilege drift')
                 need(len(row['Mounts']) == 1 and row['Mounts'][0]['Destination'] == '/app/config/glance.yml' and row['Mounts'][0]['RW'] is False, 'Container mount drift')
                 mount = row['Mounts'][0]
-                need(mount['Type'] == 'bind' and os.path.normcase(mount['Source']) == os.path.normcase(str(Path(plan['root']) / 'glance.yml')), 'Container mount source drift')
+                need(mount['Type'] == 'bind' and matches_bind(mount['Source'], Path(plan['root']) / 'glance.yml'),
+                     'Container mount source drift')
                 need(not host['Privileged'] and not host.get('CapAdd') and not host.get('Devices') and not host.get('DeviceRequests'), 'Container privilege/device drift')
                 need(host['RestartPolicy']['Name'] == 'unless-stopped' and host['LogConfig'] == {'Type': 'json-file', 'Config': {'max-size': '5m', 'max-file': '2'}}, 'Container lifecycle/logging drift')
                 need(set(row['NetworkSettings']['Networks']) == {project(plan) + '_default'}, 'Unexpected container network')

@@ -24,6 +24,7 @@ from .privatefs import (atomic_json, create_lock_file, create_private_directory,
                         operation_lock, read_private, safe_path, verify_private,
                         windows_acl)
 from .sandbox import digest, pending_guard
+from . import local_web
 
 
 MODULE = ROOT / 'modules/karakeep'
@@ -34,7 +35,7 @@ FIXTURE_BODY = ('Synthetic searchable bookmark survives database and '
                 'search-index recovery.')
 FIXTURE_ASSET = 'phase5-karakeep-asset.png'
 FIXTURE_ASSET_BODY = __import__('base64').b64decode(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9Z7j8AAAAASUVORK5CYII=')
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=')
 LIMITS = {
     'app': {'memory_mib': 1024, 'memory_reservation_mib': 96, 'cpus': 2.0, 'pids': 512},
     'chrome': {'memory_mib': 512, 'memory_reservation_mib': 32, 'cpus': 1.0, 'pids': 256},
@@ -58,7 +59,7 @@ def runtime_user():
     return {'uid': 0, 'gid': 0, 'source': 'container-root'}
 
 
-def make_plan(root, port, runtime, backup=None):
+def make_plan(root, port, runtime, backup=None, *, web=False):
     root = safe_path(Path(root))
     need(root.parent.is_dir() and '$' not in str(root),
          'Choose an absent installation under an existing local parent without interpolation characters')
@@ -87,6 +88,9 @@ def make_plan(root, port, runtime, backup=None):
         'derived_material': ['queue-database', 'meilisearch-index', 'container-images',
                              'temporary-files', 'sqlite-wal', 'sqlite-shm'],
     }
+    if web:
+        plan['contract'] = 'karakeep-loopback-v2'
+        plan['web'] = local_web.profile(browser_specification()['image'], 3000)
     plan['plan_id'] = digest(plan)
     return plan
 
@@ -96,11 +100,11 @@ def validate_plan(plan):
                 'runtime', 'images', 'recovery', 'limits', 'access', 'network',
                 'docker_socket', 'registration', 'mail', 'ai', 'telemetry',
                 'recovery_method', 'authoritative_material',
-                'supplementary_material', 'derived_material', 'plan_id'},
+                'supplementary_material', 'derived_material', 'plan_id'} | ({'web'} if 'web' in plan else set()),
          'Karakeep plan')
     backup = plan['recovery']['path'] if plan['recovery'] else None
     need(canonical(plan) == canonical(make_plan(plan['root'], plan['port'],
-                                                plan['runtime'], backup)),
+                                                plan['runtime'], backup, web='web' in plan)),
          'Plan/image/recovery drift; review a new plan')
     return plan
 
@@ -215,9 +219,10 @@ def compose(plan, owner, credentials):
                         'interval': '10s', 'timeout': '5s', 'retries': 18,
                         'start_period': '10s'},
     })
-    return {'services': {'app': app, 'chrome': chrome, 'search': search},
+    spec = {'services': {'app': app, 'chrome': chrome, 'search': search},
             'networks': {'default': {'driver': 'bridge', 'internal': True,
                                      'labels': tags(plan, owner)}}}
+    return local_web.configure(plan, spec, tags(plan, owner))
 
 
 def compose_args(plan):
@@ -230,7 +235,7 @@ def inventory(plan, owner):
     context = plan['runtime']['context']
     ids = docker(['ps', '-aq', '--filter',
                   'label=com.docker.compose.project=' + project(plan)], context=context).split()
-    need(len(ids) <= 3, 'Unexpected Karakeep project containers')
+    need(len(ids) <= len(local_web.roles(plan, SERVICES)), 'Unexpected Karakeep project containers')
     rows = json.loads(docker(['inspect'] + ids, context=context)) if ids else []
     found = {}
     expected = compose(plan, owner, validate_credentials(
@@ -241,6 +246,11 @@ def inventory(plan, owner):
                                        for key, value in tags(plan, owner).items()),
              'Foreign Karakeep resource; no adoption or mutation')
         role = labels.get('com.docker.compose.service')
+        if role == 'web' and 'web' in plan:
+            need(role not in found, 'Duplicate loopback listener')
+            local_web.inspect(plan, project(plan), row, expected['services']['web'])
+            found[role] = row
+            continue
         need(role in SERVICES and role not in found, 'Unexpected or duplicate Karakeep service')
         service = expected['services'][role]
         need(row['Config']['Image'] == plan['images'][role], 'Karakeep image drift')
@@ -258,7 +268,7 @@ def inventory(plan, owner):
              and host['PidsLimit'] == limit['pids'], 'Karakeep resource drift')
         expected_ports = ({'3000/tcp': [{'HostIp': '127.0.0.1',
                                          'HostPort': str(plan['port'])}]}
-                          if role == 'app' else {})
+                          if role == 'app' and 'web' not in plan else {})
         need((host.get('PortBindings') or {}) == expected_ports, 'Karakeep port drift')
         need(set(row['NetworkSettings']['Networks']) == {project(plan) + '_default'},
              'Karakeep network drift')
@@ -268,16 +278,15 @@ def inventory(plan, owner):
     network_ids = docker(['network', 'ls', '-q', '--filter',
                           'label=com.docker.compose.project=' + project(plan)],
                          context=context).split()
-    need(len(network_ids) <= 1, 'Unexpected Karakeep project networks')
+    need(len(network_ids) <= (2 if 'web' in plan else 1), 'Unexpected Karakeep project networks')
     networks = json.loads(docker(['network', 'inspect'] + network_ids,
                                  context=context)) if network_ids else []
     for row in networks:
         labels = row.get('Labels') or {}
         need(owner is not None and all(labels.get(key) == value
                                        for key, value in tags(plan, owner).items())
-             and row['Name'] == project(plan) + '_default'
-             and row['Driver'] == 'bridge' and row['Internal'],
-             'Karakeep network ownership or isolation drift')
+             and row['Driver'] == 'bridge', 'Karakeep network ownership drift')
+        local_web.check_network(plan, project(plan), row)
     return {'containers': found, 'networks': networks}
 
 
@@ -440,9 +449,12 @@ def parse_browser_output(output):
     need(value['title'] == FIXTURE_TITLE and value['body'] == FIXTURE_BODY
          and value['title_sha256'] == hashlib.sha256(FIXTURE_TITLE.encode()).hexdigest()
          and value['body_sha256'] == hashlib.sha256(FIXTURE_BODY.encode()).hexdigest()
-         and value['asset'] == {'filename': FIXTURE_ASSET,
-                                'bytes': len(FIXTURE_ASSET_BODY),
-                                'sha256': hashlib.sha256(FIXTURE_ASSET_BODY).hexdigest()}
+         and value['asset']['filename'] == FIXTURE_ASSET
+         and value['asset']['bytes'] == len(FIXTURE_ASSET_BODY)
+         and value['asset']['sha256'] in {
+             hashlib.sha256(FIXTURE_ASSET_BODY).hexdigest(),
+             '613fe786197ef233bcb1b6d3ab7647c7b3c985889d0d56bca6d28b60e3cfe126',  # v1.0.0 fixture
+         }
          and value['browser'] == 'chromium' and value['headless'] is True
          and all(value[name] is True for name in
                  ('rendered_title', 'full_text_search', 'asset_downloaded')),
@@ -465,8 +477,7 @@ def browser_validate(plan, action, expected, evidence_name):
             '--tmpfs', '/tmp:rw,nosuid,size=256m,uid=1001,gid=1001,mode=0700',
             '--tmpfs', '/home/pwuser:rw,nosuid,size=64m,uid=1001,gid=1001,mode=0700',
             '--mount', 'type=volume,destination=/evidence',
-            '--mount', 'type=bind,source=' + str(root)
-            + ',destination=/credentials,readonly,bind-propagation=rprivate',
+            '--interactive',
             '--label', 'org.homelab.module=karakeep-browser',
             '--label', 'org.homelab.plan=' + plan['plan_id'],
             '--env', 'KARAKEEP_BROWSER_ACTION=' + action,
@@ -474,12 +485,17 @@ def browser_validate(plan, action, expected, evidence_name):
             '--env', 'KARAKEEP_BROWSER_SCREENSHOT=/evidence/' + screenshot, image]
     container = docker(args, context=plan['runtime']['context'], timeout=120)
     try:
-        docker(['start', container], context=plan['runtime']['context'], timeout=120)
-        exit_code = docker(['wait', container], context=plan['runtime']['context'], timeout=900)
-        output = docker(['logs', '--tail', '100', container],
-                        context=plan['runtime']['context'], timeout=120)
-        if exit_code != '0':
-            raise ConfigError('Karakeep browser validation failed: ' + output[-1000:])
+        # Do not mount the owner's private directory into a browser running as a
+        # different UID. Supply only fixture fields via stdin, never container args.
+        credentials = validate_credentials(read_private(root / 'credentials.json'))
+        fields = {key: credentials[key] for key in
+                  ('fixture_email', 'fixture_password', 'api_key', 'identifiers')}
+        try:
+            output = docker(['start', '--attach', '--interactive', container],
+                            input_text=json.dumps(fields), context=plan['runtime']['context'],
+                            timeout=900)
+        except ConfigError:
+            raise ConfigError('Karakeep browser validation failed during ' + action) from None
         value = parse_browser_output(output)
         screenshot_target = evidence_root / screenshot
         copy_container_file(plan, container, '/evidence/' + screenshot,
@@ -488,7 +504,9 @@ def browser_validate(plan, action, expected, evidence_name):
             private_output = evidence_root / ('private-' + uuid.uuid4().hex + '.json')
             copy_container_file(plan, container, '/evidence/private-credentials.json',
                                 private_output, 64 * 1024)
-            seeded = validate_credentials(read_private(private_output), seeded=True)
+            generated = read_private(private_output)
+            keys(generated, {'api_key', 'identifiers'}, 'Karakeep seed response')
+            seeded = validate_credentials({**credentials, **generated}, seeded=True)
             atomic_json(root / 'credentials.json', seeded, replace=True)
             private_output.unlink()
             export = root / 'application-export.zip'
@@ -533,11 +551,12 @@ def operate(plan, action, confirmation=None):
                 docker(compose_args(plan) + ['create', '--pull', 'never', '--no-build'],
                        context=context, timeout=300)
                 containers = inventory(plan, state['owner'])['containers']
-            need(set(containers) == set(SERVICES), 'Incomplete Karakeep creation')
+            need(set(containers) == local_web.roles(plan, SERVICES), 'Incomplete Karakeep creation')
             need(not any(row['State'].get('Paused') for row in containers.values()),
                  'Paused Karakeep state requires manual review')
             if not all(row['State']['Running'] for row in containers.values()):
-                port_free(plan['port'])
+                if not containers.get('web', containers['app'])['State']['Running']:
+                    port_free(plan['port'])
                 docker(compose_args(plan) + ['start'], context=context, timeout=240)
             wait_health(plan)
             if plan['recovery']:
@@ -554,7 +573,7 @@ def operate(plan, action, confirmation=None):
                                      'browser_fingerprint': digest(source['browser'])}
             state['status'] = 'running'
         elif action == 'stop':
-            need(set(containers) == set(SERVICES)
+            need(set(containers) == local_web.roles(plan, SERVICES)
                  and state['status'] not in ('removing', 'removed'),
                  'No complete owned Karakeep deployment to stop')
             if any(row['State']['Running'] for row in containers.values()):
@@ -591,7 +610,7 @@ def exercise(plan, confirmation):
     with operation_lock(root / 'operation.lock'):
         state = state_read(plan)
         resources = inventory(plan, state['owner'])
-        need(state['status'] == 'running' and set(resources['containers']) == set(SERVICES)
+        need(state['status'] == 'running' and set(resources['containers']) == local_web.roles(plan, SERVICES)
              and all(row['State']['Running'] for row in resources['containers'].values()),
              'Start the complete owned Karakeep project before exercise')
         if (root / 'browser-fixture.json').exists():
@@ -764,7 +783,7 @@ def backup(plan, destination, confirmation):
     with operation_lock(root / 'operation.lock'):
         state = state_read(plan)
         resources = inventory(plan, state['owner'])
-        need(state['status'] == 'running' and set(resources['containers']) == set(SERVICES)
+        need(state['status'] == 'running' and set(resources['containers']) == local_web.roles(plan, SERVICES)
              and all(row['State']['Running'] for row in resources['containers'].values()),
              'Start the complete owned Karakeep project before backup')
         browser = read_private(root / 'browser-fixture.json')

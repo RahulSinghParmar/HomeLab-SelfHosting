@@ -9,7 +9,6 @@ import secrets
 import shutil
 import stat
 import time
-import urllib.error
 import urllib.request
 import uuid
 from datetime import datetime, timezone
@@ -18,6 +17,7 @@ from pathlib import Path
 from .config import ROOT, ConfigError, canonical, keys, load_json, need
 from .doctor import host_platform
 from .glance import docker, local_runtime, port_free
+from .loopback import request_bytes
 from .privatefs import (atomic_json, create_lock_file, create_private_directory,
                         operation_lock, read_private, safe_path, verify_private,
                         windows_acl, windows_tree_acl)
@@ -56,8 +56,12 @@ FIXTURE_NAME = "phase6-immich-original.png"
 # A deterministic nonempty 1x1 PNG used only by a disposable project.
 FIXTURE_BODY = bytes.fromhex(
     "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c489"
-    "0000000d49444154789c6360f8cff00000040101005f9719890000000049454e44ae426082"
+    "0000000d49444154789c6360f8cff0000003e201e03810ac1e0000000049454e44ae426082"
 )
+FIXTURE_SHA256 = hashlib.sha256(FIXTURE_BODY).hexdigest()
+# v1.0.0 stored a 70-byte original with incorrect IDAT checksums. Preserve its
+# exact identity for recovery only, without using it for new uploads.
+LEGACY_FIXTURE_SHA256 = "0054b8401f90de27aa1243f1d8e078b113f21137921961b6aa67a35602f60573"
 
 
 def images():
@@ -379,15 +383,7 @@ def _request(plan, method, path, *, token=None, body=None, content_type="applica
     request = urllib.request.Request(
         f'http://127.0.0.1:{plan["port"]}/api{path}', data=data, method=method,
         headers=headers)
-    try:
-        with urllib.request.urlopen(request, timeout=60) as response:
-            payload = response.read()
-            need(response.status in expected, "Unexpected Immich response")
-            return response.status, payload, response.headers
-    except urllib.error.HTTPError as error:
-        raise ConfigError(f"Immich API request failed with status {error.code}") from error
-    except urllib.error.URLError as error:
-        raise ConfigError("Immich API request failed") from error
+    return request_bytes(request, service="Immich API", expected=expected, timeout=60)
 
 
 def _login(plan, credentials, *, create=False):
@@ -421,13 +417,18 @@ def _multipart_asset():
 
 def _fixture_evidence(plan, credentials, asset_id=None):
     token = _login(plan, credentials)
+    expected = FIXTURE_SHA256
     if asset_id is None:
-        asset_id = read_private(Path(plan["root"]) / "fixture.json")["asset_id"]
+        fixture = read_private(Path(plan["root"]) / "fixture.json")
+        asset_id = fixture["asset_id"]
+        expected = fixture.get("sha256", LEGACY_FIXTURE_SHA256)
     _, payload, headers = _request(plan, "GET", f"/assets/{asset_id}/original",
                                    token=token, expected=(200,))
-    need(payload == FIXTURE_BODY, "Restored Immich original differs from uploaded bytes")
+    checksum = hashlib.sha256(payload).hexdigest()
+    need(expected in (FIXTURE_SHA256, LEGACY_FIXTURE_SHA256) and checksum == expected,
+         "Restored Immich original differs from uploaded bytes")
     return {"asset_id": asset_id, "filename": FIXTURE_NAME, "bytes": len(payload),
-            "sha256": hashlib.sha256(payload).hexdigest(),
+            "sha256": checksum,
             "content_type": headers.get_content_type(), "original_verified": True}
 
 
@@ -558,7 +559,7 @@ def exercise(plan, confirmation):
                                  content_type=content_type, expected=(201,))
         value = json.loads(payload)
         need(isinstance(value.get("id"), str), "Immich upload did not return an asset ID")
-        atomic_json(root / "fixture.json", {"asset_id": value["id"]})
+        atomic_json(root / "fixture.json", {"asset_id": value["id"], "sha256": FIXTURE_SHA256})
         evidence = _fixture_evidence(plan, credentials, value["id"])
         context = plan["runtime"]["context"]
         docker(compose_args(plan) + ["stop", "--timeout", "30", "immich-machine-learning"],
@@ -663,8 +664,13 @@ def verify_backup(root):
             inventory.append({"path": f"{area}/{relative}", "bytes": path.stat().st_size,
                               "sha256": sha256})
     need(inventory == manifest["file_inventory"], "Protected-original inventory mismatch")
+    marker = read_private(root / "fixture.json")
+    checksum = marker.get("sha256", LEGACY_FIXTURE_SHA256)
     need(manifest["fixture"]["filename"] == FIXTURE_NAME
-         and manifest["fixture"]["sha256"] == hashlib.sha256(FIXTURE_BODY).hexdigest()
+         and manifest["fixture"]["asset_id"] == marker.get("asset_id")
+         and checksum in (FIXTURE_SHA256, LEGACY_FIXTURE_SHA256)
+         and manifest["fixture"]["sha256"] == checksum
+         and any(item["sha256"] == checksum for item in inventory)
          and manifest["fixture"]["bytes"] == len(FIXTURE_BODY)
          and manifest["fixture"]["original_verified"] is True,
          "Backup lacks nonempty Immich original evidence")
