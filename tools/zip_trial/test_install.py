@@ -33,7 +33,7 @@ def mark(label):
     print('OK',name,label,flush=True)
 
 def proc(args, label, reply='', timeout=1000):
-    if label in ('exercise','install','seed','up','stop','remove'):
+    if os.name=='nt' and label in ('exercise','install','seed','up','stop','remove'):
         args = python[:-1] + [str(Path(__file__).with_name('trace_cli.py'))] + args[4:]
     result=subprocess.run(args, cwd=src, text=True, encoding='utf-8',errors='replace',
                           input=reply,capture_output=True,timeout=timeout)
@@ -135,7 +135,7 @@ except Exception as exc:
             except Exception:
                 print('Direct verification unavailable.')
         if 'launcher-plan-and-skip' in stages:
-            if 'confirmed-download-and-install' in stages:
+            if 'confirmed-download-and-install' in stages and os.name == 'nt':
                 route=data_checks.CASES.get(name,('','','/'))[2]
                 for url in dict.fromkeys([route,'/']):
                     try:

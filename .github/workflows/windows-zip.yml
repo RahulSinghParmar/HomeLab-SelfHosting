@@ -1,17 +1,17 @@
-name: Windows resource and loopback checks
+name: Linux comparison for Windows installer trials
 on:
   push:
     branches: ['validation/windows-zip-1.0.0']
 permissions:
   contents: read
 jobs:
-  windows:
+  linux-control:
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
-        apps: [vaultwarden, immich, nextcloud, karakeep, paperless-ngx, firefly-iii]
-    runs-on: windows-2025
+        apps: [glance, vaultwarden, immich, nextcloud, karakeep, paperless-ngx, firefly-iii, stirling-pdf]
+    runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
@@ -24,9 +24,7 @@ jobs:
           python-version: '3.12'
       - name: Verify and extract published asset
         run: python -I -B tools/zip_trial/download.py
-      - name: Provision clean Windows Linux container engine
-        shell: pwsh
-        timeout-minutes: 10
-        run: ./tools/zip_trial/engine.ps1
-      - name: Run original launcher
-        run: python -I -B tools/zip_trial/test_install.py ${{ matrix.apps }}
+      - name: Compare the original Linux path on an empty control runner
+        run: |
+          docker compose version
+          python -I -B tools/zip_trial/test_install.py ${{ matrix.apps }}
