@@ -201,7 +201,7 @@ def operate(plan, action, confirmation=None):
                 need(not container['State'].get('Paused'), 'Paused container needs explicit review')
                 if not container['State']['Running']:
                     if role == 'kuma':
-                        port_free(plan['port'])
+                        port_free(plan['port'], restarting=state['status'] == 'stopped')
                     docker(['start', container['Id']], context=context)
             state['status'] = 'running'
         elif action == 'stop':

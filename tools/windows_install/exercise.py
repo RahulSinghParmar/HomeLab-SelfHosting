@@ -16,7 +16,9 @@ APPS = {'glance':'glance', 'uptime-kuma':'kuma', 'beszel':'beszel', 'stirling-pd
         'paperless-ngx':'paperless', 'affine':'affine', 'nextcloud':'nextcloud', 'firefly-iii':'firefly',
         'vaultwarden':'vaultwarden', 'karakeep':'karakeep', 'immich':'immich'}
 base = Path(os.environ['RUNNER_TEMP'])
-src = base/'Installation Kit/HomeLab-SelfHosting-1.0.1'
+# The launcher binds a fixture from the extracted kit. Use that exact path for
+# status, exercises and restarts so the saved Compose always matches.
+src = Path.cwd()
 python = [sys.executable, '-I', '-B', 'homelab_cli.py']
 name = sys.argv[1]
 app = APPS[name]
@@ -81,6 +83,7 @@ def windows_client():
 def test():
     global plan
     check(os.getenv('RUNNER_ENVIRONMENT')=='github-hosted' and os.getenv('TRIAL_WSL')=='1','test-guest')
+    check((src/'RELEASE-MANIFEST.json').is_file(), 'kit-directory')
     plan=json.loads(path.read_bytes())
     check(cmd('status')['state']=='running','initial-state')
     windows_client()

@@ -217,6 +217,21 @@ class GlanceTests(unittest.TestCase):
                 g.docker(['info'])
         self.assertNotIn('secret-value', str(caught.exception))
 
+    def test_owned_restart_retries_address_in_use_only(self):
+        import errno
+        conflict = OSError(errno.EADDRINUSE, 'busy')
+        with patch.object(g.socket, 'socket') as sock, patch.object(g.time, 'sleep') as sleep:
+            bind = sock.return_value.__enter__.return_value.bind
+            bind.side_effect = [conflict, None]
+            g.port_free(18090, restarting=True)
+            sleep.assert_called_once_with(1)
+            self.assertEqual(bind.call_count, 2)
+            for error in [conflict, OSError(errno.EACCES, 'denied')]:
+                bind.side_effect = error
+                with patch.object(g.time, 'monotonic', side_effect=[0, 71]), self.assertRaises(ConfigError):
+                    g.port_free(18090, restarting=True)
+            sleep.assert_called_once_with(1)
+
     def test_port_collision(self):
         with socket.socket() as listener:
             listener.bind(('127.0.0.1', 0))

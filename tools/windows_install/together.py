@@ -54,11 +54,32 @@ def together(launcher, wsl, source):
             client.close()
 
     def state():
-        fields = '{{.ID}} {{.State}}'
-        rows = subprocess.check_output(wsl+['docker','ps','-a','--format', fields],text=True).splitlines()
-        assert len(rows)>=11 and all(row.endswith(' running') for row in rows)
-        return set(rows)
+        ids = subprocess.check_output(wsl+['docker','ps','-aq'],text=True).split()
+        assert len(ids) >= 11
+        # Inspect only synthetic project IDs, role and lifecycle fields. The
+        # one-shot migration must have completed successfully exactly once.
+        fields = ('{{.Id}} {{index .Config.Labels "org.homelab.plan"}} '
+                  '{{index .Config.Labels "com.docker.compose.service"}} '
+                  '{{.State.Status}} {{.State.ExitCode}} {{.RestartCount}} '
+                  '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}')
+        rows = subprocess.check_output(wsl+['docker','inspect','--format',fields,*ids],
+                                       text=True).splitlines()
+        projects, active, migrations = set(), set(), 0
+        assert len(rows)==len(ids)
+        for line in rows:
+            cid, key, role, status, code, restarts, health = line.split()
+            if role == 'migration':
+                assert key==plans['affine']['plan_id'] and status=='exited' and code=='0'
+                migrations += 1
+                continue
+            assert status=='running' and health not in ('unhealthy','starting'), (role, status, health)
+            projects.add(key)
+            active.add((cid,restarts))
+        assert migrations==1 and projects=={p['plan_id'] for p in plans.values()}
+        print('OK all AFFiNE migration exited successfully')
+        return active
 
+    time.sleep(45)
     initial = state()
     for iteration in range(2):
         time.sleep(30)

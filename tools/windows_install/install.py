@@ -40,6 +40,6 @@ if run.returncode:
     raise SystemExit(1)
 assert '  running  http://127.0.0.1:'+str(plan['port']) in run.stdout
 print('OK',app,'confirmed-download-and-install',flush=True)
-subprocess.run(wsl + ['env','RUNNER_TEMP=/home/kittrial','RUNNER_ENVIRONMENT=github-hosted',
+subprocess.run(wsl[:-1] + ['--cd',str(source),'--','env','RUNNER_TEMP=/home/kittrial','RUNNER_ENVIRONMENT=github-hosted',
                       'TRIAL_WSL=1','python3','-I','-B','/home/kittrial/check/exercise.py',app],
                timeout=1400, check=True)

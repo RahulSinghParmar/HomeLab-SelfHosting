@@ -11,7 +11,6 @@ apt-get -o Acquire::Retries=3 update -qq
 apt-get -o Acquire::Retries=3 install --no-install-recommends -y -qq docker.io docker-compose-v2 python3 ca-certificates curl > /tmp/setup.log
 useradd -m -s /bin/bash -G docker kittrial
 home=/home/kittrial
-cp -r "$1/Installation Kit" "$home/"
 mkdir "$home/check"
 cp "$2"/*.py "$home/check/"
 chown -R kittrial:kittrial "$home"

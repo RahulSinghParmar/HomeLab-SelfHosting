@@ -264,7 +264,7 @@ def operate(plan, action, confirmation=None):
             for role, container in containers.items():
                 if not container['State']['Running']:
                     if role == 'hub':
-                        port_free(plan['port'])
+                        port_free(plan['port'], restarting=state['status'] == 'stopped')
                     docker(['start', container['Id']], context=context)
             state['status'] = 'running'
         elif action == 'stop':

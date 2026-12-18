@@ -650,7 +650,7 @@ def operate(plan, action, confirmation=None):
                      'AFFiNE migration failed after database restore')
                 state['status'] = 'prepared'
                 atomic_json(root / 'state.json', state, replace=True)
-            port_free(plan['port'])
+            port_free(plan['port'], restarting=state['status'] == 'stopped')
             docker(compose_args(plan) + ['up', '-d', '--no-build', '--pull', 'never'],
                    context=context, timeout=600)
             wait_health(plan)

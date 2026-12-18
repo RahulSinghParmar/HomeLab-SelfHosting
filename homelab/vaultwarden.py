@@ -510,7 +510,7 @@ def operate(plan, action, confirmation=None):
                  'Paused Vaultwarden state requires manual review')
             if not all(row['State']['Running'] for row in containers.values()):
                 if not containers.get('web', containers[SERVICE])['State']['Running']:
-                    port_free(plan['port'])
+                    port_free(plan['port'], restarting=state['status'] == 'stopped')
                 docker(compose_args(plan) + ['start'], context=context, timeout=180)
             wait_health(plan)
             if plan['recovery'] and state['recovery'] is None:

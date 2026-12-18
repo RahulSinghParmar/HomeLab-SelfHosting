@@ -1,6 +1,8 @@
 """Experimental Glance-only lifecycle. No adoption, arbitrary Compose or image pulls."""
 
+import errno
 import json
+import time
 import os
 from pathlib import Path
 import re
@@ -138,14 +140,23 @@ def state_read(plan):
     return state
 
 
-def port_free(port):
-    with socket.socket() as listener:
-        if os.name == 'nt':
-            listener.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-        try:
-            listener.bind(('127.0.0.1', port))
-        except OSError as error:
-            raise ConfigError('Requested loopback port is occupied') from error
+def port_free(port, *, restarting=False):
+    # A stopped Docker proxy can still own the socket or leave TCP in TIME_WAIT.
+    # Only wait when resuming a verified stopped project. Never reuse an occupied
+    # address, stop another process, or try to change its port.
+    deadline = time.monotonic() + (70 if restarting else 0)
+    while True:
+        with socket.socket() as listener:
+            if os.name == 'nt':
+                listener.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            try:
+                listener.bind(('127.0.0.1', port))
+                return
+            except OSError as error:
+                if (not restarting or error.errno != errno.EADDRINUSE
+                        or time.monotonic() >= deadline):
+                    raise ConfigError('Requested loopback port is occupied') from error
+        time.sleep(1)
 
 
 def prepare(plan):
@@ -186,7 +197,7 @@ def operate(plan, action, confirmation=None):
             if containers:
                 need(not containers[0]['State'].get('Paused'), 'Paused state needs explicit manual review')
                 if not containers[0]['State']['Running']:
-                    port_free(plan['port'])
+                    port_free(plan['port'], restarting=state['status'] == 'stopped')
                     docker(['start', containers[0]['Id']], context=context)
             else:
                 need(state['status'] == 'prepared', 'Recorded container missing; no silent recreation')

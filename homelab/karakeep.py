@@ -556,7 +556,7 @@ def operate(plan, action, confirmation=None):
                  'Paused Karakeep state requires manual review')
             if not all(row['State']['Running'] for row in containers.values()):
                 if not containers.get('web', containers['app'])['State']['Running']:
-                    port_free(plan['port'])
+                    port_free(plan['port'], restarting=state['status'] == 'stopped')
                 docker(compose_args(plan) + ['start'], context=context, timeout=240)
             wait_health(plan)
             if plan['recovery']:

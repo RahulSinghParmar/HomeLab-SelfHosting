@@ -376,7 +376,7 @@ def operate(plan, action, confirmation=None):
                 import_recovery(plan)
                 state['status'] = 'prepared'
                 atomic_json(root / 'state.json', state, replace=True)
-            port_free(plan['port'])
+            port_free(plan['port'], restarting=state['status'] == 'stopped')
             docker(compose_args(plan) + ['up', '-d', '--no-build', '--pull', 'never'],
                    context=context, timeout=300)
             wait_health(plan, SERVICES)

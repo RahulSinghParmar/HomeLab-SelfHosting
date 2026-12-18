@@ -66,7 +66,7 @@ Use a new folder name each time you create fresh plans. `-RootName` accepts one 
 
 ## Check, stop and restart
 
-Run other [CLI maintenance commands](local-install.md#after-setup) in Ubuntu as the same user. Change into the matching extracted kit first. Replace the example path and folder name as needed.
+Run other [CLI maintenance commands](local-install.md#after-setup) in Ubuntu as the same user. Change into the original extracted kit first. Keep it at the same path because AFFiNE checks the absolute path of a mounted fixture. Replace the example path and folder name as needed.
 
 ```bash
 cd '/mnt/c/HomeLab/kit'
@@ -82,4 +82,5 @@ Replace `FULL_PLAN_ID` with the reviewed ID. Check Windows browser access again 
 
 - **Check fails** — Confirm the chosen distribution and user. Check `systemctl status docker`, the default local socket and group membership in Ubuntu. A remote context, Docker environment override, root login or missing memory or swap enforcement blocks setup. Leave resource protections enabled.
 - **The page does not open** — Check app status and try the printed loopback address from Ubuntu and Windows. If only Windows fails, check WSL localhost forwarding and port conflicts. Keep the binding on `127.0.0.1`. Avoid firewall exceptions, public tunnels and wildcard bindings.
+- **Restart after stopping** — Allow up to 70 seconds for a stopped project to release its previous port. A remaining conflict stops the restart. Leave other listeners alone.
 - **Startup was interrupted** — Keep the plan and any created project directory. Follow the [troubleshooting guide](troubleshooting.md) before trying again. See [platform support](release-support.md) for the scope of validation.
