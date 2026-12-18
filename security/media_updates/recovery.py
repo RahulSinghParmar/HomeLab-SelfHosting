@@ -110,5 +110,11 @@ class Immich(Functional):
         ml = rows['immich-machine-learning']['Id']
         live = json.loads(self.execute(ml,'/opt/venv/bin/python','-I','-B','-c',ML))
         need(live['anyio'] == ('4.2.0' if phase=='before' else pins()['anyio']['version']), 'Unexpected AnyIO')
+        check = ("from pip._vendor import certifi\nimport pip,ssl\n"+
+                 TRUST[TRUST.index('context = '):]+"\nprint(pip.__version__,certifi.__version__)")
+        pip, vendored = self.execute(ml,'/usr/local/bin/python3','-I','-B','-c',check).split()
+        need((pip,vendored)==(('26.2.1','2026.6.17') if phase=='before' else ('26.3.1','2026.10.23')),
+             'Unexpected system pip trust bundle')
+        live.update(pip=pip, pip_certifi=vendored)
         observation.update(images=images, ml=live, openexr=patch['after'], sharp_roundtrip=True)
         return version

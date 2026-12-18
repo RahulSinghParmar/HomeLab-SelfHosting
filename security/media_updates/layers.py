@@ -15,6 +15,15 @@ LOCK = '129ac3e7a4bc3c3b707c0cb18876e276546da86578f71eaa6ca380d1291948f8'
 PACKS = ('Microsoft.NETCore.App', 'Microsoft.AspNetCore.App')
 OLD, NEW = '8.0.27', '8.0.34'
 BIN = '/app/lidarr/bin'
+PIP_FILE = 'pip-26.3.1-py3-none-any.whl'
+PIP_URL = ('https://files.pythonhosted.org/packages/81/58/'
+           '267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/'+PIP_FILE)
+PIP_SHA = '5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb'
+ML_INSTALL = ('RUN --mount=type=bind,source=.,target=/patch,ro '
+              '/opt/venv/bin/python -I -B /patch/wheel.py && '
+              '/usr/local/bin/python3 -I -B -m pip --isolated --disable-pip-version-check --no-cache-dir '
+              'install --no-index --no-deps --no-compile /patch/'+PIP_FILE+' && '
+              '/usr/local/bin/python3 -I -B -m pip --version\n')
 
 
 def pins():
@@ -148,10 +157,12 @@ def overlay(runtime, role, parent):
         data = download(wheel['url'],limit=wheel['size'])
         need(len(data) == wheel['size'] and sha(data)==wheel['sha256'], 'Unexpected AnyIO archive')
         (ctx/'anyio.whl').write_bytes(data)
+        pip = download(PIP_URL,limit=1_951_159)
+        need(sha(pip)==PIP_SHA,'Unexpected pip archive')
+        (ctx/PIP_FILE).write_bytes(pip)
         (ctx/'wheel.py').write_bytes((HERE/'wheel.py').read_bytes().replace(b'\r\n',b'\n'))
-        commands = ('RUN --mount=type=bind,source=.,target=/patch,ro '
-                    '/opt/venv/bin/python -I -B /patch/wheel.py\n')
-        identity = digest({'wheel':sha(data),'installer':sha((ctx/'wheel.py').read_bytes())})
+        commands = ML_INSTALL
+        identity = digest({'wheel':sha(data),'installer':sha((ctx/'wheel.py').read_bytes()),'pip':sha(pip)})
     recipe = ('FROM '+base+'\n'+commands).encode()
     (ctx/'Dockerfile').write_bytes(recipe)
     iid = runtime.work/'runtime-image.iid'
