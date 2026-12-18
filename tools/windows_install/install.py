@@ -14,6 +14,13 @@ app = os.environ['APP_NAME']
 assert re.fullmatch('[a-z-]+',app)
 assert not subprocess.check_output(wsl + ['docker','ps','-aq']).strip()
 subprocess.run(launcher + ['-Check'], check=True, timeout=90)
+if app == 'all':
+    import sys
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from together import together
+    together(launcher,wsl,source)
+    raise SystemExit(0)
+
 opts = ['-Apps',app, '-RootName','Fresh Test']
 subprocess.run(launcher + opts + ['-PlanOnly'], check=True, timeout=150)
 assert not subprocess.check_output(wsl + ['docker','ps','-aq']).strip()

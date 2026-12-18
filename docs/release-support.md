@@ -1,6 +1,6 @@
 # Release support and known limitations
 
-**[Version 1.0.0](releases/v1.0.0.md)** covers [guided local setup](local-install.md) for 11 application profiles. Each application record describes the specific version tested. Existing image defaults and full production acceptance requirements are unchanged.
+**[Version 1.0.1](releases/v1.0.1.md)** covers [guided local setup](local-install.md) for 11 application profiles. Each application record describes the specific version tested. Existing image defaults and full production acceptance requirements are unchanged.
 
 The Python CLI, private settings, planning and source packaging have automated coverage. All application adapters remain experimental outside their recorded profiles. The general catalog deliberately remains `planned`: it is a selection/dependency map, not an all-module deployment promise. Read the exact module guide and evidence before execution. [First run](first-run.md) covers installation of the toolkit; [maintenance](maintenance-guide.md) covers ongoing ownership.
 
@@ -8,6 +8,7 @@ The Python CLI, private settings, planning and source packaging have automated c
 
 | Platform | Verified foundation | Application boundary |
 | --- | --- | --- |
+| Windows with [Ubuntu WSL 2](windows-wsl.md) | Separate launcher, owner-only Linux storage and local engine checks | Tests use Windows Server and Ubuntu 24.04 with a Windows HTTP client. Windows 11 Docker Desktop and reboot recovery require separate verification. |
 | Windows amd64 | Hosted CLI/regression and private runtime bootstrap; reference-host module and native startup evidence | Selected Docker Desktop profiles only. A fresh Windows desktop full-content restore plus reboot is unverified. Windows Server CI is not that test. |
 | Linux amd64 | Native core/private storage and hosted CLI; selected clean-runner application recovery | Four current-default stateful install/upgrade/recovery profiles are validated. This does not certify the complete catalog or physical hardware failure. |
 | Linux ARM64 | Native core, private storage, locks and Docker-readiness checks | Application images, encrypted recovery and GPU behavior are not certified. |

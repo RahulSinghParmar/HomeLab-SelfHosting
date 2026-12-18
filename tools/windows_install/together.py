@@ -1,0 +1,69 @@
+"""Exercise one shared menu and confirm that all URLs respond concurrently."""
+from concurrent.futures import ThreadPoolExecutor
+import http.client
+import json
+import os
+import re
+import subprocess
+import time
+
+
+def together(launcher, wsl, source):
+    assert os.environ['RUNNER_ENVIRONMENT'] == 'github-hosted'
+    # Read the exact catalog/probes of the unpacked kit.
+    import sys
+    sys.path.insert(0, str(source))
+    from homelab.start import APPS, PROBES
+
+    assert len(APPS) == 11 and set(PROBES) == set(APPS)
+    opts = ['-Apps', ','.join(APPS), '-RootName', 'Together']
+    subprocess.run(launcher + opts + ['-PlanOnly'], check=True, timeout=240)
+    assert not subprocess.check_output(wsl + ['docker','ps','-aq']).strip()
+
+    plans = {}
+    for name, (_, port) in APPS.items():
+        p = json.loads(subprocess.check_output(wsl + ['cat', '/home/kittrial/Together/'+name+'.json']))
+        assert p['port'] == port and p['platform'] == 'linux' and p['access']=='loopback'
+        assert p['root']=='/home/kittrial/Together/'+name and not p['docker_socket']
+        assert re.fullmatch('[a-f0-9]{64}', p['plan_id'])
+        plans[name] = p
+    assert len({p['port'] for p in plans.values()}) == len({p['plan_id'] for p in plans.values()}) == 11
+    print('OK all plans and unique ports',flush=True)
+    answers = ''.join(p['plan_id']+'\n' for p in plans.values())
+    result = subprocess.run(launcher + opts + ['-Resume'], input=answers, timeout=4000,
+                            text=True, capture_output=True)
+    for line in (result.stdout+'\n'+result.stderr).splitlines():
+        if line.startswith(('Starting ', 'Checking the local ', 'ERROR: ', 'HomeLab: ')):
+            print(line[:220], flush=True)
+    assert result.returncode == 0
+    for name,p in plans.items():
+        assert name + '  running  http://127.0.0.1:'+str(p['port']) in result.stdout
+
+    def probe(name):
+        client = http.client.HTTPConnection('127.0.0.1', plans[name]['port'], timeout=15)
+        try:
+            client.request('GET', PROBES[name])
+            response = client.getresponse()
+            if response.status==200:
+                assert response.read(1)
+            else:
+                assert name in ('affine','paperless-ngx') and response.status in (301,302,303,307,308)
+                assert response.getheader('Location')
+            return name, response.status
+        finally:
+            client.close()
+
+    def state():
+        fields = '{{.ID}} {{.State}}'
+        rows = subprocess.check_output(wsl+['docker','ps','-a','--format', fields],text=True).splitlines()
+        assert len(rows)>=11 and all(row.endswith(' running') for row in rows)
+        return set(rows)
+
+    initial = state()
+    for iteration in range(2):
+        time.sleep(30)
+        with ThreadPoolExecutor(max_workers=11) as pool:
+            for name, code in pool.map(probe, plans):
+                print('OK all', name, 'Windows HTTP',code)
+        assert state()==initial
+    print('OK all',len(initial),'containers running across all 11 apps on one Windows machine')

@@ -10,15 +10,15 @@ Read the [support matrix and module boundaries](release-support.md). Windows amd
 
 On Windows without Python, follow [private Windows setup](windows-clean-install.md). It does not install Docker or reboot. If script policy prevents a launcher from running, use an available Python interpreter; do not weaken the policy to follow this guide.
 
-Download the named ZIP and `SHA256SUMS` from the [v1.0.0 release](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/releases/tag/v1.0.0). Calculate the hash before extraction.
+Download the named ZIP and `SHA256SUMS` from the same [published release](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/releases) or the same local candidate directory. Match the version in the example to the ZIP you have. Calculate the hash before extraction.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\HomeLab-SelfHosting-1.0.0.zip
+Get-FileHash -Algorithm SHA256 .\HomeLab-SelfHosting-1.0.1.zip
 ```
 
 ```sh
-sha256sum HomeLab-SelfHosting-1.0.0.zip
-# macOS: shasum -a 256 HomeLab-SelfHosting-1.0.0.zip
+sha256sum HomeLab-SelfHosting-1.0.1.zip
+# macOS: shasum -a 256 HomeLab-SelfHosting-1.0.1.zip
 ```
 
 Compare the result with the matching `SHA256SUMS` line from the same trusted release. A checksum detects changed bytes; it does not establish the publisher's identity by itself. The ZIP contains a per-file `RELEASE-MANIFEST.json`. Source archives exclude your server settings, data, container images and recovery keys.

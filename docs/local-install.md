@@ -1,6 +1,8 @@
 # Install applications locally
 
-Extract the [v1.0.0 installation ZIP](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/releases/download/v1.0.0/HomeLab-SelfHosting-1.0.0.zip) or use the matching checkout. Start with Glance and sample data. Each selected application uses a new Compose project. The launcher leaves existing deployments alone.
+Use the matching 1.0.1 checkout or [verify](first-run.md) and extract its installation ZIP. Start with Glance and sample data. Each selected application uses a new Compose project. Keep any existing deployment on its original engine, kit and plans.
+
+**Fresh Windows machine** — For the Ubuntu 24.04 route, follow [Windows with WSL 2](windows-wsl.md) first and run `Start-HomeLab-WSL.cmd`. It uses a dedicated engine inside Ubuntu. The native Windows menu described below uses Windows Python and Docker Desktop. Choose one route for each project.
 
 ## Before you begin
 
@@ -59,3 +61,10 @@ python -I -B homelab_cli.py glance up --plan "C:\HomeLabTrial\glance.json" --con
 Replace `FULL_PLAN_ID` with the reviewed `plan_id`. A failure stops subsequent launches. Already started projects remain in place. If the project directory exists, keep it and use the status command and [troubleshooting guide](troubleshooting.md). Never delete a database volume to retry. If an image download failed before the app directory was created, fix connectivity or disk space and resume just that app.
 
 [Platform limitations](release-support.md) · [All modules](README.md) · [Backup and recovery](maintenance-guide.md) · [Release status](production-acceptance.md)
+
+## When a project does not open
+
+- **Memory or swap check fails** — Vaultwarden and Karakeep need both limits enforced. Check `docker info --format '{{.MemoryLimit}} {{.SwapLimit}}'` in the engine running the kit. If either value is false, choose a compatible engine or omit these two apps. This check runs before creating new plans or pulling images.
+- **The container starts but the URL times out** — Keep the plan. Check the app’s status and port in its original engine. Use `docker ps --format "table {{.Names}}\t{{.Ports}}\t{{.Status}}"` and open the listed 127.0.0.1 URL from Windows. Verify the distribution is running and the port is free on Windows. Use the recorded plan to stop or restart existing projects. The menu’s resume option only starts unused plans.
+- **Vaultwarden or Karakeep** — Guided setup adds a small TCP listener called `web`. Only its loopback port is published. It runs Node from the same pinned browser image already used by the profile, with a 96 MiB memory limit, no capabilities and no mounted application files. The app and its dependencies remain on an internal bridge. The separate recovery fixtures retain their original network layout.
+- **Using WSL** — The startup HTTP probe runs inside Ubuntu. Confirm the printed address in Windows as well. A route through a desktop engine may behave differently on Windows Server. Keep all ports private.

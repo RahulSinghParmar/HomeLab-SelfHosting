@@ -6,7 +6,11 @@ Choose the apps you want to run on your own computer. The guided installer check
 
 ## Start in one command
 
-Download the [v1.0.0 installation ZIP](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/releases/download/v1.0.0/HomeLab-SelfHosting-1.0.0.zip), [verify the checksum](docs/first-run.md) and extract it. You need Python 3.12+ and a local Linux amd64 Docker engine with Compose v2. On Windows, start Docker Desktop and double-click **Start-HomeLab.cmd**. From a terminal, run the following command in the project folder.
+Use the [v1.0.1 instructions](docs/releases/v1.0.1.md) with a matching checkout or verified installation ZIP. [Published downloads](https://github.com/RahulSinghParmar/HomeLab-SelfHosting/releases) list the available versions. The older 1.0.0 ZIP lacks the WSL launcher and these compatibility fixes.
+
+- **Windows with Ubuntu 24.04 on WSL 2** — [Prepare a dedicated Ubuntu Docker Engine](docs/windows-wsl.md), then double-click **Start-HomeLab-WSL.cmd**. The Windows browser opens the local app URLs.
+- **Windows with Docker Desktop** — Use Linux containers and Windows Python 3.12+, then double-click **Start-HomeLab.cmd**. Keep this route separate from the dedicated Ubuntu engine.
+- **Linux amd64** — Use Python 3.12+, local Docker and Compose v2 or newer. Run this command from the kit directory.
 
 ```sh
 python -I -B homelab_cli.py start
@@ -19,7 +23,7 @@ python -I -B homelab_cli.py start
 
 **11 local profiles** cover Glance, Uptime Kuma, Beszel, Stirling-PDF, Paperless-ngx, AFFiNE, Nextcloud, Firefly III, Vaultwarden, Karakeep and Immich. The [installation guide](docs/local-install.md) includes port choices, planning without downloads and resuming skipped apps.
 
-**[v1.0.0 release notes](docs/releases/v1.0.0.md)** — This release covers the local installer. Application profiles remain experimental. Use sample data and loopback access. [Production acceptance](docs/production-acceptance.md) remains open.
+**[v1.0.1 release notes](docs/releases/v1.0.1.md)** — This release covers the local installer. Application profiles remain experimental. Use sample data and loopback access. [Production acceptance](docs/production-acceptance.md) remains open.
 
 ### Planning without Docker
 

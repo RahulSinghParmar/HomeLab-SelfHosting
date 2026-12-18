@@ -9,11 +9,11 @@ jobs:
   windows:
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 12
       matrix:
-        apps: [glance, vaultwarden, karakeep, stirling-pdf]
+        apps: [all, immich, affine, nextcloud, firefly-iii, paperless-ngx, karakeep, vaultwarden, beszel, stirling-pdf, uptime-kuma, glance]
     runs-on: windows-2025
-    timeout-minutes: 55
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:

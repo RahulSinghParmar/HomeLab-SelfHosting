@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.1](docs/releases/v1.0.1.md) — Windows compatibility and installation reliability
+
+- Add an Ubuntu WSL 2 launcher, loopback checks and early resource validation for guided setup.
+- Keep Vaultwarden and Karakeep on private networks with dedicated local listeners. Correct Windows mount recognition and Stirling-PDF restart permissions.
+- Improve connection diagnostics and repair sample images in the Immich and Karakeep checks. Preserve checks for previous recovery samples.
+
 ## [1.0.0](docs/releases/v1.0.0.md) — Local installation toolkit
 
 - Package a reproducible installation ZIP with versioned instructions and a file manifest. Application profiles remain experimental. Full production certification is outside this release.
