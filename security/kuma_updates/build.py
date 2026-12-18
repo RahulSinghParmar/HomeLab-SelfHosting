@@ -117,8 +117,12 @@ def patch(r,parent):
     r.mark('archive-and-driver-smoke')
     smoke = r.work/'archive-smoke'
     smoke.mkdir()
+    # The recovery umask is private. Expose only these two public inputs to
+    # the capability-free container through its read-only mount.
+    smoke.chmod(0o755)
     for f in ('smoke.cjs','lock.json'):
         (smoke/f).write_bytes(source(f))
+        (smoke/f).chmod(0o644)
     result = r.run(['docker','run','--rm','--network=none','--read-only','--cap-drop=ALL','--memory=400m',
                     '--pids-limit=64','--security-opt=no-new-privileges:true','--tmpfs','/tmp:rw,noexec,nosuid,size=16m',
                     '--mount','type=bind,src='+str(smoke)+',dst=/patch,readonly',
