@@ -72,12 +72,22 @@ def exercise(r):
             cid = r.text(['docker','run','-d','--network',prefix,'--read-only','--cap-drop=ALL',
                           '--security-opt=no-new-privileges:true','--tmpfs','/tmp:rw,noexec,nosuid,size=64m',
                           '--memory=512m','--cpus=1','--pids-limit=150','-e','UPTIME_KUMA_DB_TYPE=sqlite',
-                          '-v',volume+':/app/data','--no-healthcheck',image])
+                          '-e','TZ=UTC','--mount','type=volume,src='+volume+',dst=/app/data,volume-nocopy',
+                          '--no-healthcheck',image])
             try:
                 info = json.loads(r.text(['docker','inspect',cid]))[0]
                 need(info['Image']==image and not info['HostConfig']['PortBindings'],'Unexpected running fixture')
                 def ready():
                     if r.run(['docker','exec',cid,'/app/extra/healthcheck'],check=False,timeout=40).returncode:
+                        state = r.text(['docker','inspect','--format','{{.State.Status}}',cid])
+                        if state!='running':
+                            logs = r.run(['docker','logs','--tail','80',cid],check=False)
+                            data = (logs.stdout+logs.stderr).lower()
+                            categories = ('eacces','eperm','read-only','sqlite_cantopen','module_not_found',
+                                          'sqlite_readonly','permission denied','migration failed','syntaxerror')
+                            print(json.dumps({'stage':step,'status':state,'diagnostics':[
+                                s for s in categories if s.encode() in data]}),flush=True)
+                            raise RuntimeError('Synthetic monitor service exited')
                         raise ValueError('Waiting for test service')
                 eventually(ready,100)
                 request = dict(root=root,password=password,account=account,initialize=index==0,seed=previous is None,
