@@ -1,0 +1,2482 @@
+{
+  "defaults_promoted": false,
+  "distribution_advisories": {
+    "bookworm/aom": {
+      "CVE-2023-6879": {
+        "nodsa_reason": "",
+        "status": "open"
+      }
+    },
+    "bookworm/ffmpeg": {
+      "CVE-2026-135736": {
+        "status": "open"
+      }
+    },
+    "bookworm/glib2.0": {
+      "CVE-2026-58016": {
+        "nodsa_reason": "postponed",
+        "status": "open"
+      }
+    },
+    "bookworm/libxml2": {
+      "CVE-2026-6653": {
+        "nodsa_reason": "postponed",
+        "status": "open"
+      }
+    },
+    "bookworm/mbedtls": {
+      "CVE-2025-47917": {
+        "status": "open"
+      },
+      "CVE-2026-115490": {
+        "status": "open"
+      },
+      "CVE-2026-116375": {
+        "status": "open"
+      },
+      "CVE-2026-34873": {
+        "nodsa_reason": "",
+        "status": "open"
+      },
+      "CVE-2026-34875": {
+        "nodsa_reason": "",
+        "status": "open"
+      }
+    },
+    "bookworm/pyjwt": {
+      "CVE-2026-102267": {
+        "nodsa_reason": "postponed",
+        "status": "open"
+      },
+      "CVE-2026-102268": {
+        "nodsa_reason": "postponed",
+        "status": "open"
+      }
+    },
+    "bookworm/sqlite3": {
+      "CVE-2025-7458": {
+        "nodsa_reason": "",
+        "status": "open"
+      }
+    },
+    "bookworm/zlib": {
+      "CVE-2023-45853": {
+        "nodsa_reason": "ignored",
+        "status": "open"
+      }
+    },
+    "trixie/libxml2": {
+      "CVE-2026-6653": {
+        "nodsa_reason": "",
+        "status": "open"
+      }
+    },
+    "trixie/linux": {
+      "CVE-2026-143060": {
+        "status": "open"
+      },
+      "CVE-2026-145924": {
+        "fixed_version": "6.12.122-1",
+        "status": "resolved"
+      }
+    },
+    "trixie/lmdb": {
+      "CVE-2019-16224": {
+        "nodsa_reason": "",
+        "status": "open"
+      },
+      "CVE-2019-16225": {
+        "nodsa_reason": "",
+        "status": "open"
+      },
+      "CVE-2019-16227": {
+        "nodsa_reason": "",
+        "status": "open"
+      }
+    },
+    "trixie/mbedtls": {
+      "CVE-2026-115490": {
+        "nodsa_reason": "",
+        "status": "open"
+      },
+      "CVE-2026-116375": {
+        "nodsa_reason": "",
+        "status": "open"
+      }
+    },
+    "trixie/openssh": {
+      "CVE-2026-60002": {
+        "nodsa_reason": "",
+        "status": "open"
+      }
+    }
+  },
+  "inputs_sha256": "efc60319afcac8fddd9c758435923818d2f34a5d8d600f025cbc1d93249ec2a2",
+  "jobs": {
+    "code-server": {
+      "archive": "b746d8afa5817148d0206409ce1af52a33b06e7c9398b417aafa1700081186ce",
+      "commit": "3d3c3326639c45b3de42e77371066b21e9dea1c4",
+      "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50238045505/job/154943661111",
+      "name": "custom-image-code-server",
+      "size": 267690
+    },
+    "debian": {
+      "archive": "ed4d327be9254c3e0313a163ce61fdc63992e756fae1091899c3efacda214630",
+      "commit": "d7aefb593cd973bc935b60dde1d9e576067935a2",
+      "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50239528792/job/154948516431",
+      "name": "official-debian-packages",
+      "size": 2297
+    },
+    "karakeep": {
+      "archive": "477d061d3fa265903e637b407149fdc916666c2dea19dd55598efefbff7bdabe",
+      "commit": "3d3c3326639c45b3de42e77371066b21e9dea1c4",
+      "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50238041808/job/154943649734",
+      "name": "personal-data-karakeep",
+      "size": 301724
+    },
+    "paperless": {
+      "archive": "2dcca57898d25bd8bcb59d91cd9414320fbe6f87b41038f4e52519afd578b3f3",
+      "commit": "bbe1a9cde89d409deca41586d97b91663a72608b",
+      "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50238949149/job/154946623624",
+      "name": "personal-data-paperless",
+      "size": 455344
+    },
+    "publisher": {
+      "archive": "6b9d85b7d040179f1171d44018c977b199f10488aba4f4e1eb0597b9140db946",
+      "commit": "d7aefb593cd973bc935b60dde1d9e576067935a2",
+      "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50240569941/job/154951925294",
+      "name": "candidate-comparison-0",
+      "size": 31352
+    },
+    "refresh": {
+      "archive": "643d1424121e7c2c7663833dc4fc1e13aad0402337da537534e63973ba4e4921",
+      "commit": "bbe1a9cde89d409deca41586d97b91663a72608b",
+      "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50238660182/job/154945674252",
+      "name": "candidate-inventory-refresh",
+      "size": 165878
+    }
+  },
+  "kind": "candidate-inventory-review-v1",
+  "live_images_scanned": false,
+  "paperless_upstream": {
+    "commit": "5741aca1e04327868606113588a61a10f35b3caa",
+    "django": "5.2.20",
+    "image_validated": false,
+    "sha256": "ff03288330463949e0904d52b09ad2d1bceb180d43b6ca013efc94260463139b",
+    "version": "3.6.2"
+  },
+  "platform": "linux/amd64",
+  "prior_summary": {
+    "critical_occurrences": 57,
+    "critical_occurrences_with_scanner_fixed_version": 0,
+    "distinct_critical_cve_ids": 18,
+    "high_occurrences": 3026,
+    "image_roles": 40,
+    "severity_counts": {
+      "CRITICAL": 57,
+      "HIGH": 3026,
+      "LOW": 7366,
+      "MEDIUM": 9380,
+      "UNKNOWN": 997
+    }
+  },
+  "publisher_comparison": {
+    "added_high_or_critical": [],
+    "application_trial_performed": false,
+    "database_metadata_sha256": "674cb16fdb44fc6b75376fb4b76452dcaef2ce62bd2b237bd02da32eceb7f1c5",
+    "images": {
+      "after": {
+        "config": "sha256:0c6e7ef8c5fcf40e3ea339e15fc5637de3b899f362548c4b5d346c7b52985953",
+        "counts": {
+          "CRITICAL": 7,
+          "HIGH": 312,
+          "LOW": 499,
+          "MEDIUM": 945,
+          "UNKNOWN": 137
+        },
+        "critical": [
+          {
+            "fixed": "7:7.1.6-0+deb13u1",
+            "id": "CVE-2026-135736",
+            "installed": "7:7.1.5-0+deb13u1",
+            "package": "libavcodec61",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "7:7.1.6-0+deb13u1",
+            "id": "CVE-2026-135736",
+            "installed": "7:7.1.5-0+deb13u1",
+            "package": "libavformat61",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "7:7.1.6-0+deb13u1",
+            "id": "CVE-2026-135736",
+            "installed": "7:7.1.5-0+deb13u1",
+            "package": "libavutil59",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "",
+            "id": "CVE-2026-115490",
+            "installed": "3.6.6-0.1~deb13u1",
+            "package": "libmbedcrypto16",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "",
+            "id": "CVE-2026-116375",
+            "installed": "3.6.6-0.1~deb13u1",
+            "package": "libmbedcrypto16",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "7:7.1.6-0+deb13u1",
+            "id": "CVE-2026-135736",
+            "installed": "7:7.1.5-0+deb13u1",
+            "package": "libswresample5",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "",
+            "id": "CVE-2026-6653",
+            "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+            "package": "libxml2",
+            "severity": "CRITICAL"
+          }
+        ],
+        "image": "ghcr.io/paperless-ngx/paperless-ngx:3.6.2@sha256:c73251886e7a45378371a3995a8dd29868e2e0473b02caf8c1da40f24df52628",
+        "manifest": "sha256:a184e5c52e241e0ad03d2c3ab60e656824dcb43666f67253aaafae8e77f3692e",
+        "report_sha256": "5393a0060d523f7c7dad84a9b1b98f787af36d0dc0e272277955d35868d12c74",
+        "revision": "5741aca1e04327868606113588a61a10f35b3caa",
+        "version": "3.6.2"
+      },
+      "before": {
+        "config": "sha256:23236f0983b8ffc6e6074844c6a4ac30e957f01f59d87998d20edd585dc52909",
+        "counts": {
+          "CRITICAL": 8,
+          "HIGH": 313,
+          "LOW": 524,
+          "MEDIUM": 955,
+          "UNKNOWN": 137
+        },
+        "critical": [
+          {
+            "fixed": "7:7.1.6-0+deb13u1",
+            "id": "CVE-2026-135736",
+            "installed": "7:7.1.5-0+deb13u1",
+            "package": "libavcodec61",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "7:7.1.6-0+deb13u1",
+            "id": "CVE-2026-135736",
+            "installed": "7:7.1.5-0+deb13u1",
+            "package": "libavformat61",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "7:7.1.6-0+deb13u1",
+            "id": "CVE-2026-135736",
+            "installed": "7:7.1.5-0+deb13u1",
+            "package": "libavutil59",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "",
+            "id": "CVE-2026-115490",
+            "installed": "3.6.6-0.1~deb13u1",
+            "package": "libmbedcrypto16",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "",
+            "id": "CVE-2026-116375",
+            "installed": "3.6.6-0.1~deb13u1",
+            "package": "libmbedcrypto16",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "7:7.1.6-0+deb13u1",
+            "id": "CVE-2026-135736",
+            "installed": "7:7.1.5-0+deb13u1",
+            "package": "libswresample5",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "",
+            "id": "CVE-2026-6653",
+            "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+            "package": "libxml2",
+            "severity": "CRITICAL"
+          },
+          {
+            "fixed": "5.2.20, 6.0.11, 6.1.4",
+            "id": "CVE-2026-132092",
+            "installed": "5.2.19",
+            "package": "Django",
+            "severity": "CRITICAL"
+          }
+        ],
+        "image": "ghcr.io/paperless-ngx/paperless-ngx:3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0",
+        "manifest": "sha256:a83fac5ba504bcb8500279acc8de635fbc18cdbad9b8401084abb7cfe55bfacf",
+        "report_sha256": "2bf54e6bc20fb1f694836a2788f9773bb23f062987b4098a2d31d3ed0a262352",
+        "revision": "a678ab4ad0b1806044dbde9bab0c51f6ac9f8ad0",
+        "version": "3.6.0"
+      }
+    },
+    "included_in_roster": false,
+    "removed_high_or_critical": [
+      [
+        "Django",
+        "CVE-2026-124827",
+        "HIGH"
+      ],
+      [
+        "Django",
+        "CVE-2026-132092",
+        "CRITICAL"
+      ]
+    ],
+    "scanned": "2026-12-18T06:31:44.312384+00:00",
+    "scanner": "0.77.0"
+  },
+  "rebuilt_profiles": {
+    "code-server": {
+      "checks": [
+        "candidate-access-configuration-not-baked",
+        "candidate-unused-privileged-uid-helper-absent",
+        "baseline-nonempty-content-and-compiler",
+        "baseline-authenticated-rendered-editor",
+        "application-consistent-pre-upgrade-backup",
+        "different-application-and-node-version",
+        "upgraded-original-content-and-compiler",
+        "runtime-permissions-storage-limits-preserved",
+        "upgraded-authenticated-editor",
+        "upgraded-go-compiler-and-github-cli",
+        "upgraded-restart-persistence",
+        "controlled-candidate-outage",
+        "fresh-root-old-version-content-recovery",
+        "old-recovery-restart-persistence",
+        "current-candidate-fresh-install",
+        "current-candidate-consistent-backup",
+        "current-candidate-independent-content-recovery",
+        "current-candidate-recovered-restart-persistence",
+        "unrelated-container-unchanged",
+        "owned-test-resources-cleaned"
+      ],
+      "checks_passed": 20,
+      "database": "0a727b8d6191a334f86fa28b8b44217f0f5c9d39a568075f12b7bc07ab9ca3a1",
+      "images": {
+        "after": {
+          "identical_image_id": false,
+          "matched_package_count_and_advisories": true,
+          "rebuilt_id": "sha256:8907427a6e4b42eae9beab64ddcc51e7cde1f7d83eca81d498c9391d15630ff3",
+          "recorded_id": "sha256:5150ec357e1e62ea52f5bce0262e1d744b5a114f9f3715a10206bff3adecf4e6",
+          "report_sha256": "7d5b058f5522e97d656071949ef00a271c9d93faa75eac7278b9d831ed291576"
+        }
+      },
+      "scanned": "2026-12-18T06:24:08.322083+00:00"
+    },
+    "karakeep": {
+      "checks": [
+        "baseline-nonempty-content",
+        "baseline-application-and-database-versions",
+        "application-consistent-pre-upgrade-backup",
+        "explicit-reviewed-image-handoff",
+        "runtime-restrictions-and-authoritative-storage-preserved",
+        "candidate-application-and-database-versions",
+        "upgraded-original-content",
+        "upgraded-restart-persistence",
+        "controlled-candidate-outage",
+        "original-backup-unchanged",
+        "fresh-root-original-version-content-recovery",
+        "old-recovery-restart-persistence",
+        "candidate-fresh-install-content",
+        "candidate-consistent-backup",
+        "candidate-independent-content-recovery",
+        "candidate-recovery-restart-persistence",
+        "unrelated-reference-unchanged",
+        "owned-containers-volumes-networks-cleaned"
+      ],
+      "checks_passed": 18,
+      "database": "0a727b8d6191a334f86fa28b8b44217f0f5c9d39a568075f12b7bc07ab9ca3a1",
+      "images": {
+        "after-app": {
+          "identical_image_id": false,
+          "matched_package_count_and_advisories": true,
+          "rebuilt_id": "sha256:0d0bc268196f0bc960fb1f4bae8b7941301d13e6dfb9314c9688ed23e52659c5",
+          "recorded_id": "sha256:4ff9ba5895f7a414054ff3a82f98e0f8c419b99e36698ceb0b3a2bf12212cb9c",
+          "report_sha256": "7d9f7a009cc8b47346808e4249216221e71832945f0fe9815caca18b623e9fcd"
+        },
+        "after-chrome": {
+          "identical_image_id": true,
+          "matched_package_count_and_advisories": true,
+          "rebuilt_id": "sha256:880464d00061e1ba050d7dd7ede21c724bb6dd4cab3a20627a32cafd826453eb",
+          "recorded_id": "sha256:880464d00061e1ba050d7dd7ede21c724bb6dd4cab3a20627a32cafd826453eb",
+          "report_sha256": "b7dd41a683ed59ce0e0b0eee8bcaec085d49920867995f76dea04141599607f2"
+        },
+        "after-search": {
+          "identical_image_id": true,
+          "matched_package_count_and_advisories": true,
+          "rebuilt_id": "sha256:6cc17a56c00c6d2c4542ce9e259316d38318f3790bcc4cd5b5b10e78d8ca6ac4",
+          "recorded_id": "sha256:6cc17a56c00c6d2c4542ce9e259316d38318f3790bcc4cd5b5b10e78d8ca6ac4",
+          "report_sha256": "fbb7cf632439c1ccf04582703816474a43a1b27efed5b5314995ffd4c2e60d5f"
+        }
+      },
+      "scanned": "2026-12-18T06:22:13.540513+00:00"
+    },
+    "paperless": {
+      "checks": [
+        "baseline-nonempty-content",
+        "baseline-application-and-database-versions",
+        "application-consistent-pre-upgrade-backup",
+        "explicit-reviewed-image-handoff",
+        "runtime-restrictions-and-authoritative-storage-preserved",
+        "candidate-application-and-database-versions",
+        "upgraded-original-content",
+        "upgraded-restart-persistence",
+        "controlled-candidate-outage",
+        "original-backup-unchanged",
+        "fresh-root-original-version-content-recovery",
+        "old-recovery-restart-persistence",
+        "candidate-fresh-install-content",
+        "candidate-consistent-backup",
+        "candidate-independent-content-recovery",
+        "candidate-recovery-restart-persistence",
+        "unrelated-reference-unchanged",
+        "owned-containers-volumes-networks-cleaned"
+      ],
+      "checks_passed": 18,
+      "database": "0a727b8d6191a334f86fa28b8b44217f0f5c9d39a568075f12b7bc07ab9ca3a1",
+      "images": {
+        "after-broker": {
+          "identical_image_id": true,
+          "matched_package_count_and_advisories": true,
+          "rebuilt_id": "sha256:49f05e9f9c266a353089ba55ebf9c199d7eebfbb80f0d2926f70ed59763ed4e3",
+          "recorded_id": "sha256:49f05e9f9c266a353089ba55ebf9c199d7eebfbb80f0d2926f70ed59763ed4e3",
+          "report_sha256": "ef66b03ac14e0bf289dd8a3c0b8f1508f626e6eef1e224808baa0501e012fc98"
+        },
+        "after-database": {
+          "identical_image_id": false,
+          "matched_package_count_and_advisories": true,
+          "rebuilt_id": "sha256:1ea89fa495c792a28b6c0ebda5e5f2b9e0491b62d7a1a17e570c85dca08d4730",
+          "recorded_id": "sha256:7fc8cb4634adf4b033e743183394b2b68eb72e4f8ff47ef5e846ea987ea3cdc9",
+          "report_sha256": "385590e240414c87700475a1dbc50f36b10e2c9d1255bfc30048a819ef137f19"
+        },
+        "after-paperless": {
+          "identical_image_id": false,
+          "matched_package_count_and_advisories": true,
+          "rebuilt_id": "sha256:c8999c44f5b48d2f34857dd09be0f48953b682b8cef48c5aba69a7d846c38bfb",
+          "recorded_id": "sha256:b730ade5c86f48dfb9e4a784a9fd7256e69c63f9dae4dffdd519de1904de20e1",
+          "report_sha256": "d3fb2d0c9cd725566a9ae52b759d06ae98d1d7e05a57776ece757e4ede4fefdf"
+        }
+      },
+      "scanned": "2026-12-18T06:32:31.128272+00:00"
+    }
+  },
+  "redistribution_approved": false,
+  "refresh": {
+    "archives": "3ad9638b36686eb34f7421b77cf63044cad5da80a081da3478a9df0a512e8812",
+    "controller": "bbe1a9cde89d409deca41586d97b91663a72608b",
+    "database": {
+      "metadata.json": "27ace925e79970d6ebd5d1c3fb20106102edeeb37db65452780b3addadfe5924",
+      "trivy.db": "0a727b8d6191a334f86fa28b8b44217f0f5c9d39a568075f12b7bc07ab9ca3a1"
+    },
+    "database_updated": "2026-12-18T01:19:06.324811976Z",
+    "finished": "2026-12-18T06:17:26.912063+00:00",
+    "history": "06bcd9d40c233345acf12aebcf255943e2bbd65683a96c036383143be538525a",
+    "live_images_scanned": false,
+    "scanner": "0.77.0",
+    "services_changed": false,
+    "stable_publication_allowed": false,
+    "started": "2026-12-18T06:17:15.681223+00:00"
+  },
+  "roles": [
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedcrypto16",
+          "severity": "CRITICAL",
+          "source": "trixie/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedcrypto16",
+          "severity": "CRITICAL",
+          "source": "trixie/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedtls21",
+          "severity": "CRITICAL",
+          "source": "trixie/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedtls21",
+          "severity": "CRITICAL",
+          "source": "trixie/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedx509-7",
+          "severity": "CRITICAL",
+          "source": "trixie/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedx509-7",
+          "severity": "CRITICAL",
+          "source": "trixie/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "trixie/libxml2"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143060",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "CRITICAL",
+          "source": "trixie/linux"
+        },
+        {
+          "fixed": "6.12.122-1",
+          "id": "CVE-2026-145924",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "CRITICAL",
+          "source": "trixie/linux"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-60002",
+          "installed": "1:10.0p1-7+deb13u4",
+          "package": "openssh-client",
+          "severity": "CRITICAL",
+          "source": "trixie/openssh"
+        }
+      ],
+      "image_id": "sha256:5150ec357e1e62ea52f5bce0262e1d744b5a114f9f3715a10206bff3adecf4e6",
+      "inventory": "bd0a3b38b770e5e71d33867004195801d70fbf6dd682505a37975b4035812e71",
+      "inventory_member": "custom-code-server-after-sbom.json",
+      "newly_reported": [
+        [
+          "linux-libc-dev",
+          "6.12.121-1",
+          "CVE-2026-145924"
+        ]
+      ],
+      "no_longer_reported": [],
+      "packages": 1322,
+      "prior_counts": {
+        "CRITICAL": 9,
+        "HIGH": 245,
+        "LOW": 1105,
+        "MEDIUM": 854,
+        "UNKNOWN": 130
+      },
+      "prior_packages": 1322,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48793591686/job/150012781096",
+      "role": [
+        1,
+        "code-server",
+        "after"
+      ],
+      "severity_counts": {
+        "CRITICAL": 10,
+        "HIGH": 291,
+        "LOW": 1155,
+        "MEDIUM": 1135,
+        "UNKNOWN": 451
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2019-16224",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "CRITICAL",
+          "source": "trixie/lmdb"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-16225",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "CRITICAL",
+          "source": "trixie/lmdb"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-16227",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "CRITICAL",
+          "source": "trixie/lmdb"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "trixie/libxml2"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143060",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "CRITICAL",
+          "source": "trixie/linux"
+        },
+        {
+          "fixed": "6.12.122-1",
+          "id": "CVE-2026-145924",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "CRITICAL",
+          "source": "trixie/linux"
+        }
+      ],
+      "image_id": "sha256:240f98fd7f2396bb70e33270a86efbdc32b62ce941c9b44ae3b60d99ed0a8a05",
+      "inventory": "9feefafed9d3c5654a9d682606cd1fc86b85076c1ad401ebc0ad1f4a85039e9a",
+      "inventory_member": "custom-nextcloud-after-sbom.json",
+      "newly_reported": [
+        [
+          "linux-libc-dev",
+          "6.12.121-1",
+          "CVE-2026-145924"
+        ]
+      ],
+      "no_longer_reported": [],
+      "packages": 445,
+      "prior_counts": {
+        "CRITICAL": 5,
+        "HIGH": 211,
+        "LOW": 1064,
+        "MEDIUM": 831,
+        "UNKNOWN": 157
+      },
+      "prior_packages": 445,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48786909064/job/149989535210",
+      "role": [
+        1,
+        "nextcloud",
+        "after"
+      ],
+      "severity_counts": {
+        "CRITICAL": 6,
+        "HIGH": 255,
+        "LOW": 1108,
+        "MEDIUM": 1068,
+        "UNKNOWN": 285
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2023-45853",
+          "installed": "1:1.2.13.dfsg-1",
+          "package": "zlib1g",
+          "severity": "CRITICAL",
+          "source": "bookworm/zlib"
+        }
+      ],
+      "image_id": "sha256:3af9716aea4aea7e6c1c51ea604876690a58ab41db9865971571c18993031e94",
+      "inventory": "8c85f3ee9e31c1cc1d3ea2ae45df5544f956e6fd610a9bff27fffe54545b5df3",
+      "inventory_member": "affine-candidate-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 623,
+      "prior_counts": {
+        "CRITICAL": 1,
+        "HIGH": 78,
+        "LOW": 122,
+        "MEDIUM": 179,
+        "UNKNOWN": 19
+      },
+      "prior_packages": 623,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50226247942/job/154905364619",
+      "role": [
+        2,
+        "affine",
+        "after-affine"
+      ],
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 78,
+        "LOW": 122,
+        "MEDIUM": 179,
+        "UNKNOWN": 19
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:0b68d5fc1c2e9a1dcea0d03f96ee079e5fc6ba1fe3b4e10cd3b8ce52e044d629",
+      "inventory": "ee23f39fd2dcd231ff1f2786d11e60245e63d24529da652b2c6185bee7f25bd0",
+      "inventory_member": "personal-affine-after-cache-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 23,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 3,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 23,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48847439989/job/150203604091",
+      "role": [
+        2,
+        "affine",
+        "after-cache"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 9,
+        "LOW": 3,
+        "MEDIUM": 6,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "trixie/libxml2"
+        }
+      ],
+      "image_id": "sha256:0a0360ee75aad03c620ce25713057611078de0d45664d17df7794eed1dd79d6d",
+      "inventory": "45fd1fe9ce7930965cc3c4992643ab5eedc716a06bc9a9966a687dab760190eb",
+      "inventory_member": "personal-affine-after-database-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 149,
+      "prior_counts": {
+        "CRITICAL": 1,
+        "HIGH": 71,
+        "LOW": 158,
+        "MEDIUM": 119,
+        "UNKNOWN": 30
+      },
+      "prior_packages": 149,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48847439989/job/150203604091",
+      "role": [
+        2,
+        "affine",
+        "after-database"
+      ],
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 79,
+        "LOW": 161,
+        "MEDIUM": 173,
+        "UNKNOWN": 26
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "trixie/libxml2"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143060",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "CRITICAL",
+          "source": "trixie/linux"
+        },
+        {
+          "fixed": "6.12.122-1",
+          "id": "CVE-2026-145924",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "CRITICAL",
+          "source": "trixie/linux"
+        }
+      ],
+      "image_id": "sha256:36a1201a98d1d9b2c70e0d1758e7c45610425082705a53b576017bf0941d1fbb",
+      "inventory": "e38f3aa5e7df716d0d676245b171d32698e7f76b613fd113788623cb2b4e6d24",
+      "inventory_member": "personal-firefly-after-app-sbom.json",
+      "newly_reported": [
+        [
+          "linux-libc-dev",
+          "6.12.121-1",
+          "CVE-2026-145924"
+        ]
+      ],
+      "no_longer_reported": [],
+      "packages": 358,
+      "prior_counts": {
+        "CRITICAL": 2,
+        "HIGH": 108,
+        "LOW": 920,
+        "MEDIUM": 567,
+        "UNKNOWN": 69
+      },
+      "prior_packages": 358,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48840628931/job/150179321577",
+      "role": [
+        2,
+        "firefly",
+        "after-app"
+      ],
+      "severity_counts": {
+        "CRITICAL": 3,
+        "HIGH": 150,
+        "LOW": 962,
+        "MEDIUM": 801,
+        "UNKNOWN": 78
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:812e99317af7009fea987b5ad913e63f8494c2d6e596b59b6ac8b8f91f7766e8",
+      "inventory": "6298702780cc852787c8586801a2b79264293d983f986fc2a3ef227e8666be3a",
+      "inventory_member": "personal-firefly-after-cron-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 16,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 7,
+        "LOW": 10,
+        "MEDIUM": 11,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 16,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48840628931/job/150179321577",
+      "role": [
+        2,
+        "firefly",
+        "after-cron"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 13,
+        "LOW": 13,
+        "MEDIUM": 17,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:925213c014b3e027ba5d3b06a91448131d068f7490826e9ce09df9de5e77c23f",
+      "inventory": "b4c88658d21d76968ed65eb578e18b447d67cd37bdb5cc349b06ce630ca43f45",
+      "inventory_member": "personal-firefly-after-database-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 155,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 2,
+        "LOW": 21,
+        "MEDIUM": 192,
+        "UNKNOWN": 1
+      },
+      "prior_packages": 155,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48840628931/job/150179321577",
+      "role": [
+        2,
+        "firefly",
+        "after-database"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 2,
+        "LOW": 22,
+        "MEDIUM": 227,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:80a99d0da7e6849533d851751302285eac5204ba06c24db3a3763e01eb4336aa",
+      "inventory": "60155157060b63d7c07b053bccd1df329d42e44e7f9840fb51bd09f249febaae",
+      "inventory_member": "personal-immich-after-cache-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 79,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 49,
+        "LOW": 72,
+        "MEDIUM": 65,
+        "UNKNOWN": 17
+      },
+      "prior_packages": 79,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48836785027/job/150165614823",
+      "role": [
+        2,
+        "immich",
+        "after-cache"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 53,
+        "LOW": 72,
+        "MEDIUM": 75,
+        "UNKNOWN": 15
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2025-7458",
+          "installed": "3.40.1-2+deb12u2",
+          "package": "libsqlite3-0",
+          "severity": "CRITICAL",
+          "source": "bookworm/sqlite3"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.9.14+dfsg-1.3~deb12u6",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "bookworm/libxml2"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2023-45853",
+          "installed": "1:1.2.13.dfsg-1+deb12u1",
+          "package": "zlib1g",
+          "severity": "CRITICAL",
+          "source": "bookworm/zlib"
+        }
+      ],
+      "image_id": "sha256:94ee292a57206fb765b533b66c43e5294ccbf845d295896caeb61342ecc1e843",
+      "inventory": "b3c489010f84dbc298b16c0f351da7f373a479b76efcee843db883573f8b7604",
+      "inventory_member": "personal-immich-after-database-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 154,
+      "prior_counts": {
+        "CRITICAL": 3,
+        "HIGH": 79,
+        "LOW": 185,
+        "MEDIUM": 202,
+        "UNKNOWN": 30
+      },
+      "prior_packages": 154,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48836785027/job/150165614823",
+      "role": [
+        2,
+        "immich",
+        "after-database"
+      ],
+      "severity_counts": {
+        "CRITICAL": 3,
+        "HIGH": 87,
+        "LOW": 188,
+        "MEDIUM": 256,
+        "UNKNOWN": 26
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:eed57d3f8704925e770134dcda5bd94609d576273251eedf4d544f237243beaf",
+      "inventory": "9e143d3430739534d7dac9a50dbbbfef184dab50991a2617df2e97e090b9e1ec",
+      "inventory_member": "immich-candidate-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 173,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 73,
+        "LOW": 118,
+        "MEDIUM": 141,
+        "UNKNOWN": 15
+      },
+      "prior_packages": 173,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50223412907/job/154896110183",
+      "role": [
+        2,
+        "immich",
+        "after-machine_learning"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 73,
+        "LOW": 118,
+        "MEDIUM": 141,
+        "UNKNOWN": 15
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "trixie/libxml2"
+        }
+      ],
+      "image_id": "sha256:b727578f7445ad7bcb164a6fbcca4eef3960b355a88f993ae93decda0229dc30",
+      "inventory": "fbf5e2e14c6a670ac818496f06d2493fbaa30fc36d70f026facb7656bd06fd2a",
+      "inventory_member": "immich-candidate-server-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 1092,
+      "prior_counts": {
+        "CRITICAL": 1,
+        "HIGH": 274,
+        "LOW": 249,
+        "MEDIUM": 343,
+        "UNKNOWN": 22
+      },
+      "prior_packages": 1092,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50223412907/job/154896110183",
+      "role": [
+        2,
+        "immich",
+        "after-server"
+      ],
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 274,
+        "LOW": 249,
+        "MEDIUM": 343,
+        "UNKNOWN": 22
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "ffmpeg",
+          "severity": "CRITICAL",
+          "source": "bookworm/ffmpeg"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2023-6879",
+          "installed": "3.6.0-1+deb12u3",
+          "package": "libaom3",
+          "severity": "CRITICAL",
+          "source": "bookworm/aom"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libavcodec59",
+          "severity": "CRITICAL",
+          "source": "bookworm/ffmpeg"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libavdevice59",
+          "severity": "CRITICAL",
+          "source": "bookworm/ffmpeg"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libavfilter8",
+          "severity": "CRITICAL",
+          "source": "bookworm/ffmpeg"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libavformat59",
+          "severity": "CRITICAL",
+          "source": "bookworm/ffmpeg"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libavutil57",
+          "severity": "CRITICAL",
+          "source": "bookworm/ffmpeg"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-58016",
+          "installed": "2.74.6-2+deb12u9",
+          "package": "libglib2.0-0",
+          "severity": "CRITICAL",
+          "source": "bookworm/glib2.0"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-47917",
+          "installed": "2.28.3-1",
+          "package": "libmbedcrypto7",
+          "severity": "CRITICAL",
+          "source": "bookworm/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "2.28.3-1",
+          "package": "libmbedcrypto7",
+          "severity": "CRITICAL",
+          "source": "bookworm/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "2.28.3-1",
+          "package": "libmbedcrypto7",
+          "severity": "CRITICAL",
+          "source": "bookworm/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-34873",
+          "installed": "2.28.3-1",
+          "package": "libmbedcrypto7",
+          "severity": "CRITICAL",
+          "source": "bookworm/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-34875",
+          "installed": "2.28.3-1",
+          "package": "libmbedcrypto7",
+          "severity": "CRITICAL",
+          "source": "bookworm/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libpostproc56",
+          "severity": "CRITICAL",
+          "source": "bookworm/ffmpeg"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libswresample4",
+          "severity": "CRITICAL",
+          "source": "bookworm/ffmpeg"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-135736",
+          "installed": "7:5.1.9-0+deb12u1",
+          "package": "libswscale6",
+          "severity": "CRITICAL",
+          "source": "bookworm/ffmpeg"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.9.14+dfsg-1.3~deb12u6",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "bookworm/libxml2"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2023-45853",
+          "installed": "1:1.2.13.dfsg-1+deb12u1",
+          "package": "zlib1g",
+          "severity": "CRITICAL",
+          "source": "bookworm/zlib"
+        }
+      ],
+      "image_id": "sha256:4ff9ba5895f7a414054ff3a82f98e0f8c419b99e36698ceb0b3a2bf12212cb9c",
+      "inventory": "a56ef676efde29c71158200d5e9bd2a158aeeaea339a2aa09ca0db7e287bc517",
+      "inventory_member": "personal-karakeep-after-app-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 861,
+      "prior_counts": {
+        "CRITICAL": 18,
+        "HIGH": 571,
+        "LOW": 706,
+        "MEDIUM": 1506,
+        "UNKNOWN": 73
+      },
+      "prior_packages": 861,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48845990592/job/150198410700",
+      "role": [
+        2,
+        "karakeep",
+        "after-app"
+      ],
+      "severity_counts": {
+        "CRITICAL": 18,
+        "HIGH": 578,
+        "LOW": 714,
+        "MEDIUM": 1628,
+        "UNKNOWN": 282
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "trixie/libxml2"
+        }
+      ],
+      "image_id": "sha256:880464d00061e1ba050d7dd7ede21c724bb6dd4cab3a20627a32cafd826453eb",
+      "inventory": "a353983f3a523b56b77dc57de6c1a6a89abd18d58ccb859c236ae76a2919d0d8",
+      "inventory_member": "personal-karakeep-after-chrome-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 225,
+      "prior_counts": {
+        "CRITICAL": 1,
+        "HIGH": 97,
+        "LOW": 226,
+        "MEDIUM": 282,
+        "UNKNOWN": 43
+      },
+      "prior_packages": 225,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48845990592/job/150198410700",
+      "role": [
+        2,
+        "karakeep",
+        "after-chrome"
+      ],
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 105,
+        "LOW": 235,
+        "MEDIUM": 316,
+        "UNKNOWN": 35
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:6cc17a56c00c6d2c4542ce9e259316d38318f3790bcc4cd5b5b10e78d8ca6ac4",
+      "inventory": "0314389c4be8df1a230fbe22131af8b126b492d3f39419ef2dd3f3176b608b7e",
+      "inventory_member": "personal-karakeep-after-search-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 27,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 3,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 27,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48845990592/job/150198410700",
+      "role": [
+        2,
+        "karakeep",
+        "after-search"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 9,
+        "LOW": 3,
+        "MEDIUM": 6,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2019-16224",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "CRITICAL",
+          "source": "trixie/lmdb"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-16225",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "CRITICAL",
+          "source": "trixie/lmdb"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2019-16227",
+          "installed": "0.9.31-1+b2",
+          "package": "liblmdb0",
+          "severity": "CRITICAL",
+          "source": "trixie/lmdb"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "trixie/libxml2"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-143060",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "CRITICAL",
+          "source": "trixie/linux"
+        },
+        {
+          "fixed": "6.12.122-1",
+          "id": "CVE-2026-145924",
+          "installed": "6.12.121-1",
+          "package": "linux-libc-dev",
+          "severity": "CRITICAL",
+          "source": "trixie/linux"
+        }
+      ],
+      "image_id": "sha256:82b103584f283d730d1d5b743409d9a4592d35b3ad107dcba1a27065287ec3ee",
+      "inventory": "7ca4d33f3131b270d9ada1cb371d56743849abc643335dc89499f58ef964c114",
+      "inventory_member": "personal-nextcloud-after-app-sbom.json",
+      "newly_reported": [
+        [
+          "linux-libc-dev",
+          "6.12.121-1",
+          "CVE-2026-145924"
+        ]
+      ],
+      "no_longer_reported": [],
+      "packages": 445,
+      "prior_counts": {
+        "CRITICAL": 5,
+        "HIGH": 211,
+        "LOW": 1064,
+        "MEDIUM": 832,
+        "UNKNOWN": 164
+      },
+      "prior_packages": 445,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835134570/job/150159739019",
+      "role": [
+        2,
+        "nextcloud",
+        "after-app"
+      ],
+      "severity_counts": {
+        "CRITICAL": 6,
+        "HIGH": 255,
+        "LOW": 1108,
+        "MEDIUM": 1068,
+        "UNKNOWN": 285
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:28577c9d9ad0e0b00eec8968eab3bdb7db6560042cb0cf759f3aade98d95d96c",
+      "inventory": "c0636375f91b99a61451d31bfb6ddf4fa9bad858dee95dea43e852b3c39d0942",
+      "inventory_member": "personal-nextcloud-after-cache-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 22,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 3,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 22,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835134570/job/150159739019",
+      "role": [
+        2,
+        "nextcloud",
+        "after-cache"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 9,
+        "LOW": 3,
+        "MEDIUM": 6,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:1364d26e12c5b8892e9e6baa92d38f0b817065bbba4e82b59f82a285fcc7a6f5",
+      "inventory": "0c95021d9668acf8d615fd384f2c49134dd1bfe14a62347fafbbcfc1213827d7",
+      "inventory_member": "personal-nextcloud-after-database-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 57,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 1
+      },
+      "prior_packages": 57,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835134570/job/150159739019",
+      "role": [
+        2,
+        "nextcloud",
+        "after-database"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 4,
+        "LOW": 10,
+        "MEDIUM": 17,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:49f05e9f9c266a353089ba55ebf9c199d7eebfbb80f0d2926f70ed59763ed4e3",
+      "inventory": "eee77eec0ad10096cb0924a758eb725aee5f7f885063f15aca65c9056edaf61f",
+      "inventory_member": "personal-paperless-after-broker-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 23,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 23,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835140285/job/150159757042",
+      "role": [
+        2,
+        "paperless",
+        "after-broker"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 3,
+        "LOW": 3,
+        "MEDIUM": 6,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "trixie/libxml2"
+        }
+      ],
+      "image_id": "sha256:7fc8cb4634adf4b033e743183394b2b68eb72e4f8ff47ef5e846ea987ea3cdc9",
+      "inventory": "59e2f6b09783701589fbdf9adc34fc56995ed9575c6e1f9fb7a76d5baa8cc189",
+      "inventory_member": "personal-paperless-after-database-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 152,
+      "prior_counts": {
+        "CRITICAL": 1,
+        "HIGH": 77,
+        "LOW": 173,
+        "MEDIUM": 137,
+        "UNKNOWN": 30
+      },
+      "prior_packages": 152,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835140285/job/150159757042",
+      "role": [
+        2,
+        "paperless",
+        "after-database"
+      ],
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 85,
+        "LOW": 176,
+        "MEDIUM": 191,
+        "UNKNOWN": 26
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-115490",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedcrypto16",
+          "severity": "CRITICAL",
+          "source": "trixie/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-116375",
+          "installed": "3.6.6-0.1~deb13u1",
+          "package": "libmbedcrypto16",
+          "severity": "CRITICAL",
+          "source": "trixie/mbedtls"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "trixie/libxml2"
+        },
+        {
+          "fixed": "5.2.20, 6.0.11, 6.1.4",
+          "id": "CVE-2026-132092",
+          "installed": "5.2.19",
+          "package": "Django",
+          "severity": "CRITICAL",
+          "source": "pypi/django"
+        }
+      ],
+      "image_id": "sha256:b730ade5c86f48dfb9e4a784a9fd7256e69c63f9dae4dffdd519de1904de20e1",
+      "inventory": "b1139fed4197b1cd71600988096f8811ae79efddddba04078e85514fdda7f0c2",
+      "inventory_member": "personal-paperless-after-paperless-sbom.json",
+      "newly_reported": [
+        [
+          "Django",
+          "5.2.19",
+          "CVE-2026-132092"
+        ]
+      ],
+      "no_longer_reported": [],
+      "packages": 1046,
+      "prior_counts": {
+        "CRITICAL": 3,
+        "HIGH": 118,
+        "LOW": 358,
+        "MEDIUM": 400,
+        "UNKNOWN": 77
+      },
+      "prior_packages": 1046,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835140285/job/150159757042",
+      "role": [
+        2,
+        "paperless",
+        "after-paperless"
+      ],
+      "severity_counts": {
+        "CRITICAL": 4,
+        "HIGH": 127,
+        "LOW": 381,
+        "MEDIUM": 531,
+        "UNKNOWN": 125
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:2d333f3b54f3fc591c428f2d427071249f807ee9932f3f46d9f60aef2919886f",
+      "inventory": "cdc8a920056339acee776d809a91c8efc8bd8aa75376a54545e688d6fe281334",
+      "inventory_member": "personal-vaultwarden-after-app-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 28,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 9,
+        "LOW": 15,
+        "MEDIUM": 16,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 28,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48835452292/job/150160858913",
+      "role": [
+        2,
+        "vaultwarden",
+        "after-app"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 15,
+        "LOW": 18,
+        "MEDIUM": 22,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:ab4594d605486555c84a136682c97da504ee2ad7d545f63591d3bb732da841ac",
+      "inventory": "4afa517f570f8b1e35a92524e341a4f2a1227c1aed1b54ca496db75562e5f9b7",
+      "inventory_member": "beszel-after-agent-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 28,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 8
+      },
+      "prior_packages": 28,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48908207961/job/150416525796",
+      "role": [
+        3,
+        "beszel",
+        "after-agent"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 8,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:b830508e746f0db17975ad3515b7419c04c75dc047841198773184d4c400ce3f",
+      "inventory": "abe67ca915fc6e36bed722f356707ffb01025c8505ce5d67699b2336f8b45f20",
+      "inventory_member": "beszel-after-hub-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 46,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 1,
+        "MEDIUM": 0,
+        "UNKNOWN": 8
+      },
+      "prior_packages": 46,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48908207961/job/150416525796",
+      "role": [
+        3,
+        "beszel",
+        "after-hub"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 8,
+        "LOW": 1,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2025-7458",
+          "installed": "3.40.1-2+deb12u2",
+          "package": "libsqlite3-0",
+          "severity": "CRITICAL",
+          "source": "bookworm/sqlite3"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-102267",
+          "installed": "2.6.0-1+deb12u1",
+          "package": "python3-jwt",
+          "severity": "CRITICAL",
+          "source": "bookworm/pyjwt"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2026-102268",
+          "installed": "2.6.0-1+deb12u1",
+          "package": "python3-jwt",
+          "severity": "CRITICAL",
+          "source": "bookworm/pyjwt"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2025-7458",
+          "installed": "3.40.1-2+deb12u2",
+          "package": "sqlite3",
+          "severity": "CRITICAL",
+          "source": "bookworm/sqlite3"
+        },
+        {
+          "fixed": "",
+          "id": "CVE-2023-45853",
+          "installed": "1:1.2.13.dfsg-1+deb12u1",
+          "package": "zlib1g",
+          "severity": "CRITICAL",
+          "source": "bookworm/zlib"
+        }
+      ],
+      "image_id": "sha256:1d01af313809c40e3522821ae0aebde26da6bb998c7cc259cf6305a5c7a96e0e",
+      "inventory": "e8356410adfef07dc39f67a812bfeada7f9ffa50dfe3d791d142c04282d05dc7",
+      "inventory_member": "kuma-candidate-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 844,
+      "prior_counts": {
+        "CRITICAL": 5,
+        "HIGH": 142,
+        "LOW": 226,
+        "MEDIUM": 340,
+        "UNKNOWN": 22
+      },
+      "prior_packages": 844,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50236370224/job/154938264495",
+      "role": [
+        3,
+        "kuma",
+        "after-kuma"
+      ],
+      "severity_counts": {
+        "CRITICAL": 5,
+        "HIGH": 142,
+        "LOW": 226,
+        "MEDIUM": 340,
+        "UNKNOWN": 22
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:fd1726a40cc52861a23f1b8dcf2a85b317c6a38b03c76e099d3f59414cf6b386",
+      "inventory": "913abcc6072a5f50a44facd07d9e35c9c0396869304cb266e4da2365ea824d38",
+      "inventory_member": "matrix-candidate-database-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 49,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 4,
+        "LOW": 3,
+        "MEDIUM": 11,
+        "UNKNOWN": 1
+      },
+      "prior_packages": 49,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50232575593/job/154925895814",
+      "role": [
+        3,
+        "matrix",
+        "after-database"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 4,
+        "LOW": 3,
+        "MEDIUM": 11,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:db2bc5911addcb8a23575e7f6a4556423abde1aaec347346a952185a4d5edd3a",
+      "inventory": "431a152b91b613afa2bdb96a4d1a5ed8980a74b099cad55dd2293464769c6f17",
+      "inventory_member": "matrix-after-element-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 29,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 7,
+        "LOW": 10,
+        "MEDIUM": 11,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 29,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48906629749/job/150411115966",
+      "role": [
+        3,
+        "matrix",
+        "after-element"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 13,
+        "LOW": 13,
+        "MEDIUM": 17,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "trixie/libxml2"
+        }
+      ],
+      "image_id": "sha256:fbadcee5b6c95b3847bfe17f399982fc0d8ac7bbcf347f88f58c5e9c603343f6",
+      "inventory": "df4c1b00bc5bd034490370198ff32d2fdb17a469f3a5d7ffa357e25f9abf4c3b",
+      "inventory_member": "matrix-candidate-synapse-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 241,
+      "prior_counts": {
+        "CRITICAL": 1,
+        "HIGH": 81,
+        "LOW": 205,
+        "MEDIUM": 172,
+        "UNKNOWN": 21
+      },
+      "prior_packages": 239,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50232575593/job/154925895814",
+      "role": [
+        3,
+        "matrix",
+        "after-synapse"
+      ],
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 81,
+        "LOW": 205,
+        "MEDIUM": 172,
+        "UNKNOWN": 21
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:08876b63e69fd9e51d597cd0ad55f76aa4ad49460bee4e70935553734c9378d4",
+      "inventory": "1560dbb2d2019d550a9ca9f696c31d2df484ae6ec65b22ab51620170376dbe42",
+      "inventory_member": "portainer-after-engine-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 480,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 10,
+        "LOW": 3,
+        "MEDIUM": 15,
+        "UNKNOWN": 24
+      },
+      "prior_packages": 480,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48906247254/job/150409805089",
+      "role": [
+        3,
+        "portainer",
+        "after-engine"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 35,
+        "LOW": 12,
+        "MEDIUM": 27,
+        "UNKNOWN": 2
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:73ebb62335255127ffa90911680e4ba2156e6dd006b80037949ce13b63e17caf",
+      "inventory": "df7bd73237324571c91c239380748df1d2e5fe1dce5d7ebacd326d0f6a970131",
+      "inventory_member": "portainer-after-portainer-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 313,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 6,
+        "LOW": 1,
+        "MEDIUM": 5,
+        "UNKNOWN": 9
+      },
+      "prior_packages": 313,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48906247254/job/150409805089",
+      "role": [
+        3,
+        "portainer",
+        "after-portainer"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 14,
+        "LOW": 1,
+        "MEDIUM": 5,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:d3930c78fd7b85665932cc0718cf93c64c8d3e78d49d818c846e102fb98d327c",
+      "inventory": "2b84cb2e1cf9b4d8c4b4c85c986977ab1bb3a5859017b3b652e937633f1bcc0f",
+      "inventory_member": "stirling-after-stirling-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 927,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 12,
+        "LOW": 58,
+        "MEDIUM": 833,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 927,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/48909636567/job/150421433714",
+      "role": [
+        3,
+        "stirling",
+        "after-stirling"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 14,
+        "LOW": 61,
+        "MEDIUM": 916,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:6c21e4e7189d745ef6af58510dfdfa69aeec423cd0ac44c5b595c1b2cda34ca1",
+      "inventory": "c6ccf596024c3cafb5fa5483a11868ba1ae598f8af408b6a02dd5c04a1439239",
+      "inventory_member": "browser-after-playwright-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 652,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 24,
+        "LOW": 51,
+        "MEDIUM": 826,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 652,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49043284110/job/150854526405",
+      "role": [
+        4,
+        "browser",
+        "after-playwright"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 26,
+        "LOW": 54,
+        "MEDIUM": 853,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [
+        {
+          "fixed": "",
+          "id": "CVE-2026-6653",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "source": "trixie/libxml2"
+        }
+      ],
+      "image_id": "sha256:995797bf87597b4247190e0034827f7887b34e75a4f603374591eab4f44172cb",
+      "inventory": "58d6e0a4b14cbe7f52dbf18d242414c19080e1cf54705637df00b82051d4d9eb",
+      "inventory_member": "jellyfin-after-jellyfin-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 263,
+      "prior_counts": {
+        "CRITICAL": 1,
+        "HIGH": 142,
+        "LOW": 208,
+        "MEDIUM": 254,
+        "UNKNOWN": 25
+      },
+      "prior_packages": 263,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49043289699/job/150854542921",
+      "role": [
+        4,
+        "jellyfin",
+        "after-jellyfin"
+      ],
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 150,
+        "LOW": 224,
+        "MEDIUM": 270,
+        "UNKNOWN": 23
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:3e47b23a889a42842f21ab60209ff4e7db7e83e341b68f71b9866d2a35bc83d2",
+      "inventory": "9dad7435cb4b7c5c53696a025bc105d582ba8566960fbc240da0dc66b3a680d0",
+      "inventory_member": "media-client-after-qbittorrent-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 85,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 85,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042540508/job/150852126299",
+      "role": [
+        4,
+        "media-client",
+        "after-qbittorrent"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 7,
+        "LOW": 3,
+        "MEDIUM": 6,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:274727978bd4e21e3b5ffde269277028f12b955535b951cf6e71b8627ec481e0",
+      "inventory": "afec16759f3940f4a332e319511694bf82e32186b88dcad50ad9f5a469f69f2f",
+      "inventory_member": "lidarr-candidate-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 229,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 35,
+        "LOW": 3,
+        "MEDIUM": 23,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 229,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50221241463/job/154889076131",
+      "role": [
+        4,
+        "media-index",
+        "after-lidarr"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 35,
+        "LOW": 3,
+        "MEDIUM": 23,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:7335e506d7d0b39421a801a61f0392e03c0b14891e5f6a92888af52b6b77d81b",
+      "inventory": "ca1751d62593e54835d9d83e1c13ab752a2a0f2a5f60f449198c271c2cb44fa9",
+      "inventory_member": "media-index-after-prowlarr-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 152,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 55,
+        "LOW": 5,
+        "MEDIUM": 28,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 152,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042110291/job/150850743892",
+      "role": [
+        4,
+        "media-index",
+        "after-prowlarr"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 63,
+        "LOW": 8,
+        "MEDIUM": 39,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:537956688e78c6ba8c7e3e402bc72939d221aa6a240afac7ce52ab9385120eac",
+      "inventory": "1680327c2f813b78103bb1760b9d196c3e46f6859ef387290fdaa26b60df4b31",
+      "inventory_member": "seerr-candidate-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 1018,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 73,
+        "LOW": 15,
+        "MEDIUM": 81,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 1018,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50227174467/job/154908351560",
+      "role": [
+        4,
+        "media-request",
+        "after-seerr"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 73,
+        "LOW": 15,
+        "MEDIUM": 81,
+        "UNKNOWN": 0
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:493831650bc475e970cf72b1b5eab438061f4163b2635a14dfc02830e7fcd9b8",
+      "inventory": "a09659cc5d17e395c7d0a71366a5ef4fdd049d4bda350a6d8a55c73700a594c6",
+      "inventory_member": "bazarr-candidate-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 309,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 23,
+        "LOW": 5,
+        "MEDIUM": 27,
+        "UNKNOWN": 1
+      },
+      "prior_packages": 309,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50222971858/job/154894680949",
+      "role": [
+        4,
+        "media-video",
+        "after-bazarr"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 23,
+        "LOW": 5,
+        "MEDIUM": 27,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:04654d23dd48fa590acdd04d42437bfa495a8cb6e0a0b9910cab346e91c70215",
+      "inventory": "26d21c1fe81796abd859e99b1a3f872bb9008f25d6bb9486803b2c7a742b2ec2",
+      "inventory_member": "media-video-after-radarr-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 164,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 86,
+        "LOW": 6,
+        "MEDIUM": 46,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 164,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042112646/job/150850751541",
+      "role": [
+        4,
+        "media-video",
+        "after-radarr"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 94,
+        "LOW": 9,
+        "MEDIUM": 57,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "critical": [],
+      "image_id": "sha256:91bda42a65f846f31bce9b12b8502df454d49df7b430d4d240a866be7089d77e",
+      "inventory": "c6132c1a3ba54064e51cc7d4c852806e0823ca6923afedb72071f277523b620c",
+      "inventory_member": "media-video-after-sonarr-sbom.json",
+      "newly_reported": [],
+      "no_longer_reported": [],
+      "packages": 189,
+      "prior_counts": {
+        "CRITICAL": 0,
+        "HIGH": 37,
+        "LOW": 0,
+        "MEDIUM": 31,
+        "UNKNOWN": 0
+      },
+      "prior_packages": 189,
+      "producer_job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/49042112646/job/150850751541",
+      "role": [
+        4,
+        "media-video",
+        "after-sonarr"
+      ],
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 45,
+        "LOW": 3,
+        "MEDIUM": 42,
+        "UNKNOWN": 1
+      }
+    }
+  ],
+  "services_changed": false,
+  "signed_package_review": {
+    "checked": "2026-12-18T06:23:23.275022+00:00",
+    "controller": "d7aefb593cd973bc935b60dde1d9e576067935a2",
+    "fingerprints": {
+      "12": "B8B80B5B623EAB6AD8775C45B7C5D7D6350947F8",
+      "12-security": "05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0",
+      "13": "04B54C3CDCA79751B16BC6B5225629DF75B188BD",
+      "13-security": "5E04A1E3223A19A20706E20F9904613D4CCE68C6"
+    },
+    "installed": false,
+    "suites": {
+      "bookworm": {
+        "indexes": {
+          "deb.debian.org_debian-security_dists_bookworm-security_InRelease": "4d135b26b5436cc55e0c2972cb1cc5e64344d670ece7f6836c401bde2e7bf615",
+          "deb.debian.org_debian_dists_bookworm-updates_InRelease": "d7bcae03a418f332c352a022a43eddd3fb42e74ef5128f420fb3ab42e86b6e14",
+          "deb.debian.org_debian_dists_bookworm_InRelease": "77737fa4b34f2693e982cc9ee35736816c35a7778fc2d326cc1bbf5b301fe1aa"
+        },
+        "packages": {
+          "ffmpeg": {
+            "architecture": "amd64",
+            "sha256": "2ba8ead87657c123ce6de2de5ecdbc1fb4ead9a4b317b85b8ec41e16c890fe01",
+            "source": "ffmpeg",
+            "version": "7:5.1.9-0+deb12u1"
+          },
+          "libaom3": {
+            "architecture": "amd64",
+            "sha256": "0d306f250a365d5309f0f616c5327ebe7cb80cc48332dd3a7fe18c036056f874",
+            "source": "aom",
+            "version": "3.6.0-1+deb12u3"
+          },
+          "libavcodec59": {
+            "architecture": "amd64",
+            "sha256": "a1c6cfeefe7437ad3ff999d3dad39edb9cfd4d2068a944243fa4f313470b59b1",
+            "source": "ffmpeg",
+            "version": "7:5.1.9-0+deb12u1"
+          },
+          "libavdevice59": {
+            "architecture": "amd64",
+            "sha256": "d14e0e21ee3b18be7324db7ab1a98e42acdca61095cad8df4cbda96c514d0705",
+            "source": "ffmpeg",
+            "version": "7:5.1.9-0+deb12u1"
+          },
+          "libavfilter8": {
+            "architecture": "amd64",
+            "headers": 0,
+            "kernel_objects": 0,
+            "libraries": [
+              "libavfilter.so.8.44.100"
+            ],
+            "selected_exports": [
+              "avfilter_get_by_name"
+            ],
+            "sha256": "9df19ac34117740af851af569c3df05c16e20a319cedd832eafb9abde950c384",
+            "source": "ffmpeg",
+            "version": "7:5.1.9-0+deb12u1"
+          },
+          "libavformat59": {
+            "architecture": "amd64",
+            "sha256": "35216a7786f2bde3c9c00ffa0574ed27c63cb231726aa03ae3664a36946ef01c",
+            "source": "ffmpeg",
+            "version": "7:5.1.9-0+deb12u1"
+          },
+          "libavutil57": {
+            "architecture": "amd64",
+            "sha256": "3e2c42d9e7235c96cb0329dbe3c13377faaa5aba81ac2d6f3cf54fcd978c9a5f",
+            "source": "ffmpeg",
+            "version": "7:5.1.9-0+deb12u1"
+          },
+          "libglib2.0-0": {
+            "architecture": "amd64",
+            "sha256": "7ff85197685d89e150e342b29a59aab1beee400050ba7da73de81cd999ffee5a",
+            "source": "glib2.0",
+            "version": "2.74.6-2+deb12u9"
+          },
+          "libmbedcrypto7": {
+            "architecture": "amd64",
+            "headers": 0,
+            "kernel_objects": 0,
+            "libraries": [
+              "libmbedcrypto.so.2.28.3"
+            ],
+            "selected_exports": [
+              "mbedtls_aes_init"
+            ],
+            "sha256": "af3295f80abf7e6ba2cba419134e29bde04192bf3614622ee53ce49de8d02abe",
+            "source": "mbedtls",
+            "version": "2.28.3-1"
+          },
+          "libpostproc56": {
+            "architecture": "amd64",
+            "sha256": "c6ea1be8d11ee56ae2c9ae749edc2f38a3baaa949f882affdb859e1f69e6a168",
+            "source": "ffmpeg",
+            "version": "7:5.1.9-0+deb12u1"
+          },
+          "libsqlite3-0": {
+            "architecture": "amd64",
+            "sha256": "a8d78b40e9b4e422224aeebfe0e4dfc243f6acf3532490b0c05480d4283d41e2",
+            "source": "sqlite3",
+            "version": "3.40.1-2+deb12u2"
+          },
+          "libswresample4": {
+            "architecture": "amd64",
+            "sha256": "255406cbb7589751bc5b67efdbc21be01130b9551f5eff2dfe6db2f3e4888a6d",
+            "source": "ffmpeg",
+            "version": "7:5.1.9-0+deb12u1"
+          },
+          "libswscale6": {
+            "architecture": "amd64",
+            "sha256": "9ed5ebab74fc46bfb72f1e4d4cd7769cc98ac67a3320551958f8a507747df450",
+            "source": "ffmpeg",
+            "version": "7:5.1.9-0+deb12u1"
+          },
+          "libxml2": {
+            "architecture": "amd64",
+            "sha256": "4460e39dda10a815881374217cde08474747cfa018358cd8612c14b390eff53b",
+            "source": "libxml2",
+            "version": "2.9.14+dfsg-1.3~deb12u6"
+          },
+          "python3-jwt": {
+            "architecture": "all",
+            "sha256": "c7c434a0b46b2519d117ff26b738526001b9bd7884800bcf5ac64834384f94ef",
+            "source": "pyjwt",
+            "version": "2.6.0-1+deb12u1"
+          },
+          "sqlite3": {
+            "architecture": "amd64",
+            "sha256": "58e59f7db8a88f87333c3f9896b98146fdf4dc33eda75a1f79d9100d1b819909",
+            "source": "sqlite3",
+            "version": "3.40.1-2+deb12u2"
+          },
+          "zlib1g": {
+            "architecture": "amd64",
+            "headers": 0,
+            "kernel_objects": 0,
+            "libraries": [
+              "libz.so.1.2.13"
+            ],
+            "selected_exports": [
+              "inflate"
+            ],
+            "sha256": "ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d301e1d",
+            "source": "zlib",
+            "version": "1:1.2.13.dfsg-1+deb12u1"
+          }
+        }
+      },
+      "trixie": {
+        "indexes": {
+          "deb.debian.org_debian-security_dists_trixie-security_InRelease": "1b3de5bf429f8d0cb1408dfee43717c288725dcb1c28f223288f822ead80bd5f",
+          "deb.debian.org_debian_dists_trixie-updates_InRelease": "6085857e1b1214fabdedbdd404395c8ef3b6ff38b5ae294c31f2f26432893b02",
+          "deb.debian.org_debian_dists_trixie_InRelease": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870"
+        },
+        "packages": {
+          "liblmdb0": {
+            "architecture": "amd64",
+            "sha256": "97636442b412a6dff51d23ba74f0cdc12ac1edece661a16c43cba294a98cf543",
+            "source": "lmdb",
+            "version": "0.9.31-1+b2"
+          },
+          "libmbedcrypto16": {
+            "architecture": "amd64",
+            "headers": 0,
+            "kernel_objects": 0,
+            "libraries": [
+              "libmbedcrypto.so.3.6.6"
+            ],
+            "selected_exports": [
+              "mbedtls_aes_init"
+            ],
+            "sha256": "b38baf2ecaca7b28b3005d34b8108ee9b17681426b20662813995e939aea6dfa",
+            "source": "mbedtls",
+            "version": "3.6.6-0.1~deb13u1"
+          },
+          "libmbedtls21": {
+            "architecture": "amd64",
+            "headers": 0,
+            "kernel_objects": 0,
+            "libraries": [
+              "libmbedtls.so.3.6.6"
+            ],
+            "selected_exports": [
+              "mbedtls_ssl_handshake"
+            ],
+            "sha256": "9e280505afa5f5aa7034e494e7466c82d8e9af2eb3bf2edf46bab0bd7b62e1ac",
+            "source": "mbedtls",
+            "version": "3.6.6-0.1~deb13u1"
+          },
+          "libmbedx509-7": {
+            "architecture": "amd64",
+            "headers": 0,
+            "kernel_objects": 0,
+            "libraries": [
+              "libmbedx509.so.3.6.6"
+            ],
+            "selected_exports": [
+              "mbedtls_x509_string_to_names"
+            ],
+            "sha256": "e0b6630efcf9eae2e05172496576bc3235be134a6bbf8da4cf3570fba65f65b8",
+            "source": "mbedtls",
+            "version": "3.6.6-0.1~deb13u1"
+          },
+          "libxml2": {
+            "architecture": "amd64",
+            "sha256": "e0c6b63ce4602a036a526f60fe5e6c1586710688058d98fc1001b9b3147b7efd",
+            "source": "libxml2",
+            "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+          },
+          "linux-libc-dev": {
+            "architecture": "all",
+            "headers": 1518,
+            "kernel_objects": 0,
+            "libraries": [],
+            "selected_exports": [],
+            "sha256": "28d7001731d5b2401fa88ec2010691db8a86b3194f13e6905e7b7afd82bf19b3",
+            "source": "linux",
+            "version": "6.12.122-1"
+          },
+          "openssh-client": {
+            "architecture": "amd64",
+            "sha256": "8fff343654f86c3b3266f94cd338c7b4da2e386da029327815118ea00bce03b9",
+            "source": "openssh",
+            "version": "1:10.0p1-7+deb13u4"
+          }
+        }
+      }
+    }
+  },
+  "stable_publication_allowed": false,
+  "summary": {
+    "critical_occurrences": 62,
+    "critical_occurrences_with_scanner_fixed_version": 5,
+    "distinct_critical_cve_ids": 20,
+    "high_occurrences": 3389,
+    "image_roles": 40,
+    "severity_counts": {
+      "CRITICAL": 62,
+      "HIGH": 3389,
+      "LOW": 7670,
+      "MEDIUM": 11098,
+      "UNKNOWN": 1765
+    }
+  },
+  "vulnerabilities_suppressed": false
+}

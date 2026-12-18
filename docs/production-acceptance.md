@@ -61,7 +61,9 @@ The [cross-spawn follow-up](validation/cross-spawn-security.md) verified five in
 
 The [Go runtime follow-up](validation/go-runtime-security.md) cleared four critical and 103 high occurrences across three matched image pairs. Uptime Kuma and Matrix passed 18 isolated application and recovery checks. The 40-role comparison at that point contained 59 critical occurrences across 20 CVE IDs and 3,079 high occurrences.
 
-The [Kuma driver and archive review](validation/kuma-dependency-security.md) cleared the two remaining critical occurrences with scanner-listed fixes and 53 high occurrences. Nine lifecycle checks and seven scheduled MongoDB observations passed. The current 40-role comparison contains **57 critical occurrences across 18 CVE IDs and 3,026 high occurrences**. The 39 historical rows require refresh. A missing fixed version gives no assurance of safety. The security and license gate remains open.
+The [Kuma driver and archive review](validation/kuma-dependency-security.md) cleared the two remaining critical occurrences with scanner-listed fixes and 53 high occurrences. Nine lifecycle checks and seven scheduled MongoDB observations passed. That mixed-date comparison contained 57 critical occurrences across 18 CVE IDs and 3,026 high occurrences.
+
+The [December 18 refresh](validation/critical-image-refresh.md) checked the same 40 inventories against one Trivy database and found **62 critical occurrences across 20 CVE IDs and 3,389 high occurrences**. All five additional critical occurrences have reported fixes. Four involve Linux headers and one involves Django in the Paperless candidate. Keep the original image and inventory counts separate from the publisher comparison. Signed Debian availability, component checks and successful synthetic restores do not authorize deployment or close the security and license gate.
 
 Proceed in these batches, on disposable infrastructure:
 
@@ -96,5 +98,5 @@ When new evidence becomes available, review its original source, bytes, platform
 Recommended next command:
 
 ```text
-Continue Phase 10 — Refresh the remaining critical image findings and review distribution fixes and applicability, starting with Karakeep and code-server. Keep running services unchanged and v1.0.0 unpublished.
+Continue Phase 10 — Validate the Paperless Django fix and Trixie header updates in isolated builds with fresh scans, upgrade and recovery tests. Keep running services unchanged and v1.0.0 unpublished.
 ```

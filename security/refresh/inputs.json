@@ -1,0 +1,77 @@
+{
+  "jobs": {
+    "code-server": {
+      "archive": "b746d8afa5817148d0206409ce1af52a33b06e7c9398b417aafa1700081186ce",
+      "commit": "3d3c3326639c45b3de42e77371066b21e9dea1c4",
+      "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50238045505/job/154943661111",
+      "name": "custom-image-code-server",
+      "size": 267690
+    },
+    "debian": {
+      "archive": "ed4d327be9254c3e0313a163ce61fdc63992e756fae1091899c3efacda214630",
+      "commit": "d7aefb593cd973bc935b60dde1d9e576067935a2",
+      "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50239528792/job/154948516431",
+      "name": "official-debian-packages",
+      "size": 2297
+    },
+    "karakeep": {
+      "archive": "477d061d3fa265903e637b407149fdc916666c2dea19dd55598efefbff7bdabe",
+      "commit": "3d3c3326639c45b3de42e77371066b21e9dea1c4",
+      "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50238041808/job/154943649734",
+      "name": "personal-data-karakeep",
+      "size": 301724
+    },
+    "paperless": {
+      "archive": "2dcca57898d25bd8bcb59d91cd9414320fbe6f87b41038f4e52519afd578b3f3",
+      "commit": "bbe1a9cde89d409deca41586d97b91663a72608b",
+      "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50238949149/job/154946623624",
+      "name": "personal-data-paperless",
+      "size": 455344
+    },
+    "publisher": {
+      "archive": "6b9d85b7d040179f1171d44018c977b199f10488aba4f4e1eb0597b9140db946",
+      "commit": "d7aefb593cd973bc935b60dde1d9e576067935a2",
+      "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50240569941/job/154951925294",
+      "name": "candidate-comparison-0",
+      "size": 31352
+    },
+    "refresh": {
+      "archive": "643d1424121e7c2c7663833dc4fc1e13aad0402337da537534e63973ba4e4921",
+      "commit": "bbe1a9cde89d409deca41586d97b91663a72608b",
+      "job": "https://github.com/RahulSinghParmar/HomeLab-SelfHosting/actions/runs/50238660182/job/154945674252",
+      "name": "candidate-inventory-refresh",
+      "size": 165878
+    }
+  },
+  "paperless_manifests": {
+    "after": {
+      "config": "sha256:0c6e7ef8c5fcf40e3ea339e15fc5637de3b899f362548c4b5d346c7b52985953",
+      "manifest": "sha256:a184e5c52e241e0ad03d2c3ab60e656824dcb43666f67253aaafae8e77f3692e",
+      "revision": "5741aca1e04327868606113588a61a10f35b3caa",
+      "version": "3.6.2"
+    },
+    "before": {
+      "config": "sha256:23236f0983b8ffc6e6074844c6a4ac30e957f01f59d87998d20edd585dc52909",
+      "manifest": "sha256:a83fac5ba504bcb8500279acc8de635fbc18cdbad9b8401084abb7cfe55bfacf",
+      "revision": "a678ab4ad0b1806044dbde9bab0c51f6ac9f8ad0",
+      "version": "3.6.0"
+    }
+  },
+  "paperless_source": {
+    "commit": "5741aca1e04327868606113588a61a10f35b3caa",
+    "sha256": "ff03288330463949e0904d52b09ad2d1bceb180d43b6ca013efc94260463139b",
+    "version": "3.6.2"
+  },
+  "publisher_request": {
+    "contract": "security-candidate-comparison-v1",
+    "pairs": [
+      {
+        "after": "ghcr.io/paperless-ngx/paperless-ngx:3.6.2@sha256:c73251886e7a45378371a3995a8dd29868e2e0473b02caf8c1da40f24df52628",
+        "before": "ghcr.io/paperless-ngx/paperless-ngx:3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0",
+        "id": "paperless-django"
+      }
+    ]
+  },
+  "tracker_collected_utc": "2026-12-18T06:12:08Z",
+  "tracker_sha256": "7b0622520e3f634d63e2badb9b68060c67a4012394f5a9d5e89389d2009e6487"
+}

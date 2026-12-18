@@ -2,6 +2,8 @@
 
 ## Unreleased — Security candidates and acceptance reconciliation
 
+- Refresh 40 image inventories, compare direct builds and verify signed Bookworm and Trixie package availability. Track the new Django and Linux findings separately from the original 57 critical occurrences.
+
 - Validate MongoDB driver 7.10.1 and tar 8.1.9 in an isolated Uptime Kuma runtime. Verify archive compatibility and live monitor history across upgrades, restarts and separate restores. The candidate clears two critical and 53 high occurrences and omits the standalone npm toolchain.
 
 - Validate Go 1.27.5 in four Uptime Kuma and Matrix helpers. The three isolated image comparisons cleared four critical and 103 high occurrences. Verify independent recovery of both original and updated installations with 18 checks.
