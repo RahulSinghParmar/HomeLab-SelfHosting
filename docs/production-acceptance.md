@@ -59,7 +59,9 @@ The [media follow-up](validation/media-dependency-security.md) passed 34 checks.
 
 The [cross-spawn follow-up](validation/cross-spawn-security.md) verified five installations and passed 35 application checks. The three matched scans cleared five critical and ten high occurrences. This brought the 40-role comparison to 63 critical occurrences across 22 CVE IDs and 3,160 high occurrences.
 
-The [Go runtime follow-up](validation/go-runtime-security.md) cleared four critical and 103 high occurrences across three matched image pairs. Uptime Kuma and Matrix passed 18 isolated application and recovery checks. The 40-role comparison now contains **59 critical occurrences across 20 CVE IDs and 3,079 high occurrences**. Thirty-seven roles retain older scan dates. The two remaining critical occurrences with scanner-listed fixes are in Kuma's MongoDB driver and tar. Image security and license review remain open.
+The [Go runtime follow-up](validation/go-runtime-security.md) cleared four critical and 103 high occurrences across three matched image pairs. Uptime Kuma and Matrix passed 18 isolated application and recovery checks. The 40-role comparison at that point contained 59 critical occurrences across 20 CVE IDs and 3,079 high occurrences.
+
+The [Kuma driver and archive review](validation/kuma-dependency-security.md) cleared the two remaining critical occurrences with scanner-listed fixes and 53 high occurrences. Nine lifecycle checks and seven scheduled MongoDB observations passed. The current 40-role comparison contains **57 critical occurrences across 18 CVE IDs and 3,026 high occurrences**. The 39 historical rows require refresh. A missing fixed version gives no assurance of safety. The security and license gate remains open.
 
 Proceed in these batches, on disposable infrastructure:
 
@@ -94,5 +96,5 @@ When new evidence becomes available, review its original source, bytes, platform
 Recommended next command:
 
 ```text
-Continue Phase 10 — Review Uptime Kuma's MongoDB driver and tar findings. Validate compatible fixes, monitor behavior and recovery in isolation. Keep running services unchanged and v1.0.0 unpublished.
+Continue Phase 10 — Refresh the remaining critical image findings and review distribution fixes and applicability, starting with Karakeep and code-server. Keep running services unchanged and v1.0.0 unpublished.
 ```
